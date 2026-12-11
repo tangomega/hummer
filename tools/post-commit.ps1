@@ -1,6 +1,6 @@
 # tools/post-commit.ps1
 # Invoked by .git/hooks/post-commit to append a "commit" record to buildlog/<yyyy-mm-dd>.jsonl.
-# ASCII-only Windows PowerShell 5.1.
+# ASCII-only; works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux).
 
 $ErrorActionPreference = 'Stop'
 

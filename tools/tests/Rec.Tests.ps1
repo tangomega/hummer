@@ -4,9 +4,19 @@
 
 $ErrorActionPreference = 'Stop'
 
-$repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..')).Path
-$recPath = Join-Path $repoRoot 'tools\rec.ps1'
-$postCommitPath = Join-Path $repoRoot 'tools\post-commit.ps1'
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path (Join-Path $PSScriptRoot '..') '..')).Path
+$recPath = Join-Path (Join-Path $repoRoot 'tools') 'rec.ps1'
+$postCommitPath = Join-Path (Join-Path $repoRoot 'tools') 'post-commit.ps1'
+
+$isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
+$psExe = if ($isUnix -or $PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell.exe' }
+
+function Format-TestWin32Arg {
+    param([string]$Arg)
+    if ($null -eq $Arg -or $Arg.Length -eq 0) { return '""' }
+    if ($Arg -notmatch '[\s"]') { return $Arg }
+    return '"' + ($Arg -replace '"', '\"') + '"'
+}
 
 $passed = 0
 $failed = 0
@@ -14,12 +24,16 @@ $failed = 0
 function Run-ChildProcess {
     param(
         [string]$FileName,
-        [string]$Arguments,
+        [string[]]$ArgList,
         [hashtable]$EnvOverrides = @{}
     )
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $FileName
-    $psi.Arguments = $Arguments
+    if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
+        foreach ($a in $ArgList) { [void]$psi.ArgumentList.Add($a) }
+    } else {
+        $psi.Arguments = (($ArgList | ForEach-Object { Format-TestWin32Arg $_ }) -join ' ')
+    }
     $psi.WorkingDirectory = $repoRoot
     $psi.UseShellExecute = $false
     $psi.RedirectStandardOutput = $true
@@ -87,10 +101,16 @@ exit $Code
 '@
     [System.IO.File]::WriteAllText($helperScript, $helperBody, (New-Object System.Text.UTF8Encoding($false)))
 
+    function Build-PsArgs {
+        param([string[]]$TailArgs)
+        if ($isUnix) { return @('-NoProfile', '-File') + $TailArgs }
+        return @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File') + $TailArgs
+    }
+
     Assert-Test 'stdout passthrough unchanged and exit 0' {
         $logDir = Join-Path $tempDir 'log-stdout'
-        $argsStr = "-NoProfile -ExecutionPolicy Bypass -File `"$recPath`" `"$helperScript`" -Mode stdout -Code 0"
-        $res = Run-ChildProcess -FileName 'powershell.exe' -Arguments $argsStr -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
+        $argList = Build-PsArgs @($recPath, $helperScript, '-Mode', 'stdout', '-Code', '0')
+        $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
         if ($res.ExitCode -ne 0) { throw "expected exit 0, got $($res.ExitCode)" }
         if ($res.StdErr.Length -ne 0) { throw "expected empty stderr, got '$($res.StdErr)'" }
         $lines = Split-Lines $res.StdOut
@@ -110,8 +130,8 @@ exit $Code
 
     Assert-Test 'stderr passthrough unchanged and non-zero exit preserved' {
         $logDir = Join-Path $tempDir 'log-stderr'
-        $argsStr = "-NoProfile -ExecutionPolicy Bypass -File `"$recPath`" `"$helperScript`" -Mode stderr -Code 42"
-        $res = Run-ChildProcess -FileName 'powershell.exe' -Arguments $argsStr -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
+        $argList = Build-PsArgs @($recPath, $helperScript, '-Mode', 'stderr', '-Code', '42')
+        $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
         if ($res.ExitCode -ne 42) { throw "expected exit 42, got $($res.ExitCode)" }
         if ($res.StdOut.Length -ne 0) { throw "expected empty stdout, got '$($res.StdOut)'" }
         $errLines = Split-Lines $res.StdErr
@@ -128,8 +148,8 @@ exit $Code
 
     Assert-Test 'mixed stdout/stderr separation and JSONL field rules' {
         $logDir = Join-Path $tempDir 'log-mixed'
-        $argsStr = "-NoProfile -ExecutionPolicy Bypass -File `"$recPath`" `"$helperScript`" -Mode mixed -Code 3"
-        $res = Run-ChildProcess -FileName 'powershell.exe' -Arguments $argsStr -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
+        $argList = Build-PsArgs @($recPath, $helperScript, '-Mode', 'mixed', '-Code', '3')
+        $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
         if ($res.ExitCode -ne 3) { throw "expected exit 3, got $($res.ExitCode)" }
         $outLines = Split-Lines $res.StdOut
         $errLines = Split-Lines $res.StdErr
@@ -154,8 +174,8 @@ exit $Code
 
     Assert-Test 'post-commit script logs commit record with hash, message, files' {
         $logDir = Join-Path $tempDir 'log-commit'
-        $argsStr = "-NoProfile -ExecutionPolicy Bypass -File `"$postCommitPath`""
-        $res = Run-ChildProcess -FileName 'powershell.exe' -Arguments $argsStr -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
+        $argList = Build-PsArgs @($postCommitPath)
+        $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
         if ($res.ExitCode -ne 0) { throw "post-commit exited $($res.ExitCode): $($res.StdErr)" }
 
         $jsonlFile = (Get-ChildItem -LiteralPath $logDir -Filter '*.jsonl')[0].FullName

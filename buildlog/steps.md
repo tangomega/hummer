@@ -41,3 +41,11 @@ update `research/the-chain.md` to record the October 2026 28th CGPM Resolution 5
 
 **what happened**
 pushed commit 4 (`225b935`) to `origin/main` and queried the local `Microsoft-Windows-Time-Service` provider manifest through `tools/rec.ps1`. updated `research/the-chain.md` (`5237` chars) with the 15 October 2026 CGPM Resolution 5 vote (`bipm.org/en/cgpm-2026/resolution-5`) and TI `SLAA322`/`SWRA495` crystal sources (`25 C` parabolic curve), and updated `research/windows-time.md` (`6302` chars) separating directly observed event IDs (`35`, `37`, `134`, `158`) from manifest-verified IDs (`34`, `50`, `142`) with checkable Microsoft Learn URLs. verified both notes and `Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.
+
+## commit 4c — cross-platform rule (`AGENTS.md`) and PS7/Linux readiness (`tools/`, `shared/`)
+
+**plan**
+add the cross-platform rule to `AGENTS.md` (Windows PowerShell 5.1 plus PowerShell 7 on Linux/Raspberry Pi 5, with Windows-only parts printing `--` and a reason on other systems). fix hardcoded `powershell.exe`, `-ExecutionPolicy`, and backslash paths in `tools/rec.ps1`, `tools/install-hooks.ps1`, and `tools/tests/Rec.Tests.ps1`, and add `Test-TangoIsWindows` to `shared/TangoShell.ps1`.
+
+**what happened**
+added the Raspberry Pi 5 (Linux) / PowerShell 7 rule to `AGENTS.md`. updated `tools/rec.ps1`, `tools/install-hooks.ps1`, `tools/post-commit.ps1`, and `tools/tests/Rec.Tests.ps1` to auto-select `pwsh` vs `powershell.exe`, use `ArgumentList` on .NET Core, remove backslash `Join-Path` literals, and `chmod +x` the hook on Unix. added `Test-TangoIsWindows` to `shared/TangoShell.ps1`. reinstalled `.git/hooks/post-commit`, passed `Rec.Tests.ps1` (`5 passed, 0 failed`), and verified 5 `.ps1` files for ASCII, syntax, `Join-Path` portability, and `Test-TangoIsWindows` through `tools/rec.ps1`.

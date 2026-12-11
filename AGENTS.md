@@ -17,6 +17,7 @@ The full style guide is the `tangoshell` skill in `.agents/skills/`. The short v
 - Exit codes: 0 ok, 1 warn, 2 usage, 3 failed, 4 crashed (a try/catch wrapper turns a crash into 4).
 - Flags: `-Json`, `-Plain` (also honour `NO_COLOR`). JSON is the source of truth; the screen is a view of it.
 - PowerShell first and it must run in Windows PowerShell 5.1 with no installs. Source files stay ASCII; build glyphs from code points. Python twins come later.
+- Instruments will also run on a Raspberry Pi 5 (Linux) and spare laptops. Keep shared/ and tools/ working in PowerShell 7 on Linux as well as Windows PowerShell 5.1; put Windows-only parts (w32tm, event log, registry) behind a clear check that prints -- with a reason on other systems.
 - No spinners or progress bars without a real counter behind them.
 - Voice: calm, plain, lowercase prose. No hype, no emoji, no apologies, no exclamation marks.
 

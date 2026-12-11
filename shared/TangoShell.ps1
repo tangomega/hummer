@@ -1,5 +1,6 @@
 # shared/TangoShell.ps1
-# Minimal tangoSHELL runtime for Windows PowerShell 5.1 (strictly 7-bit ASCII).
+# Minimal tangoSHELL runtime for Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux),
+# strictly 7-bit ASCII.
 # Scope: only primitives needed by 01-when today (no dither meter, no corner frames).
 #
 # Exit rule (hummer-warn-1, declared in JSON report):
@@ -37,6 +38,14 @@ $Script:TangoErrorWords = @(
     'overflow', 'usage', 'unreachable', 'fake', 'smooth', 'precision',
     'hype', 'contrast', 'silent', 'stale', 'idle', 'hue'
 )
+
+function Test-TangoIsWindows {
+    <# Returns $true on Windows (PS 5.1 or PS 7+) and $false on Linux/macOS. #>
+    if ($PSVersionTable.PSEdition -eq 'Core') {
+        return [bool]$IsWindows
+    }
+    return ([System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT)
+}
 
 function Set-TangoConsoleUtf8 {
     <# Sets console output encoding to UTF-8 without BOM when attached to a console. #>

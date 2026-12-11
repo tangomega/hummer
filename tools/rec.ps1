@@ -1,7 +1,7 @@
 # tools/rec.ps1
 # Runs any command, passes stdout/stderr and exit code through unchanged,
 # and appends each event/output line as JSONL to buildlog/<yyyy-mm-dd>.jsonl.
-# ASCII-only Windows PowerShell 5.1.
+# ASCII-only; works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux).
 
 $ErrorActionPreference = 'Stop'
 
@@ -76,6 +76,7 @@ foreach ($a in $rawArgs) {
 }
 $cmdDisplay = $cmdDisplayParts -join ' '
 
+$isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
 $fileName = $rawCmd
 $execArgs = $rawArgs
 
@@ -84,8 +85,13 @@ if ($rawCmd -match '\.ps1$') {
     if (Test-Path -LiteralPath $rawCmd) {
         $resolvedScript = (Resolve-Path -LiteralPath $rawCmd).Path
     }
-    $fileName = 'powershell.exe'
-    $execArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $resolvedScript) + $rawArgs
+    if ($isUnix) {
+        $fileName = 'pwsh'
+        $execArgs = @('-NoProfile', '-File', $resolvedScript) + $rawArgs
+    } else {
+        $fileName = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell.exe' }
+        $execArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $resolvedScript) + $rawArgs
+    }
 } else {
     $cmdInfo = Get-Command -Name $rawCmd -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($null -ne $cmdInfo) {
@@ -93,11 +99,15 @@ if ($rawCmd -match '\.ps1$') {
     }
 }
 
-$argString = (($execArgs | ForEach-Object { Format-Win32Arg $_ }) -join ' ')
-
 $psi = New-Object System.Diagnostics.ProcessStartInfo
 $psi.FileName = $fileName
-$psi.Arguments = $argString
+if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
+    foreach ($a in $execArgs) {
+        [void]$psi.ArgumentList.Add($a)
+    }
+} else {
+    $psi.Arguments = (($execArgs | ForEach-Object { Format-Win32Arg $_ }) -join ' ')
+}
 $psi.WorkingDirectory = (Get-Location).Path
 $psi.UseShellExecute = $false
 $psi.RedirectStandardOutput = $true
