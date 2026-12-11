@@ -1087,3 +1087,735 @@
 {"t":"2026-12-11T18:57:20.986Z","kind":"err","cmd":"git -C c:\\hummer add buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
 {"t":"2026-12-11T18:57:20.997Z","kind":"exit","cmd":"git -C c:\\hummer add buildlog/2026-12-11.jsonl","line":"","exit":0}
 {"t":"2026-12-11T18:58:10.758Z","kind":"start","cmd":"git -C c:\\hummer add buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:58:10.890Z","kind":"err","cmd":"git -C c:\\hummer add buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:58:10.895Z","kind":"err","cmd":"git -C c:\\hummer add buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:58:10.907Z","kind":"exit","cmd":"git -C c:\\hummer add buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:58:10.937Z","kind":"start","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":""}
+{"t":"2026-12-11T18:58:11.895Z","kind":"commit","cmd":"git commit","line":"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests","hash":"c23a1dbfdd11901ebba5a560af515731e7603174","message":"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests","files":[".agents/agents/reviewer.md",".agents/hooks.json",".agents/rules/01-when.md",".agents/rules/shared.md",".agents/rules/tools.md",".agents/skills/commit-step/SKILL.md","01-when/HostClock.ps1","01-when/tests/Collectors.Tests.ps1","AGENTS.md","buildlog/2026-12-11.jsonl","buildlog/plans/03-commit6b-antigravity.md","buildlog/steps.md","run-tests.ps1","tools/hooks/guard-git-push.ps1","tools/hooks/post-edit-lint.ps1","tools/hooks/stop-tests.ps1","tools/rec.ps1","tools/tests/Hooks.Tests.ps1","tools/tests/Rec.Tests.ps1"]}
+{"t":"2026-12-11T18:58:11.973Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":"[main c23a1db] chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests"}
+{"t":"2026-12-11T18:58:11.978Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" 19 files changed, 1064 insertions(+), 76 deletions(-)"}
+{"t":"2026-12-11T18:58:11.980Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/agents/reviewer.md"}
+{"t":"2026-12-11T18:58:11.982Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/hooks.json"}
+{"t":"2026-12-11T18:58:11.984Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/rules/01-when.md"}
+{"t":"2026-12-11T18:58:11.985Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/rules/shared.md"}
+{"t":"2026-12-11T18:58:11.988Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/rules/tools.md"}
+{"t":"2026-12-11T18:58:11.989Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 .agents/skills/commit-step/SKILL.md"}
+{"t":"2026-12-11T18:58:11.991Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 buildlog/plans/03-commit6b-antigravity.md"}
+{"t":"2026-12-11T18:58:11.993Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 tools/hooks/guard-git-push.ps1"}
+{"t":"2026-12-11T18:58:11.995Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 tools/hooks/post-edit-lint.ps1"}
+{"t":"2026-12-11T18:58:11.997Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 tools/hooks/stop-tests.ps1"}
+{"t":"2026-12-11T18:58:11.999Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":" create mode 100644 tools/tests/Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:58:12.000Z","kind":"exit","cmd":"git -C c:\\hummer commit -m \"chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests\"","line":"","exit":0}
+{"t":"2026-12-11T18:58:12.020Z","kind":"start","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.070Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit c23a1dbfdd11901ebba5a560af515731e7603174"}
+{"t":"2026-12-11T18:58:12.071Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003c\u003cemail\u003e\u003e"}
+{"t":"2026-12-11T18:58:12.074Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:58:11 2026 -0600"}
+{"t":"2026-12-11T18:58:12.075Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.076Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    chore: add Antigravity hooks, commit-step skill, reviewer, scoped rules, and dual-shell tests"}
+{"t":"2026-12-11T18:58:12.078Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.079Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/agents/reviewer.md                |  35 ++++"}
+{"t":"2026-12-11T18:58:12.081Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/hooks.json                        |  39 ++++"}
+{"t":"2026-12-11T18:58:12.082Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/rules/01-when.md                  |  14 ++"}
+{"t":"2026-12-11T18:58:12.083Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/rules/shared.md                   |  14 ++"}
+{"t":"2026-12-11T18:58:12.084Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/rules/tools.md                    |  13 ++"}
+{"t":"2026-12-11T18:58:12.086Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" .agents/skills/commit-step/SKILL.md       |  35 ++++"}
+{"t":"2026-12-11T18:58:12.087Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/HostClock.ps1                     |   4 +-"}
+{"t":"2026-12-11T18:58:12.089Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/Collectors.Tests.ps1        |   4 +"}
+{"t":"2026-12-11T18:58:12.091Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" AGENTS.md                                 |  36 ++--"}
+{"t":"2026-12-11T18:58:12.092Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl                 | 328 ++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:58:12.094Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/plans/03-commit6b-antigravity.md |  45 ++++"}
+{"t":"2026-12-11T18:58:12.095Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                         |   8 +"}
+{"t":"2026-12-11T18:58:12.096Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" run-tests.ps1                             | 133 +++++++-----"}
+{"t":"2026-12-11T18:58:12.097Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/hooks/guard-git-push.ps1            |  59 ++++++"}
+{"t":"2026-12-11T18:58:12.099Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/hooks/post-edit-lint.ps1            |  43 ++++"}
+{"t":"2026-12-11T18:58:12.102Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/hooks/stop-tests.ps1                |  89 ++++++++"}
+{"t":"2026-12-11T18:58:12.104Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/rec.ps1                             |  23 ++-"}
+{"t":"2026-12-11T18:58:12.106Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/tests/Hooks.Tests.ps1               | 175 ++++++++++++++++"}
+{"t":"2026-12-11T18:58:12.107Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/tests/Rec.Tests.ps1                 |  43 +++-"}
+{"t":"2026-12-11T18:58:12.110Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 19 files changed, 1064 insertions(+), 76 deletions(-)"}
+{"t":"2026-12-11T18:58:12.112Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.114Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 3e897727fd6962a1b82faccad14d793a2d49b07b"}
+{"t":"2026-12-11T18:58:12.116Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003c\u003cemail\u003e\u003e"}
+{"t":"2026-12-11T18:58:12.117Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:38:43 2026 -0600"}
+{"t":"2026-12-11T18:58:12.119Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.121Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    fix: rename IsWindows parameter to OnWindows and add reserved-name lint"}
+{"t":"2026-12-11T18:58:12.123Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:58:12.124Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/HostClock.ps1              |   8 +--"}
+{"t":"2026-12-11T18:58:12.126Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/SyncDiary.ps1              |   8 +--"}
+{"t":"2026-12-11T18:58:12.126Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/W32Time.ps1                |   8 +--"}
+{"t":"2026-12-11T18:58:12.130Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/Collectors.Tests.ps1 |  28 ++++----"}
+{"t":"2026-12-11T18:58:12.132Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl          | 127 +++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:58:12.133Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                  |   8 +++"}
+{"t":"2026-12-11T18:58:12.136Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoLint.ps1               |  29 +++++++++"}
+{"t":"2026-12-11T18:58:12.139Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1  |  43 +++++++++++++"}
+{"t":"2026-12-11T18:58:12.141Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 8 files changed, 233 insertions(+), 26 deletions(-)"}
+{"t":"2026-12-11T18:58:12.143Z","kind":"exit","cmd":"git -C c:\\hummer log --stat -n 2","line":"","exit":0}
+{"t":"2026-12-11T18:58:12.158Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:58:12.213Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:58:12.217Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T19:04:50.749Z","kind":"start","cmd":"git -C c:\\hummer push origin main","line":""}
+{"t":"2026-12-11T19:04:53.443Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T19:04:53.448Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"   3e89772..c23a1db  main -\u003e main"}
+{"t":"2026-12-11T19:04:53.458Z","kind":"exit","cmd":"git -C c:\\hummer push origin main","line":"","exit":0}
+{"t":"2026-12-11T19:16:47.801Z","kind":"start","cmd":"-- run-tests.ps1","line":""}
+{"t":"2026-12-11T19:16:47.859Z","kind":"err","cmd":"-- run-tests.ps1","line":"Exception calling \"Start\" with \"0\" argument(s): \"The system cannot find the file specified\""}
+{"t":"2026-12-11T19:16:47.861Z","kind":"exit","cmd":"-- run-tests.ps1","line":"","exit":127}
+{"t":"2026-12-11T19:16:56.027Z","kind":"start","cmd":"run-tests.ps1","line":""}
+{"t":"2026-12-11T19:16:56.725Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T19:16:56.743Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:16:58.456Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.462Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.463Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.464Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.465Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.466Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.467Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.467Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.470Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.472Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.473Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.473Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:16:58.474Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:16:58.475Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:17:01.672Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.674Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.675Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.677Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.677Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.679Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.679Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.689Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.690Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.691Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.692Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 10 passed, 0 failed"}
+{"t":"2026-12-11T19:17:01.692Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:17:01.693Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:17:03.420Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.422Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.423Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.424Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.425Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.426Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.427Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.428Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.429Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.429Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.432Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.432Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.433Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.434Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T19:17:03.435Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:17:03.435Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:17:13.829Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:17:13.829Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:13.833Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:17:13.834Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:17:13.835Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:17:13.836Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:17:13.837Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:17:19.163Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.168Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.169Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.169Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.170Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.171Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.172Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:17:19.174Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:17:19.174Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Users\\USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T19:17:19.175Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:17:19.280Z","kind":"err","cmd":"run-tests.ps1","line":"Exception calling \"Start\" with \"0\" argument(s): \"The file cannot be accessed by the system\""}
+{"t":"2026-12-11T19:17:19.289Z","kind":"err","cmd":"run-tests.ps1","line":"At C:\\hummer\\run-tests.ps1:98 char:9"}
+{"t":"2026-12-11T19:17:19.290Z","kind":"err","cmd":"run-tests.ps1","line":"+         [void]$proc.Start()"}
+{"t":"2026-12-11T19:17:19.290Z","kind":"err","cmd":"run-tests.ps1","line":"+         ~~~~~~~~~~~~~~~~~~~"}
+{"t":"2026-12-11T19:17:19.291Z","kind":"err","cmd":"run-tests.ps1","line":"    + CategoryInfo          : NotSpecified: (:) [], ParentContainsErrorRecordException"}
+{"t":"2026-12-11T19:17:19.292Z","kind":"err","cmd":"run-tests.ps1","line":"    + FullyQualifiedErrorId : Win32Exception"}
+{"t":"2026-12-11T19:17:19.293Z","kind":"err","cmd":"run-tests.ps1","line":" "}
+{"t":"2026-12-11T19:17:19.300Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":1}
+{"t":"2026-12-11T19:17:57.824Z","kind":"start","cmd":"run-tests.ps1","line":""}
+{"t":"2026-12-11T19:17:58.331Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T19:17:58.338Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:17:59.787Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.798Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.802Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.815Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.819Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.820Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.821Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.822Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.824Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.826Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.827Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.828Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:17:59.829Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:17:59.830Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:18:02.545Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.545Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.549Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.551Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.552Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.553Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.554Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.555Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.556Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.557Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.558Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 10 passed, 0 failed"}
+{"t":"2026-12-11T19:18:02.559Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:02.560Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:18:04.071Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.076Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.078Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.079Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.080Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.082Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.083Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.083Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.084Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.085Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.086Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.087Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.088Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.090Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T19:18:04.090Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:04.091Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:18:10.494Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:18:10.499Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:10.500Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:18:10.502Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:18:10.503Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:18:10.504Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:10.504Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:18:15.299Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.304Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.306Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.307Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.308Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.310Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.311Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:18:15.312Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:15.312Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Users\\USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T19:18:15.314Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:18:16.946Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.953Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.955Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.957Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.959Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.961Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.964Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.966Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.968Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.970Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.972Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.975Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:18:16.977Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:16.979Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:18:19.643Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.644Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.647Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.650Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.651Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.652Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.653Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.654Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.657Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.659Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.661Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 10 passed, 0 failed"}
+{"t":"2026-12-11T19:18:19.663Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:19.666Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:18:20.915Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.920Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.921Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.922Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.924Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.925Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.926Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.926Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.928Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.929Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.929Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.930Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.931Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.933Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T19:18:20.933Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:20.934Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:18:29.533Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:18:29.536Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:29.537Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:18:29.538Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:18:29.539Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:18:29.540Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:29.540Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:18:34.886Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.887Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.889Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.891Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.892Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.893Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:18:34.894Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:18:34.895Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:18:35.398Z","kind":"out","cmd":"run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T19:18:35.413Z","kind":"out","cmd":"run-tests.ps1","line":"all suites ..... 10 runs across 2 engine(s), 0 failed"}
+{"t":"2026-12-11T19:18:35.426Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T19:18:53.455Z","kind":"start","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":""}
+{"t":"2026-12-11T19:18:54.609Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"t? 01-WHEN/SNTP"}
+{"t":"2026-12-11T19:18:54.617Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP TIME.WINDOWS.COM �����������������������"}
+{"t":"2026-12-11T19:18:54.618Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ........................................."}
+{"t":"2026-12-11T19:18:54.620Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.621Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.621Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.622Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...................................."}
+{"t":"2026-12-11T19:18:54.623Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.624Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.625Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.625Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:18:54.626Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.628Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.628Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.629Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ..............................."}
+{"t":"2026-12-11T19:18:54.630Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.631Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.631Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.632Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................................"}
+{"t":"2026-12-11T19:18:54.633Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.634Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.635Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.636Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid .........................................."}
+{"t":"2026-12-11T19:18:54.637Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.638Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.638Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.639Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ....................................."}
+{"t":"2026-12-11T19:18:54.640Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.642Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.643Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.644Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion ................................"}
+{"t":"2026-12-11T19:18:54.645Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.646Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.647Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.649Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator ................................."}
+{"t":"2026-12-11T19:18:54.651Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.652Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.652Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.652Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP POOL.NTP.ORG ���������������������������"}
+{"t":"2026-12-11T19:18:54.656Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ........................................."}
+{"t":"2026-12-11T19:18:54.658Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.658Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.660Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.660Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...................................."}
+{"t":"2026-12-11T19:18:54.662Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.662Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.664Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.664Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:18:54.666Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.666Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.668Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.668Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ..............................."}
+{"t":"2026-12-11T19:18:54.668Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.670Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.672Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.672Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................................"}
+{"t":"2026-12-11T19:18:54.672Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.674Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.674Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.674Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid .........................................."}
+{"t":"2026-12-11T19:18:54.676Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.676Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.678Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.678Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ....................................."}
+{"t":"2026-12-11T19:18:54.680Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.680Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.680Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.680Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion ................................"}
+{"t":"2026-12-11T19:18:54.684Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.684Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.686Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.686Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator ................................."}
+{"t":"2026-12-11T19:18:54.687Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.688Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.688Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.688Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP TIME.NIST.GOV ��������������������������"}
+{"t":"2026-12-11T19:18:54.692Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ........................................."}
+{"t":"2026-12-11T19:18:54.692Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.692Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.694Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.694Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...................................."}
+{"t":"2026-12-11T19:18:54.696Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.696Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.696Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.696Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:18:54.699Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.699Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.699Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) C"}
+{"t":"2026-12-11T19:18:54.699Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ..............................."}
+{"t":"2026-12-11T19:18:54.699Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.703Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.703Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) M"}
+{"t":"2026-12-11T19:18:54.703Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................................"}
+{"t":"2026-12-11T19:18:54.703Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.703Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.709Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.709Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid .........................................."}
+{"t":"2026-12-11T19:18:54.709Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.712Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.714Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.716Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ....................................."}
+{"t":"2026-12-11T19:18:54.716Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.718Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion ................................"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator ................................."}
+{"t":"2026-12-11T19:18:54.719Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (dns resolution failed (Exception calling"}
+{"t":"2026-12-11T19:18:54.727Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  \"GetHostAddresses\" with \"1\" argument(s): \"No"}
+{"t":"2026-12-11T19:18:54.727Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  such host is known\")) S"}
+{"t":"2026-12-11T19:18:54.729Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� CHECKS ��������������������������������������"}
+{"t":"2026-12-11T19:18:54.729Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"sntp reachability .... 0 servers answered [FAIL]"}
+{"t":"2026-12-11T19:18:54.729Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"query budget ................ 0 of 6 used [ OK ]"}
+{"t":"2026-12-11T19:18:54.729Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"exit 3 � failed"}
+{"t":"2026-12-11T19:18:54.729Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"--- QUERIES USED: 0 / 6 ---"}
+{"t":"2026-12-11T19:18:54.766Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"SAVED: c:\\hummer\\01-when\\tests\\fixtures\\sntp-live-capture.json"}
+{"t":"2026-12-11T19:18:54.782Z","kind":"exit","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"","exit":0}
+{"t":"2026-12-11T19:19:18.850Z","kind":"start","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":""}
+{"t":"2026-12-11T19:19:25.378Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"t? 01-WHEN/SNTP"}
+{"t":"2026-12-11T19:19:25.384Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP TIME.WINDOWS.COM �����������������������"}
+{"t":"2026-12-11T19:19:25.386Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ....... 394 �29 ms � M � 0 s ago � vs UTC"}
+{"t":"2026-12-11T19:19:25.387Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...... 19 ms � C � 0 s ago � delay/2"}
+{"t":"2026-12-11T19:19:25.389Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:19:25.390Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  29 ms � C � 0 s ago � delay/2 + rootDelay/2 +"}
+{"t":"2026-12-11T19:19:25.392Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  rootDispersion"}
+{"t":"2026-12-11T19:19:25.395Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ............................. 3"}
+{"t":"2026-12-11T19:19:25.401Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................ 4 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.402Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid ................ 86.77.84.80 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.404Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ......... 0.06 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.405Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion ... 10.03 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.406Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator .... 0 (no warning) � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.408Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP POOL.NTP.ORG ���������������������������"}
+{"t":"2026-12-11T19:19:25.409Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ....... 346 �54 ms � M � 0 s ago � vs UTC"}
+{"t":"2026-12-11T19:19:25.409Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...... 17 ms � C � 0 s ago � delay/2"}
+{"t":"2026-12-11T19:19:25.411Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:19:25.412Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  54 ms � C � 0 s ago � delay/2 + rootDelay/2 +"}
+{"t":"2026-12-11T19:19:25.413Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  rootDispersion"}
+{"t":"2026-12-11T19:19:25.414Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ............................. 3"}
+{"t":"2026-12-11T19:19:25.416Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................ 2 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.417Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid .............. 35.73.197.144 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.418Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ......... 0.99 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.418Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion ... 35.60 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.421Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator .... 0 (no warning) � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.421Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� SNTP TIME.NIST.GOV ��������������������������"}
+{"t":"2026-12-11T19:19:25.422Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"offset ....... 351 �20 ms � M � 0 s ago � vs UTC"}
+{"t":"2026-12-11T19:19:25.422Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to server ...... 19 ms � C � 0 s ago � delay/2"}
+{"t":"2026-12-11T19:19:25.422Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"� to UTC ......................................."}
+{"t":"2026-12-11T19:19:25.422Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  20 ms � C � 0 s ago � delay/2 + rootDelay/2 +"}
+{"t":"2026-12-11T19:19:25.426Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  rootDispersion"}
+{"t":"2026-12-11T19:19:25.426Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"round-trip delay ............................. 3"}
+{"t":"2026-12-11T19:19:25.426Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"stratum ........................ 1 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.431Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"refid ....................... NIST � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.431Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root delay ......... 0.24 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.431Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"root dispersion .... 0.49 �0.02 ms � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.434Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"leap indicator .... 0 (no warning) � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.434Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� CHAIN TIME.WINDOWS.COM ����������������������"}
+{"t":"2026-12-11T19:19:25.436Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"hop 0 ... time.windows.com (168.61.215.74) s4 -\u003e"}
+{"t":"2026-12-11T19:19:25.437Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  86.77.84.80 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.439Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"chain stop ....................................."}
+{"t":"2026-12-11T19:19:25.439Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (upstream 86.77.84.80 did not answer"}
+{"t":"2026-12-11T19:19:25.441Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  (filtered, private, or ipv6 refid hash)) S"}
+{"t":"2026-12-11T19:19:25.441Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� CHAIN POOL.NTP.ORG ��������������������������"}
+{"t":"2026-12-11T19:19:25.443Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"hop 0 ........ pool.ntp.org (45.33.103.94) s2 -\u003e"}
+{"t":"2026-12-11T19:19:25.443Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  35.73.197.144 � S � 0 s ago"}
+{"t":"2026-12-11T19:19:25.446Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"chain stop ....................................."}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (upstream 35.73.197.144 did not answer"}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  (filtered, private, or ipv6 refid hash)) S"}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� CHAIN TIME.NIST.GOV �������������������������"}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"hop 0 .........................................."}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  time.nist.gov (132.163.96.3) s1 -\u003e NIST � S �"}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  0 s ago"}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"chain stop ....................................."}
+{"t":"2026-12-11T19:19:25.447Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  -- (stratum 1 primary reference (NIST); top of"}
+{"t":"2026-12-11T19:19:25.455Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"  ntp chain) S"}
+{"t":"2026-12-11T19:19:25.455Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"�� CHECKS ��������������������������������������"}
+{"t":"2026-12-11T19:19:25.458Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"sntp reachability ....... 3 of 3 answered [ OK ]"}
+{"t":"2026-12-11T19:19:25.458Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"query budget ................ 5 of 6 used [ OK ]"}
+{"t":"2026-12-11T19:19:25.460Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"exit 0 � ok"}
+{"t":"2026-12-11T19:19:25.460Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"--- QUERIES USED: 5 / 6 ---"}
+{"t":"2026-12-11T19:19:25.573Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"SAVED: c:\\hummer\\01-when\\tests\\fixtures\\sntp-live-capture.json"}
+{"t":"2026-12-11T19:19:25.596Z","kind":"exit","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\live-sntp-once.ps1","line":"","exit":0}
+{"t":"2026-12-11T19:21:03.105Z","kind":"start","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\rerender-fixture.ps1","line":""}
+{"t":"2026-12-11T19:21:04.332Z","kind":"out","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\rerender-fixture.ps1","line":"RE-RENDERED OK"}
+{"t":"2026-12-11T19:21:04.357Z","kind":"exit","cmd":"C:\\Users\\USER\\.gemini\\antigravity\\brain\\ab8daeee-a63f-40eb-b994-45c3a9ca1795\\scratch\\rerender-fixture.ps1","line":"","exit":0}
+{"t":"2026-12-11T19:21:32.879Z","kind":"start","cmd":"run-tests.ps1","line":""}
+{"t":"2026-12-11T19:21:33.387Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T19:21:33.395Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:21:34.957Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.961Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.963Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.976Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.980Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.981Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.982Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.984Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.985Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.986Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.987Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.988Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:21:34.988Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:34.989Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:21:37.863Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.877Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.878Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.879Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.880Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.881Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.882Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.883Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.884Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.885Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:37.886Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [FAIL]"}
+{"t":"2026-12-11T19:21:37.887Z","kind":"out","cmd":"run-tests.ps1","line":"    why ..... live fixture lint : overflow: line 2 length 98 \u003e 48; overflow: line 3 length 52 \u003e 48; overflow: line 4 length 52 \u003e 48; overflow: line 5 length 49 \u003e 48; overflow: line 6 length 50 \u003e 48; overflow: line 10 length 50 \u003e 48; overflow: line 11 length 50 \u003e 48; overflow: line 12 length 51 \u003e 48; overflow: line 13 length 51 \u003e 48; overflow: line 14 length 50 \u003e 48; overflow: line 15 length 106 \u003e 48; overflow: line 16 length 52 \u003e 48; overflow: line 17 length 52 \u003e 48; overflow: line 18 length 49 \u003e 48; overflow: line 19 length 50 \u003e 48; overflow: line 23 length 50 \u003e 48; overflow: line 24 length 50 \u003e 48; overflow: line 25 length 51 \u003e 48; overflow: line 26 length 51 \u003e 48; overflow: line 27 length 50 \u003e 48; overflow: line 28 length 104 \u003e 48; overflow: line 29 length 52 \u003e 48; overflow: line 30 length 52 \u003e 48; overflow: line 31 length 49 \u003e 48; overflow: line 32 length 50 \u003e 48; overflow: line 36 length 50 \u003e 48; overflow: line 37 length 50 \u003e 48; overflow: line 38 length 51 \u003e 48; overflow: line 39 length 51 \u003e 48; overflow: line 40 length 50 \u003e 48; overflow: line 41 length 96 \u003e 48; overflow: line 47 length 104 \u003e 48; overflow: line 53 length 102 \u003e 48; overflow: line 55 length 49 \u003e 48; overflow: line 60 length 128 \u003e 48 : expected \u00270\u0027, got \u002735\u0027"}
+{"t":"2026-12-11T19:21:37.888Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 10 passed, 1 failed"}
+{"t":"2026-12-11T19:21:37.889Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [FAIL]"}
+{"t":"2026-12-11T19:21:37.890Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:21:39.448Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.454Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.456Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.457Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.458Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.459Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.460Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.462Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.463Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.464Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.466Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.467Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.468Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.473Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.475Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.476Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T19:21:39.477Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:39.478Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:21:45.949Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:21:45.952Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:45.954Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:21:45.955Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:21:45.956Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:21:45.956Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:45.957Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:21:50.699Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.702Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.703Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.704Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.705Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.706Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.708Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:21:50.709Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:50.710Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Users\\USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T19:21:50.710Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:21:52.311Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.318Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.320Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.321Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.323Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.325Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.330Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.335Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.339Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.341Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.343Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.346Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:21:52.348Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:52.350Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:21:55.046Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.060Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.063Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.064Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.065Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.066Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.067Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.068Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.069Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.070Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.071Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.072Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:21:55.073Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:55.073Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:21:56.372Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.386Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.387Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.389Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.390Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.391Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.392Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.393Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.394Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.394Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.396Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.397Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.398Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.399Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.400Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.401Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T19:21:56.402Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:21:56.403Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:22:05.275Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:22:05.279Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:05.281Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:22:05.283Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:05.284Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:22:05.286Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:05.288Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:22:10.348Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.361Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.362Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.364Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.365Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.366Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.367Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:22:10.368Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.980Z","kind":"out","cmd":"run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T19:22:10.994Z","kind":"out","cmd":"run-tests.ps1","line":"all suites ..... 10 runs across 2 engine(s), 1 failed"}
+{"t":"2026-12-11T19:22:11.011Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":3}
+{"t":"2026-12-11T19:22:30.501Z","kind":"start","cmd":"run-tests.ps1","line":""}
+{"t":"2026-12-11T19:22:31.038Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T19:22:31.046Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:22:32.530Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.537Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.541Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.554Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.559Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.560Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.561Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.562Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.563Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.563Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.564Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.566Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:22:32.567Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:32.567Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:22:35.259Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.263Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.264Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.265Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.267Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.268Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.269Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.271Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.272Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.273Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.274Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.276Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:22:35.278Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:35.279Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:22:36.716Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.721Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.724Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.726Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.727Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.728Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.729Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.730Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.732Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.733Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.734Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.736Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.743Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.745Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.746Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.747Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T19:22:36.749Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:36.751Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:22:43.249Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:22:43.264Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:43.266Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:22:43.269Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:43.270Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:22:43.272Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:43.274Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:22:48.027Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.038Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.039Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.041Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.042Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.043Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.044Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:22:48.046Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:48.048Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Users\\USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T19:22:48.049Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T19:22:49.564Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.567Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.568Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.569Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.570Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.571Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.573Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.577Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.580Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.582Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.584Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.586Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:22:49.588Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:49.590Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:22:52.358Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.373Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.376Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.379Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.380Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.382Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.382Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.384Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.385Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.386Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.387Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.389Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T19:22:52.389Z","kind":"out","cmd":"run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:52.390Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:22:53.753Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.756Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.758Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.760Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.761Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.762Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.763Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.764Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.765Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.766Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.767Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.768Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.769Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.770Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.771Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.773Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T19:22:53.774Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:22:53.776Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T19:23:02.278Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T19:23:02.281Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T19:23:02.282Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T19:23:02.283Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T19:23:02.285Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T19:23:02.287Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:23:02.287Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T19:23:07.442Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.447Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.448Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.450Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.452Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.454Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.455Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T19:23:07.456Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.989Z","kind":"out","cmd":"run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T19:23:07.989Z","kind":"out","cmd":"run-tests.ps1","line":"all suites ..... 10 runs across 2 engine(s), 0 failed"}
+{"t":"2026-12-11T19:23:08.010Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T19:24:35.300Z","kind":"start","cmd":"git status -s","line":""}
+{"t":"2026-12-11T19:24:35.429Z","kind":"out","cmd":"git status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T19:24:35.433Z","kind":"out","cmd":"git status -s","line":" M buildlog/steps.md"}
+{"t":"2026-12-11T19:24:35.435Z","kind":"out","cmd":"git status -s","line":" M research/ntp-sntp.md"}
+{"t":"2026-12-11T19:24:35.436Z","kind":"out","cmd":"git status -s","line":" M shared/TangoShell.ps1"}
+{"t":"2026-12-11T19:24:35.437Z","kind":"out","cmd":"git status -s","line":" M shared/tests/TangoShell.Tests.ps1"}
+{"t":"2026-12-11T19:24:35.438Z","kind":"out","cmd":"git status -s","line":"?? 01-when/SntpClient.ps1"}
+{"t":"2026-12-11T19:24:35.439Z","kind":"out","cmd":"git status -s","line":"?? 01-when/tests/FakeSntpServer.ps1"}
+{"t":"2026-12-11T19:24:35.440Z","kind":"out","cmd":"git status -s","line":"?? 01-when/tests/SntpClient.Tests.ps1"}
+{"t":"2026-12-11T19:24:35.441Z","kind":"out","cmd":"git status -s","line":"?? 01-when/tests/fixtures/sntp-live-capture.json"}
+{"t":"2026-12-11T19:24:35.443Z","kind":"out","cmd":"git status -s","line":"?? buildlog/plans/04-commit7-sntp.md"}
+{"t":"2026-12-11T19:24:35.447Z","kind":"exit","cmd":"git status -s","line":"","exit":0}
+{"t":"2026-12-11T19:24:40.889Z","kind":"start","cmd":"git add 01-when/SntpClient.ps1 01-when/tests/FakeSntpServer.ps1 01-when/tests/SntpClient.Tests.ps1 01-when/tests/fixtures/sntp-live-capture.json research/ntp-sntp.md shared/TangoShell.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/plans/04-commit7-sntp.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T19:24:41.041Z","kind":"err","cmd":"git add 01-when/SntpClient.ps1 01-when/tests/FakeSntpServer.ps1 01-when/tests/SntpClient.Tests.ps1 01-when/tests/fixtures/sntp-live-capture.json research/ntp-sntp.md shared/TangoShell.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/plans/04-commit7-sntp.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"fatal: Unable to create \u0027C:/hummer/.git/index.lock\u0027: Permission denied"}
+{"t":"2026-12-11T19:24:41.062Z","kind":"exit","cmd":"git add 01-when/SntpClient.ps1 01-when/tests/FakeSntpServer.ps1 01-when/tests/SntpClient.Tests.ps1 01-when/tests/fixtures/sntp-live-capture.json research/ntp-sntp.md shared/TangoShell.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/plans/04-commit7-sntp.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":128}
+{"t":"2026-12-11T19:24:54.254Z","kind":"start","cmd":"git add 01-when/SntpClient.ps1 01-when/tests/FakeSntpServer.ps1 01-when/tests/SntpClient.Tests.ps1 01-when/tests/fixtures/sntp-live-capture.json research/ntp-sntp.md shared/TangoShell.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/plans/04-commit7-sntp.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}

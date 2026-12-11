@@ -274,7 +274,7 @@ function Format-TangoReadingText {
     $heat = Get-TangoHeat -Reading $Reading -NowUtc $NowUtc
     $dot = ' ' + $Script:TangoGlyph.MidDot + ' '
     if ($null -eq $Reading.value) {
-        $parts = @('-- (' + [string]$Reading.reason + ')', [string]$Reading.provenance)
+        $parts = @(('-- (' + [string]$Reading.reason + ')'), [string]$Reading.provenance)
         if (-not [string]::IsNullOrWhiteSpace([string]$Reading.note)) {
             $parts += [string]$Reading.note
         }
@@ -519,7 +519,7 @@ function Format-TangoLedgerLine {
     }
 
     $maxWrap = [Math]::Max(8, $Width - 2)
-    $chunks = Split-TangoWrapLines -Text $Value -MaxWidth $maxWrap
+    $chunks = @(Split-TangoWrapLines -Text $Value -MaxWidth $maxWrap)
     $first = $chunks[0]
     $firstNeed = $safeKey.Length + 1 + $minDots + 1 + $first.Length
     if ($firstNeed -le $Width) {
@@ -580,7 +580,7 @@ function Format-TangoCheckLine {
     $dStr = Format-TangoInk -Text (' ' + ('.' * $dotCount) + ' ') -Ink 'dim' -ColorEnabled:$ColorEnabled
     $lines.Add($kStr + $dStr + $tagStyled)
     if (-not [string]::IsNullOrWhiteSpace($detail)) {
-        $wrap = Split-TangoWrapLines -Text $detail -MaxWidth ([Math]::Max(8, $Width - 2))
+        $wrap = @(Split-TangoWrapLines -Text $detail -MaxWidth ([Math]::Max(8, $Width - 2)))
         foreach ($w in $wrap) {
             $lines.Add('  ' + (Format-TangoInk -Text $w -Ink 'bone' -ColorEnabled:$ColorEnabled))
         }
@@ -664,11 +664,11 @@ function Render-TangoReport {
                     }
                 } elseif ($row -is [System.Collections.IDictionary] -and $row.Contains('text')) {
                     $rInk = if ($row.Contains('ink') -and $row['ink']) { [string]$row['ink'] } else { 'bone' }
-                    foreach ($chunk in (Split-TangoWrapLines -Text ([string]$row['text']) -MaxWidth $w)) {
+                    foreach ($chunk in @(Split-TangoWrapLines -Text ([string]$row['text']) -MaxWidth $w)) {
                         $lines.Add((Format-TangoInk -Text $chunk -Ink $rInk -ColorEnabled:$color))
                     }
                 } else {
-                    foreach ($chunk in (Split-TangoWrapLines -Text ([string]$row) -MaxWidth $w)) {
+                    foreach ($chunk in @(Split-TangoWrapLines -Text ([string]$row) -MaxWidth $w)) {
                         $lines.Add((Format-TangoInk -Text $chunk -Ink 'bone' -ColorEnabled:$color))
                     }
                 }

@@ -288,6 +288,22 @@ function Test-ReadOnlyUse {
     }
 }
 
+Test-Case 'Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char' {
+    $val = '38.1282 ' + ([string][char]0x00B1) + '0.0002 ms ' + ([string][char]0x00B7) + ' M ' + ([string][char]0x00B7) + ' 0 s ago'
+    $lines = @(Format-TangoLedgerLine -Key 'round-trip delay' -Value $val -Width 48)
+    Assert-Equal 2 $lines.Count
+    Assert-Match $lines[0] '^round-trip delay \.{10,}$'
+    Assert-Equal ('  ' + $val) $lines[1]
+}
+
+Test-Case 'Format-TangoReadingText keeps mid-dot separator before provenance on null readings' {
+    $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00Z', [DateTimeKind]::Utc)
+    $r = New-TangoReading -Key 'chain stop' -Value $null -Provenance 'S' -Source 'sntp' -ObservedAtUtc $now -Reason 'timeout'
+    $txt = (Format-TangoReadingText -Reading $r -NowUtc $now).text
+    $expected = '-- (timeout) ' + ([string][char]0x00B7) + ' S'
+    Assert-Equal $expected $txt
+}
+
 $rc = 0
 Complete-TestSuite -ExitCode ([ref]$rc)
 exit $rc

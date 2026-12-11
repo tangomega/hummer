@@ -35,10 +35,17 @@ given client transmit time $T_1$, server receive time $T_2$, server transmit tim
 
 - **round-trip delay:** $\delta = (T_4 - T_1) - (T_3 - T_2)$
 - **clock offset** (server minus client): $\theta = \frac{(T_2 - T_1) + (T_3 - T_4)}{2}$
-- **path asymmetry bound:** because outbound and return network paths can be asymmetric up to the entire round-trip time, a single exchange bounds offset error from network delay alone to $\pm \frac{\delta}{2}$.
-- **synchronization distance:** RFC 5905 defines peer synchronization distance as $\lambda = \frac{\delta}{2} + \epsilon$, and total root synchronization distance combines half the round-trip and root delays with root dispersion and local precision:
-  $\lambda_{\text{total}} = \frac{\delta}{2} + \frac{\text{root\_delay}}{2} + \text{root\_dispersion} + \text{local\_precision}$.
-- **source:** IETF RFC 5905, sections 8 (*On-Wire Protocol*) and 10 (*Clock Filter Algorithm*).
+- **path asymmetry bound (`± to server`):** because outbound and return network paths can be asymmetric up to the entire round-trip time, a single exchange bounds offset error relative to that server to $\pm \frac{\delta}{2}$.
+- **synchronization distance (`± to UTC`):** RFC 5905 defines peer synchronization distance as $\lambda = \frac{\delta}{2} + \epsilon$, and total root synchronization distance to the primary UTC reference combines half the round-trip and server root delays with server root dispersion:
+  $\lambda_{\text{UTC}} = \frac{\delta}{2} + \frac{\text{root\_delay}}{2} + \text{root\_dispersion}$.
+- **16.16 short resolution:** `Root Delay` and `Root Dispersion` use NTP 32-bit short format (16 bits integer, 16 bits fraction), giving a wire quantization step of $2^{-16}\text{ s} \approx 0.01526\text{ ms}$.
+- **sources:** IETF RFC 5905, sections 6, 8 (*On-Wire Protocol*), and 10 (*Clock Filter Algorithm*).
+
+## client rate limiting and kiss-o'-death backoff
+
+- RFC 4330 section 10 recommends SNTP clients never poll a server more frequently than strictly needed and enforce a minimum spacing between packets, while RFC 5905 section 7.4 / RFC 4330 section 8 require clients receiving a Kiss-o'-Death packet (`RATE`, `DENY`, `RSTR`) to back off immediately and avoid retrying the server.
+- `01-when/SntpClient.ps1` enforces at most 1 query per server per run, a 4-second minimum interval per endpoint, and a hard 6-query ceiling across initial probes and chain climbs.
+- **sources:** IETF RFC 4330, sections 8 (*Kiss-o'-Death Packet*) and 10 (*Best Practices*); IETF RFC 5905, section 7.4 (*The Kiss-o'-Death Packet*).
 
 ## reference identifier (`RefID`) and climbing the chain
 

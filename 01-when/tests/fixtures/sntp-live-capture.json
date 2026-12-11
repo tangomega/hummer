@@ -1,0 +1,657 @@
+{
+    "source":  "captured from host (sanitized)",
+    "capturedAtUtc":  "2026-12-11T19:19:19Z",
+    "width":  48,
+    "queriesUsed":  5,
+    "maxQueries":  6,
+    "renderedWidth48":  [
+                            "t▸ 01-WHEN/SNTP",
+                            "── SNTP TIME.WINDOWS.COM ───────────────────────",
+                            "offset ....... 394 ±29 ms · M · 0 s ago · vs UTC",
+                            "± to server ...... 19 ms · C · 0 s ago · delay/2",
+                            "± to UTC .......................................",
+                            "  29 ms · C · 0 s ago · delay/2 + rootDelay/2 +",
+                            "  rootDispersion",
+                            "round-trip delay ...............................",
+                            "  38.1282 ±0.0002 ms · M · 0 s ago",
+                            "stratum ........................ 4 · S · 0 s ago",
+                            "refid ................ 86.77.84.80 · S · 0 s ago",
+                            "root delay ......... 0.06 ±0.02 ms · S · 0 s ago",
+                            "root dispersion ... 10.03 ±0.02 ms · S · 0 s ago",
+                            "leap indicator .... 0 (no warning) · S · 0 s ago",
+                            "── SNTP POOL.NTP.ORG ───────────────────────────",
+                            "offset ....... 346 ±54 ms · M · 0 s ago · vs UTC",
+                            "± to server ...... 17 ms · C · 0 s ago · delay/2",
+                            "± to UTC .......................................",
+                            "  54 ms · C · 0 s ago · delay/2 + rootDelay/2 +",
+                            "  rootDispersion",
+                            "round-trip delay ...............................",
+                            "  34.8692 ±0.0002 ms · M · 0 s ago",
+                            "stratum ........................ 2 · S · 0 s ago",
+                            "refid .............. 35.73.197.144 · S · 0 s ago",
+                            "root delay ......... 0.99 ±0.02 ms · S · 0 s ago",
+                            "root dispersion ... 35.60 ±0.02 ms · S · 0 s ago",
+                            "leap indicator .... 0 (no warning) · S · 0 s ago",
+                            "── SNTP TIME.NIST.GOV ──────────────────────────",
+                            "offset ....... 351 ±20 ms · M · 0 s ago · vs UTC",
+                            "± to server ...... 19 ms · C · 0 s ago · delay/2",
+                            "± to UTC .......................................",
+                            "  20 ms · C · 0 s ago · delay/2 + rootDelay/2 +",
+                            "  rootDispersion",
+                            "round-trip delay ...............................",
+                            "  37.9202 ±0.0001 ms · M · 0 s ago",
+                            "stratum ........................ 1 · S · 0 s ago",
+                            "refid ....................... NIST · S · 0 s ago",
+                            "root delay ......... 0.24 ±0.02 ms · S · 0 s ago",
+                            "root dispersion .... 0.49 ±0.02 ms · S · 0 s ago",
+                            "leap indicator .... 0 (no warning) · S · 0 s ago",
+                            "── CHAIN TIME.WINDOWS.COM ──────────────────────",
+                            "hop 0 ... time.windows.com (168.61.215.74) s4 -\u003e",
+                            "  86.77.84.80 · S · 0 s ago",
+                            "chain stop .....................................",
+                            "  -- (upstream 86.77.84.80 did not answer",
+                            "  (filtered, private, or ipv6 refid hash)) · S",
+                            "── CHAIN POOL.NTP.ORG ──────────────────────────",
+                            "hop 0 ........ pool.ntp.org (45.33.103.94) s2 -\u003e",
+                            "  35.73.197.144 · S · 0 s ago",
+                            "chain stop .....................................",
+                            "  -- (upstream 35.73.197.144 did not answer",
+                            "  (filtered, private, or ipv6 refid hash)) · S",
+                            "── CHAIN TIME.NIST.GOV ─────────────────────────",
+                            "hop 0 ..........................................",
+                            "  time.nist.gov (132.163.96.3) s1 -\u003e NIST · S ·",
+                            "  0 s ago",
+                            "chain stop .....................................",
+                            "  -- (stratum 1 primary reference (NIST); top of",
+                            "  ntp chain) · S",
+                            "── CHECKS ──────────────────────────────────────",
+                            "sntp reachability ....... 3 of 3 answered [ OK ]",
+                            "query budget ................ 5 of 6 used [ OK ]",
+                            "exit 0 · ok"
+                        ],
+    "report":  {
+                   "instrument":  "01-when/sntp",
+                   "schemaVersion":  1,
+                   "generatedAtUtc":  "2026-12-11T19:19:19.324Z",
+                   "exitRule":  "hummer-warn-1",
+                   "exitCode":  0,
+                   "sections":  [
+                                    {
+                                        "id":  "sntp-time-windows-com",
+                                        "label":  "SNTP TIME.WINDOWS.COM",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "offset",
+                                                             "value":  393.82119989022613,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  29.119641985744238,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "vs UTC"
+                                                         },
+                                                         {
+                                                             "key":  "± to server",
+                                                             "value":  "19",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2"
+                                                         },
+                                                         {
+                                                             "key":  "± to UTC",
+                                                             "value":  "29",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay",
+                                                                            "root_delay",
+                                                                            "root_dispersion"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2 + rootDelay/2 + rootDispersion"
+                                                         },
+                                                         {
+                                                             "key":  "round-trip delay",
+                                                             "value":  38.128199987113476,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.00021920928955078124,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "stratum",
+                                                             "value":  4,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "refid",
+                                                             "value":  "86.77.84.80",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root delay",
+                                                             "value":  0.06103515625,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root dispersion",
+                                                             "value":  10.0250244140625,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "leap indicator",
+                                                             "value":  "0 (no warning)",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.windows.com (168.61.215.74:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    },
+                                    {
+                                        "id":  "sntp-pool-ntp-org",
+                                        "label":  "SNTP POOL.NTP.ORG",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "offset",
+                                                             "value":  346.14823595620692,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  53.529244149103761,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "vs UTC"
+                                                         },
+                                                         {
+                                                             "key":  "± to server",
+                                                             "value":  "17",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2"
+                                                         },
+                                                         {
+                                                             "key":  "± to UTC",
+                                                             "value":  "54",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay",
+                                                                            "root_delay",
+                                                                            "root_dispersion"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2 + rootDelay/2 + rootDispersion"
+                                                         },
+                                                         {
+                                                             "key":  "round-trip delay",
+                                                             "value":  34.869157243520021,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.00015960464477539062,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "stratum",
+                                                             "value":  2,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "refid",
+                                                             "value":  "35.73.197.144",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root delay",
+                                                             "value":  0.9918212890625,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root dispersion",
+                                                             "value":  35.5987548828125,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "leap indicator",
+                                                             "value":  "0 (no warning)",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:pool.ntp.org (45.33.103.94:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    },
+                                    {
+                                        "id":  "sntp-time-nist-gov",
+                                        "label":  "SNTP TIME.NIST.GOV",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "offset",
+                                                             "value":  351.22596891596913,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  19.570468692108989,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "vs UTC"
+                                                         },
+                                                         {
+                                                             "key":  "± to server",
+                                                             "value":  "19",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2"
+                                                         },
+                                                         {
+                                                             "key":  "± to UTC",
+                                                             "value":  "20",
+                                                             "unit":  "ms",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "C",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+                                                                            "round_trip_delay",
+                                                                            "root_delay",
+                                                                            "root_dispersion"
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  "delay/2 + rootDelay/2 + rootDispersion"
+                                                         },
+                                                         {
+                                                             "key":  "round-trip delay",
+                                                             "value":  37.920234259217978,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.00010186264514923096,
+                                                             "provenance":  "M",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "stratum",
+                                                             "value":  1,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "refid",
+                                                             "value":  "NIST",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root delay",
+                                                             "value":  0.244140625,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "root dispersion",
+                                                             "value":  0.48828125,
+                                                             "unit":  "ms",
+                                                             "uncertainty":  0.0152587890625,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "leap indicator",
+                                                             "value":  "0 (no warning)",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp:time.nist.gov (132.163.96.3:123)",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    },
+                                    {
+                                        "id":  "chain-1",
+                                        "label":  "CHAIN TIME.WINDOWS.COM",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "hop 0",
+                                                             "value":  "time.windows.com (168.61.215.74) s4 -\u003e 86.77.84.80",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:time.windows.com",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.569Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "chain stop",
+                                                             "value":  null,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:time.windows.com",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:22.601Z",
+                                                             "validitySeconds":  null,
+                                                             "reason":  "upstream 86.77.84.80 did not answer (filtered, private, or ipv6 refid hash)",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    },
+                                    {
+                                        "id":  "chain-2",
+                                        "label":  "CHAIN POOL.NTP.ORG",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "hop 0",
+                                                             "value":  "pool.ntp.org (45.33.103.94) s2 -\u003e 35.73.197.144",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:pool.ntp.org",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.868Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "chain stop",
+                                                             "value":  null,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:pool.ntp.org",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:25.130Z",
+                                                             "validitySeconds":  null,
+                                                             "reason":  "upstream 35.73.197.144 did not answer (filtered, private, or ipv6 refid hash)",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    },
+                                    {
+                                        "id":  "chain-3",
+                                        "label":  "CHAIN TIME.NIST.GOV",
+                                        "readings":  [
+                                                         {
+                                                             "key":  "hop 0",
+                                                             "value":  "time.nist.gov (132.163.96.3) s1 -\u003e NIST",
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:time.nist.gov",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:19.938Z",
+                                                             "validitySeconds":  10,
+                                                             "reason":  "",
+                                                             "note":  ""
+                                                         },
+                                                         {
+                                                             "key":  "chain stop",
+                                                             "value":  null,
+                                                             "unit":  "",
+                                                             "uncertainty":  null,
+                                                             "provenance":  "S",
+                                                             "source":  "sntp-chain:time.nist.gov",
+                                                             "inputs":  [
+
+                                                                        ],
+                                                             "observedAtUtc":  "2026-12-11T19:19:25.130Z",
+                                                             "validitySeconds":  null,
+                                                             "reason":  "stratum 1 primary reference (NIST); top of ntp chain",
+                                                             "note":  ""
+                                                         }
+                                                     ],
+                                        "rows":  [
+
+                                                 ]
+                                    }
+                                ],
+                   "checks":  [
+                                  {
+                                      "key":  "sntp reachability",
+                                      "status":  "OK",
+                                      "detail":  "3 of 3 answered",
+                                      "provenance":  "M",
+                                      "source":  "sntp:udp/123",
+                                      "observedAtUtc":  "2026-12-11T19:19:19.324Z"
+                                  },
+                                  {
+                                      "key":  "query budget",
+                                      "status":  "OK",
+                                      "detail":  "5 of 6 used",
+                                      "provenance":  "C",
+                                      "source":  "sntp:budget",
+                                      "observedAtUtc":  "2026-12-11T19:19:19.324Z"
+                                  }
+                              ],
+                   "errors":  [
+
+                              ]
+               }
+}
