@@ -17,3 +17,11 @@ add `tools/rec.ps1` to pass any command's stdout, stderr, and exit code through 
 
 **what happened**
 created `tools/rec.ps1`, `tools/post-commit.ps1`, `tools/install-hooks.ps1`, and `tools/tests/Rec.Tests.ps1` (all 7-bit ASCII). copied `implementation_plan.md` to `buildlog/plans/01-scaffold.md`, backfilled `e5d762b` in `buildlog/2026-12-11.jsonl` with `"backfilled": true`, and updated `AGENTS.md`. ran `Rec.Tests.ps1` (5 passed, 0 failed), installed `.git/hooks/post-commit`, and added `origin` (`https://github.com/tangomega/hummer.git`) through `tools/rec.ps1` without pushing.
+
+## commit 3 — sourced research notes
+
+**plan**
+write three short, sourced notes in `research/` (`windows-time.md`, `ntp-sntp.md`, and `the-chain.md`) so every external claim used by `01-when` has a named source before any instrument code is written. remove `research/.gitkeep` once the real notes are in place.
+
+**what happened**
+wrote `research/windows-time.md` (`5162` chars), `research/ntp-sntp.md` (`4696` chars), and `research/the-chain.md` (`4145` chars) with verified Microsoft Learn, IETF RFC (4120, 4330, 5905), NIST, PTB, and BIPM SI Brochure sources. removed `research/.gitkeep`. ran voice/source checks on all three notes and `tools/tests/Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.

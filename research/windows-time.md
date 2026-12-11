@@ -1,0 +1,47 @@
+# windows time (`w32time`, kernel clock, event log, kerberos)
+
+short reference for the Windows-side claims used by `01-when/`.
+
+## windows time service (`w32time`) and registry flags
+
+- the Windows Time service (`w32time`) stores its manual NTP peer list and sync type under `HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\Parameters` (`Type`, `NtpServer`).
+- each entry in `NtpServer` may carry a hexadecimal bitmask flag after a comma (for example `time.windows.com,0x9`):
+  - `0x1` (`SpecialInterval`): poll on `SpecialPollInterval` rather than the dynamic `MinPollInterval`/`MaxPollInterval` schedule.
+  - `0x2` (`UseAsFallbackOnly`): use only when all other sources fail.
+  - `0x4` (`SymmetricActive`): send NTP symmetric active mode packets.
+  - `0x8` (`Client`): send NTP client mode (mode 3) packets.
+  - `0x9` (`0x8 | 0x1`): standard client mode on the special poll interval.
+- **sources:** Microsoft Learn, *Windows Time service tools and settings* (`w32tm` and registry parameters), https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings ; Microsoft Learn, *How the Windows Time service works*, https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/how-the-windows-time-service-works
+
+## unprivileged `w32tm` behavior on this host
+
+- observed locally on Windows 11 (`PowerShell 5.1.26100.10248`, `2026-12-11`, standard non-elevated shell):
+  - `Get-Service w32time`, `HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\Parameters`, `w32tm /query /status /verbose`, and `w32tm /query /peers` succeed without administrator elevation.
+  - `w32tm /query /source` fails unprivileged with `Access is denied. (0x80070005)`. `01-when/` therefore reads `Source:` from `w32tm /query /status /verbose`.
+- when `w32time` has not completed a sync, `w32tm /query /status /verbose` reports `Leap Indicator: 3(not synchronized)`, `Stratum: 0 (unspecified)`, `Last Successful Sync Time: unspecified`, and `Source: Local CMOS Clock`.
+
+## kernel clock tick adjustment and monotonic counter
+
+- `kernel32.dll` `GetSystemTimeAdjustment` returns three values: `lpTimeAdjustment` (100-ns units added at each clock interrupt when adjustment is active), `lpTimeIncrement` (100-ns units between periodic clock interrupts, commonly `156250` = `15.625 ms`), and `lpTimeAdjustmentDisabled` (`true` when periodic slewing is disabled).
+- `System.Diagnostics.Stopwatch` exposes the Windows high-resolution performance counter (`QueryPerformanceCounter` / `QueryPerformanceFrequency`; observed locally as `IsHighResolution = True`, `Frequency = 10000000` Hz = `100 ns` per tick).
+- **sources:** Microsoft Learn, *GetSystemTimeAdjustment function (`sysinfoapi.h`)*, https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getsystemtimeadjustment ; Microsoft Learn, *Acquiring high-resolution time stamps*, https://learn.microsoft.com/en-us/windows/win32/sysinfo/acquiring-high-resolution-time-stamps
+
+## `Microsoft-Windows-Time-Service` system event log
+
+- `w32time` writes operational events to the `System` log under provider `Microsoft-Windows-Time-Service`.
+- readable unprivileged via `Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Time-Service'; StartTime = ... }` (verified on this host for a 90-day window on `2026-12-11`).
+- key event IDs relevant to a sync diary:
+  - `35`: time service is now synchronizing the system time with a named time source and stratum.
+  - `37`: `NtpClient` is receiving valid time data from a named peer.
+  - `34` / `50`: time service detected a large time difference and/or adjusted the system clock (when present, message records the offset/delta).
+  - `134`: `NtpClient` failed to set a manual peer (for example DNS resolution failure).
+  - `142`: time service stopped advertising or lost synchronization.
+  - `158`: `VMICTimeProvider` stopped on non-Hyper-V hosts (expected on bare metal).
+- if no event in the window records a numeric step magnitude, the instrument reports `--` with the reason rather than inventing a delta.
+- **sources:** Microsoft Learn, *Windows Time Service Technical Reference* / event messages; direct observation of `System` log on this host (`2026-12-11`).
+
+## kerberos default clock skew tolerance (work-login check)
+
+- Kerberos V5 timestamps authentication tickets to prevent replay attacks. RFC 4120 recommends a default maximum clock skew of `5 minutes` (`300 s`).
+- Windows Active Directory applies the same default via Group Policy *Maximum tolerance for computer clock synchronization* = `5 minutes` (`300 s`). if client-to-KDC clock offset reaches or exceeds `300 s`, Kerberos authentication fails (`KRB_AP_ERR_SKEW`, error `0x25`).
+- **sources:** IETF RFC 4120 (*The Kerberos Network Authentication Service (V5)*, section 10 / default `clockskew` 5 minutes), https://www.rfc-editor.org/rfc/rfc4120 ; Microsoft Learn, *Maximum tolerance for computer clock synchronization*, https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization
