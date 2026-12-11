@@ -1,7 +1,7 @@
 # 01-when/when.ps1
 # Single chapter 1 instrument ("how does my laptop know what time it is").
-# Runs HostClock, W32Time, SyncDiary, and SntpClient and renders one tangoSHELL report:
-# ANSWER first, then evidence sections, then CHECKS. Strictly read-only and 7-bit ASCII.
+# Default v2 mode runs the 100-column paced screens (Home, How We Know, Fix-it);
+# -Detail preserves the full v1 evidence readout. Strictly read-only and 7-bit ASCII.
 # Works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux).
 
 param(
@@ -9,7 +9,11 @@ param(
     [switch]$Json,
     [int]$Width = 0,
     [switch]$Offline,
-    [switch]$Strict
+    [switch]$Strict,
+    [switch]$Detail,
+    [switch]$NoAnim,
+    [ValidateSet('', 'home', 'know', 'all')][string]$Screen = '',
+    [switch]$Version
 )
 
 $Script:WhenDir = $PSScriptRoot
@@ -18,6 +22,9 @@ $Script:WhenSharedDir = Join-Path $Script:WhenRepoRoot 'shared'
 
 if (-not (Get-Command New-TangoReading -ErrorAction SilentlyContinue)) {
     . (Join-Path $Script:WhenSharedDir 'TangoShell.ps1')
+}
+if (-not (Get-Command New-TangoScreen -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenSharedDir 'TangoScreen.ps1')
 }
 if (-not (Get-Command Get-HostClockReadings -ErrorAction SilentlyContinue)) {
     . (Join-Path $Script:WhenDir 'HostClock.ps1')
@@ -30,6 +37,9 @@ if (-not (Get-Command Get-SyncDiaryReadings -ErrorAction SilentlyContinue)) {
 }
 if (-not (Get-Command Get-SntpReadings -ErrorAction SilentlyContinue)) {
     . (Join-Path $Script:WhenDir 'SntpClient.ps1')
+}
+if (-not (Get-Command Build-WhenV2Data -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenDir 'WhenScreens.ps1')
 }
 
 function Get-WhenReadingByKey {
@@ -312,37 +322,240 @@ function Build-WhenReport {
     $budgetStatus = if ([int]$SntpResult.queriesUsed -le [int]$SntpResult.maxQueries) { 'OK' } else { 'FAIL' }
     $checks.Add((New-TangoCheck -Key 'query budget' -Status $budgetStatus -Detail "$($SntpResult.queriesUsed) of $($SntpResult.maxQueries) used" -Provenance 'C' -Source 'sntp:budget' -ObservedAtUtc $obs))
 
-    return New-TangoReport `
+    $rep = New-TangoReport `
         -Instrument '01-when' `
         -Sections $sections.ToArray() `
         -Checks $checks.ToArray() `
         -Strict:$Strict `
         -GeneratedAtUtc $obs
+    $rep['version'] = (Get-WhenVersion)
+    return $rep
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
+    if ($Version) {
+        Set-TangoConsoleUtf8
+        Write-Output (Get-WhenVersion)
+        exit 0
+    }
     $exitCode = 0
-    Invoke-TangoMain -Instrument '01-when' -Json:$Json -Plain:$Plain -Width $Width -ExitCode ([ref]$exitCode) -Body {
+    if ($Detail) {
+        Invoke-TangoMain -Instrument '01-when' -Json:$Json -Plain:$Plain -Width $Width -ExitCode ([ref]$exitCode) -Body {
+            if ($Width -lt 0) {
+                throw (New-TangoUsageException -Why "Width ($Width) must be >= 0." -Try 'omit -Width or pass a positive integer')
+            }
+            $w32 = Get-W32TimeReadings
+            $syncReason = if ($w32.isSynced) { 'whole-second display' } else { 'no recent sync' }
+            $hostClk = Get-HostClockReadings -SyncUncertaintyReason $syncReason
+            $diary = Get-SyncDiaryReadings
+            $sntp = if ($Offline) {
+                Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+            } else {
+                Get-SntpReadings
+            }
+            return Build-WhenReport `
+                -HostClockResult $hostClk `
+                -W32TimeResult $w32 `
+                -SyncDiaryResult $diary `
+                -SntpResult $sntp `
+                -Offline:$Offline `
+                -Strict:$Strict `
+                -GeneratedAtUtc ([DateTime]::UtcNow)
+        }
+        exit $exitCode
+    }
+
+    Set-TangoConsoleUtf8
+    try {
         if ($Width -lt 0) {
             throw (New-TangoUsageException -Why "Width ($Width) must be >= 0." -Try 'omit -Width or pass a positive integer')
         }
+        $effWidth = if ($Width -gt 0) { $Width } else { $Script:TangoScreenWidth }
+
         $w32 = Get-W32TimeReadings
         $syncReason = if ($w32.isSynced) { 'whole-second display' } else { 'no recent sync' }
         $hostClk = Get-HostClockReadings -SyncUncertaintyReason $syncReason
         $diary = Get-SyncDiaryReadings
-        $sntp = if ($Offline) {
-            Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+
+        if ($Offline -or $Json -or $Plain -or $NoAnim -or ($Screen -eq 'know')) {
+            $sntp = if ($Offline) {
+                Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+            } else {
+                Get-SntpReadings
+            }
+            $v2 = Build-WhenV2Data `
+                -HostClockResult $hostClk `
+                -W32TimeResult $w32 `
+                -SyncDiaryResult $diary `
+                -SntpResult $sntp `
+                -Offline:$Offline `
+                -Strict:$Strict `
+                -GeneratedAtUtc ([DateTime]::UtcNow)
+
+            if ($Json) {
+                Write-Output (ConvertTo-Json -InputObject $v2 -Depth 10)
+            } elseif ($Plain) {
+                $targetScreen = if ([string]::IsNullOrEmpty($Screen)) { 'all' } else { $Screen }
+                $homeScreen = Build-WhenHomeScreen -V2Data $v2
+                $knowScreen = Build-WhenHowWeKnowScreen -V2Data $v2 -Width $effWidth
+                if ($targetScreen -eq 'home') {
+                    foreach ($l in (Render-TangoScreen -Screen $homeScreen -Width $effWidth -Plain)) { Write-Output $l }
+                } elseif ($targetScreen -eq 'know') {
+                    foreach ($l in (Render-TangoScreen -Screen $knowScreen -Width $effWidth -Plain)) { Write-Output $l }
+                } else {
+                    foreach ($l in (Render-TangoScreen -Screen $homeScreen -Width $effWidth -Plain)) { Write-Output $l }
+                    Write-Output ''
+                    foreach ($l in (Render-TangoScreen -Screen $knowScreen -Width $effWidth -Plain)) { Write-Output $l }
+                }
+            } else {
+                $null = Show-WhenLogoDrop -Version (Get-WhenVersion) -Width $effWidth -NoAnim:$NoAnim
+                $homeScreen = Build-WhenHomeScreen -V2Data $v2
+                $knowScreen = Build-WhenHowWeKnowScreen -V2Data $v2 -Width $effWidth
+                $fixScreen = Build-WhenFixScreen -V2Data $v2
+                $screens = if ($Screen -eq 'know') { @($knowScreen) } else { @($homeScreen, $knowScreen) }
+                $null = Invoke-TangoScreenSession -Screens $screens -FixScreen $fixScreen -Width $effWidth -NoAnim:$NoAnim
+            }
+            $exitCode = [int]$v2.exitCode
         } else {
-            Get-SntpReadings
+            $isInteractiveOut = $false
+            try { $isInteractiveOut = -not [Console]::IsOutputRedirected } catch { $isInteractiveOut = $false }
+
+            $bgPs = $null
+            $bgAsync = $null
+            if ($isInteractiveOut) {
+                try {
+                    $bgPs = [powershell]::Create()
+                    $tangoPath = Join-Path $Script:WhenSharedDir 'TangoShell.ps1'
+                    $sntpPath = Join-Path $Script:WhenDir 'SntpClient.ps1'
+                    [void]$bgPs.AddScript('param($tangoFile, $sntpFile) . $tangoFile; . $sntpFile; Get-SntpReadings').AddArgument($tangoPath).AddArgument($sntpPath)
+                    $bgAsync = $bgPs.BeginInvoke()
+                } catch {
+                    if ($null -ne $bgPs) { try { $bgPs.Dispose() } catch {} }
+                    $bgPs = $null
+                    $bgAsync = $null
+                }
+                $null = Show-WhenLogoDrop -Version (Get-WhenVersion) -Width $effWidth -NoAnim:$NoAnim
+            }
+
+            $placeholderSntp = Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+            $placeholderV2 = Build-WhenV2Data `
+                -HostClockResult $hostClk `
+                -W32TimeResult $w32 `
+                -SyncDiaryResult $diary `
+                -SntpResult $placeholderSntp `
+                -Offline:$false `
+                -Strict:$Strict `
+                -GeneratedAtUtc ([DateTime]::UtcNow)
+
+            $state = @{
+                sntp       = $null
+                v2         = $null
+                homeScreen = $null
+                knowScreen = $null
+                bgPs       = $bgPs
+                bgAsync    = $bgAsync
+            }
+
+            $resolveV2 = {
+                if ($null -eq $state.v2) {
+                    if ($null -ne $state.bgPs -and $null -ne $state.bgAsync) {
+                        try {
+                            $bgRes = $state.bgPs.EndInvoke($state.bgAsync)
+                            if ($null -ne $bgRes -and $bgRes.Count -gt 0) {
+                                $state.sntp = $bgRes[0]
+                            }
+                        } catch {
+                            $state.sntp = $null
+                        } finally {
+                            try { $state.bgPs.Dispose() } catch {}
+                            $state.bgPs = $null
+                            $state.bgAsync = $null
+                        }
+                    }
+                    if ($null -eq $state.sntp) {
+                        $state.sntp = Get-SntpReadings
+                    }
+                    $state.v2 = Build-WhenV2Data `
+                        -HostClockResult $hostClk `
+                        -W32TimeResult $w32 `
+                        -SyncDiaryResult $diary `
+                        -SntpResult $state.sntp `
+                        -Offline:$false `
+                        -Strict:$Strict `
+                        -GeneratedAtUtc ([DateTime]::UtcNow)
+                    $builtHome = Build-WhenHomeScreen -V2Data $state.v2
+                    $builtKnow = Build-WhenHowWeKnowScreen -V2Data $state.v2 -Width $effWidth
+                    if ($null -ne $state.homeScreen) {
+                        $state.homeScreen['whatYouAreLookingAt'] = $builtHome.whatYouAreLookingAt
+                        $state.homeScreen['whyItems'] = $builtHome.whyItems
+                    }
+                    if ($null -ne $state.knowScreen) {
+                        $state.knowScreen['whyItems'] = $builtKnow.whyItems
+                    }
+                }
+            }
+
+            $homeResolver = {
+                & $resolveV2
+                return Build-WhenHomeBodyLines -V2Data $state.v2
+            }
+            $knowResolver = {
+                & $resolveV2
+                return Build-WhenHowWeKnowBodyLines -V2Data $state.v2 -Width $effWidth
+            }
+
+            $homeScreen = Build-WhenHomeScreen -V2Data $placeholderV2 -AnswerResolver $homeResolver -PendingServer 'time.nist.gov'
+            $homeScreen['whatYouAreLookingAt'] = 'your laptop clock compared with an atomic time server over the network'
+            $knowScreen = Build-WhenHowWeKnowScreen -V2Data $placeholderV2 -Width $effWidth -BodyResolver $knowResolver
+            $fixScreen = Build-WhenFixScreen -V2Data $placeholderV2
+            $state.homeScreen = $homeScreen
+            $state.knowScreen = $knowScreen
+
+            try {
+                $null = Invoke-TangoScreenSession -Screens @($homeScreen, $knowScreen) -FixScreen $fixScreen -Width $effWidth
+                if ($null -eq $state.v2) {
+                    & $resolveV2
+                }
+            } finally {
+                if ($null -ne $state.bgPs) {
+                    try { $state.bgPs.Dispose() } catch {}
+                    $state.bgPs = $null
+                    $state.bgAsync = $null
+                }
+            }
+            $exitCode = [int]$state.v2.exitCode
         }
-        return Build-WhenReport `
-            -HostClockResult $hostClk `
-            -W32TimeResult $w32 `
-            -SyncDiaryResult $diary `
-            -SntpResult $sntp `
-            -Offline:$Offline `
-            -Strict:$Strict `
-            -GeneratedAtUtc ([DateTime]::UtcNow)
+    } catch {
+        $ex = $_.Exception
+        if ($null -ne $ex.Data -and $ex.Data.Contains('TangoExitCode') -and [int]$ex.Data['TangoExitCode'] -eq 2) {
+            $tryHint = if ($ex.Data.Contains('TangoTry')) { [string]$ex.Data['TangoTry'] } else { 'check flags and re-run' }
+            $errRec = New-TangoError -Word 'usage' -Why $ex.Message -Try $tryHint
+            $errReport = New-TangoReport -Instrument '01-when' -Errors @($errRec) -ExitCode 2
+            Write-TangoOutput -Report $errReport -Json:$Json -Plain:$Plain -Width $Width
+            $exitCode = 2
+        } else {
+            $whyMsg = if ([string]::IsNullOrWhiteSpace($ex.Message)) { 'unhandled runtime exception' } else { ($ex.Message -replace '\r?\n', ' ') }
+            if ($Json) {
+                $crashObj = [ordered]@{
+                    instrument     = '01-when'
+                    schemaVersion  = 2
+                    generatedAtUtc = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+                    exitRule       = 'hummer-warn-1'
+                    exitCode       = 4
+                    crashed        = $true
+                    why            = $whyMsg
+                }
+                Write-Output (ConvertTo-Json -InputObject $crashObj -Depth 6)
+            } else {
+                $w = Get-TangoWidth -Width $Width
+                $color = Test-TangoColorEnabled -Plain:$Plain
+                Write-Output (Format-TangoExitLine -ExitCode 4 -ColorEnabled:$color)
+                foreach ($line in (Format-TangoLedgerLine -Key 'why' -Value $whyMsg -Width $w -ValueInk 'bone' -ColorEnabled:$color)) {
+                    Write-Output $line
+                }
+            }
+            $exitCode = 4
+        }
     }
     exit $exitCode
 }

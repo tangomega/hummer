@@ -46,7 +46,8 @@ Test-Case 'when.cmd points at when.ps1 with pwsh first, then windows powershell'
 
 Test-Case 'when.cmd sets title, size, key wait, and passes the exit code' {
     $t = Read-Raw (Join-Path $whenDir 'when.cmd')
-    Assert-True ($t -match '(?m)^title when\s*$') 'title not "when"'
+    Assert-True ($t.Contains('VERSION')) 'does not read VERSION'
+    Assert-True ($t -match 'title when %VER%') 'title does not include %VER%'
     Assert-True ($t -match 'mode con: cols=100 lines=34') 'size not 100x34'
     Assert-True ($t.Contains('press any key to close')) 'no key prompt'
     Assert-True ($t.Contains('exit /b %RC%')) 'exit code not passed through'
@@ -61,6 +62,7 @@ Test-Case 'when.cmd uses CRLF line endings' {
 Test-Case 'when.sh and when.desktop point at when.ps1 and use LF' {
     $sh = Read-Raw (Join-Path $whenDir 'when.sh')
     Assert-True ($sh.StartsWith('#!/bin/sh')) 'no shebang'
+    Assert-True ($sh.Contains('VERSION')) 'when.sh does not read VERSION'
     Assert-True ($sh -match 'pwsh .*when\.ps1') 'no pwsh when.ps1 call'
     Assert-True ($sh.Contains('press any key to close')) 'no key prompt'
     Assert-True ($sh.Contains('exit "$RC"')) 'exit code not passed through'

@@ -105,6 +105,7 @@ if ($Mode -eq 'stdout') {
     Write-Output 'out line 2'
 } elseif ($Mode -eq 'email') {
     Write-Output 'Author: Alice <alice.dev+1@example.org>'
+    Write-Output 'Author: Carol \u003ccarol.dev@example.net\u003e'
     Write-Output 'contact bob@example.com for details'
     Write-Output 'bin: C:\Users\JaneDoe\AppData\pwsh.exe and /home/janedoe/bin'
 }
@@ -190,19 +191,21 @@ exit $Code
         $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
         if ($res.ExitCode -ne 0) { throw "expected exit 0, got $($res.ExitCode)" }
         $outLines = Split-Lines $res.StdOut
-        if ($outLines.Count -ne 3) { throw "expected 3 stdout lines, got $($outLines.Count)" }
+        if ($outLines.Count -ne 4) { throw "expected 4 stdout lines, got $($outLines.Count)" }
         if ($outLines[0] -ne 'Author: Alice <alice.dev+1@example.org>') { throw "stdout line 0 was altered: '$($outLines[0])'" }
-        if ($outLines[1] -ne 'contact bob@example.com for details') { throw "stdout line 1 was altered: '$($outLines[1])'" }
-        if ($outLines[2] -ne 'bin: C:\Users\JaneDoe\AppData\pwsh.exe and /home/janedoe/bin') { throw "stdout line 2 was altered: '$($outLines[2])'" }
+        if ($outLines[1] -ne 'Author: Carol \u003ccarol.dev@example.net\u003e') { throw "stdout line 1 was altered: '$($outLines[1])'" }
+        if ($outLines[2] -ne 'contact bob@example.com for details') { throw "stdout line 2 was altered: '$($outLines[2])'" }
+        if ($outLines[3] -ne 'bin: C:\Users\JaneDoe\AppData\pwsh.exe and /home/janedoe/bin') { throw "stdout line 3 was altered: '$($outLines[3])'" }
 
         $jsonlFile = (Get-ChildItem -LiteralPath $logDir -Filter '*.jsonl')[0].FullName
         $rawText = Get-Content -LiteralPath $jsonlFile -Raw
-        if ($rawText -match 'alice\.dev|bob@example\.com|JaneDoe|janedoe') { throw 'raw email or username leaked into JSONL log' }
+        if ($rawText -match 'alice\.dev|carol\.dev|bob@example\.com|JaneDoe|janedoe') { throw 'raw email or username leaked into JSONL log' }
         $outRecs = @(Get-Content -LiteralPath $jsonlFile | ForEach-Object { ConvertFrom-Json $_ } | Where-Object { $_.kind -eq 'out' })
-        if ($outRecs.Count -ne 3) { throw "expected 3 out records, got $($outRecs.Count)" }
+        if ($outRecs.Count -ne 4) { throw "expected 4 out records, got $($outRecs.Count)" }
         if ($outRecs[0].line -ne 'Author: Alice <<email>>') { throw "unexpected scrubbed line 0: $($outRecs[0].line)" }
-        if ($outRecs[1].line -ne 'contact <email> for details') { throw "unexpected scrubbed line 1: $($outRecs[1].line)" }
-        if ($outRecs[2].line -ne 'bin: C:\Users\USER\AppData\pwsh.exe and /home/USER/bin') { throw "unexpected scrubbed line 2: $($outRecs[2].line)" }
+        if ($outRecs[1].line -ne 'Author: Carol \u003cemail\u003e') { throw "unexpected scrubbed line 1: $($outRecs[1].line)" }
+        if ($outRecs[2].line -ne 'contact <email> for details') { throw "unexpected scrubbed line 2: $($outRecs[2].line)" }
+        if ($outRecs[3].line -ne 'bin: C:\Users\USER\AppData\pwsh.exe and /home/USER/bin') { throw "unexpected scrubbed line 3: $($outRecs[3].line)" }
     }
 
     Assert-Test 'post-commit script logs commit record with hash, message, files' {

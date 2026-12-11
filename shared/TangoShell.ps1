@@ -638,12 +638,27 @@ function Render-TangoReport {
     $color = Test-TangoColorEnabled -Plain:$Plain
     $lines = New-Object System.Collections.Generic.List[string]
 
+    $verStr = ''
+    if ($Report -is [System.Collections.IDictionary]) {
+        if ($Report.Contains('version') -and -not [string]::IsNullOrWhiteSpace([string]$Report['version'])) {
+            $verStr = [string]$Report['version']
+        }
+    } elseif ($null -ne $Report.PSObject -and $Report.PSObject.Properties.Match('version').Count -gt 0) {
+        if (-not [string]::IsNullOrWhiteSpace([string]$Report.version)) {
+            $verStr = [string]$Report.version
+        }
+    }
+    $titleText = ' ' + ([string]$Report.instrument).ToUpperInvariant()
+    if (-not [string]::IsNullOrEmpty($verStr)) {
+        $titleText += ' ' + $verStr
+    }
     $mark = Format-TangoInk -Text $Script:TangoGlyph.Mark -Ink 'auburn' -ColorEnabled:$color
-    $title = Format-TangoInk -Text (' ' + ([string]$Report.instrument).ToUpperInvariant()) -Ink 'bone' -ColorEnabled:$color
+    $title = Format-TangoInk -Text $titleText -Ink 'bone' -ColorEnabled:$color
     $head = $mark + $title
     if ((Remove-TangoAnsi $head).Length -gt $w) {
-        $plainHead = "$($Script:TangoGlyph.Mark) $([string]$Report.instrument)".Substring(0, $w)
-        $head = Format-TangoInk -Text $plainHead -Ink 'bone' -ColorEnabled:$color
+        $plainBase = "$($Script:TangoGlyph.Mark)$titleText"
+        if ($plainBase.Length -gt $w) { $plainBase = $plainBase.Substring(0, $w) }
+        $head = Format-TangoInk -Text $plainBase -Ink 'bone' -ColorEnabled:$color
     }
     $lines.Add($head)
 

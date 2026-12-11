@@ -19,10 +19,11 @@ if (-not (Test-Path -LiteralPath $logDir)) {
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 function Protect-RecText {
-    <# Scrubs email addresses and local user home paths before writing buildlog JSONL. #>
+    <# Scrubs email addresses (including JSON-escaped angle brackets) and local user home paths before writing buildlog JSONL. #>
     param([string]$Text)
     if ([string]::IsNullOrEmpty($Text)) { return $Text }
-    $out = [regex]::Replace($Text, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '<email>')
+    $out = [regex]::Replace($Text, '(?i)\\u003c\s*[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\s*\\u003e', '\u003cemail\u003e')
+    $out = [regex]::Replace($out, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '<email>')
     $out = [regex]::Replace($out, '(?i)([A-Za-z]:\\+Users\\+)[^\\/\s"''>]+', '${1}USER')
     $out = [regex]::Replace($out, '(?i)(/home/)[^\\/\s"''>]+', '${1}USER')
     $out = [regex]::Replace($out, '(?i)(/Users/)[^\\/\s"''>]+', '${1}USER')

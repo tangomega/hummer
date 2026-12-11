@@ -21,3 +21,5 @@ description: "Rules for 01-when/ read-only time collectors, SNTP probe, chain cl
 - every screen has a plain "what you are looking at" line.
 - M/C/S labels and the +/- rules are unchanged: unknown prints `--` with a reason, every reading carries its `+/-` and age.
 - the launcher (`when.cmd`, `when.sh`) only starts `when.ps1`; it adds no logic and never changes the exit code.
+- every tool shows its version from a single VERSION file.
+- every app opens with its own brief t>s logo drop, skippable, never in plain or data output.

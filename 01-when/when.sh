@@ -16,7 +16,15 @@ if ! command -v pwsh >/dev/null 2>&1; then
   exit 3
 fi
 
-printf '\033]0;when\007'
+VER=""
+if [ -f "$DIR/VERSION" ]; then
+  VER="$(tr -d '\r\n' < "$DIR/VERSION")"
+fi
+if [ -n "$VER" ]; then
+  printf '\033]0;when %s\007' "$VER"
+else
+  printf '\033]0;when\007'
+fi
 pwsh -NoProfile -File "$DIR/when.ps1" "$@"
 RC=$?
 
