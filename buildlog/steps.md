@@ -33,3 +33,11 @@ write `shared/TangoShell.ps1` with only what `01-when/when.ps1` needs today: rea
 
 **what happened**
 pushed commit 3 (`d6a16bb`) to `origin/main` through `tools/rec.ps1`. wrote `shared/TangoShell.ps1` (`28769` bytes, strictly 7-bit ASCII, PowerShell 5.1) with the reading/heat/precision model, JSON-first width-bounded projection renderer, and `Invoke-TangoMain` exit wrapper (including the documented exit-4 crash bend). removed `shared/.gitkeep`. verified ASCII, syntax parse, heat/precision/width `48`/`80` rendering, JSON output, exits `0`/`1`/`2`/`3`/`4`, and `Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.
+
+## commit 4b (fix) — research citations, leap-second update, and event ID provenance
+
+**plan**
+update `research/the-chain.md` to record the October 2026 28th CGPM Resolution 5 leap-second vote (effective 20 May 2027) while keeping the `0.9 s` rule as history, replace the `IEEE Std 1139` watch-crystal citation with Texas Instruments `SLAA322` and `SWRA495`, and state that `±20 ppm` is near `25 C` and grows with temperature. update `research/windows-time.md` to mark the four event IDs observed on this host (`35`, `37`, `134`, `158`), record `34`/`50`/`142` from the local `Microsoft-Windows-Time-Service` manifest, and link checkable Microsoft Learn documentation.
+
+**what happened**
+pushed commit 4 (`225b935`) to `origin/main` and queried the local `Microsoft-Windows-Time-Service` provider manifest through `tools/rec.ps1`. updated `research/the-chain.md` (`5237` chars) with the 15 October 2026 CGPM Resolution 5 vote (`bipm.org/en/cgpm-2026/resolution-5`) and TI `SLAA322`/`SWRA495` crystal sources (`25 C` parabolic curve), and updated `research/windows-time.md` (`6302` chars) separating directly observed event IDs (`35`, `37`, `134`, `158`) from manifest-verified IDs (`34`, `50`, `142`) with checkable Microsoft Learn URLs. verified both notes and `Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.

@@ -31,14 +31,17 @@ short reference for the Windows-side claims used by `01-when/`.
 - `w32time` writes operational events to the `System` log under provider `Microsoft-Windows-Time-Service`.
 - readable unprivileged via `Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Time-Service'; StartTime = ... }` (verified on this host for a 90-day window on `2026-12-11`).
 - key event IDs relevant to a sync diary:
-  - `35`: time service is now synchronizing the system time with a named time source and stratum.
-  - `37`: `NtpClient` is receiving valid time data from a named peer.
-  - `34` / `50`: time service detected a large time difference and/or adjusted the system clock (when present, message records the offset/delta).
-  - `134`: `NtpClient` failed to set a manual peer (for example DNS resolution failure).
-  - `142`: time service stopped advertising or lost synchronization.
-  - `158`: `VMICTimeProvider` stopped on non-Hyper-V hosts (expected on bare metal).
+  - **directly observed on this host** in the 90-day `System` log (`2026-12-11`):
+    - `35` (57 events observed): *"The time service is now synchronizing the system time with the time source %1 with reference id %2. Current local stratum number is %3."*
+    - `37` (110 events observed): *"The time provider NtpClient is currently receiving valid time data from %1."*
+    - `134` (23 events observed): *"NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on '%3'... The error was: %1"*
+    - `158` (482 events observed): *"The time provider 'VMICTimeProvider' has indicated that the current hardware and operating environment is not supported and has stopped."* (expected on non-Hyper-V hosts).
+  - **from the local Windows `Microsoft-Windows-Time-Service` provider manifest** (`Get-WinEvent -ListProvider 'Microsoft-Windows-Time-Service'` on this host):
+    - `34`: *"The time service has detected that the system time needs to be changed by %1 seconds. The time service will not change the system time by more than %2 seconds..."*
+    - `50`: *"The time service detected a time difference of greater than %1 milliseconds for %2 seconds... The time service is no longer synchronized..."*
+    - `142`: *"The time service has stopped advertising as a time source because the local clock is not synchronized."*
 - if no event in the window records a numeric step magnitude, the instrument reports `--` with the reason rather than inventing a delta.
-- **sources:** Microsoft Learn, *Windows Time Service Technical Reference* / event messages; direct observation of `System` log on this host (`2026-12-11`).
+- **sources:** direct `System` event log and `Get-WinEvent -ListProvider 'Microsoft-Windows-Time-Service'` inspection on this host (`2026-12-11`); Microsoft Learn, *Troubleshoot Windows Time service*, https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/troubleshoot-windows-time-service ; Microsoft Learn, *Windows Time service tools and settings*, https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
 
 ## kerberos default clock skew tolerance (work-login check)
 
