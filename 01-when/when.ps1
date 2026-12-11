@@ -1,0 +1,347 @@
+# 01-when/when.ps1
+# Single chapter 1 instrument ("how does my laptop know what time it is").
+# Runs HostClock, W32Time, SyncDiary, and SntpClient and renders one tangoSHELL report:
+# ANSWER first, then evidence sections, then CHECKS. Strictly read-only and 7-bit ASCII.
+# Works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux).
+
+param(
+    [switch]$Plain,
+    [switch]$Json,
+    [int]$Width = 0,
+    [switch]$Offline,
+    [switch]$Strict
+)
+
+$Script:WhenDir = $PSScriptRoot
+$Script:WhenRepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$Script:WhenSharedDir = Join-Path $Script:WhenRepoRoot 'shared'
+
+if (-not (Get-Command New-TangoReading -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenSharedDir 'TangoShell.ps1')
+}
+if (-not (Get-Command Get-HostClockReadings -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenDir 'HostClock.ps1')
+}
+if (-not (Get-Command Get-W32TimeReadings -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenDir 'W32Time.ps1')
+}
+if (-not (Get-Command Get-SyncDiaryReadings -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenDir 'SyncDiary.ps1')
+}
+if (-not (Get-Command Get-SntpReadings -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:WhenDir 'SntpClient.ps1')
+}
+
+function Get-WhenReadingByKey {
+    <# Returns the first reading matching Key, or $null when absent. #>
+    param(
+        $Readings,
+        [Parameter(Mandatory = $true)][string]$Key
+    )
+    if ($null -eq $Readings) { return $null }
+    foreach ($r in $Readings) {
+        if ($r.key -eq $Key) { return $r }
+    }
+    return $null
+}
+
+function Get-WhenProbeUtcUncMs {
+    <# Returns the positive UTC uncertainty floor in ms matching Build-SntpProbeReadings. #>
+    param([Parameter(Mandatory = $true)]$Probe)
+    $shortQuantumMs = 1000.0 / 65536.0
+    $delayQuant = if ($null -ne $Probe.delayQuantumMs -and [double]$Probe.delayQuantumMs -gt 0.0) {
+        [double]$Probe.delayQuantumMs
+    } else {
+        $shortQuantumMs
+    }
+    return [Math]::Max([double]$Probe.uncToUtcMs, [Math]::Max($delayQuant / 2.0, $shortQuantumMs))
+}
+
+function Select-WhenPrimarySntpProbe {
+    <# Picks the answering SNTP probe with smallest +- to UTC (ties broken by lowest stratum, then order). #>
+    param($Probes)
+    if ($null -eq $Probes) { return $null }
+    $best = $null
+    $bestUnc = [double]::PositiveInfinity
+    $bestStratum = [int]::MaxValue
+    foreach ($p in $Probes) {
+        if ($null -eq $p -or $p.status -ne 'ok') { continue }
+        $u = Get-WhenProbeUtcUncMs -Probe $p
+        $st = if ($null -ne $p.stratum) { [int]$p.stratum } else { [int]::MaxValue }
+        if ($null -eq $best -or ($u -lt $bestUnc) -or ($u -eq $bestUnc -and $st -lt $bestStratum)) {
+            $best = $p
+            $bestUnc = $u
+            $bestStratum = $st
+        }
+    }
+    return $best
+}
+
+function Build-WhenOfflineSntpResult {
+    <# Builds an offline SNTP result with zero network calls and -- ("offline") readings. #>
+    param(
+        [Parameter(Mandatory = $true)][DateTime]$NowUtc,
+        [string[]]$Servers = $null,
+        [int]$MaxQueries = 6
+    )
+    $obs = $NowUtc.ToUniversalTime()
+    $targets = if ($null -ne $Servers -and $Servers.Count -gt 0) { @($Servers) } else { Get-SntpDefaultServers }
+    $probes = New-Object System.Collections.Generic.List[object]
+    foreach ($srv in $targets) {
+        if ([string]::IsNullOrWhiteSpace($srv)) { continue }
+        $probes.Add((New-SntpSkippedResult -HostName $srv -Status 'offline' -Reason 'offline' -ObservedAtUtc $obs))
+    }
+    $chainReadings = Build-SntpChainReadings -StartHost 'offline' -Hops @() -StopReason 'offline' -ObservedAtUtc $obs
+    $offlineChain = [ordered]@{
+        startHost     = 'offline'
+        hops          = @()
+        stopReason    = 'offline'
+        reachedTop    = $false
+        observedAtUtc = $obs
+        readings      = $chainReadings
+    }
+    return [ordered]@{
+        servers     = $targets
+        probes      = $probes.ToArray()
+        chains      = @($offlineChain)
+        queriesUsed = 0
+        maxQueries  = $MaxQueries
+        offline     = $true
+    }
+}
+
+function Format-WhenAnswerReading {
+    <# Builds the single computed one-line ANSWER reading from the best SNTP, W32Time, and SyncDiary evidence. #>
+    param(
+        $PrimaryProbe,
+        [Parameter(Mandatory = $true)]$W32TimeResult,
+        [Parameter(Mandatory = $true)]$SyncDiaryResult,
+        [bool]$Offline,
+        [Parameter(Mandatory = $true)][DateTime]$NowUtc
+    )
+    $obs = $NowUtc.ToUniversalTime()
+    $pm = [string][char]0x00B1
+    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+
+    $note = ''
+    if ($null -ne $PrimaryProbe) {
+        $offsetSec = [double]$PrimaryProbe.offsetMs / 1000.0
+        $uncSec = (Get-WhenProbeUtcUncMs -Probe $PrimaryProbe) / 1000.0
+        $absStr = Format-TangoPrecisionValue -Value ([Math]::Abs($offsetSec)) -Uncertainty $uncSec
+        $uncStr = Format-TangoPrecisionValue -Value $uncSec -Uncertainty $uncSec
+        $roundedAbs = 0.0
+        [void][double]::TryParse($absStr, [System.Globalization.NumberStyles]::Float, $inv, [ref]$roundedAbs)
+        if ($roundedAbs -eq 0.0) {
+            $offsetPart = "$absStr s off $pm $uncStr s"
+        } elseif ($offsetSec -gt 0.0) {
+            $offsetPart = "$absStr s slow $pm $uncStr s"
+        } else {
+            $offsetPart = "$absStr s fast $pm $uncStr s"
+        }
+        $note = "via $($PrimaryProbe.host)"
+    } else {
+        $offsetPart = if ($Offline) { '-- (offline)' } else { '-- (no server answered)' }
+    }
+
+    $w32LastSync = Get-WhenReadingByKey -Readings $W32TimeResult.readings -Key 'last sync'
+    $diaryLastSync = Get-WhenReadingByKey -Readings $SyncDiaryResult.readings -Key 'last sync event'
+    if ($null -ne $w32LastSync -and $null -ne $w32LastSync.value) {
+        $lastSyncPart = "last synced $($w32LastSync.value)"
+    } elseif ($null -ne $diaryLastSync -and $null -ne $diaryLastSync.value) {
+        $diaryHeat = Get-TangoHeat -Reading $diaryLastSync -NowUtc $obs
+        $ageStr = Format-TangoAge -AgeSeconds $diaryHeat.ageSeconds
+        $lastSyncPart = "last synced $($diaryLastSync.value) ($ageStr, diary)"
+    } elseif (-not [bool]$W32TimeResult.isWindows) {
+        $lastSyncPart = 'last synced -- (windows only)'
+    } elseif ($null -ne $diaryLastSync -and -not [string]::IsNullOrWhiteSpace([string]$diaryLastSync.reason) -and ([string]$diaryLastSync.reason -notmatch '^no sync event in last')) {
+        $lastSyncPart = "last synced -- ($($diaryLastSync.reason))"
+    } else {
+        $lastSyncPart = 'last synced -- (never in 90 days)'
+    }
+
+    $activeSrc = Get-WhenReadingByKey -Readings $W32TimeResult.readings -Key 'active source'
+    if ($null -ne $activeSrc -and $null -ne $activeSrc.value) {
+        $sourcePart = "source $($activeSrc.value)"
+    } else {
+        $srcReason = if ($null -ne $activeSrc -and -not [string]::IsNullOrWhiteSpace([string]$activeSrc.reason)) { [string]$activeSrc.reason } else { 'unknown' }
+        $sourcePart = "source -- ($srcReason)"
+    }
+
+    return New-TangoReading `
+        -Key 'answer' `
+        -Value "this laptop is $offsetPart, $lastSyncPart, $sourcePart" `
+        -Provenance 'C' `
+        -Inputs @('sntp_offset', 'sntp_unc_to_utc', 'last_sync', 'active_source') `
+        -Source '01-when/when.ps1' `
+        -ObservedAtUtc $obs `
+        -ValiditySeconds 10 `
+        -Note $note
+}
+
+function Build-WhenKerberosCheck {
+    <# Evaluates |offset| + +- to UTC against Microsoft MaxClockSkew (300 s) and 60 s warn margin. #>
+    param(
+        $PrimaryProbe,
+        [bool]$Offline,
+        [Parameter(Mandatory = $true)][DateTime]$NowUtc
+    )
+    $obs = $NowUtc.ToUniversalTime()
+    if ($null -eq $PrimaryProbe) {
+        $detail = if ($Offline) { '-- (offline)' } else { '-- (no server answered)' }
+        return New-TangoCheck `
+            -Key 'work login (Kerberos)' `
+            -Status 'WARN' `
+            -Detail $detail `
+            -Provenance 'C' `
+            -Source 'sntp:utc-bound' `
+            -ObservedAtUtc $obs
+    }
+
+    $uncMs = Get-WhenProbeUtcUncMs -Probe $PrimaryProbe
+    $uncSec = $uncMs / 1000.0
+    $boundSec = ([Math]::Abs([double]$PrimaryProbe.offsetMs) + $uncMs) / 1000.0
+    $boundStr = Format-TangoPrecisionValue -Value $boundSec -Uncertainty $uncSec
+
+    if ($boundSec -ge 300.0) {
+        $status = 'FAIL'
+        $detail = "$boundStr s >= 300 s (MaxClockSkew)"
+    } elseif ($boundSec -gt 60.0) {
+        $status = 'WARN'
+        $detail = "$boundStr s (> 60 s, < 300 s)"
+    } else {
+        $status = 'OK'
+        $detail = "$boundStr s < 300 s (MaxClockSkew)"
+    }
+
+    return New-TangoCheck `
+        -Key 'work login (Kerberos)' `
+        -Status $status `
+        -Detail $detail `
+        -Provenance 'C' `
+        -Source "sntp:$($PrimaryProbe.host) + kerberos:MaxClockSkew" `
+        -ObservedAtUtc $obs
+}
+
+function Build-WhenReport {
+    <# Assembles the unified chapter 1 report (ANSWER first, evidence sections, then CHECKS). #>
+    param(
+        [Parameter(Mandatory = $true)]$HostClockResult,
+        [Parameter(Mandatory = $true)]$W32TimeResult,
+        [Parameter(Mandatory = $true)]$SyncDiaryResult,
+        [Parameter(Mandatory = $true)]$SntpResult,
+        [switch]$Offline,
+        [switch]$Strict,
+        $GeneratedAtUtc = $null
+    )
+    $obs = if ($null -ne $GeneratedAtUtc) {
+        ([DateTime]$GeneratedAtUtc).ToUniversalTime()
+    } elseif ($null -ne $HostClockResult.utcNow) {
+        ([DateTime]$HostClockResult.utcNow).ToUniversalTime()
+    } else {
+        [DateTime]::UtcNow
+    }
+
+    $primaryProbe = if ($Offline) { $null } else { Select-WhenPrimarySntpProbe -Probes $SntpResult.probes }
+    $answerReading = Format-WhenAnswerReading `
+        -PrimaryProbe $primaryProbe `
+        -W32TimeResult $W32TimeResult `
+        -SyncDiaryResult $SyncDiaryResult `
+        -Offline ([bool]$Offline) `
+        -NowUtc $obs
+
+    $sections = New-Object System.Collections.Generic.List[object]
+    $sections.Add((New-TangoSection -Id 'answer' -Label 'ANSWER' -Readings @($answerReading)))
+    $sections.Add((New-TangoSection -Id 'host-clock' -Label 'HOST CLOCK' -Readings $HostClockResult.readings))
+    $sections.Add((New-TangoSection -Id 'w32time' -Label 'W32TIME' -Readings $W32TimeResult.readings))
+    $sections.Add((New-TangoSection -Id 'sync-diary' -Label 'SYNC DIARY (90D)' -Readings $SyncDiaryResult.readings))
+
+    $okCount = 0
+    $kodCount = 0
+    $totalProbes = 0
+    if ($null -ne $SntpResult.probes) {
+        foreach ($p in $SntpResult.probes) {
+            $totalProbes++
+            if ($p.status -eq 'ok') { $okCount++ }
+            elseif ($p.status -eq 'kod') { $kodCount++ }
+            $secLabel = 'SNTP ' + ([string]$p.host).ToUpperInvariant()
+            $secId = 'sntp-' + (([string]$p.host).ToLowerInvariant() -replace '[^a-z0-9]+', '-')
+            $sections.Add((New-TangoSection -Id $secId -Label $secLabel -Readings $p.readings))
+        }
+    }
+
+    $ci = 0
+    if ($null -ne $SntpResult.chains) {
+        foreach ($ch in $SntpResult.chains) {
+            $ci++
+            if ($Offline -or [string]$ch.startHost -eq 'offline') {
+                $sections.Add((New-TangoSection -Id 'chain' -Label 'CHAIN' -Readings $ch.readings))
+            } else {
+                $chLabel = 'CHAIN ' + ([string]$ch.startHost).ToUpperInvariant()
+                $chId = "chain-$ci"
+                $sections.Add((New-TangoSection -Id $chId -Label $chLabel -Readings $ch.readings))
+            }
+        }
+    }
+
+    $checks = New-Object System.Collections.Generic.List[object]
+    $checks.Add((Build-WhenKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $obs))
+
+    if (-not [bool]$W32TimeResult.isWindows) {
+        $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail '-- (windows only)' -Provenance 'S' -Source 'w32time' -ObservedAtUtc $obs))
+    } elseif ($W32TimeResult.serviceRunning -eq $false) {
+        $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'FAIL' -Detail 'w32time service not running' -Provenance 'M' -Source 'service:w32time' -ObservedAtUtc $obs))
+    } elseif ([bool]$W32TimeResult.isSynced) {
+        $srcLabel = if ($W32TimeResult.activeSource) { [string]$W32TimeResult.activeSource } else { 'synchronized' }
+        $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'OK' -Detail "synced ($srcLabel)" -Provenance 'S' -Source 'w32tm:/query/status' -ObservedAtUtc $obs))
+    } else {
+        $srcLabel = if ($W32TimeResult.activeSource) { [string]$W32TimeResult.activeSource } else { 'unsynchronized' }
+        $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail "not synced ($srcLabel)" -Provenance 'S' -Source 'w32tm:/query/status' -ObservedAtUtc $obs))
+    }
+
+    if ($Offline) {
+        $checks.Add((New-TangoCheck -Key 'sntp reachability' -Status 'WARN' -Detail '-- (offline)' -Provenance 'S' -Source 'sntp:offline' -ObservedAtUtc $obs))
+    } elseif ($okCount -gt 0) {
+        $checks.Add((New-TangoCheck -Key 'sntp reachability' -Status 'OK' -Detail "$okCount of $totalProbes answered" -Provenance 'M' -Source 'sntp:udp/123' -ObservedAtUtc $obs))
+    } elseif ($kodCount -gt 0) {
+        $checks.Add((New-TangoCheck -Key 'sntp reachability' -Status 'WARN' -Detail 'rate limited (kiss-o-death)' -Provenance 'S' -Source 'sntp:udp/123' -ObservedAtUtc $obs))
+    } else {
+        $checks.Add((New-TangoCheck -Key 'sntp reachability' -Status 'FAIL' -Detail "0 of $totalProbes answered" -Provenance 'M' -Source 'sntp:udp/123' -ObservedAtUtc $obs))
+    }
+
+    $budgetStatus = if ([int]$SntpResult.queriesUsed -le [int]$SntpResult.maxQueries) { 'OK' } else { 'FAIL' }
+    $checks.Add((New-TangoCheck -Key 'query budget' -Status $budgetStatus -Detail "$($SntpResult.queriesUsed) of $($SntpResult.maxQueries) used" -Provenance 'C' -Source 'sntp:budget' -ObservedAtUtc $obs))
+
+    return New-TangoReport `
+        -Instrument '01-when' `
+        -Sections $sections.ToArray() `
+        -Checks $checks.ToArray() `
+        -Strict:$Strict `
+        -GeneratedAtUtc $obs
+}
+
+if ($MyInvocation.InvocationName -ne '.') {
+    $exitCode = 0
+    Invoke-TangoMain -Instrument '01-when' -Json:$Json -Plain:$Plain -Width $Width -ExitCode ([ref]$exitCode) -Body {
+        if ($Width -lt 0) {
+            throw (New-TangoUsageException -Why "Width ($Width) must be >= 0." -Try 'omit -Width or pass a positive integer')
+        }
+        $w32 = Get-W32TimeReadings
+        $syncReason = if ($w32.isSynced) { 'whole-second display' } else { 'no recent sync' }
+        $hostClk = Get-HostClockReadings -SyncUncertaintyReason $syncReason
+        $diary = Get-SyncDiaryReadings
+        $sntp = if ($Offline) {
+            Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+        } else {
+            Get-SntpReadings
+        }
+        return Build-WhenReport `
+            -HostClockResult $hostClk `
+            -W32TimeResult $w32 `
+            -SyncDiaryResult $diary `
+            -SntpResult $sntp `
+            -Offline:$Offline `
+            -Strict:$Strict `
+            -GeneratedAtUtc ([DateTime]::UtcNow)
+    }
+    exit $exitCode
+}

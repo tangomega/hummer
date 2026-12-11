@@ -564,7 +564,8 @@ function New-SntpQueryBudget {
         [double]$MinIntervalSeconds = 4.0,
         [hashtable]$RateState = $null,
         [hashtable]$BlockedState = $null,
-        [scriptblock]$ClockUtc = $null
+        [scriptblock]$ClockUtc = $null,
+        $ElapsedMsOverride = $null
     )
     if ($MaxQueries -lt 1 -or $MaxQueries -gt $Script:SntpMaxQueriesHardLimit) {
         throw (New-TangoUsageException `
@@ -589,6 +590,7 @@ function New-SntpQueryBudget {
         rateState          = $effRate
         blockedState       = $effBlocked
         clockUtc           = $effClock
+        elapsedMsOverride  = $ElapsedMsOverride
     }
 }
 
@@ -733,7 +735,11 @@ function Invoke-SntpProbe {
         $respEp = New-Object System.Net.IPEndPoint($anyAddr, 0)
         $respBytes = $udp.Receive([ref]$respEp)
         $sw.Stop()
-        $t4Utc = $t1Utc.Add($sw.Elapsed)
+        $t4Utc = if ($null -ne $Budget.elapsedMsOverride) {
+            $t1Utc.AddMilliseconds([double]$Budget.elapsedMsOverride)
+        } else {
+            $t1Utc.Add($sw.Elapsed)
+        }
 
         if (-not $respEp.Address.Equals($targetIp)) {
             return New-SntpSkippedResult -HostName $HostName -IpAddress $ipStr -Port $Port -Status 'invalid' -Reason "unexpected responder $($respEp.Address)" -ObservedAtUtc $t4Utc

@@ -153,16 +153,19 @@ Test-Case 'Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multica
 }
 
 Test-Case 'FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap' {
-    $srv = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '198.51.100.9' -OffsetSeconds 0.120 -RootDelaySeconds 0.006 -RootDispersionSeconds 0.004
+    $fixedUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00.000Z', [DateTimeKind]::Utc)
+    $clk = { $fixedUtc }.GetNewClosure()
+    $srv = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '198.51.100.9' -OffsetSeconds 0.120 -RootDelaySeconds 0.006 -RootDispersionSeconds 0.004 -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     try {
         $pm = [string][char]0x00B1
-        $budget = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
+        $budget = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
         $res = Invoke-SntpProbe -HostName '127.0.0.1' -Port $srv.Port -TimeoutMs 1000 -Budget $budget
         Assert-Equal 'ok' $res.status
         Assert-Equal 2 $res.stratum
         Assert-Equal '198.51.100.9' $res.refId
         Assert-Equal 1 $srv.State.RequestCount
-        Assert-True ($res.offsetMs -gt 50.0 -and $res.offsetMs -lt 200.0) "offset=$($res.offsetMs)"
+        Assert-True ([Math]::Abs($res.offsetMs - 120.0) -lt 0.1) "offset=$($res.offsetMs)"
+        Assert-True ([Math]::Abs($res.delayMs - 20.0) -lt 0.1) "delay=$($res.delayMs)"
         Assert-NotEqual $null (Get-SntpReadingByKey $res.readings ($pm + ' to server')).value
         Assert-NotEqual $null (Get-SntpReadingByKey $res.readings ($pm + ' to UTC')).value
     } finally {
@@ -171,13 +174,15 @@ Test-Case 'FakeSntpServer Normal mode answers once with expected offset, uncerta
 }
 
 Test-Case 'FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons' {
-    $kodSrv = Start-FakeSntpServer -Mode 'KodRate' -KissCode 'RATE'
+    $fixedUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00.000Z', [DateTimeKind]::Utc)
+    $clk = { $fixedUtc }.GetNewClosure()
+    $kodSrv = Start-FakeSntpServer -Mode 'KodRate' -KissCode 'RATE' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     $tmoSrv = Start-FakeSntpServer -Mode 'Timeout'
-    $leapSrv = Start-FakeSntpServer -Mode 'Leap3' -Stratum 16
+    $leapSrv = Start-FakeSntpServer -Mode 'Leap3' -Stratum 16 -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     try {
         $pm = [string][char]0x00B1
 
-        $bKod = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
+        $bKod = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
         $rKod = Invoke-SntpProbe -HostName '127.0.0.1' -Port $kodSrv.Port -TimeoutMs 1000 -Budget $bKod
         Assert-Equal 'kod' $rKod.status
         Assert-Equal 'RATE' $rKod.kissCode
@@ -186,14 +191,14 @@ Test-Case 'FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -
         Assert-Equal 'RATE' (Get-SntpReadingByKey $rKod.readings 'refid').value
         Assert-Equal 1 $kodSrv.State.RequestCount
 
-        $bTmo = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
-        $rTmo = Invoke-SntpProbe -HostName '127.0.0.1' -Port $tmoSrv.Port -TimeoutMs 250 -Budget $bTmo
+        $bTmo = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
+        $rTmo = Invoke-SntpProbe -HostName '127.0.0.1' -Port $tmoSrv.Port -TimeoutMs 300 -Budget $bTmo
         Assert-Equal 'timeout' $rTmo.status
         Assert-Equal $null (Get-SntpReadingByKey $rTmo.readings 'offset').value
         Assert-Match (Get-SntpReadingByKey $rTmo.readings 'offset').reason 'timeout'
         Assert-Equal 1 $tmoSrv.State.RequestCount
 
-        $bLeap = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
+        $bLeap = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
         $rLeap = Invoke-SntpProbe -HostName '127.0.0.1' -Port $leapSrv.Port -TimeoutMs 1000 -Budget $bLeap
         Assert-Equal 'unsynchronized' $rLeap.status
         Assert-Equal $null (Get-SntpReadingByKey $rLeap.readings ($pm + ' to UTC')).value
@@ -208,13 +213,15 @@ Test-Case 'FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -
 }
 
 Test-Case 'Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams' {
-    $s1 = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'GPS'
-    $s2 = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.11'
-    $s3 = Start-FakeSntpServer -Mode 'Normal' -Stratum 3 -RefId '203.0.113.10'
+    $fixedUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00.000Z', [DateTimeKind]::Utc)
+    $clk = { $fixedUtc }.GetNewClosure()
+    $s1 = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'GPS' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
+    $s2 = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.11' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
+    $s3 = Start-FakeSntpServer -Mode 'Normal' -Stratum 3 -RefId '203.0.113.10' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     $privRef = (@('10', '20', '30', '40') -join '.')
-    $sPriv = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId $privRef
+    $sPriv = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId $privRef -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     $sDead = Start-FakeSntpServer -Mode 'Timeout'
-    $sChildOfDead = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.55'
+    $sChildOfDead = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.55' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     try {
         $map = @{
             '203.0.113.10' = @{ host = '127.0.0.1'; port = $s2.Port }
@@ -223,7 +230,7 @@ Test-Case 'Chain climb follows public hops to stratum 1 GPS and stops on private
         }
         $resolver = { param($ip) if ($map.ContainsKey($ip)) { return $map[$ip] }; return $null }
 
-        $b1 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
+        $b1 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
         $pStart = Invoke-SntpProbe -HostName '127.0.0.1' -Port $s3.Port -TimeoutMs 1000 -Budget $b1
         $chain1 = Invoke-SntpChainClimb -StartProbe $pStart -Budget $b1 -TimeoutMs 1000 -HopResolver $resolver
         Assert-True $chain1.reachedTop
@@ -231,16 +238,16 @@ Test-Case 'Chain climb follows public hops to stratum 1 GPS and stops on private
         Assert-Equal 3 $b1.queriesUsed
         Assert-Match $chain1.stopReason 'stratum 1 primary reference \(GPS\)'
 
-        $b2 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
+        $b2 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
         $pPriv = Invoke-SntpProbe -HostName '127.0.0.1' -Port $sPriv.Port -TimeoutMs 1000 -Budget $b2
         $chain2 = Invoke-SntpChainClimb -StartProbe $pPriv -Budget $b2 -TimeoutMs 1000
         Assert-False $chain2.reachedTop
         Assert-Equal 1 $b2.queriesUsed
         Assert-Match $chain2.stopReason 'private or non-routable \(rfc1918\)'
 
-        $b3 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{}
-        $pDead = Invoke-SntpProbe -HostName '127.0.0.1' -Port $sChildOfDead.Port -TimeoutMs 250 -Budget $b3
-        $chain3 = Invoke-SntpChainClimb -StartProbe $pDead -Budget $b3 -TimeoutMs 250 -HopResolver $resolver
+        $b3 = New-SntpQueryBudget -MaxQueries 6 -RateState @{} -BlockedState @{} -ClockUtc $clk -ElapsedMsOverride 22.0
+        $pDead = Invoke-SntpProbe -HostName '127.0.0.1' -Port $sChildOfDead.Port -TimeoutMs 300 -Budget $b3
+        $chain3 = Invoke-SntpChainClimb -StartProbe $pDead -Budget $b3 -TimeoutMs 300 -HopResolver $resolver
         Assert-False $chain3.reachedTop
         Assert-Equal 2 $b3.queriesUsed
         Assert-Match $chain3.stopReason 'did not answer'
@@ -255,14 +262,15 @@ Test-Case 'Chain climb follows public hops to stratum 1 GPS and stops on private
 }
 
 Test-Case 'Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling' {
-    $srv = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'ATOM'
+    $startUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00Z', [DateTimeKind]::Utc)
+    $srv = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'ATOM' -BaseUtc $startUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     try {
-        $clockBox = @{ now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00Z', [DateTimeKind]::Utc) }
+        $clockBox = @{ now = $startUtc }
         $clk = { $clockBox.now }.GetNewClosure()
         $rate = @{}
         $blk = @{}
 
-        $bRun1 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk
+        $bRun1 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk -ElapsedMsOverride 22.0
         $p1 = Invoke-SntpProbe -HostName '127.0.0.1' -Port $srv.Port -TimeoutMs 1000 -Budget $bRun1
         $pDup = Invoke-SntpProbe -HostName '127.0.0.1' -Port $srv.Port -TimeoutMs 1000 -Budget $bRun1
         Assert-Equal 'ok' $p1.status
@@ -271,14 +279,14 @@ Test-Case 'Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-q
         Assert-Equal 1 $srv.State.RequestCount
 
         $clockBox.now = $clockBox.now.AddSeconds(2.0)
-        $bRun2 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk
+        $bRun2 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk -ElapsedMsOverride 22.0
         $pTooSoon = Invoke-SntpProbe -HostName '127.0.0.1' -Port $srv.Port -TimeoutMs 1000 -Budget $bRun2
         Assert-Equal 'skipped' $pTooSoon.status
         Assert-Match $pTooSoon.reason '4-second minimum'
         Assert-Equal 1 $srv.State.RequestCount
 
         $clockBox.now = $clockBox.now.AddSeconds(2.5)
-        $bRun3 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk
+        $bRun3 = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk -ElapsedMsOverride 22.0
         $pAllowed = Invoke-SntpProbe -HostName '127.0.0.1' -Port $srv.Port -TimeoutMs 1000 -Budget $bRun3
         Assert-Equal 'ok' $pAllowed.status
         Assert-Equal 2 $srv.State.RequestCount
@@ -291,14 +299,16 @@ Test-Case 'Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-q
 }
 
 Test-Case 'Get-SntpReadings caps total queries at 6 even across 8 servers and climbs' {
+    $fixedUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00.000Z', [DateTimeKind]::Utc)
+    $clk = { $fixedUtc }.GetNewClosure()
     $srvs = @()
     for ($i = 0; $i -lt 8; $i++) {
-        $srvs += Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.99'
+        $srvs += Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.99' -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     }
     try {
         $rate = @{}
         $blk = @{}
-        $b = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk
+        $b = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk -ElapsedMsOverride 22.0
         $results = @()
         foreach ($s in $srvs) {
             $results += Invoke-SntpProbe -HostName '127.0.0.1' -Port $s.Port -TimeoutMs 1000 -Budget $b
@@ -320,12 +330,14 @@ Test-Case 'Default servers and TangoLint output check at widths 48 and 80' {
     Assert-Equal 'pool.ntp.org' $defs[1]
     Assert-Equal 'time.nist.gov' $defs[2]
 
-    $s1 = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'NIST' -OffsetSeconds -0.045 -RootDelaySeconds 0.002 -RootDispersionSeconds 0.001
-    $s2 = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.20' -OffsetSeconds -0.042 -RootDelaySeconds 0.008 -RootDispersionSeconds 0.005
+    $fixedUtc = [DateTime]::SpecifyKind([DateTime]'2026-12-11T19:00:00.000Z', [DateTimeKind]::Utc)
+    $clk = { $fixedUtc }.GetNewClosure()
+    $s1 = Start-FakeSntpServer -Mode 'Normal' -Stratum 1 -RefId 'NIST' -OffsetSeconds -0.045 -RootDelaySeconds 0.002 -RootDispersionSeconds 0.001 -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
+    $s2 = Start-FakeSntpServer -Mode 'Normal' -Stratum 2 -RefId '203.0.113.20' -OffsetSeconds -0.042 -RootDelaySeconds 0.008 -RootDispersionSeconds 0.005 -BaseUtc $fixedUtc -OneWayDelayMs 10.0 -ServerProcMs 2.0
     try {
         $rate = @{}
         $blk = @{}
-        $b = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk
+        $b = New-SntpQueryBudget -MaxQueries 6 -RateState $rate -BlockedState $blk -ClockUtc $clk -ElapsedMsOverride 22.0
         $p1 = Invoke-SntpProbe -HostName '127.0.0.1' -Port $s2.Port -TimeoutMs 1000 -Budget $b
         $map = @{ '203.0.113.20' = @{ host = '127.0.0.1'; port = $s1.Port } }
         $chain = Invoke-SntpChainClimb -StartProbe $p1 -Budget $b -TimeoutMs 1000 -HopResolver { param($ip) $map[$ip] }.GetNewClosure()

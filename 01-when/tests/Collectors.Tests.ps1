@@ -121,6 +121,7 @@ Test-Case 'W32Time captured CMOS + denied /source + pending peers fixtures' {
     Assert-Equal $null (Get-ReadingByKey $res.readings 'stratum').value
     Assert-Equal $null (Get-ReadingByKey $res.readings 'last sync').value
     Assert-Equal 'unspecified' (Get-ReadingByKey $res.readings 'last sync').reason
+    Assert-Equal 'time.windows.com,0x9 (Pending)' (Get-ReadingByKey $res.readings 'peer state').value
 }
 
 Test-Case 'W32Time hand-written synced + ok /source fixtures' {

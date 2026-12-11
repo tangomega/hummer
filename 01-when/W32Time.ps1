@@ -391,13 +391,14 @@ function Build-W32TimeReadings {
         }
     }
 
-    $peers = Parse-W32TmPeers -Lines $PeersLines
-    if ($peers.Count -gt 0) {
+    $peers = @(Parse-W32TmPeers -Lines $PeersLines)
+    if ($peers.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$peers[0].peer)) {
         $p0 = $peers[0]
+        $pVal = if ($p0.state) { "$($p0.peer) ($($p0.state))" } else { "$($p0.peer)" }
         $pNote = if ($p0.timeRemaining) { "remaining $($p0.timeRemaining)" } else { '' }
         $readings.Add((New-TangoReading `
             -Key 'peer state' `
-            -Value "$($p0.peer) ($($p0.state))" `
+            -Value $pVal `
             -Provenance 'S' `
             -Source 'w32tm:/query/peers' `
             -ObservedAtUtc $obs `

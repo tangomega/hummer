@@ -1,0 +1,117 @@
+t▸ 01-WHEN
+── ANSWER ──────────────────────────────────────
+answer .........................................
+  this laptop is 0.36 s slow ± 0.02 s, last
+  synced 2026-12-11T15:46:14Z (4 h ago, diary),
+  source Local CMOS Clock · C · 0 s ago · via
+  time.nist.gov
+── HOST CLOCK ──────────────────────────────────
+utc now ........................................
+  2026-12-11T19:51:50Z ± -- · M · 3 s ago · no
+  recent sync
+local time .....................................
+  2026-12-11T13:51:50-06:00 · C · 3 s ago
+timezone .......................................
+  Central Standard Time (UTC-06:00, standard) ·
+  S · 3 s ago
+clock tick .....................................
+  156250 x100ns · S · 3 s ago · slewing
+  disabled, adj 156250 x100ns
+monotonic counter ..............................
+  10000000 Hz · S · 3 s ago · high-resolution
+last boot ... 2026-12-11T17:26:50Z · S · 3 s ago
+uptime ........... 8700 s · C · 3 s ago · 2h 25m
+── W32TIME ─────────────────────────────────────
+w32time service ................................
+  Running (Automatic) · M · 3 s ago
+configured peer ................................
+  time.windows.com (0x9 SpecialInterval, Client)
+  · S · 3 s ago · type NTP
+w32tm source ...................................
+  -- (access denied without elevation
+  (0x80070005)) · S
+active source ... Local CMOS Clock · S · 3 s ago
+stratum ........................................
+  -- (unspecified (not synchronized)) · S
+leap indicator .................................
+  3(not synchronized) · S · 3 s ago
+last sync ................. -- (unspecified) · S
+last sync error ................................
+  1 (The computer did not resync because no time
+  data was available.) · S · 3 s ago
+peer state .....................................
+  time.windows.com,0x9 (Pending) · S · 3 s ago ·
+  remaining 1573.3829005s
+── SYNC DIARY (90D) ────────────────────────────
+sync events (90d) ..............................
+  id35=57 id37=110 id134=23 id158=486 · C · 3 s
+  ago
+last sync event ................................
+  2026-12-11T15:46:14Z · S · 4 h ago
+last correction ................................
+  -- (no correction magnitude logged in last 90
+  days) · S
+longest sync gap ...............................
+  6176 min · C · 3 s ago · 4d 6h 56m
+── SNTP TIME.WINDOWS.COM ───────────────────────
+offset ....... 386 ±30 ms · M · 2 s ago · vs UTC
+± to server ...... 20 ms · C · 2 s ago · delay/2
+± to UTC .......................................
+  30 ms · C · 2 s ago · delay/2 + rootDelay/2 +
+  rootDispersion
+round-trip delay ...............................
+  40.8766 ±0.0002 ms · M · 2 s ago
+stratum ........................ 4 · S · 2 s ago
+refid ................ 86.77.84.80 · S · 2 s ago
+root delay ......... 0.06 ±0.02 ms · S · 2 s ago
+root dispersion ... 10.03 ±0.02 ms · S · 2 s ago
+leap indicator .... 0 (no warning) · S · 2 s ago
+── SNTP POOL.NTP.ORG ───────────────────────────
+offset ....... 371 ±65 ms · M · 2 s ago · vs UTC
+± to server ...... 16 ms · C · 2 s ago · delay/2
+± to UTC .......................................
+  65 ms · C · 2 s ago · delay/2 + rootDelay/2 +
+  rootDispersion
+round-trip delay ...............................
+  32.6394 ±0.0002 ms · M · 2 s ago
+stratum ........................ 2 · S · 2 s ago
+refid ................ 17.253.2.43 · S · 2 s ago
+root delay ......... 1.79 ±0.02 ms · S · 2 s ago
+root dispersion ... 47.90 ±0.02 ms · S · 2 s ago
+leap indicator .... 0 (no warning) · S · 2 s ago
+── SNTP TIME.NIST.GOV ──────────────────────────
+offset ....... 362 ±20 ms · M · 2 s ago · vs UTC
+± to server ...... 19 ms · C · 2 s ago · delay/2
+± to UTC .......................................
+  20 ms · C · 2 s ago · delay/2 + rootDelay/2 +
+  rootDispersion
+round-trip delay ...............................
+  38.5368 ±0.0001 ms · M · 2 s ago
+stratum ........................ 1 · S · 2 s ago
+refid ....................... NIST · S · 2 s ago
+root delay ......... 0.24 ±0.02 ms · S · 2 s ago
+root dispersion .... 0.49 ±0.02 ms · S · 2 s ago
+leap indicator .... 0 (no warning) · S · 2 s ago
+── CHAIN TIME.WINDOWS.COM ──────────────────────
+hop 0 ... time.windows.com (168.61.215.74) s4 ->
+  86.77.84.80 · S · 2 s ago
+chain stop .....................................
+  -- (upstream 86.77.84.80 did not answer
+  (filtered, private, or ipv6 refid hash)) · S
+── CHAIN POOL.NTP.ORG ──────────────────────────
+hop 0 ...... pool.ntp.org (173.255.230.96) s2 ->
+  17.253.2.43 · S · 2 s ago
+hop 1 ..........................................
+  17.253.2.43 (17.253.2.43) s1 -> GPSs · S · 0 s
+  ago
+chain stop .....................................
+  -- (stratum 1 primary reference (GPSs); top of
+  ntp chain) · S
+── CHECKS ──────────────────────────────────────
+work login (Kerberos) ................... [ OK ]
+  0.38 s < 300 s (MaxClockSkew)
+w32time sync ............................ [WARN]
+  not synced (Local CMOS Clock)
+sntp reachability ....... 3 of 3 answered [ OK ]
+query budget ................ 5 of 6 used [ OK ]
+exit 1 · warn

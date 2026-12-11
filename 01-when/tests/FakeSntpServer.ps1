@@ -14,7 +14,10 @@ function Start-FakeSntpServer {
         [int]$Precision = -20,
         [string]$KissCode = 'RATE',
         [int]$LeapIndicator = 0,
-        [int]$DwellMs = 0
+        [int]$DwellMs = 0,
+        $BaseUtc = $null,
+        [double]$OneWayDelayMs = 0.0,
+        [double]$ServerProcMs = 0.0
     )
 
     $localEp = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Loopback, 0)
@@ -34,11 +37,13 @@ function Start-FakeSntpServer {
         $effStratum = 0
     }
 
+    $ready = New-Object System.Threading.ManualResetEventSlim($false)
     $state = [hashtable]::Synchronized(@{
         Stop                  = $false
         RequestCount          = 0
         LastError             = $null
         Udp                   = $udp
+        Ready                 = $ready
         Mode                  = $Mode
         Stratum               = $effStratum
         RefId                 = $RefId
@@ -49,6 +54,9 @@ function Start-FakeSntpServer {
         KissCode              = $KissCode
         LeapIndicator         = $effLeap
         DwellMs               = $DwellMs
+        BaseUtc               = $BaseUtc
+        OneWayDelayMs         = $OneWayDelayMs
+        ServerProcMs          = $ServerProcMs
     })
 
     $rs = [System.Management.Automation.Runspaces.RunspaceFactory]::CreateRunspace()
@@ -97,6 +105,10 @@ function Start-FakeSntpServer {
             $Buf[$Offset + 3] = [byte]($u -band 0xFF)
         }
 
+        if ($null -ne $S.Ready) {
+            $S.Ready.Set()
+        }
+
         while (-not $S.Stop) {
             $remote = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Any, 0)
             $req = $null
@@ -122,11 +134,16 @@ function Start-FakeSntpServer {
                 continue
             }
 
-            $t2 = ([DateTime]::UtcNow).AddSeconds([double]$S.OffsetSeconds)
-            if ([int]$S.DwellMs -gt 0) {
-                [System.Threading.Thread]::Sleep([int]$S.DwellMs)
+            if ($null -ne $S.BaseUtc) {
+                $t2 = ([DateTime]$S.BaseUtc).ToUniversalTime().AddMilliseconds([double]$S.OneWayDelayMs).AddSeconds([double]$S.OffsetSeconds)
+                $t3 = $t2.AddMilliseconds([double]$S.ServerProcMs)
+            } else {
+                $t2 = ([DateTime]::UtcNow).AddSeconds([double]$S.OffsetSeconds)
+                if ([int]$S.DwellMs -gt 0) {
+                    [System.Threading.Thread]::Sleep([int]$S.DwellMs)
+                }
+                $t3 = ([DateTime]::UtcNow).AddSeconds([double]$S.OffsetSeconds)
             }
-            $t3 = ([DateTime]::UtcNow).AddSeconds([double]$S.OffsetSeconds)
 
             $resp = New-Object byte[] 48
             $li = [int]$S.LeapIndicator -band 0x3
@@ -178,6 +195,7 @@ function Start-FakeSntpServer {
 
     [void]$ps.AddScript($workerScript).AddArgument($state)
     $handle = $ps.BeginInvoke()
+    [void]$ready.Wait(5000)
 
     return [ordered]@{
         Port       = $port
@@ -200,6 +218,7 @@ function Stop-FakeSntpServer {
         }
     } catch {}
     try { if ($null -ne $Server.State.Udp) { $Server.State.Udp.Dispose() } } catch {}
+    try { if ($null -ne $Server.State.Ready) { $Server.State.Ready.Dispose() } } catch {}
     try { if ($null -ne $Server.PowerShell) { $Server.PowerShell.Dispose() } } catch {}
     try { if ($null -ne $Server.Runspace) { $Server.Runspace.Close(); $Server.Runspace.Dispose() } } catch {}
 }
