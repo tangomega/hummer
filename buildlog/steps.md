@@ -25,3 +25,11 @@ write three short, sourced notes in `research/` (`windows-time.md`, `ntp-sntp.md
 
 **what happened**
 wrote `research/windows-time.md` (`5162` chars), `research/ntp-sntp.md` (`4696` chars), and `research/the-chain.md` (`4145` chars) with verified Microsoft Learn, IETF RFC (4120, 4330, 5905), NIST, PTB, and BIPM SI Brochure sources. removed `research/.gitkeep`. ran voice/source checks on all three notes and `tools/tests/Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.
+
+## commit 4 — shared tangoSHELL core (`shared/TangoShell.ps1`)
+
+**plan**
+write `shared/TangoShell.ps1` with only what `01-when/when.ps1` needs today: reading model (`M`/`C`/`S`, `±`, age/heat), width-aware dot-leader renderer, 24-bit ANSI / `-Plain` / `NO_COLOR` projection from JSON, and `Invoke-TangoMain` exit wrapper (`0/1/2/3/4`, documenting the exit-4 crash line as the one stated bend). leave out dither meters and corner frames, and remove `shared/.gitkeep`.
+
+**what happened**
+pushed commit 3 (`d6a16bb`) to `origin/main` through `tools/rec.ps1`. wrote `shared/TangoShell.ps1` (`28769` bytes, strictly 7-bit ASCII, PowerShell 5.1) with the reading/heat/precision model, JSON-first width-bounded projection renderer, and `Invoke-TangoMain` exit wrapper (including the documented exit-4 crash bend). removed `shared/.gitkeep`. verified ASCII, syntax parse, heat/precision/width `48`/`80` rendering, JSON output, exits `0`/`1`/`2`/`3`/`4`, and `Rec.Tests.ps1` (`5 passed, 0 failed`) through `tools/rec.ps1`.
