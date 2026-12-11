@@ -65,3 +65,11 @@ remove the `'0.###'` fallback in `Format-TangoPrecisionValue` so non-integer val
 
 **what happened**
 pushed `main` (`63ce83e..014f701`) to `origin`. added `Test-TangoIsNonIntegerNumeric` to `shared/TangoShell.ps1`, enforced positive numeric `-Uncertainty` for non-integer readings in `New-TangoReading` and `Format-TangoPrecisionValue` (removing the `'0.###'` fallback), added the `"precision"` check to `shared/TangoLint.ps1`, and added tests in `shared/tests/TangoShell.Tests.ps1`. ran `run-tests.ps1` through `tools/rec.ps1`: `TangoShell.Tests.ps1` (`12 passed, 0 failed`), `Rec.Tests.ps1` (`5 passed, 0 failed`), `repo source lint ..... [ OK ]`, `all suites ..... 2 run, 0 failed`.
+
+## commit 6 — `01-when` read-only collectors and sanitized offline fixtures
+
+**plan**
+adjust `shared/TangoShell.ps1` so real decimals without `±` degrade to `-- (no uncertainty)` instead of throwing and support `± --`. capture and sanitize real `w32tm` and 90-day `Microsoft-Windows-Time-Service` fixtures from this laptop via `tools/rec.ps1` (plus labeled hand-written synced/step34 fixtures). build `01-when/HostClock.ps1` (`utc now` whole seconds `± --`, `local time` as `C`, `clock tick` as `S`, Linux `/proc/uptime`), `01-when/W32Time.ps1`, `01-when/SyncDiary.ps1`, and offline `01-when/tests/Collectors.Tests.ps1`, run `run-tests.ps1`, commit, and push.
+
+**what happened**
+updated `shared/TangoShell.ps1` and `shared/tests/TangoShell.Tests.ps1` so non-integer values without uncertainty degrade to `-- (no uncertainty)` and `± --` renders cleanly. captured and sanitized 4 real fixtures from this host (`w32tm-status-cmos.txt`, `w32tm-source-denied.txt`, `w32tm-peers-pending.txt`, `sync-diary-90d.json` with 675 events) plus 3 labeled hand-written fixtures (`w32tm-status-synced.txt`, `w32tm-source-ok.txt`, `sync-diary-step34.json`). built `01-when/HostClock.ps1`, `01-when/W32Time.ps1`, `01-when/SyncDiary.ps1`, and offline `01-when/tests/Collectors.Tests.ps1`, removed `01-when/.gitkeep`, and saved `buildlog/plans/02-commit6-collectors.md`. ran `run-tests.ps1` through `tools/rec.ps1`: `Collectors.Tests.ps1` (`11 passed, 0 failed`), `TangoShell.Tests.ps1` (`12 passed, 0 failed`), `Rec.Tests.ps1` (`5 passed, 0 failed`), `repo source lint ..... [ OK ]`, `all suites ..... 3 run, 0 failed`.

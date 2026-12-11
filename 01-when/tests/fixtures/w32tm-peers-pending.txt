@@ -1,0 +1,9 @@
+#Peers: 1
+
+Peer: time.windows.com,0x9
+State: Pending
+Time Remaining: 6346.8124016s
+Mode: 0 (reserved)
+Stratum: 0 (unspecified)
+PeerPoll Interval: 0 (unspecified)
+HostPoll Interval: 0 (unspecified)

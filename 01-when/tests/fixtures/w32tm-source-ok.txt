@@ -1,0 +1,2 @@
+# hand-written fixture: elevated w32tm /query /source output
+time.windows.com,0x9

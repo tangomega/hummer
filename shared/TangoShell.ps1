@@ -146,7 +146,12 @@ function New-TangoReading {
         throw "Unknown reading '$Key' requires non-empty -Reason."
     }
     if ($null -ne $Value -and (Test-TangoIsNonIntegerNumeric $Value) -and ($null -eq (Get-TangoDecimalPlaces -Uncertainty $Uncertainty))) {
-        throw "Non-integer reading '$Key' requires positive numeric -Uncertainty (L2 precision)."
+        # Real data with a decimal and no stated uncertainty degrades to -- instead of crashing.
+        $Value = $null
+        $Uncertainty = $null
+        if ([string]::IsNullOrWhiteSpace($Reason)) {
+            $Reason = 'no uncertainty'
+        }
     }
     $obsStr = $null
     if ($null -ne $ObservedAtUtc) {
@@ -255,7 +260,7 @@ function Format-TangoPrecisionValue {
         if ($Value -is [byte] -or $Value -is [int16] -or $Value -is [int32] -or $Value -is [int64]) {
             return ([int64]$Value).ToString('0', $inv)
         }
-        throw "Non-integer value '$num' requires positive numeric -Uncertainty (no invented decimals)."
+        return '--'
     }
     return [string]$Value
 }
@@ -283,8 +288,12 @@ function Format-TangoReadingText {
     $valStr = Format-TangoPrecisionValue -Value $Reading.value -Uncertainty $Reading.uncertainty
     $main = $valStr
     if ($null -ne $Reading.uncertainty) {
-        $uncStr = Format-TangoPrecisionValue -Value $Reading.uncertainty -Uncertainty $Reading.uncertainty
-        $main = $main + ' ' + $Script:TangoGlyph.PlusMinus + $uncStr
+        if ([string]$Reading.uncertainty -eq '--') {
+            $main = $main + ' ' + $Script:TangoGlyph.PlusMinus + ' --'
+        } else {
+            $uncStr = Format-TangoPrecisionValue -Value $Reading.uncertainty -Uncertainty $Reading.uncertainty
+            $main = $main + ' ' + $Script:TangoGlyph.PlusMinus + $uncStr
+        }
     }
     if (-not [string]::IsNullOrWhiteSpace([string]$Reading.unit)) {
         $main = $main + ' ' + [string]$Reading.unit

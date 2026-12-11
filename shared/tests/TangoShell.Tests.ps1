@@ -66,14 +66,24 @@ Test-Case 'precision formatting matches measured uncertainty and renders null as
     Assert-Equal '0.42' (Format-TangoPrecisionValue -Value 0.4219 -Uncertainty 0.05)
     Assert-Equal '15.625' (Format-TangoPrecisionValue -Value 15.625 -Uncertainty 0.001)
     Assert-Equal '--' (Format-TangoPrecisionValue -Value $null -Uncertainty 1)
-    Assert-Throws { Format-TangoPrecisionValue -Value 12.34 } 'Uncertainty'
+    Assert-Equal '--' (Format-TangoPrecisionValue -Value 12.34)
 }
 
-Test-Case 'reading and error validation rejects missing inputs, missing reason, missing uncertainty, and unlisted words' {
+Test-Case 'reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty' {
     Assert-Throws { New-TangoReading -Key 'x' -Value 10 -Provenance 'C' -Source 'calc' } 'Inputs'
     Assert-Throws { New-TangoReading -Key 'y' -Value $null -Provenance 'M' -Source 'probe' } 'Reason'
-    Assert-Throws { New-TangoReading -Key 'drift' -Value 12.34 -Provenance 'M' -Source 'probe' } 'Uncertainty'
     Assert-Throws { New-TangoError -Word 'invented' -Why 'bad' -Try 'fix' } 'closed tangoSHELL'
+
+    $degraded = New-TangoReading -Key 'drift' -Value 12.34 -Provenance 'M' -Source 'probe'
+    Assert-Equal $null $degraded.value
+    Assert-Equal 'no uncertainty' $degraded.reason
+    $rendered = Format-TangoReadingText -Reading $degraded
+    Assert-Match $rendered.text '^-- \(no uncertainty\)'
+
+    $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T18:00:00Z', [DateTimeKind]::Utc)
+    $unkUnc = New-TangoReading -Key 'utc now' -Value '2026-12-11T18:00:00Z' -Uncertainty '--' -Provenance 'M' -Source 'clock' -ObservedAtUtc $now -Note 'no recent sync'
+    $unkText = (Format-TangoReadingText -Reading $unkUnc -NowUtc $now).text
+    Assert-Match $unkText ([regex]::Escape("2026-12-11T18:00:00Z $([char]0x00B1) --"))
 }
 
 Test-Case 'precision lint catches decimal reading with no +- uncertainty' {
