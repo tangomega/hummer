@@ -1,0 +1,29 @@
+@echo off
+rem when.cmd - double-click launcher for 01-when\when.ps1.
+rem opens its own console window titled "when" (100x34), runs when.ps1,
+rem waits for a key, and passes the exit code through. ASCII only.
+setlocal
+
+rem a console started with "cmd /c" (double-click, or our own relaunch) is
+rem already its own window. from an open terminal, start a new window.
+set "_cl=%cmdcmdline%"
+set "_x=%_cl:/c=%"
+if "%_x%"=="%_cl%" goto relaunch
+
+title when
+mode con: cols=100 lines=34 >nul 2>&1
+
+set "PSEXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if exist "C:\Program Files\PowerShell\7\pwsh.exe" set "PSEXE=C:\Program Files\PowerShell\7\pwsh.exe"
+
+"%PSEXE%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0when.ps1" %*
+set "RC=%errorlevel%"
+
+echo.
+echo press any key to close
+pause >nul
+exit /b %RC%
+
+:relaunch
+start "when" /wait cmd /d /c ""%~f0" %*"
+exit /b %errorlevel%

@@ -1,0 +1,29 @@
+#!/bin/sh
+# when.sh - launcher for 01-when/when.ps1 on Linux (Raspberry Pi 5).
+# runs when.ps1 with pwsh, waits for a key, passes the exit code through. ASCII only.
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if ! command -v pwsh >/dev/null 2>&1; then
+  echo "x pwsh not found"
+  echo "why ..... PowerShell 7 is not installed"
+  echo "try ..... install pwsh, then run this again"
+  printf 'press any key to close '
+  stty -echo -icanon 2>/dev/null
+  dd bs=1 count=1 >/dev/null 2>&1
+  stty sane 2>/dev/null
+  echo
+  exit 3
+fi
+
+printf '\033]0;when\007'
+pwsh -NoProfile -File "$DIR/when.ps1" "$@"
+RC=$?
+
+echo
+printf 'press any key to close '
+stty -echo -icanon 2>/dev/null
+dd bs=1 count=1 >/dev/null 2>&1
+stty sane 2>/dev/null
+echo
+exit "$RC"

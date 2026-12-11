@@ -12,3 +12,12 @@ description: "Rules for 01-when/ read-only time collectors, SNTP probe, chain cl
 - never run tests against the live clock, live OS state, or the internet: decouple pure builders/parsers (`Build-*`, `Parse-*`) and test offline against sanitized fixtures in `01-when/tests/fixtures/` and loopback servers (`127.0.0.1`).
 - scrub hostnames, usernames, domains, and RFC 1918 private IPs from captured fixtures; label synthetic fixtures `"hand-written"` on line 1.
 - document every external protocol or OS claim (`w32time`, `SNTP`, `Kerberos`, quartz/SI second) in `research/` with primary sources.
+
+## app v2
+
+- source stays strictly ASCII: draw ruler and box glyphs with `[char]` codes, never literal characters.
+- the screen is 100 columns wide, fixed.
+- reveal one line at a time (paced), never a wall of text at once.
+- every screen has a plain "what you are looking at" line.
+- M/C/S labels and the +/- rules are unchanged: unknown prints `--` with a reason, every reading carries its `+/-` and age.
+- the launcher (`when.cmd`, `when.sh`) only starts `when.ps1`; it adds no logic and never changes the exit code.

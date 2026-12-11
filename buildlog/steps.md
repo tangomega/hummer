@@ -115,3 +115,11 @@ the ANSWER line called an id 37 event (provider receiving valid time data) a syn
 
 **what happened**
 research/windows-time.md now says only event id 35 is a sync; id 37 is valid time data received (seen at 2026-12-11T15:46:14Z while w32tm said leap indicator 3, last sync unspecified). 01-when/SyncDiary.ps1 uses id 35 only for last sync event and longest sync gap, and reports id 37 as a new reading last time-data event. 01-when/when.ps1 now prints last sync -- (w32tm: unspecified; diary: event 35 at <time>) when the two disagree. added the disagreement test to When.Tests.ps1 (w32tm-status-cmos + sync-diary-90d fixtures) and corrected the gap expectation in Collectors.Tests.ps1 (44999 to 57960 min, id 37 no longer counts). run-tests.ps1 through tools/rec.ps1: 12 runs across 2 engines (winps-5.1, pwsh-7), 0 failed, 0 warned, repo source lint OK. first run had one failing gap assertion, fixed. reviewer returned PASS; optional nit (diary age no longer shown) not taken, answer format kept as specified. regenerated buildlog/snapshots/when-48.txt from one live run (exit 1 warn, 5 of 6 queries). model note: Claude Sonnet 5.5, Gemini quota used up.
+
+## commit 9 - when v2, step 1 of 7: double-click launcher
+
+**plan**
+save 01-when/PLAN-v2.md (7-step rebuild) and an app v2 section in .agents/rules/01-when.md. build only the launcher: 01-when/when.cmd, tools/install-shortcut.ps1, 01-when/when.sh, 01-when/when.desktop, plus tests. when.ps1 logic is not changed. see buildlog/plans/07-commit9-launcher.md. model note: Claude Sonnet 5.5.
+
+**what happened**
+saved 01-when/PLAN-v2.md and an app v2 section in .agents/rules/01-when.md. built 01-when/when.cmd (own window titled when, 100x34, pwsh 7 if present else Windows PowerShell 5.1, press any key, exit code passed through), tools/install-shortcut.ps1 (desktop shortcut on request, timedate.cpl icon, no binaries), 01-when/when.sh and when.desktop for the Pi, .gitattributes for line endings, and 01-when/tests/Launcher.Tests.ps1 (9 cases). when.ps1 unchanged. run-tests.ps1 through tools/rec.ps1: 14 runs across 2 engines, 0 failed, 0 warned, repo source lint OK. reviewer returned PASS. not tested by hand: the real double-click window, the Pi scripts (no Linux here). model note: Claude Sonnet 5.5.

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=when
+Comment=how does my computer know what time it is
+Exec=sh -c 'cd "$(dirname "$(readlink -f "%k")")" && exec ./when.sh'
+Terminal=true
+Icon=preferences-system-time
+Categories=Utility;

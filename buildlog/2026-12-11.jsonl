@@ -6376,3 +6376,200 @@
 {"t":"2026-12-11T20:06:23.413Z","kind":"out","cmd":"git status --short","line":"?? buildlog/plans/06-commit8a-sync-disagree.md"}
 {"t":"2026-12-11T20:06:23.421Z","kind":"exit","cmd":"git status --short","line":"","exit":0}
 {"t":"2026-12-11T20:06:34.901Z","kind":"start","cmd":"git add -A","line":""}
+{"t":"2026-12-11T20:06:35.009Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-when/SyncDiary.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.018Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-when/tests/Collectors.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.020Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-when/tests/When.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.021Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-when/when.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.023Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.031Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.033Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027research/windows-time.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.035Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/plans/06-commit8a-sync-disagree.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T20:06:35.046Z","kind":"exit","cmd":"git add -A","line":"","exit":0}
+{"t":"2026-12-11T20:06:52.064Z","kind":"start","cmd":"git commit -m \"01-when: do not pick a sync source silently (8a)\"","line":""}
+{"t":"2026-12-11T20:06:52.810Z","kind":"commit","cmd":"git commit","line":"01-when: do not pick a sync source silently (8a)","hash":"8294991d5113bace23aceb88b8a454935129ee08","message":"01-when: do not pick a sync source silently (8a)","files":["01-when/SyncDiary.ps1","01-when/tests/Collectors.Tests.ps1","01-when/tests/When.Tests.ps1","01-when/when.ps1","buildlog/2026-12-11.jsonl","buildlog/plans/06-commit8a-sync-disagree.md","buildlog/snapshots/when-48.txt","buildlog/steps.md","research/windows-time.md"]}
+{"t":"2026-12-11T20:06:52.881Z","kind":"out","cmd":"git commit -m \"01-when: do not pick a sync source silently (8a)\"","line":"[main 8294991] 01-when: do not pick a sync source silently (8a)"}
+{"t":"2026-12-11T20:06:52.885Z","kind":"out","cmd":"git commit -m \"01-when: do not pick a sync source silently (8a)\"","line":" 9 files changed, 435 insertions(+), 45 deletions(-)"}
+{"t":"2026-12-11T20:06:52.887Z","kind":"out","cmd":"git commit -m \"01-when: do not pick a sync source silently (8a)\"","line":" create mode 100644 buildlog/plans/06-commit8a-sync-disagree.md"}
+{"t":"2026-12-11T20:06:52.892Z","kind":"exit","cmd":"git commit -m \"01-when: do not pick a sync source silently (8a)\"","line":"","exit":0}
+{"t":"2026-12-11T20:09:42.478Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-11T20:09:44.885Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T20:09:44.889Z","kind":"err","cmd":"git push origin main","line":"   8046474..8294991  main -\u003e main"}
+{"t":"2026-12-11T20:09:44.903Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}
+{"t":"2026-12-11T21:31:23.156Z","kind":"start","cmd":".\\run-tests.ps1","line":""}
+{"t":"2026-12-11T21:31:23.982Z","kind":"out","cmd":".\\run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T21:31:24.344Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T21:31:25.900Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.909Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.910Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.911Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.912Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.913Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.915Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.916Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.917Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.918Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.919Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.921Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T21:31:25.923Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:25.925Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-11T21:31:26.963Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.966Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.970Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd points at when.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.972Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.974Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.975Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.sh and when.desktop point at when.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.976Z","kind":"out","cmd":".\\run-tests.ps1","line":"  install-shortcut makes when.lnk to when.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.978Z","kind":"out","cmd":".\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.979Z","kind":"out","cmd":".\\run-tests.ps1","line":"  no binary icon files are added under 01-when or tools ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.980Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T21:31:26.982Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:26.983Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T21:31:30.415Z","kind":"out","cmd":".\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.426Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.427Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.428Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.429Z","kind":"out","cmd":".\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.430Z","kind":"out","cmd":".\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.439Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.441Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.441Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.442Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.443Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.444Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T21:31:30.445Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:30.445Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\When.Tests.ps1"}
+{"t":"2026-12-11T21:31:37.148Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.158Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.161Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.162Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.163Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Kerberos check thresholds (\u003c 60 OK, \u003e 60 WARN, \u003e= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.164Z","kind":"out","cmd":".\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.165Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-WhenReport ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.166Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.166Z","kind":"out","cmd":".\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.167Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T21:31:37.168Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\When.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:37.168Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T21:31:38.810Z","kind":"out","cmd":".\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.810Z","kind":"out","cmd":".\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.817Z","kind":"out","cmd":".\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.819Z","kind":"out","cmd":".\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.820Z","kind":"out","cmd":".\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.821Z","kind":"out","cmd":".\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.821Z","kind":"out","cmd":".\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.822Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.823Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.824Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.825Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.826Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.827Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.828Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.829Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.829Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T21:31:38.831Z","kind":"out","cmd":".\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:38.831Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T21:31:48.359Z","kind":"out","cmd":".\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T21:31:48.369Z","kind":"out","cmd":".\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:48.370Z","kind":"out","cmd":".\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T21:31:48.371Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T21:31:48.374Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T21:31:48.375Z","kind":"out","cmd":".\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:48.376Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T21:31:53.940Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.946Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.947Z","kind":"out","cmd":".\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.948Z","kind":"out","cmd":".\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.949Z","kind":"out","cmd":".\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.951Z","kind":"out","cmd":".\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.952Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T21:31:53.954Z","kind":"out","cmd":".\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:53.954Z","kind":"out","cmd":".\\run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-11T21:31:54.405Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T21:31:56.089Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.095Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.097Z","kind":"out","cmd":".\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.098Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.098Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.100Z","kind":"out","cmd":".\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.100Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.101Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.102Z","kind":"out","cmd":".\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.104Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.104Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.105Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T21:31:56.106Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.107Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-11T21:31:56.989Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.992Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.993Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd points at when.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.995Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.996Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.997Z","kind":"out","cmd":".\\run-tests.ps1","line":"  when.sh and when.desktop point at when.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.998Z","kind":"out","cmd":".\\run-tests.ps1","line":"  install-shortcut makes when.lnk to when.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.998Z","kind":"out","cmd":".\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-11T21:31:56.999Z","kind":"out","cmd":".\\run-tests.ps1","line":"  no binary icon files are added under 01-when or tools ..... [ OK ]"}
+{"t":"2026-12-11T21:31:57.000Z","kind":"out","cmd":".\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T21:31:57.000Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:31:57.001Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T21:32:00.172Z","kind":"out","cmd":".\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.180Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.182Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.183Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.184Z","kind":"out","cmd":".\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.185Z","kind":"out","cmd":".\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.185Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.187Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.187Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.188Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.189Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.190Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T21:32:00.191Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:32:00.192Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\When.Tests.ps1"}
+{"t":"2026-12-11T21:32:05.920Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.927Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.928Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.929Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.929Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Kerberos check thresholds (\u003c 60 OK, \u003e 60 WARN, \u003e= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.930Z","kind":"out","cmd":".\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.931Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-WhenReport ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.932Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.933Z","kind":"out","cmd":".\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.934Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T21:32:05.935Z","kind":"out","cmd":".\\run-tests.ps1","line":"01-when\\tests\\When.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:32:05.936Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T21:32:07.394Z","kind":"out","cmd":".\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.404Z","kind":"out","cmd":".\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.405Z","kind":"out","cmd":".\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.406Z","kind":"out","cmd":".\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.407Z","kind":"out","cmd":".\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.408Z","kind":"out","cmd":".\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.409Z","kind":"out","cmd":".\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.410Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.410Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.411Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.412Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.413Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.414Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.414Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.415Z","kind":"out","cmd":".\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.416Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T21:32:07.416Z","kind":"out","cmd":".\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:32:07.417Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T21:32:18.890Z","kind":"out","cmd":".\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T21:32:18.890Z","kind":"out","cmd":".\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:18.898Z","kind":"out","cmd":".\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T21:32:18.898Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T21:32:18.899Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T21:32:18.900Z","kind":"out","cmd":".\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:32:18.900Z","kind":"out","cmd":".\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T21:32:25.491Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.491Z","kind":"out","cmd":".\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.495Z","kind":"out","cmd":".\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.497Z","kind":"out","cmd":".\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.497Z","kind":"out","cmd":".\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.498Z","kind":"out","cmd":".\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T21:32:25.499Z","kind":"out","cmd":".\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T21:32:25.500Z","kind":"out","cmd":".\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T21:32:26.093Z","kind":"out","cmd":".\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T21:32:26.094Z","kind":"out","cmd":".\\run-tests.ps1","line":"all suites ..... 14 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-11T21:32:26.107Z","kind":"exit","cmd":".\\run-tests.ps1","line":"","exit":0}
