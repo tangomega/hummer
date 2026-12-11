@@ -245,6 +245,49 @@ Test-Case 'Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes' {
     }
 }
 
+Test-Case 'Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables' {
+    $badTmp = Join-Path ([System.IO.Path]::GetTempPath()) ('hummer-res-bad-' + [Guid]::NewGuid().ToString('N') + '.ps1')
+    $okTmp = Join-Path ([System.IO.Path]::GetTempPath()) ('hummer-res-ok-' + [Guid]::NewGuid().ToString('N') + '.ps1')
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    try {
+        $badCode = @'
+function Invoke-Bad {
+    param([bool]$IsWindows)
+    $IsLinux = $true
+    [bool]$IsMacOS = $false
+    $IsCoreCLR = $true
+}
+'@
+        [System.IO.File]::WriteAllText($badTmp, $badCode, $utf8)
+        $badOut = Test-TangoSourceAscii -Path @($badTmp)
+        Assert-Equal 4 $badOut.Count ("expected 4 reserved-name violations, got: " + ($badOut -join '; '))
+        $badJoined = $badOut -join "`n"
+        Assert-Match $badJoined 'reserved-name:.*IsWindows'
+        Assert-Match $badJoined 'reserved-name:.*IsLinux'
+        Assert-Match $badJoined 'reserved-name:.*IsMacOS'
+        Assert-Match $badJoined 'reserved-name:.*IsCoreCLR'
+
+        $okCode = @'
+function Test-ReadOnlyUse {
+    param([bool]$OnWindows)
+    if ($IsWindows -or $IsLinux -or $IsMacOS -or $IsCoreCLR) {
+        return $OnWindows
+    }
+    return $false
+}
+'@
+        [System.IO.File]::WriteAllText($okTmp, $okCode, $utf8)
+        $okOut = Test-TangoSourceAscii -Path @($okTmp)
+        Assert-Equal 0 $okOut.Count ("reading automatic variables should not fail: " + ($okOut -join '; '))
+    } finally {
+        foreach ($p in @($badTmp, $okTmp)) {
+            if (Test-Path -LiteralPath $p) {
+                Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue
+            }
+        }
+    }
+}
+
 $rc = 0
 Complete-TestSuite -ExitCode ([ref]$rc)
 exit $rc

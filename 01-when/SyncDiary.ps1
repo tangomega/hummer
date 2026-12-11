@@ -38,7 +38,7 @@ function Build-SyncDiaryReadings {
         [object[]]$Events = @(),
         [Parameter(Mandatory = $true)][DateTime]$NowUtc,
         [int]$WindowDays = 90,
-        [bool]$IsWindows = $true,
+        [bool]$OnWindows = $true,
         [string]$AccessError = ''
     )
     $utc = $NowUtc.ToUniversalTime()
@@ -46,7 +46,7 @@ function Build-SyncDiaryReadings {
     $src = 'eventlog:Microsoft-Windows-Time-Service'
     $readings = New-Object System.Collections.Generic.List[object]
 
-    if (-not $IsWindows) {
+    if (-not $OnWindows) {
         foreach ($k in @('sync events (90d)', 'last sync event', 'last correction', 'longest sync gap')) {
             $prov = if ($k -eq 'sync events (90d)' -or $k -eq 'longest sync gap') { 'C' } else { 'S' }
             $inp = if ($k -eq 'sync events (90d)') { @('event_log_90d') } elseif ($k -eq 'longest sync gap') { @('sync_event_timestamps', 'window_start', 'now_utc') } else { @() }
@@ -231,7 +231,7 @@ function Get-SyncDiaryReadings {
     $nowUtc = [DateTime]::UtcNow
 
     if (-not $isWin) {
-        return Build-SyncDiaryReadings -NowUtc $nowUtc -WindowDays $WindowDays -IsWindows $false
+        return Build-SyncDiaryReadings -NowUtc $nowUtc -WindowDays $WindowDays -OnWindows $false
     }
 
     $sinceLocal = [DateTime]::Now.AddDays(-1 * $WindowDays)
@@ -263,6 +263,6 @@ function Get-SyncDiaryReadings {
         -Events $evObjs.ToArray() `
         -NowUtc $nowUtc `
         -WindowDays $WindowDays `
-        -IsWindows $true `
+        -OnWindows $true `
         -AccessError $accessErr
 }

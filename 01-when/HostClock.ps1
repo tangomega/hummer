@@ -42,7 +42,7 @@ function Build-HostClockReadings {
     param(
         [Parameter(Mandatory = $true)][DateTime]$NowUtc,
         [Parameter(Mandatory = $true)][TimeZoneInfo]$TimeZone,
-        [Parameter(Mandatory = $true)][bool]$IsWindows,
+        [Parameter(Mandatory = $true)][bool]$OnWindows,
         $TickIncrement100Ns = $null,
         $TickAdjustment100Ns = $null,
         $TickAdjustmentDisabled = $null,
@@ -94,7 +94,7 @@ function Build-HostClockReadings {
         -Source 'dotnet:TimeZoneInfo.Local' `
         -ObservedAtUtc $utc))
 
-    if (-not $IsWindows) {
+    if (-not $OnWindows) {
         $readings.Add((New-TangoReading `
             -Key 'clock tick' `
             -Value $null `
@@ -143,7 +143,7 @@ function Build-HostClockReadings {
             -Reason 'Stopwatch frequency unavailable'))
     }
 
-    if ($IsWindows) {
+    if ($OnWindows) {
         if ($null -ne $LastBootUtc) {
             $boot = ([DateTime]$LastBootUtc).ToUniversalTime()
             $bootWhole = New-Object DateTime($boot.Year, $boot.Month, $boot.Day, $boot.Hour, $boot.Minute, $boot.Second, [DateTimeKind]::Utc)
@@ -283,7 +283,7 @@ function Get-HostClockReadings {
     return Build-HostClockReadings `
         -NowUtc $nowUtc `
         -TimeZone $tz `
-        -IsWindows $isWin `
+        -OnWindows $isWin `
         -TickIncrement100Ns $tickInc `
         -TickAdjustment100Ns $tickAdj `
         -TickAdjustmentDisabled $tickDis `

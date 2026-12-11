@@ -61,6 +61,35 @@ function Test-TangoSourceAscii {
                     }
                 }
             }
+
+            $reservedNames = @('IsWindows', 'IsLinux', 'IsMacOS', 'IsCoreCLR')
+            $paramAsts = $ast.FindAll({
+                param($node)
+                $node -is [System.Management.Automation.Language.ParameterAst]
+            }, $true)
+            foreach ($pNode in $paramAsts) {
+                $vName = [string]$pNode.Name.VariablePath.UserPath
+                if ($reservedNames -contains $vName) {
+                    $violations.Add("reserved-name: $file line $($pNode.Extent.StartLineNumber) parameter `$$vName overwrites PowerShell 7 read-only automatic variable")
+                }
+            }
+
+            $assignAsts = $ast.FindAll({
+                param($node)
+                $node -is [System.Management.Automation.Language.AssignmentStatementAst]
+            }, $true)
+            foreach ($aNode in $assignAsts) {
+                $lhs = $aNode.Left
+                while ($lhs -is [System.Management.Automation.Language.ConvertExpressionAst]) {
+                    $lhs = $lhs.Child
+                }
+                if ($lhs -is [System.Management.Automation.Language.VariableExpressionAst]) {
+                    $vName = [string]$lhs.VariablePath.UserPath
+                    if ($reservedNames -contains $vName) {
+                        $violations.Add("reserved-name: $file line $($aNode.Extent.StartLineNumber) assignment to `$$vName overwrites PowerShell 7 read-only automatic variable")
+                    }
+                }
+            }
         }
     }
 

@@ -185,7 +185,7 @@ function Parse-W32TmPeers {
 function Build-W32TimeReadings {
     <# Builds M/S readings and summary metadata from injected Windows time outputs. #>
     param(
-        [Parameter(Mandatory = $true)][bool]$IsWindows,
+        [Parameter(Mandatory = $true)][bool]$OnWindows,
         [string]$ServiceStatus = '',
         [string]$ServiceStartType = '',
         [string]$RegistryType = '',
@@ -198,7 +198,7 @@ function Build-W32TimeReadings {
     $obs = if ($null -ne $ObservedAtUtc) { ([DateTime]$ObservedAtUtc).ToUniversalTime() } else { [DateTime]::UtcNow }
     $readings = New-Object System.Collections.Generic.List[object]
 
-    if (-not $IsWindows) {
+    if (-not $OnWindows) {
         $keys = @(
             @{ key = 'w32time service'; prov = 'M'; src = 'service:w32time' },
             @{ key = 'configured peer'; prov = 'S'; src = 'registry:W32Time\Parameters' },
@@ -425,7 +425,7 @@ function Get-W32TimeReadings {
     $nowUtc = [DateTime]::UtcNow
 
     if (-not $isWin) {
-        return Build-W32TimeReadings -IsWindows $false -ObservedAtUtc $nowUtc
+        return Build-W32TimeReadings -OnWindows $false -ObservedAtUtc $nowUtc
     }
 
     $svcStatus = ''
@@ -458,7 +458,7 @@ function Get-W32TimeReadings {
     try { $peersOut = @(& w32tm /query /peers 2>&1 | ForEach-Object { [string]$_ }) } catch { $peersOut = @() }
 
     return Build-W32TimeReadings `
-        -IsWindows $true `
+        -OnWindows $true `
         -ServiceStatus $svcStatus `
         -ServiceStartType $svcStart `
         -RegistryType $regType `

@@ -632,3 +632,130 @@
 {"t":"2026-12-11T18:34:14.441Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 3 run, 0 failed"}
 {"t":"2026-12-11T18:34:14.454Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
 {"t":"2026-12-11T18:34:31.494Z","kind":"start","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:34:31.581Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.586Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.588Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/TangoShell.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.590Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/tests/TangoShell.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.592Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/HostClock.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.594Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/SyncDiary.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.597Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/W32Time.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.598Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/Collectors.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.602Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/sync-diary-90d.json\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.607Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/sync-diary-step34.json\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.610Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/w32tm-peers-pending.txt\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.613Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/w32tm-source-denied.txt\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.615Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/w32tm-source-ok.txt\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.616Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/w32tm-status-cmos.txt\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.618Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/fixtures/w32tm-status-synced.txt\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.620Z","kind":"err","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/plans/02-commit6-collectors.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:34:31.632Z","kind":"exit","cmd":"git -C c:\\hummer add shared/ 01-when/ buildlog/plans/02-commit6-collectors.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:34:31.651Z","kind":"start","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":""}
+{"t":"2026-12-11T18:34:32.184Z","kind":"commit","cmd":"git commit","line":"01-when: add host clock, w32time, and 90-day sync diary collectors","hash":"2d5ab4ac1e673733c9e98b28de9c72779b143c9b","message":"01-when: add host clock, w32time, and 90-day sync diary collectors","files":["01-when/.gitkeep","01-when/HostClock.ps1","01-when/SyncDiary.ps1","01-when/W32Time.ps1","01-when/tests/Collectors.Tests.ps1","01-when/tests/fixtures/sync-diary-90d.json","01-when/tests/fixtures/sync-diary-step34.json","01-when/tests/fixtures/w32tm-peers-pending.txt","01-when/tests/fixtures/w32tm-source-denied.txt","01-when/tests/fixtures/w32tm-source-ok.txt","01-when/tests/fixtures/w32tm-status-cmos.txt","01-when/tests/fixtures/w32tm-status-synced.txt","buildlog/2026-12-11.jsonl","buildlog/plans/02-commit6-collectors.md","buildlog/steps.md","shared/TangoShell.ps1","shared/tests/TangoShell.Tests.ps1"]}
+{"t":"2026-12-11T18:34:32.287Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":"[main 2d5ab4a] 01-when: add host clock, w32time, and 90-day sync diary collectors"}
+{"t":"2026-12-11T18:34:32.291Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" 17 files changed, 4958 insertions(+), 7 deletions(-)"}
+{"t":"2026-12-11T18:34:32.293Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" delete mode 100644 01-when/.gitkeep"}
+{"t":"2026-12-11T18:34:32.294Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/HostClock.ps1"}
+{"t":"2026-12-11T18:34:32.296Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/SyncDiary.ps1"}
+{"t":"2026-12-11T18:34:32.297Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/W32Time.ps1"}
+{"t":"2026-12-11T18:34:32.299Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:34:32.300Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/sync-diary-90d.json"}
+{"t":"2026-12-11T18:34:32.301Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/sync-diary-step34.json"}
+{"t":"2026-12-11T18:34:32.302Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/w32tm-peers-pending.txt"}
+{"t":"2026-12-11T18:34:32.303Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/w32tm-source-denied.txt"}
+{"t":"2026-12-11T18:34:32.305Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/w32tm-source-ok.txt"}
+{"t":"2026-12-11T18:34:32.306Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/w32tm-status-cmos.txt"}
+{"t":"2026-12-11T18:34:32.307Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 01-when/tests/fixtures/w32tm-status-synced.txt"}
+{"t":"2026-12-11T18:34:32.308Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":" create mode 100644 buildlog/plans/02-commit6-collectors.md"}
+{"t":"2026-12-11T18:34:32.327Z","kind":"exit","cmd":"git -C c:\\hummer commit -m \"01-when: add host clock, w32time, and 90-day sync diary collectors\"","line":"","exit":0}
+{"t":"2026-12-11T18:34:32.342Z","kind":"start","cmd":"git -C c:\\hummer push origin main","line":""}
+{"t":"2026-12-11T18:34:34.633Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T18:34:34.635Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"   5d9645d..2d5ab4a  main -\u003e main"}
+{"t":"2026-12-11T18:34:34.643Z","kind":"exit","cmd":"git -C c:\\hummer push origin main","line":"","exit":0}
+{"t":"2026-12-11T18:34:34.654Z","kind":"start","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.705Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 2d5ab4ac1e673733c9e98b28de9c72779b143c9b"}
+{"t":"2026-12-11T18:34:34.707Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:34:34.710Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:34:31 2026 -0600"}
+{"t":"2026-12-11T18:34:34.711Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.712Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    01-when: add host clock, w32time, and 90-day sync diary collectors"}
+{"t":"2026-12-11T18:34:34.713Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.715Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/.gitkeep                               |    0"}
+{"t":"2026-12-11T18:34:34.717Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/HostClock.ps1                          |  295 +++"}
+{"t":"2026-12-11T18:34:34.719Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/SyncDiary.ps1                          |  268 ++"}
+{"t":"2026-12-11T18:34:34.721Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/W32Time.ps1                            |  470 ++++"}
+{"t":"2026-12-11T18:34:34.722Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/Collectors.Tests.ps1             |  251 ++"}
+{"t":"2026-12-11T18:34:34.723Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/sync-diary-90d.json     | 3382 ++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:34:34.724Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/sync-diary-step34.json  |    1 +"}
+{"t":"2026-12-11T18:34:34.726Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-peers-pending.txt |    9 +"}
+{"t":"2026-12-11T18:34:34.727Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-source-denied.txt |    1 +"}
+{"t":"2026-12-11T18:34:34.729Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-source-ok.txt     |    2 +"}
+{"t":"2026-12-11T18:34:34.730Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-status-cmos.txt   |   17 +"}
+{"t":"2026-12-11T18:34:34.732Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-status-synced.txt |   18 +"}
+{"t":"2026-12-11T18:34:34.734Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl                      |  142 +"}
+{"t":"2026-12-11T18:34:34.735Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/plans/02-commit6-collectors.md        |   68 +"}
+{"t":"2026-12-11T18:34:34.736Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                              |    8 +"}
+{"t":"2026-12-11T18:34:34.737Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoShell.ps1                          |   17 +-"}
+{"t":"2026-12-11T18:34:34.739Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1              |   16 +-"}
+{"t":"2026-12-11T18:34:34.741Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 17 files changed, 4958 insertions(+), 7 deletions(-)"}
+{"t":"2026-12-11T18:34:34.741Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.743Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 5d9645d6960dcbe255d80264dab6e04ac93d4327"}
+{"t":"2026-12-11T18:34:34.744Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:34:34.744Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:23:00 2026 -0600"}
+{"t":"2026-12-11T18:34:34.744Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.744Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    shared: require uncertainty for non-integer readings and add precision lint"}
+{"t":"2026-12-11T18:34:34.750Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:34:34.751Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl         | 82 +++++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:34:34.753Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                 |  8 ++++"}
+{"t":"2026-12-11T18:34:34.754Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoLint.ps1              |  3 ++"}
+{"t":"2026-12-11T18:34:34.756Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoShell.ps1             | 11 +++++-"}
+{"t":"2026-12-11T18:34:34.757Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1 | 32 ++++++++++++++-"}
+{"t":"2026-12-11T18:34:34.758Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 5 files changed, 134 insertions(+), 2 deletions(-)"}
+{"t":"2026-12-11T18:34:34.760Z","kind":"exit","cmd":"git -C c:\\hummer log --stat -n 2","line":"","exit":0}
+{"t":"2026-12-11T18:34:34.774Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:34:34.827Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:34:34.831Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T18:38:20.371Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:38:20.903Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:38:22.561Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.576Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.578Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.579Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.580Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.581Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.582Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.583Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.584Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.585Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.586Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.587Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:38:22.588Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:22.589Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:38:24.225Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.238Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.239Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.240Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.242Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.245Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.247Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.248Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.249Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.250Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.252Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.254Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.256Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.258Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T18:38:24.259Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:24.261Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:38:27.856Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:27.859Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:38:27.861Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:38:27.862Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:38:27.864Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:38:27.867Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 5 passed, 0 failed"}
+{"t":"2026-12-11T18:38:27.868Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:38:28.348Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:38:28.351Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 3 run, 0 failed"}
+{"t":"2026-12-11T18:38:28.363Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:38:28.392Z","kind":"start","cmd":"powershell -NoProfile -Command \"$pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue\nif ($null -ne $pwshCmd) {\n    Write-Output (\\\"pwsh found: \\\" + $pwshCmd.Source)\n} else {\n    $std = \u0027C:\\Program Files\\PowerShell\\7\\pwsh.exe\u0027\n    if (Test-Path -LiteralPath $std) {\n        Write-Output (\\\"pwsh found at default path: \\\" + $std)\n    } else {\n        Write-Output \u0027pwsh 7 not installed on this host\u0027\n    }\n}\"","line":""}
+{"t":"2026-12-11T18:38:28.819Z","kind":"out","cmd":"powershell -NoProfile -Command \"$pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue\nif ($null -ne $pwshCmd) {\n    Write-Output (\\\"pwsh found: \\\" + $pwshCmd.Source)\n} else {\n    $std = \u0027C:\\Program Files\\PowerShell\\7\\pwsh.exe\u0027\n    if (Test-Path -LiteralPath $std) {\n        Write-Output (\\\"pwsh found at default path: \\\" + $std)\n    } else {\n        Write-Output \u0027pwsh 7 not installed on this host\u0027\n    }\n}\"","line":"pwsh 7 not installed on this host"}
+{"t":"2026-12-11T18:38:28.842Z","kind":"exit","cmd":"powershell -NoProfile -Command \"$pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue\nif ($null -ne $pwshCmd) {\n    Write-Output (\\\"pwsh found: \\\" + $pwshCmd.Source)\n} else {\n    $std = \u0027C:\\Program Files\\PowerShell\\7\\pwsh.exe\u0027\n    if (Test-Path -LiteralPath $std) {\n        Write-Output (\\\"pwsh found at default path: \\\" + $std)\n    } else {\n        Write-Output \u0027pwsh 7 not installed on this host\u0027\n    }\n}\"","line":"","exit":0}
+{"t":"2026-12-11T18:38:43.341Z","kind":"start","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}

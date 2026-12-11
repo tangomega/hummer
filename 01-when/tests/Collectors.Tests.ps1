@@ -31,7 +31,7 @@ Test-Case 'HostClock Windows snapshot: whole-second utc now with +- --, local ti
     $res = Build-HostClockReadings `
         -NowUtc $now `
         -TimeZone $tz `
-        -IsWindows $true `
+        -OnWindows $true `
         -TickIncrement100Ns 156250 `
         -TickAdjustment100Ns 156250 `
         -TickAdjustmentDisabled $true `
@@ -66,7 +66,7 @@ Test-Case 'HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, cl
     $res = Build-HostClockReadings `
         -NowUtc $now `
         -TimeZone $tz `
-        -IsWindows $false `
+        -OnWindows $false `
         -StopwatchFrequencyHz 1000000000 `
         -StopwatchIsHighResolution $true `
         -ProcUptimeText '3665.91 14000.12'
@@ -87,7 +87,7 @@ Test-Case 'HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, cl
 
 Test-Case 'HostClock Linux snapshot without /proc/uptime degrades cleanly to --' {
     $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T18:30:45Z', [DateTimeKind]::Utc)
-    $res = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -IsWindows $false -ProcUptimeText ''
+    $res = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -OnWindows $false -ProcUptimeText ''
     Assert-Equal $null (Get-ReadingByKey $res.readings 'uptime').value
     Assert-Equal '/proc/uptime unavailable' (Get-ReadingByKey $res.readings 'uptime').reason
 }
@@ -99,7 +99,7 @@ Test-Case 'W32Time captured CMOS + denied /source + pending peers fixtures' {
     $peersLines = Get-Content -LiteralPath (Join-Path $fixDir 'w32tm-peers-pending.txt')
 
     $res = Build-W32TimeReadings `
-        -IsWindows $true `
+        -OnWindows $true `
         -ServiceStatus 'Running' `
         -ServiceStartType 'Automatic' `
         -RegistryType 'NTP' `
@@ -125,7 +125,7 @@ Test-Case 'W32Time hand-written synced + ok /source fixtures' {
     $sourceLines = Get-Content -LiteralPath (Join-Path $fixDir 'w32tm-source-ok.txt')
 
     $res = Build-W32TimeReadings `
-        -IsWindows $true `
+        -OnWindows $true `
         -ServiceStatus 'Running' `
         -ServiceStartType 'Automatic' `
         -RegistryType 'NTP' `
@@ -153,7 +153,7 @@ Test-Case 'W32Time Linux mode prints -- with windows only' {
 Test-Case 'SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction' {
     $raw = Get-Content -LiteralPath (Join-Path $fixDir 'sync-diary-90d.json') -Raw | ConvertFrom-Json
     $capUtc = Parse-DiaryUtcTime $raw.capturedAtUtc
-    $res = Build-SyncDiaryReadings -Events $raw.events -NowUtc $capUtc -WindowDays 90 -IsWindows $true
+    $res = Build-SyncDiaryReadings -Events $raw.events -NowUtc $capUtc -WindowDays 90 -OnWindows $true
 
     $evR = Get-ReadingByKey $res.readings 'sync events (90d)'
     Assert-Match $evR.value 'id35=\d+ id37=\d+ id134=\d+ id158=\d+'
@@ -175,7 +175,7 @@ Test-Case 'SyncDiary captured 90-day fixture computes counts, last sync, gap, an
 Test-Case 'SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap' {
     $raw = Get-Content -LiteralPath (Join-Path $fixDir 'sync-diary-step34.json') -Raw | ConvertFrom-Json
     $capUtc = Parse-DiaryUtcTime $raw.capturedAtUtc
-    $res = Build-SyncDiaryReadings -Events $raw.events -NowUtc $capUtc -WindowDays 90 -IsWindows $true
+    $res = Build-SyncDiaryReadings -Events $raw.events -NowUtc $capUtc -WindowDays 90 -OnWindows $true
 
     $corrR = Get-ReadingByKey $res.readings 'last correction'
     Assert-Equal 14 $corrR.value
@@ -195,21 +195,21 @@ Test-Case 'SyncDiary Linux mode and access-error mode degrade cleanly' {
     }
 
     $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T18:00:00Z', [DateTimeKind]::Utc)
-    $errRes = Build-SyncDiaryReadings -Events @() -NowUtc $now -WindowDays 90 -IsWindows $true -AccessError 'event log access denied'
+    $errRes = Build-SyncDiaryReadings -Events @() -NowUtc $now -WindowDays 90 -OnWindows $true -AccessError 'event log access denied'
     Assert-Equal 'event log access denied' (Get-ReadingByKey $errRes.readings 'last sync event').reason
 }
 
 Test-Case 'Rendered reports from all collectors pass TangoLint in Windows and Linux modes' {
     $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T18:32:17Z', [DateTimeKind]::Utc)
     $boot = $now.AddHours(-3)
-    $hcWin = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -IsWindows $true -TickIncrement100Ns 156250 -StopwatchFrequencyHz 10000000 -StopwatchIsHighResolution $true -LastBootUtc $boot
-    $w32Win = Build-W32TimeReadings -IsWindows $true -ServiceStatus 'Running' -ServiceStartType 'Automatic' -RegistryType 'NTP' -RegistryNtpServer 'time.windows.com,0x9' `
+    $hcWin = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -OnWindows $true -TickIncrement100Ns 156250 -StopwatchFrequencyHz 10000000 -StopwatchIsHighResolution $true -LastBootUtc $boot
+    $w32Win = Build-W32TimeReadings -OnWindows $true -ServiceStatus 'Running' -ServiceStartType 'Automatic' -RegistryType 'NTP' -RegistryNtpServer 'time.windows.com,0x9' `
         -StatusLines (Get-Content -LiteralPath (Join-Path $fixDir 'w32tm-status-cmos.txt')) `
         -SourceLines (Get-Content -LiteralPath (Join-Path $fixDir 'w32tm-source-denied.txt')) `
         -PeersLines (Get-Content -LiteralPath (Join-Path $fixDir 'w32tm-peers-pending.txt')) `
         -ObservedAtUtc $now
     $rawDiary = Get-Content -LiteralPath (Join-Path $fixDir 'sync-diary-90d.json') -Raw | ConvertFrom-Json
-    $sdWin = Build-SyncDiaryReadings -Events $rawDiary.events -NowUtc (Parse-DiaryUtcTime $rawDiary.capturedAtUtc) -WindowDays 90 -IsWindows $true
+    $sdWin = Build-SyncDiaryReadings -Events $rawDiary.events -NowUtc (Parse-DiaryUtcTime $rawDiary.capturedAtUtc) -WindowDays 90 -OnWindows $true
 
     $repWin = New-TangoReport -Instrument '01-when' -GeneratedAtUtc $now -Sections @(
         (New-TangoSection -Id 'host' -Label 'HOST CLOCK' -Readings $hcWin.readings),
@@ -223,9 +223,9 @@ Test-Case 'Rendered reports from all collectors pass TangoLint in Windows and Li
         Assert-Equal 0 $issues.Count ("win lint width $w : " + ($issues -join '; '))
     }
 
-    $hcLin = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -IsWindows $false -StopwatchFrequencyHz 1000000000 -StopwatchIsHighResolution $true -ProcUptimeText '1200.5 2400.0'
-    $w32Lin = Build-W32TimeReadings -IsWindows $false -ObservedAtUtc $now
-    $sdLin = Build-SyncDiaryReadings -NowUtc $now -IsWindows $false
+    $hcLin = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -OnWindows $false -StopwatchFrequencyHz 1000000000 -StopwatchIsHighResolution $true -ProcUptimeText '1200.5 2400.0'
+    $w32Lin = Build-W32TimeReadings -OnWindows $false -ObservedAtUtc $now
+    $sdLin = Build-SyncDiaryReadings -NowUtc $now -OnWindows $false
     $repLin = New-TangoReport -Instrument '01-when' -GeneratedAtUtc $now -Sections @(
         (New-TangoSection -Id 'host' -Label 'HOST CLOCK' -Readings $hcLin.readings),
         (New-TangoSection -Id 'w32' -Label 'W32TIME' -Readings $w32Lin.readings),
