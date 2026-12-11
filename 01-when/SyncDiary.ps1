@@ -96,6 +96,7 @@ function Build-SyncDiaryReadings {
         142 = 0
     }
     $syncTimes = New-Object System.Collections.Generic.List[DateTime]
+    $dataTimes = New-Object System.Collections.Generic.List[DateTime]
     $corrections = New-Object System.Collections.Generic.List[object]
 
     foreach ($ev in $Events) {
@@ -107,8 +108,11 @@ function Build-SyncDiaryReadings {
         if ($counts.ContainsKey($id)) {
             $counts[$id] = $counts[$id] + 1
         }
-        if ($id -eq 35 -or $id -eq 37) {
+        # only id 35 is a sync; id 37 is valid time data received, not a sync
+        if ($id -eq 35) {
             $syncTimes.Add($tUtc)
+        } elseif ($id -eq 37) {
+            $dataTimes.Add($tUtc)
         }
         $msg = [string]$ev.message
         if ($id -eq 34 -and $msg -match 'changed by\s+(-?\d+)\s+seconds') {
@@ -145,6 +149,7 @@ function Build-SyncDiaryReadings {
         -ValiditySeconds 300 `
         -Note $extraNote))
 
+    $lastSyncEventId = $null
     $sortedSync = @($syncTimes | Sort-Object)
     if ($sortedSync.Count -gt 0) {
         $lastSync = $sortedSync[$sortedSync.Count - 1]
@@ -154,7 +159,9 @@ function Build-SyncDiaryReadings {
             -Value ($lastWhole.ToString('yyyy-MM-ddTHH:mm:ssZ', [System.Globalization.CultureInfo]::InvariantCulture)) `
             -Provenance 'S' `
             -Source $src `
-            -ObservedAtUtc $lastWhole))
+            -ObservedAtUtc $lastWhole `
+            -Note 'event id 35'))
+        $lastSyncEventId = 35
     } else {
         $readings.Add((New-TangoReading `
             -Key 'last sync event' `
@@ -163,6 +170,27 @@ function Build-SyncDiaryReadings {
             -Source $src `
             -ObservedAtUtc $utc `
             -Reason "no sync event in last $WindowDays days"))
+    }
+
+    $sortedData = @($dataTimes | Sort-Object)
+    if ($sortedData.Count -gt 0) {
+        $lastData = $sortedData[$sortedData.Count - 1]
+        $lastDataWhole = New-Object DateTime($lastData.Year, $lastData.Month, $lastData.Day, $lastData.Hour, $lastData.Minute, $lastData.Second, [DateTimeKind]::Utc)
+        $readings.Add((New-TangoReading `
+            -Key 'last time-data event' `
+            -Value ($lastDataWhole.ToString('yyyy-MM-ddTHH:mm:ssZ', [System.Globalization.CultureInfo]::InvariantCulture)) `
+            -Provenance 'S' `
+            -Source $src `
+            -ObservedAtUtc $lastDataWhole `
+            -Note 'event id 37, valid time data, not a sync'))
+    } else {
+        $readings.Add((New-TangoReading `
+            -Key 'last time-data event' `
+            -Value $null `
+            -Provenance 'S' `
+            -Source $src `
+            -ObservedAtUtc $utc `
+            -Reason "no time-data event in last $WindowDays days"))
     }
 
     if ($corrections.Count -gt 0) {
@@ -218,6 +246,7 @@ function Build-SyncDiaryReadings {
         readings  = $readings.ToArray()
         isWindows = $true
         counts    = $counts
+        lastSyncEventId = $lastSyncEventId
     }
 }
 

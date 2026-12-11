@@ -186,9 +186,9 @@ Test-Case 'SyncDiary hand-written Event 34 fixture extracts correction magnitude
     Assert-Equal 14 $corrR.value
     Assert-Equal 's' $corrR.unit
 
-    # Longest gap is Nov 10 12:00:02Z -> Dec 11 18:00:00Z (~31 days, 44999 min)
+    # Only id 35 counts as a sync: single sync Nov 1 12:00:00Z -> Dec 11 18:00:00Z (40d 6h, 57960 min)
     $gapR = Get-ReadingByKey $res.readings 'longest sync gap'
-    Assert-Equal 44999 $gapR.value
+    Assert-Equal 57960 $gapR.value
 }
 
 Test-Case 'SyncDiary Linux mode and access-error mode degrade cleanly' {

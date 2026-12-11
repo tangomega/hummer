@@ -147,10 +147,11 @@ function Format-WhenAnswerReading {
     $diaryLastSync = Get-WhenReadingByKey -Readings $SyncDiaryResult.readings -Key 'last sync event'
     if ($null -ne $w32LastSync -and $null -ne $w32LastSync.value) {
         $lastSyncPart = "last synced $($w32LastSync.value)"
-    } elseif ($null -ne $diaryLastSync -and $null -ne $diaryLastSync.value) {
-        $diaryHeat = Get-TangoHeat -Reading $diaryLastSync -NowUtc $obs
-        $ageStr = Format-TangoAge -AgeSeconds $diaryHeat.ageSeconds
-        $lastSyncPart = "last synced $($diaryLastSync.value) ($ageStr, diary)"
+    } elseif ($null -ne $diaryLastSync -and $null -ne $diaryLastSync.value -and [bool]$W32TimeResult.isWindows) {
+        # w32tm has no last sync but the diary does: two sources disagree, show both
+        $w32Why = if ($null -ne $w32LastSync -and -not [string]::IsNullOrWhiteSpace([string]$w32LastSync.reason)) { [string]$w32LastSync.reason } else { 'unknown' }
+        $evId = if ($null -ne $SyncDiaryResult.lastSyncEventId) { [string]$SyncDiaryResult.lastSyncEventId } else { '?' }
+        $lastSyncPart = "last sync -- (w32tm: $w32Why; diary: event $evId at $($diaryLastSync.value))"
     } elseif (-not [bool]$W32TimeResult.isWindows) {
         $lastSyncPart = 'last synced -- (windows only)'
     } elseif ($null -ne $diaryLastSync -and -not [string]::IsNullOrWhiteSpace([string]$diaryLastSync.reason) -and ([string]$diaryLastSync.reason -notmatch '^no sync event in last')) {

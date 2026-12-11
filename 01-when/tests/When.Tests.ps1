@@ -193,11 +193,25 @@ Test-Case 'Headline last synced handles w32tm synced, diary fallback, empty 90d,
 
     $bDiary = New-WhenFixtureBundle -SyncedW32 $false -EmptyDiary $false
     $aDiary = Format-WhenAnswerReading -PrimaryProbe $p -W32TimeResult $bDiary.w32 -SyncDiaryResult $bDiary.diary -Offline $false -NowUtc $bDiary.nowUtc
-    Assert-Match $aDiary.value 'last synced 2026-12-11T15:46:14Z \(3 h ago, diary\), source Local CMOS Clock'
+    Assert-Match $aDiary.value 'last sync -- \(w32tm: unspecified; diary: event 35 at 2026-12-10T22:53:05Z\), source Local CMOS Clock'
 
     $bLin = New-WhenFixtureBundle -OnWindows $false
     $aLin = Format-WhenAnswerReading -PrimaryProbe $p -W32TimeResult $bLin.w32 -SyncDiaryResult $bLin.diary -Offline $false -NowUtc $bLin.nowUtc
     Assert-Match $aLin.value 'last synced -- \(windows only\), source -- \(windows only\)'
+}
+
+Test-Case 'Answer shows both sources when w32tm (unspecified) and the diary disagree' {
+    $b = New-WhenFixtureBundle -SyncedW32 $false -EmptyDiary $false
+    $p = New-WhenFakeProbe -OffsetMs 351.226 -UncToUtcMs 19.570 -ObservedAtUtc $b.nowUtc
+    $w32Last = $b.w32.readings | Where-Object { $_.key -eq 'last sync' }
+    Assert-Equal $null $w32Last.value
+    Assert-Equal 'unspecified' $w32Last.reason
+    $ans = Format-WhenAnswerReading -PrimaryProbe $p -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -Offline $false -NowUtc $b.nowUtc
+    Assert-Match $ans.value 'last sync -- \(w32tm: unspecified; diary: event 35 at \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\)'
+    Assert-True ($ans.value -notmatch 'last synced') 'must not claim a plain sync when sources disagree'
+    Assert-True ($ans.value -notmatch '15:46:14') 'id 37 time-data event must not be shown as a sync'
+    $dataR = $b.diary.readings | Where-Object { $_.key -eq 'last time-data event' }
+    Assert-Equal '2026-12-11T15:46:14Z' $dataR.value
 }
 
 Test-Case 'Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes' {
