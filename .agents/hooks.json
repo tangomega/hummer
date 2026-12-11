@@ -1,0 +1,39 @@
+{
+  "ps1-lint": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File ../tools/hooks/post-edit-lint.ps1 || powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../tools/hooks/post-edit-lint.ps1",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "stop-tests": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "pwsh -NoProfile -File ../tools/hooks/stop-tests.ps1 || powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../tools/hooks/stop-tests.ps1",
+        "timeout": 60
+      }
+    ]
+  },
+  "guard-git-push": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pwsh -NoProfile -File ../tools/hooks/guard-git-push.ps1 || powershell.exe -NoProfile -ExecutionPolicy Bypass -File ../tools/hooks/guard-git-push.ps1",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

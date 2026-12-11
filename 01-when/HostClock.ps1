@@ -129,7 +129,7 @@ function Build-HostClockReadings {
             -Key 'monotonic counter' `
             -Value ([int64]$StopwatchFrequencyHz) `
             -Unit 'Hz' `
-            -Provenance 'M' `
+            -Provenance 'S' `
             -Source 'dotnet:Stopwatch' `
             -ObservedAtUtc $utc `
             -Note $resLabel))
@@ -137,7 +137,7 @@ function Build-HostClockReadings {
         $readings.Add((New-TangoReading `
             -Key 'monotonic counter' `
             -Value $null `
-            -Provenance 'M' `
+            -Provenance 'S' `
             -Source 'dotnet:Stopwatch' `
             -ObservedAtUtc $utc `
             -Reason 'Stopwatch frequency unavailable'))

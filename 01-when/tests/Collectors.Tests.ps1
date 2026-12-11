@@ -58,6 +58,10 @@ Test-Case 'HostClock Windows snapshot: whole-second utc now with +- --, local ti
     $upR = Get-ReadingByKey $res.readings 'uptime'
     Assert-Equal 10800 $upR.value
     Assert-Equal 'C' $upR.provenance
+
+    $monoR = Get-ReadingByKey $res.readings 'monotonic counter'
+    Assert-Equal 10000000 $monoR.value
+    Assert-Equal 'S' $monoR.provenance
 }
 
 Test-Case 'HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only' {

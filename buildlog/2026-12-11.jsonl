@@ -759,3 +759,331 @@
 {"t":"2026-12-11T18:38:28.819Z","kind":"out","cmd":"powershell -NoProfile -Command \"$pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue\nif ($null -ne $pwshCmd) {\n    Write-Output (\\\"pwsh found: \\\" + $pwshCmd.Source)\n} else {\n    $std = \u0027C:\\Program Files\\PowerShell\\7\\pwsh.exe\u0027\n    if (Test-Path -LiteralPath $std) {\n        Write-Output (\\\"pwsh found at default path: \\\" + $std)\n    } else {\n        Write-Output \u0027pwsh 7 not installed on this host\u0027\n    }\n}\"","line":"pwsh 7 not installed on this host"}
 {"t":"2026-12-11T18:38:28.842Z","kind":"exit","cmd":"powershell -NoProfile -Command \"$pwshCmd = Get-Command pwsh -ErrorAction SilentlyContinue\nif ($null -ne $pwshCmd) {\n    Write-Output (\\\"pwsh found: \\\" + $pwshCmd.Source)\n} else {\n    $std = \u0027C:\\Program Files\\PowerShell\\7\\pwsh.exe\u0027\n    if (Test-Path -LiteralPath $std) {\n        Write-Output (\\\"pwsh found at default path: \\\" + $std)\n    } else {\n        Write-Output \u0027pwsh 7 not installed on this host\u0027\n    }\n}\"","line":"","exit":0}
 {"t":"2026-12-11T18:38:43.341Z","kind":"start","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:38:43.447Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/HostClock.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.453Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/SyncDiary.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.457Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/W32Time.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.460Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/Collectors.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.463Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.468Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.471Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/TangoLint.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.473Z","kind":"err","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/tests/TangoShell.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:38:43.486Z","kind":"exit","cmd":"git -C c:\\hummer add 01-when/ shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:38:43.513Z","kind":"start","cmd":"git -C c:\\hummer commit -m \"fix: rename IsWindows parameter to OnWindows and add reserved-name lint\"","line":""}
+{"t":"2026-12-11T18:38:44.002Z","kind":"commit","cmd":"git commit","line":"fix: rename IsWindows parameter to OnWindows and add reserved-name lint","hash":"3e897727fd6962a1b82faccad14d793a2d49b07b","message":"fix: rename IsWindows parameter to OnWindows and add reserved-name lint","files":["01-when/HostClock.ps1","01-when/SyncDiary.ps1","01-when/W32Time.ps1","01-when/tests/Collectors.Tests.ps1","buildlog/2026-12-11.jsonl","buildlog/steps.md","shared/TangoLint.ps1","shared/tests/TangoShell.Tests.ps1"]}
+{"t":"2026-12-11T18:38:44.105Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"fix: rename IsWindows parameter to OnWindows and add reserved-name lint\"","line":"[main 3e89772] fix: rename IsWindows parameter to OnWindows and add reserved-name lint"}
+{"t":"2026-12-11T18:38:44.108Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"fix: rename IsWindows parameter to OnWindows and add reserved-name lint\"","line":" 8 files changed, 233 insertions(+), 26 deletions(-)"}
+{"t":"2026-12-11T18:38:44.112Z","kind":"exit","cmd":"git -C c:\\hummer commit -m \"fix: rename IsWindows parameter to OnWindows and add reserved-name lint\"","line":"","exit":0}
+{"t":"2026-12-11T18:38:44.123Z","kind":"start","cmd":"git -C c:\\hummer push origin main","line":""}
+{"t":"2026-12-11T18:38:46.282Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T18:38:46.284Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"   2d5ab4a..3e89772  main -\u003e main"}
+{"t":"2026-12-11T18:38:46.293Z","kind":"exit","cmd":"git -C c:\\hummer push origin main","line":"","exit":0}
+{"t":"2026-12-11T18:38:46.309Z","kind":"start","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.354Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 3e897727fd6962a1b82faccad14d793a2d49b07b"}
+{"t":"2026-12-11T18:38:46.363Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003c\u003cemail\u003e\u003e"}
+{"t":"2026-12-11T18:38:46.364Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:38:43 2026 -0600"}
+{"t":"2026-12-11T18:38:46.366Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.383Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    fix: rename IsWindows parameter to OnWindows and add reserved-name lint"}
+{"t":"2026-12-11T18:38:46.384Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.385Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/HostClock.ps1              |   8 +--"}
+{"t":"2026-12-11T18:38:46.386Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/SyncDiary.ps1              |   8 +--"}
+{"t":"2026-12-11T18:38:46.387Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/W32Time.ps1                |   8 +--"}
+{"t":"2026-12-11T18:38:46.388Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/Collectors.Tests.ps1 |  28 ++++----"}
+{"t":"2026-12-11T18:38:46.389Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl          | 127 +++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:38:46.391Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                  |   8 +++"}
+{"t":"2026-12-11T18:38:46.392Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoLint.ps1               |  29 +++++++++"}
+{"t":"2026-12-11T18:38:46.395Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1  |  43 +++++++++++++"}
+{"t":"2026-12-11T18:38:46.396Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 8 files changed, 233 insertions(+), 26 deletions(-)"}
+{"t":"2026-12-11T18:38:46.396Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.397Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 2d5ab4ac1e673733c9e98b28de9c72779b143c9b"}
+{"t":"2026-12-11T18:38:46.399Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003c\u003cemail\u003e\u003e"}
+{"t":"2026-12-11T18:38:46.400Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:34:31 2026 -0600"}
+{"t":"2026-12-11T18:38:46.400Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.401Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    01-when: add host clock, w32time, and 90-day sync diary collectors"}
+{"t":"2026-12-11T18:38:46.402Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:38:46.404Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/.gitkeep                               |    0"}
+{"t":"2026-12-11T18:38:46.404Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/HostClock.ps1                          |  295 +++"}
+{"t":"2026-12-11T18:38:46.406Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/SyncDiary.ps1                          |  268 ++"}
+{"t":"2026-12-11T18:38:46.408Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/W32Time.ps1                            |  470 ++++"}
+{"t":"2026-12-11T18:38:46.409Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/Collectors.Tests.ps1             |  251 ++"}
+{"t":"2026-12-11T18:38:46.410Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/sync-diary-90d.json     | 3382 ++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:38:46.411Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/sync-diary-step34.json  |    1 +"}
+{"t":"2026-12-11T18:38:46.413Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-peers-pending.txt |    9 +"}
+{"t":"2026-12-11T18:38:46.414Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-source-denied.txt |    1 +"}
+{"t":"2026-12-11T18:38:46.415Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-source-ok.txt     |    2 +"}
+{"t":"2026-12-11T18:38:46.417Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-status-cmos.txt   |   17 +"}
+{"t":"2026-12-11T18:38:46.418Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 01-when/tests/fixtures/w32tm-status-synced.txt |   18 +"}
+{"t":"2026-12-11T18:38:46.418Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl                      |  142 +"}
+{"t":"2026-12-11T18:38:46.420Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/plans/02-commit6-collectors.md        |   68 +"}
+{"t":"2026-12-11T18:38:46.421Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                              |    8 +"}
+{"t":"2026-12-11T18:38:46.422Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoShell.ps1                          |   17 +-"}
+{"t":"2026-12-11T18:38:46.423Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1              |   16 +-"}
+{"t":"2026-12-11T18:38:46.424Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 17 files changed, 4958 insertions(+), 7 deletions(-)"}
+{"t":"2026-12-11T18:38:46.425Z","kind":"exit","cmd":"git -C c:\\hummer log --stat -n 2","line":"","exit":0}
+{"t":"2026-12-11T18:38:46.434Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:38:46.486Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:38:46.490Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T18:48:18.932Z","kind":"start","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":""}
+{"t":"2026-12-11T18:48:21.841Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Found PowerShell [Microsoft.PowerShell] Version 7.7.1.0"}
+{"t":"2026-12-11T18:48:21.849Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"This application is licensed to you by its owner."}
+{"t":"2026-12-11T18:48:21.851Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Microsoft is not responsible for, nor does it grant any licenses to, third-party packages."}
+{"t":"2026-12-11T18:48:21.852Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Downloading https://download.microsoft.com/download/a6b99c0d-6a1d-446b-8e1c-ff59228c5965/PowerShell-7.7.1.msixbundle"}
+{"t":"2026-12-11T18:48:29.944Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Successfully verified installer hash"}
+{"t":"2026-12-11T18:48:29.958Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Starting package install..."}
+{"t":"2026-12-11T18:48:35.370Z","kind":"out","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"Successfully installed"}
+{"t":"2026-12-11T18:48:35.441Z","kind":"exit","cmd":"winget install --id Microsoft.PowerShell --source winget --accept-package-agreements --accept-source-agreements","line":"","exit":0}
+{"t":"2026-12-11T18:48:35.459Z","kind":"start","cmd":"USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe --version","line":""}
+{"t":"2026-12-11T18:48:35.971Z","kind":"out","cmd":"USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe --version","line":"PowerShell 7.7.1"}
+{"t":"2026-12-11T18:48:35.993Z","kind":"exit","cmd":"USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe --version","line":"","exit":0}
+{"t":"2026-12-11T18:50:02.775Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:50:03.320Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T18:50:03.326Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:50:04.974Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.992Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.993Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.995Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.996Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.997Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.998Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T18:50:04.999Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T18:50:05.000Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T18:50:05.001Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:05.002Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:05.004Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:50:05.006Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:05.007Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:50:06.566Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.572Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.575Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.576Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.578Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.581Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.583Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.585Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.587Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.589Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.592Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.593Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.594Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.595Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T18:50:06.596Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:06.620Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:50:13.075Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T18:50:13.077Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:13.080Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T18:50:13.081Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T18:50:13.084Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T18:50:13.085Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:13.088Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:50:18.018Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.027Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.028Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.030Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  email addresses are scrubbed to \u003cemail\u003e in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.033Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.034Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.035Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T18:50:18.036Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:18.037Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"engine ..... pwsh-7 (USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T18:50:18.038Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:50:19.810Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.821Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.822Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.823Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.824Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.826Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.827Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.830Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.833Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.836Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.838Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.840Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:50:19.841Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:19.843Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:50:21.313Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.317Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.319Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.320Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.321Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.323Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.324Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.325Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.326Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.327Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.329Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.331Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.332Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.333Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T18:50:21.334Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:21.335Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:50:33.601Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T18:50:33.604Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:33.606Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T18:50:33.607Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T18:50:33.608Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T18:50:33.610Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:33.611Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:50:39.626Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.635Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.637Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.639Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  email addresses are scrubbed to \u003cemail\u003e in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.640Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.641Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:50:39.642Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T18:50:39.644Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:50:40.073Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:50:40.075Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 8 runs across 2 engine(s), 0 failed"}
+{"t":"2026-12-11T18:50:40.087Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:54:12.447Z","kind":"start","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:54:12.561Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/HostClock.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.565Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/Collectors.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.568Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.571Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.578Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.581Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027run-tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.584Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/rec.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.586Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/tests/Rec.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.589Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/agents/reviewer.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.590Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/hooks.json\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.593Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/rules/01-when.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.596Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/rules/shared.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.598Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/rules/tools.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.601Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/skills/commit-step/SKILL.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.603Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/plans/03-commit6b-antigravity.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.607Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/hooks/guard-git-push.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.611Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/hooks/post-edit-lint.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.613Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/hooks/stop-tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.617Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/tests/Hooks.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:54:12.629Z","kind":"exit","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:54:12.647Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:54:12.693Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/agents/reviewer.md"}
+{"t":"2026-12-11T18:54:12.696Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/hooks.json"}
+{"t":"2026-12-11T18:54:12.698Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/rules/01-when.md"}
+{"t":"2026-12-11T18:54:12.699Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/rules/shared.md"}
+{"t":"2026-12-11T18:54:12.701Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/rules/tools.md"}
+{"t":"2026-12-11T18:54:12.703Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  .agents/skills/commit-step/SKILL.md"}
+{"t":"2026-12-11T18:54:12.704Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  01-when/HostClock.ps1"}
+{"t":"2026-12-11T18:54:12.706Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  01-when/tests/Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:54:12.707Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  AGENTS.md"}
+{"t":"2026-12-11T18:54:12.708Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"MM buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:54:12.710Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  buildlog/plans/03-commit6b-antigravity.md"}
+{"t":"2026-12-11T18:54:12.712Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  buildlog/steps.md"}
+{"t":"2026-12-11T18:54:12.714Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  run-tests.ps1"}
+{"t":"2026-12-11T18:54:12.716Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  tools/hooks/guard-git-push.ps1"}
+{"t":"2026-12-11T18:54:12.718Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  tools/hooks/post-edit-lint.ps1"}
+{"t":"2026-12-11T18:54:12.719Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  tools/hooks/stop-tests.ps1"}
+{"t":"2026-12-11T18:54:12.721Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  tools/rec.ps1"}
+{"t":"2026-12-11T18:54:12.723Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"A  tools/tests/Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:54:12.725Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":"M  tools/tests/Rec.Tests.ps1"}
+{"t":"2026-12-11T18:54:12.727Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T18:56:05.524Z","kind":"start","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$committed = @(git -C c:\\hummer show 3e89772:buildlog/2026-12-11.jsonl)\n$baseCount = $committed.Count\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nfor ($i = 0; $i -lt $all.Count; $i++) {\n    $ln = $all[$i]\n    if ($i -ge $baseCount) {\n        $ln = [regex]::Replace($ln, \u0027[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}\u0027, \u0027\u003cemail\u003e\u0027)\n        $ln = [regex]::Replace($ln, \u0027(?i)([A-Za-z]:\\\\+Users\\\\+)[^\\\\/\\s\\\"\u0027\u0027\u003e]+\u0027, \u0027USER\u0027)\n    }\n    $out.Add($ln)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"scrubbed lines \\\" + $baseCount + \\\"..\\\" + $all.Count)\"","line":""}
+{"t":"2026-12-11T18:56:06.071Z","kind":"out","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$committed = @(git -C c:\\hummer show 3e89772:buildlog/2026-12-11.jsonl)\n$baseCount = $committed.Count\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nfor ($i = 0; $i -lt $all.Count; $i++) {\n    $ln = $all[$i]\n    if ($i -ge $baseCount) {\n        $ln = [regex]::Replace($ln, \u0027[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}\u0027, \u0027\u003cemail\u003e\u0027)\n        $ln = [regex]::Replace($ln, \u0027(?i)([A-Za-z]:\\\\+Users\\\\+)[^\\\\/\\s\\\"\u0027\u0027\u003e]+\u0027, \u0027USER\u0027)\n    }\n    $out.Add($ln)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"scrubbed lines \\\" + $baseCount + \\\"..\\\" + $all.Count)\"","line":"scrubbed lines 761..977"}
+{"t":"2026-12-11T18:56:06.088Z","kind":"exit","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$committed = @(git -C c:\\hummer show 3e89772:buildlog/2026-12-11.jsonl)\n$baseCount = $committed.Count\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nfor ($i = 0; $i -lt $all.Count; $i++) {\n    $ln = $all[$i]\n    if ($i -ge $baseCount) {\n        $ln = [regex]::Replace($ln, \u0027[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}\u0027, \u0027\u003cemail\u003e\u0027)\n        $ln = [regex]::Replace($ln, \u0027(?i)([A-Za-z]:\\\\+Users\\\\+)[^\\\\/\\s\\\"\u0027\u0027\u003e]+\u0027, \u0027USER\u0027)\n    }\n    $out.Add($ln)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"scrubbed lines \\\" + $baseCount + \\\"..\\\" + $all.Count)\"","line":"","exit":0}
+{"t":"2026-12-11T18:56:06.100Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:56:06.592Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T18:56:06.601Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:56:08.165Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.181Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.183Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.185Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.188Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.190Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.193Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.196Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.198Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.200Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.201Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.203Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:56:08.204Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:08.206Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:56:09.685Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.696Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.698Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.699Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.700Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.701Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.702Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.704Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.705Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.706Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.707Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.708Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.710Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.711Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T18:56:09.713Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:09.714Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:56:15.933Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T18:56:15.935Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:15.938Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T18:56:15.941Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T18:56:15.942Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T18:56:15.944Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:15.946Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:56:20.861Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.863Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.864Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.866Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.867Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.869Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.870Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T18:56:20.871Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:20.872Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Users\\USER\\AppData\\Local\\Microsoft\\WindowsApps\\pwsh.exe)"}
+{"t":"2026-12-11T18:56:20.874Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-when\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T18:56:22.425Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.430Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.432Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.435Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.436Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.438Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.439Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.440Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.442Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.444Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.445Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.446Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:56:22.448Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"01-when\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:22.449Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:56:23.812Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.814Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.817Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.820Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.822Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.824Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.825Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.827Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.830Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.832Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.834Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.837Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.840Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.843Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 13 passed, 0 failed"}
+{"t":"2026-12-11T18:56:23.846Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:23.849Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T18:56:32.366Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T18:56:32.372Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:32.374Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T18:56:32.376Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T18:56:32.379Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T18:56:32.382Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:32.383Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:56:37.484Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.491Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.493Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.494Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.496Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.497Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.498Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T18:56:37.499Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.952Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:56:37.957Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 8 runs across 2 engine(s), 0 failed"}
+{"t":"2026-12-11T18:56:37.969Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:56:44.863Z","kind":"start","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:56:44.985Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:56:44.989Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/rec.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:56:44.991Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/tests/Rec.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:56:45.002Z","kind":"exit","cmd":"git -C c:\\hummer add AGENTS.md .agents/ tools/ shared/ 01-when/ run-tests.ps1 buildlog/plans/03-commit6b-antigravity.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:57:20.260Z","kind":"start","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nforeach ($ln in $all) {\n    $fixed = $ln.Replace(\u0027\\\u003cemail\u003e\\u003e\u0027, \u0027\\u003c\\u003cemail\\u003e\\u003e\u0027)\n    [void](ConvertFrom-Json $fixed)\n    $out.Add($fixed)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"verified ConvertFrom-Json across all \\\" + $out.Count + \\\" JSONL lines\\\")\"","line":""}
+{"t":"2026-12-11T18:57:20.878Z","kind":"out","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nforeach ($ln in $all) {\n    $fixed = $ln.Replace(\u0027\\\u003cemail\u003e\\u003e\u0027, \u0027\\u003c\\u003cemail\\u003e\\u003e\u0027)\n    [void](ConvertFrom-Json $fixed)\n    $out.Add($fixed)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"verified ConvertFrom-Json across all \\\" + $out.Count + \\\" JSONL lines\\\")\"","line":"verified ConvertFrom-Json across all 1083 JSONL lines"}
+{"t":"2026-12-11T18:57:20.902Z","kind":"exit","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$p = \u0027c:\\hummer\\buildlog\\2026-12-11.jsonl\u0027\n$all = @(Get-Content -LiteralPath $p)\n$utf8 = New-Object System.Text.UTF8Encoding($false)\n$out = New-Object System.Collections.Generic.List[string]\nforeach ($ln in $all) {\n    $fixed = $ln.Replace(\u0027\\\u003cemail\u003e\\u003e\u0027, \u0027\\u003c\\u003cemail\\u003e\\u003e\u0027)\n    [void](ConvertFrom-Json $fixed)\n    $out.Add($fixed)\n}\n[System.IO.File]::WriteAllText($p, ($out -join \\\"\n\\\") + \\\"\n\\\", $utf8)\nWrite-Output (\\\"verified ConvertFrom-Json across all \\\" + $out.Count + \\\" JSONL lines\\\")\"","line":"","exit":0}
+{"t":"2026-12-11T18:57:20.930Z","kind":"start","cmd":"git -C c:\\hummer add buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:57:20.986Z","kind":"err","cmd":"git -C c:\\hummer add buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:57:20.997Z","kind":"exit","cmd":"git -C c:\\hummer add buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:58:10.758Z","kind":"start","cmd":"git -C c:\\hummer add buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}

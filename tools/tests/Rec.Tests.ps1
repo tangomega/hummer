@@ -9,7 +9,14 @@ $recPath = Join-Path (Join-Path $repoRoot 'tools') 'rec.ps1'
 $postCommitPath = Join-Path (Join-Path $repoRoot 'tools') 'post-commit.ps1'
 
 $isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
-$psExe = if ($isUnix -or $PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell.exe' }
+$currentExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+$psExe = if ($currentExe -match '(?i)pwsh|powershell') {
+    $currentExe
+} elseif ($isUnix -or $PSVersionTable.PSEdition -eq 'Core') {
+    'pwsh'
+} else {
+    'powershell.exe'
+}
 
 function Format-TestWin32Arg {
     param([string]$Arg)
@@ -96,6 +103,10 @@ if ($Mode -eq 'stdout') {
     Write-Output 'out line 1'
     [Console]::Error.WriteLine('err line 1')
     Write-Output 'out line 2'
+} elseif ($Mode -eq 'email') {
+    Write-Output 'Author: Alice <alice.dev+1@example.org>'
+    Write-Output 'contact bob@example.com for details'
+    Write-Output 'bin: C:\Users\JaneDoe\AppData\pwsh.exe and /home/janedoe/bin'
 }
 exit $Code
 '@
@@ -156,10 +167,11 @@ exit $Code
         if ($outLines.Count -ne 2 -or $errLines.Count -ne 1) { throw "stream split mismatch" }
 
         $jsonlFile = (Get-ChildItem -LiteralPath $logDir -Filter '*.jsonl')[0].FullName
-        $records = Get-Content -LiteralPath $jsonlFile | ForEach-Object { ConvertFrom-Json $_ }
-        $isoPattern = '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$'
-        foreach ($r in $records) {
-            if ($r.t -notmatch $isoPattern) { throw "bad timestamp format: $($r.t)" }
+        $rawLines = Get-Content -LiteralPath $jsonlFile
+        $isoJsonPattern = '"t"\s*:\s*"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z"'
+        foreach ($rawLine in $rawLines) {
+            if ($rawLine -notmatch $isoJsonPattern) { throw "bad timestamp format in raw JSONL: $rawLine" }
+            $r = ConvertFrom-Json $rawLine
             $propNames = @($r.PSObject.Properties.Name)
             if ($r.kind -eq 'exit') {
                 if ($propNames -notcontains 'exit') { throw 'exit record missing exit field' }
@@ -170,6 +182,27 @@ exit $Code
                 throw "record missing cmd or line"
             }
         }
+    }
+
+    Assert-Test 'email and user home paths are scrubbed in JSONL without altering stdout' {
+        $logDir = Join-Path $tempDir 'log-email'
+        $argList = Build-PsArgs @($recPath, $helperScript, '-Mode', 'email', '-Code', '0')
+        $res = Run-ChildProcess -FileName $psExe -ArgList $argList -EnvOverrides @{ HUMMER_BUILDLOG_DIR = $logDir }
+        if ($res.ExitCode -ne 0) { throw "expected exit 0, got $($res.ExitCode)" }
+        $outLines = Split-Lines $res.StdOut
+        if ($outLines.Count -ne 3) { throw "expected 3 stdout lines, got $($outLines.Count)" }
+        if ($outLines[0] -ne 'Author: Alice <alice.dev+1@example.org>') { throw "stdout line 0 was altered: '$($outLines[0])'" }
+        if ($outLines[1] -ne 'contact bob@example.com for details') { throw "stdout line 1 was altered: '$($outLines[1])'" }
+        if ($outLines[2] -ne 'bin: C:\Users\JaneDoe\AppData\pwsh.exe and /home/janedoe/bin') { throw "stdout line 2 was altered: '$($outLines[2])'" }
+
+        $jsonlFile = (Get-ChildItem -LiteralPath $logDir -Filter '*.jsonl')[0].FullName
+        $rawText = Get-Content -LiteralPath $jsonlFile -Raw
+        if ($rawText -match 'alice\.dev|bob@example\.com|JaneDoe|janedoe') { throw 'raw email or username leaked into JSONL log' }
+        $outRecs = @(Get-Content -LiteralPath $jsonlFile | ForEach-Object { ConvertFrom-Json $_ } | Where-Object { $_.kind -eq 'out' })
+        if ($outRecs.Count -ne 3) { throw "expected 3 out records, got $($outRecs.Count)" }
+        if ($outRecs[0].line -ne 'Author: Alice <<email>>') { throw "unexpected scrubbed line 0: $($outRecs[0].line)" }
+        if ($outRecs[1].line -ne 'contact <email> for details') { throw "unexpected scrubbed line 1: $($outRecs[1].line)" }
+        if ($outRecs[2].line -ne 'bin: C:\Users\USER\AppData\pwsh.exe and /home/USER/bin') { throw "unexpected scrubbed line 2: $($outRecs[2].line)" }
     }
 
     Assert-Test 'post-commit script logs commit record with hash, message, files' {

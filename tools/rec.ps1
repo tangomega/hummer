@@ -18,10 +18,23 @@ if (-not (Test-Path -LiteralPath $logDir)) {
 
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
+function Protect-RecText {
+    <# Scrubs email addresses and local user home paths before writing buildlog JSONL. #>
+    param([string]$Text)
+    if ([string]::IsNullOrEmpty($Text)) { return $Text }
+    $out = [regex]::Replace($Text, '[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}', '<email>')
+    $out = [regex]::Replace($out, '(?i)([A-Za-z]:\\+Users\\+)[^\\/\s"''>]+', '${1}USER')
+    $out = [regex]::Replace($out, '(?i)(/home/)[^\\/\s"''>]+', '${1}USER')
+    $out = [regex]::Replace($out, '(?i)(/Users/)[^\\/\s"''>]+', '${1}USER')
+    return $out
+}
+
 function Write-RecJsonLine {
     param([System.Collections.IDictionary]$Record)
     $utcNow = [DateTime]::UtcNow
     $logFile = Join-Path $logDir ($utcNow.ToString('yyyy-MM-dd') + '.jsonl')
+    if ($Record.Contains('cmd')) { $Record['cmd'] = Protect-RecText ([string]$Record['cmd']) }
+    if ($Record.Contains('line')) { $Record['line'] = Protect-RecText ([string]$Record['line']) }
     $json = ConvertTo-Json -InputObject $Record -Compress -Depth 6
     [System.IO.File]::AppendAllText($logFile, $json + "`n", $utf8NoBom)
 }
@@ -85,11 +98,17 @@ if ($rawCmd -match '\.ps1$') {
     if (Test-Path -LiteralPath $rawCmd) {
         $resolvedScript = (Resolve-Path -LiteralPath $rawCmd).Path
     }
-    if ($isUnix) {
+    $currentExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
+    if ($currentExe -match '(?i)pwsh|powershell') {
+        $fileName = $currentExe
+    } elseif ($isUnix) {
         $fileName = 'pwsh'
-        $execArgs = @('-NoProfile', '-File', $resolvedScript) + $rawArgs
     } else {
         $fileName = if ($PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell.exe' }
+    }
+    if ($isUnix) {
+        $execArgs = @('-NoProfile', '-File', $resolvedScript) + $rawArgs
+    } else {
         $execArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $resolvedScript) + $rawArgs
     }
 } else {

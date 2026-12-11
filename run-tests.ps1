@@ -1,6 +1,7 @@
 # run-tests.ps1
 # Top-level offline test and lint runner for hummer.
-# Works in Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux). Strictly 7-bit ASCII.
+# Runs every suite under all available PowerShell engines (Windows PowerShell 5.1 and pwsh 7).
+# Strictly 7-bit ASCII.
 
 $ErrorActionPreference = 'Stop'
 
@@ -12,13 +13,40 @@ $sharedDir = Join-Path $repoRoot 'shared'
 Set-TangoConsoleUtf8
 
 $isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
-$psExe = if ($isUnix -or $PSVersionTable.PSEdition -eq 'Core') { 'pwsh' } else { 'powershell.exe' }
 
 function Format-RunnerArg {
     param([string]$Arg)
     if ($null -eq $Arg -or $Arg.Length -eq 0) { return '""' }
     if ($Arg -notmatch '[\s"]') { return $Arg }
     return '"' + ($Arg -replace '"', '\"') + '"'
+}
+
+function Get-AvailableEngines {
+    <# Discovers available PowerShell engines (winps-5.1 and/or pwsh-7). #>
+    $list = New-Object System.Collections.Generic.List[object]
+
+    if (-not $isUnix) {
+        $winPs = Get-Command 'powershell.exe' -ErrorAction SilentlyContinue
+        if ($null -ne $winPs) {
+            $list.Add([ordered]@{ label = 'winps-5.1'; exe = $winPs.Source; bypass = $true })
+        }
+    }
+
+    $pwshPath = $null
+    $pwshCmd = Get-Command 'pwsh' -ErrorAction SilentlyContinue
+    if ($null -ne $pwshCmd) {
+        $pwshPath = $pwshCmd.Source
+    } elseif (-not $isUnix) {
+        $stdPwsh = Join-Path (Join-Path (Join-Path $env:ProgramFiles 'PowerShell') '7') 'pwsh.exe'
+        if (Test-Path -LiteralPath $stdPwsh) {
+            $pwshPath = $stdPwsh
+        }
+    }
+    if (-not [string]::IsNullOrWhiteSpace($pwshPath)) {
+        $list.Add([ordered]@{ label = 'pwsh-7'; exe = $pwshPath; bypass = (-not $isUnix) })
+    }
+
+    return $list.ToArray()
 }
 
 $suites = New-Object System.Collections.Generic.List[string]
@@ -31,57 +59,66 @@ foreach ($dir in (Get-ChildItem -LiteralPath $repoRoot -Directory | Sort-Object 
     }
 }
 
+$engines = Get-AvailableEngines
+if ($engines.Count -eq 0) {
+    Write-Output 'engines ..... none found [FAIL]'
+    exit 3
+}
+
 $totalFailed = 0
-$suitesRun = 0
+$totalRuns = 0
 
-foreach ($suite in $suites) {
-    $rel = $suite.Substring($repoRoot.Length).TrimStart([char]92, [char]47)
-    Write-Output "suite ..... $rel"
+foreach ($eng in $engines) {
+    Write-Output "engine ..... $($eng.label) ($($eng.exe))"
+    foreach ($suite in $suites) {
+        $rel = $suite.Substring($repoRoot.Length).TrimStart([char]92, [char]47)
+        Write-Output "suite [$($eng.label)] ..... $rel"
 
-    $argList = if ($isUnix) {
-        @('-NoProfile', '-File', $suite)
-    } else {
-        @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $suite)
-    }
-
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = $psExe
-    if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
-        foreach ($a in $argList) { [void]$psi.ArgumentList.Add($a) }
-    } else {
-        $psi.Arguments = (($argList | ForEach-Object { Format-RunnerArg $_ }) -join ' ')
-    }
-    $psi.WorkingDirectory = $repoRoot
-    $psi.UseShellExecute = $false
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
-    $psi.CreateNoWindow = $true
-
-    $proc = New-Object System.Diagnostics.Process
-    $proc.StartInfo = $psi
-    [void]$proc.Start()
-    $outText = $proc.StandardOutput.ReadToEnd()
-    $errText = $proc.StandardError.ReadToEnd()
-    $proc.WaitForExit()
-    $code = $proc.ExitCode
-    $proc.Dispose()
-
-    if (-not [string]::IsNullOrEmpty($outText)) {
-        foreach ($ln in (($outText -replace "`r`n", "`n").TrimEnd("`n") -split "`n")) {
-            Write-Output "  $ln"
+        $argList = if ($eng.bypass) {
+            @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $suite)
+        } else {
+            @('-NoProfile', '-File', $suite)
         }
-    }
-    if (-not [string]::IsNullOrEmpty($errText)) {
-        foreach ($ln in (($errText -replace "`r`n", "`n").TrimEnd("`n") -split "`n")) {
-            [Console]::Error.WriteLine("  $ln")
+
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName = $eng.exe
+        if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
+            foreach ($a in $argList) { [void]$psi.ArgumentList.Add($a) }
+        } else {
+            $psi.Arguments = (($argList | ForEach-Object { Format-RunnerArg $_ }) -join ' ')
         }
-    }
-    $suitesRun++
-    if ($code -ne 0) {
-        $totalFailed++
-        Write-Output "$rel ..... [FAIL]"
-    } else {
-        Write-Output "$rel ..... [ OK ]"
+        $psi.WorkingDirectory = $repoRoot
+        $psi.UseShellExecute = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError = $true
+        $psi.CreateNoWindow = $true
+
+        $proc = New-Object System.Diagnostics.Process
+        $proc.StartInfo = $psi
+        [void]$proc.Start()
+        $outText = $proc.StandardOutput.ReadToEnd()
+        $errText = $proc.StandardError.ReadToEnd()
+        $proc.WaitForExit()
+        $code = $proc.ExitCode
+        $proc.Dispose()
+
+        if (-not [string]::IsNullOrEmpty($outText)) {
+            foreach ($ln in (($outText -replace "`r`n", "`n").TrimEnd("`n") -split "`n")) {
+                Write-Output "  $ln"
+            }
+        }
+        if (-not [string]::IsNullOrEmpty($errText)) {
+            foreach ($ln in (($errText -replace "`r`n", "`n").TrimEnd("`n") -split "`n")) {
+                [Console]::Error.WriteLine("  $ln")
+            }
+        }
+        $totalRuns++
+        if ($code -ne 0) {
+            $totalFailed++
+            Write-Output "$rel [$($eng.label)] ..... [FAIL]"
+        } else {
+            Write-Output "$rel [$($eng.label)] ..... [ OK ]"
+        }
     }
 }
 
@@ -104,6 +141,6 @@ if ($sourceIssues.Count -gt 0) {
     Write-Output 'repo source lint ..... [ OK ]'
 }
 
-Write-Output "all suites ..... $suitesRun run, $totalFailed failed"
+Write-Output "all suites ..... $totalRuns runs across $($engines.Count) engine(s), $totalFailed failed"
 if ($totalFailed -gt 0) { exit 3 }
 exit 0
