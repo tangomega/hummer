@@ -26,3 +26,4 @@ The full style guide is the `tangoshell` skill in `.agents/skills/`. The short v
 - Tests must run without the internet (fake servers on loopback).
 - Every claim about the outside world goes in a short note in `research/` with its source.
 - Explain what you are doing as you go.
+- All commands run through tools/rec.ps1; the build log in buildlog/ is part of the project.

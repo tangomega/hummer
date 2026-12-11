@@ -1,0 +1,22 @@
+{"t":"2026-12-11T16:51:40.000Z","kind":"commit","cmd":"git commit","line":"init: scaffold hummer repo with AGENTS.md and tangoshell skill","hash":"e5d762b3ffbc1ea099a0f41c984c87f731c1e223","message":"init: scaffold hummer repo with AGENTS.md and tangoshell skill","files":[".agents/skills/tangoshell/SKILL.md",".gitignore","01-when/.gitkeep","AGENTS.md","research/.gitkeep","shared/.gitkeep"],"backfilled":true}
+{"t":"2026-12-11T17:36:16.773Z","kind":"start","cmd":"powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path \u0027c:\\hummer\\buildlog\\plans\u0027 | Out-Null; Copy-Item -LiteralPath \u0027C:\\Users\\Owner\\.gemini\\antigravity\\brain\\e33200df-f10f-4733-8279-8f9a65eda660\\implementation_plan.md\u0027 -Destination \u0027c:\\hummer\\buildlog\\plans\\01-scaffold.md\u0027; Write-Output \u0027copied 01-scaffold.md\u0027\"","line":""}
+{"t":"2026-12-11T17:36:17.208Z","kind":"out","cmd":"powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path \u0027c:\\hummer\\buildlog\\plans\u0027 | Out-Null; Copy-Item -LiteralPath \u0027C:\\Users\\Owner\\.gemini\\antigravity\\brain\\e33200df-f10f-4733-8279-8f9a65eda660\\implementation_plan.md\u0027 -Destination \u0027c:\\hummer\\buildlog\\plans\\01-scaffold.md\u0027; Write-Output \u0027copied 01-scaffold.md\u0027\"","line":"copied 01-scaffold.md"}
+{"t":"2026-12-11T17:36:17.226Z","kind":"exit","cmd":"powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path \u0027c:\\hummer\\buildlog\\plans\u0027 | Out-Null; Copy-Item -LiteralPath \u0027C:\\Users\\Owner\\.gemini\\antigravity\\brain\\e33200df-f10f-4733-8279-8f9a65eda660\\implementation_plan.md\u0027 -Destination \u0027c:\\hummer\\buildlog\\plans\\01-scaffold.md\u0027; Write-Output \u0027copied 01-scaffold.md\u0027\"","line":"","exit":0}
+{"t":"2026-12-11T17:36:17.244Z","kind":"start","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":""}
+{"t":"2026-12-11T17:36:18.546Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T17:36:19.261Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T17:36:20.100Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T17:36:20.670Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T17:36:20.907Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T17:36:20.921Z","kind":"out","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"summary ..... 5 passed, 0 failed"}
+{"t":"2026-12-11T17:36:20.934Z","kind":"exit","cmd":"c:\\hummer\\tools\\tests\\Rec.Tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T17:36:20.938Z","kind":"start","cmd":"c:\\hummer\\tools\\install-hooks.ps1","line":""}
+{"t":"2026-12-11T17:36:21.349Z","kind":"out","cmd":"c:\\hummer\\tools\\install-hooks.ps1","line":"installed post-commit hook at C:\\hummer\\.git\\hooks\\post-commit"}
+{"t":"2026-12-11T17:36:21.376Z","kind":"exit","cmd":"c:\\hummer\\tools\\install-hooks.ps1","line":"","exit":0}
+{"t":"2026-12-11T17:36:35.441Z","kind":"start","cmd":"git -C c:\\hummer remote add origin https://github.com/tangomega/hummer.git","line":""}
+{"t":"2026-12-11T17:36:35.544Z","kind":"exit","cmd":"git -C c:\\hummer remote add origin https://github.com/tangomega/hummer.git","line":"","exit":0}
+{"t":"2026-12-11T17:36:35.551Z","kind":"start","cmd":"git -C c:\\hummer remote -v","line":""}
+{"t":"2026-12-11T17:36:35.583Z","kind":"out","cmd":"git -C c:\\hummer remote -v","line":"origin\thttps://github.com/tangomega/hummer.git (fetch)"}
+{"t":"2026-12-11T17:36:35.591Z","kind":"out","cmd":"git -C c:\\hummer remote -v","line":"origin\thttps://github.com/tangomega/hummer.git (push)"}
+{"t":"2026-12-11T17:36:35.593Z","kind":"exit","cmd":"git -C c:\\hummer remote -v","line":"","exit":0}
+{"t":"2026-12-11T17:36:44.310Z","kind":"start","cmd":"git -C c:\\hummer add AGENTS.md tools/ buildlog/","line":""}
