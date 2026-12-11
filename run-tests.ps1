@@ -177,7 +177,7 @@ foreach ($eng in $engines) {
 }
 
 $lintPaths = New-Object System.Collections.Generic.List[string]
-foreach ($candidate in @('tools', 'shared', '01-when', 'run-tests.ps1')) {
+foreach ($candidate in @('tools', 'shared', '01-fraction-clock', 'run-tests.ps1')) {
     $full = Join-Path $repoRoot $candidate
     if (Test-Path -LiteralPath $full) {
         $lintPaths.Add($full)

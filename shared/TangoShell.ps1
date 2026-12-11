@@ -1,7 +1,7 @@
 # shared/TangoShell.ps1
 # Minimal tangoSHELL runtime for Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux),
 # strictly 7-bit ASCII.
-# Scope: only primitives needed by 01-when today (no dither meter, no corner frames).
+# Scope: only primitives needed by 01-fraction-clock today (no dither meter, no corner frames).
 #
 # Exit rule (hummer-warn-1, declared in JSON report):
 #   0 ok, 1 warn (3 under -Strict), 2 usage, 3 failed, 4 crashed.

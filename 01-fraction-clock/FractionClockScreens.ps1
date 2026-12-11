@@ -1,5 +1,5 @@
-# 01-when/WhenScreens.ps1
-# TangoSHELL v2 screens for 01-when: Home (with offset ruler), How We Know, and read-only Fix-it.
+# 01-fraction-clock/FractionClockScreens.ps1
+# TangoSHELL v2 screens for 01-fraction-clock: Home (with offset ruler), How We Know, and read-only Fix-it.
 # Strictly read-only and 7-bit ASCII; compatible with Windows PowerShell 5.1 and PowerShell 7.
 
 if (-not (Get-Command New-TangoReading -ErrorAction SilentlyContinue)) {
@@ -11,18 +11,18 @@ if (-not (Get-Command New-TangoScreen -ErrorAction SilentlyContinue)) {
     . (Join-Path (Join-Path $repoRoot 'shared') 'TangoScreen.ps1')
 }
 
-$Script:WhenScreensDir = $PSScriptRoot
+$Script:FractionClockScreensDir = $PSScriptRoot
 
-function Get-WhenVersion {
-    <# Reads the single-source semver string from 01-when/VERSION (or '--' if absent). #>
-    $verPath = Join-Path $Script:WhenScreensDir 'VERSION'
+function Get-FractionClockVersion {
+    <# Reads the single-source semver string from 01-fraction-clock/VERSION (or '--' if absent). #>
+    $verPath = Join-Path $Script:FractionClockScreensDir 'VERSION'
     if (-not (Test-Path -LiteralPath $verPath)) { return '--' }
     $raw = [System.IO.File]::ReadAllText($verPath, [System.Text.Encoding]::ASCII).Trim()
     if ([string]::IsNullOrWhiteSpace($raw)) { return '--' }
     return $raw
 }
 
-function Select-WhenRulerHalfSpan {
+function Select-FractionClockRulerHalfSpan {
     <# Picks the smallest 1-2-5 half-span in seconds >= (|OffsetSec| + UncertaintySec) / 0.80, floor 0.05 s. #>
     param(
         [double]$OffsetSec,
@@ -44,7 +44,7 @@ function Select-WhenRulerHalfSpan {
     return $need
 }
 
-function Format-WhenRulerScaleLabel {
+function Format-FractionClockRulerScaleLabel {
     <# Formats a 1-2-5 ruler endpoint label cleanly in seconds (e.g. -0.5 s, +0.5 s, -2 s). #>
     param([double]$Seconds)
     $inv = [System.Globalization.CultureInfo]::InvariantCulture
@@ -59,7 +59,7 @@ function Format-WhenRulerScaleLabel {
     return "$sign$($rounded.ToString('0.###', $inv)) s"
 }
 
-function Build-WhenRuler {
+function Build-FractionClockRuler {
     <# Builds the ~51-cell horizontal offset ruler with true-time mark, laptop dot, +- bar, and collision-safe labels. #>
     param(
         $OffsetSec = $null,
@@ -120,7 +120,7 @@ function Build-WhenRuler {
 
     $off = [double]$OffsetSec
     $unc = if ($null -ne $UncertaintySec -and [double]$UncertaintySec -gt 0.0) { [double]$UncertaintySec } else { 0.0 }
-    $halfSpan = Select-WhenRulerHalfSpan -OffsetSec $off -UncertaintySec $unc
+    $halfSpan = Select-FractionClockRulerHalfSpan -OffsetSec $off -UncertaintySec $unc
 
     # Positive offsetMs in SntpClient means server - laptop > 0 (laptop is behind/slow -> left of true time).
     $signedShift = (-1.0 * $off / $halfSpan) * [double]$centerCol
@@ -132,8 +132,8 @@ function Build-WhenRuler {
     $barStart = [Math]::Max(0, $laptopCol - $barHalf)
     $barEnd = [Math]::Min($RulerWidth - 1, $laptopCol + $barHalf)
 
-    $leftLabel = Format-WhenRulerScaleLabel -Seconds (-1.0 * $halfSpan)
-    $rightLabel = Format-WhenRulerScaleLabel -Seconds $halfSpan
+    $leftLabel = Format-FractionClockRulerScaleLabel -Seconds (-1.0 * $halfSpan)
+    $rightLabel = Format-FractionClockRulerScaleLabel -Seconds $halfSpan
     $scaleLineStr = New-Object char[] $RulerWidth
     for ($i = 0; $i -lt $RulerWidth; $i++) { $scaleLineStr[$i] = [char]' ' }
     for ($i = 0; $i -lt $leftLabel.Length -and $i -lt $RulerWidth; $i++) { $scaleLineStr[$i] = $leftLabel[$i] }
@@ -222,7 +222,7 @@ function Build-WhenRuler {
     }
 }
 
-function Get-WhenV2Reading {
+function Get-FractionClockV2Reading {
     param($Readings, [string]$Key)
     if ($null -eq $Readings) { return $null }
     foreach ($r in $Readings) {
@@ -231,7 +231,7 @@ function Get-WhenV2Reading {
     return $null
 }
 
-function Get-WhenV2ProbeUncMs {
+function Get-FractionClockV2ProbeUncMs {
     param([Parameter(Mandatory = $true)]$Probe)
     $shortQuantumMs = 1000.0 / 65536.0
     $delayQuant = if ($null -ne $Probe.delayQuantumMs -and [double]$Probe.delayQuantumMs -gt 0.0) {
@@ -242,7 +242,7 @@ function Get-WhenV2ProbeUncMs {
     return [Math]::Max([double]$Probe.uncToUtcMs, [Math]::Max($delayQuant / 2.0, $shortQuantumMs))
 }
 
-function Select-WhenV2PrimaryProbe {
+function Select-FractionClockV2PrimaryProbe {
     param($Probes)
     if ($null -eq $Probes) { return $null }
     $best = $null
@@ -250,7 +250,7 @@ function Select-WhenV2PrimaryProbe {
     $bestStratum = [int]::MaxValue
     foreach ($p in $Probes) {
         if ($null -eq $p -or $p.status -ne 'ok') { continue }
-        $u = Get-WhenV2ProbeUncMs -Probe $p
+        $u = Get-FractionClockV2ProbeUncMs -Probe $p
         $st = if ($null -ne $p.stratum) { [int]$p.stratum } else { [int]::MaxValue }
         if ($null -eq $best -or ($u -lt $bestUnc) -or ($u -eq $bestUnc -and $st -lt $bestStratum)) {
             $best = $p
@@ -261,14 +261,14 @@ function Select-WhenV2PrimaryProbe {
     return $best
 }
 
-function Format-WhenV2SyncSummary {
+function Format-FractionClockV2SyncSummary {
     <# Formats the single grey crystal/sync line for Home screen without hiding disagreement. #>
     param(
         [Parameter(Mandatory = $true)]$W32TimeResult,
         [Parameter(Mandatory = $true)]$SyncDiaryResult
     )
-    $w32LastSync = Get-WhenV2Reading -Readings $W32TimeResult.readings -Key 'last sync'
-    $diaryLastSync = Get-WhenV2Reading -Readings $SyncDiaryResult.readings -Key 'last sync event'
+    $w32LastSync = Get-FractionClockV2Reading -Readings $W32TimeResult.readings -Key 'last sync'
+    $diaryLastSync = Get-FractionClockV2Reading -Readings $SyncDiaryResult.readings -Key 'last sync event'
 
     if ($null -ne $w32LastSync -and $null -ne $w32LastSync.value) {
         $text = "set $($w32LastSync.value) - running on its own crystal since"
@@ -290,7 +290,7 @@ function Format-WhenV2SyncSummary {
     return [ordered]@{ text = 'last sync -- (never in 90 days) - running on its own crystal'; value = $null; reason = 'never in 90 days' }
 }
 
-function Build-WhenV2Data {
+function Build-FractionClockV2Data {
     <# Builds the canonical v2 JSON truth object plus screen metadata from collector results. #>
     param(
         [Parameter(Mandatory = $true)]$HostClockResult,
@@ -312,10 +312,10 @@ function Build-WhenV2Data {
     $pm = $Script:TangoScreenGlyph.PlusMinus
     $midDot = $Script:TangoScreenGlyph.MidDot
 
-    $localReading = Get-WhenV2Reading -Readings $HostClockResult.readings -Key 'local time'
+    $localReading = Get-FractionClockV2Reading -Readings $HostClockResult.readings -Key 'local time'
     $localTimeStr = if ($null -ne $localReading -and $null -ne $localReading.value) { [string]$localReading.value } else { '--' }
 
-    $primaryProbe = if ($Offline) { $null } else { Select-WhenV2PrimaryProbe -Probes $SntpResult.probes }
+    $primaryProbe = if ($Offline) { $null } else { Select-FractionClockV2PrimaryProbe -Probes $SntpResult.probes }
     $offlineReason = if ($Offline) { 'offline' } else { 'no server answered' }
 
     $offsetSec = $null
@@ -329,7 +329,7 @@ function Build-WhenV2Data {
 
     if ($null -ne $primaryProbe) {
         $offsetSec = [double]$primaryProbe.offsetMs / 1000.0
-        $uncMs = Get-WhenV2ProbeUncMs -Probe $primaryProbe
+        $uncMs = Get-FractionClockV2ProbeUncMs -Probe $primaryProbe
         $uncSec = $uncMs / 1000.0
         $absStr = Format-TangoPrecisionValue -Value ([Math]::Abs($offsetSec)) -Uncertainty $uncSec
         $uncStr = Format-TangoPrecisionValue -Value $uncSec -Uncertainty $uncSec
@@ -350,8 +350,8 @@ function Build-WhenV2Data {
         $answerText = "your laptop is -- ($offlineReason)  M"
     }
 
-    $ruler = Build-WhenRuler -OffsetSec $offsetSec -UncertaintySec $uncSec -RulerWidth 51 -OfflineReason $offlineReason
-    $syncSummary = Format-WhenV2SyncSummary -W32TimeResult $W32TimeResult -SyncDiaryResult $SyncDiaryResult
+    $ruler = Build-FractionClockRuler -OffsetSec $offsetSec -UncertaintySec $uncSec -RulerWidth 51 -OfflineReason $offlineReason
+    $syncSummary = Format-FractionClockV2SyncSummary -W32TimeResult $W32TimeResult -SyncDiaryResult $SyncDiaryResult
 
     # Readings for JSON sections (must satisfy TangoLint)
     $homeReadings = New-Object System.Collections.Generic.List[object]
@@ -385,7 +385,7 @@ function Build-WhenV2Data {
         -Reason $syncSummary.reason))
 
     # How-we-know chain hops
-    $activeSrc = Get-WhenV2Reading -Readings $W32TimeResult.readings -Key 'active source'
+    $activeSrc = Get-FractionClockV2Reading -Readings $W32TimeResult.readings -Key 'active source'
     $laptopSrcText = if ($null -ne $activeSrc -and $null -ne $activeSrc.value) {
         [string]$activeSrc.value
     } elseif ($null -ne $activeSrc -and -not [string]::IsNullOrWhiteSpace([string]$activeSrc.reason)) {
@@ -415,13 +415,8 @@ function Build-WhenV2Data {
 
     if ($null -ne $primaryProbe) {
         $rttMs = [double]$primaryProbe.delayMs
-        $delayQuant = if ($null -ne $primaryProbe.delayQuantumMs -and [double]$primaryProbe.delayQuantumMs -gt 0.0) {
-            [double]$primaryProbe.delayQuantumMs
-        } else {
-            1000.0 / 65536.0
-        }
-        $uncMs = Get-WhenV2ProbeUncMs -Probe $primaryProbe
-        $rttStr = Format-TangoPrecisionValue -Value $rttMs -Uncertainty $delayQuant
+        $uncMs = Get-FractionClockV2ProbeUncMs -Probe $primaryProbe
+        $rttStr = ([int64][Math]::Round($rttMs, 0, [System.MidpointRounding]::AwayFromZero)).ToString('0', $inv)
         $uncMsStr = Format-TangoPrecisionValue -Value $uncMs -Uncertainty $uncMs
         $hops.Add([ordered]@{
             name         = $primaryHost
@@ -554,7 +549,7 @@ function Build-WhenV2Data {
 
     # Checks (Kerberos + w32time)
     $checks = New-Object System.Collections.Generic.List[object]
-    $checks.Add((Build-WhenKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $obs))
+    $checks.Add((Build-FractionClockKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $obs))
     if (-not [bool]$W32TimeResult.isWindows) {
         $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail '-- (windows only)' -Provenance 'S' -Source 'w32time' -ObservedAtUtc $obs))
     } elseif ($W32TimeResult.serviceRunning -eq $false) {
@@ -573,13 +568,14 @@ function Build-WhenV2Data {
     )
 
     $report = New-TangoReport `
-        -Instrument '01-when' `
+        -Instrument '01-fraction-clock' `
         -Sections $sections `
         -Checks $checks.ToArray() `
         -Strict:$Strict `
         -GeneratedAtUtc $obs
+    $report['app'] = 'fraction clock'
     $report['schemaVersion'] = 2
-    $report['version'] = (Get-WhenVersion)
+    $report['version'] = (Get-FractionClockVersion)
     $report['home'] = [ordered]@{
         localTime      = $localTimeStr
         answerText     = $answerText
@@ -610,13 +606,13 @@ function Build-WhenV2Data {
     return $report
 }
 
-function Build-WhenHomeBodyLines {
+function Build-FractionClockHomeBodyLines {
     <# Builds the answer, ruler, and sync lines for the Home screen from V2Data. #>
     param([Parameter(Mandatory = $true)]$V2Data)
     $pm = $Script:TangoScreenGlyph.PlusMinus
     $midDot = $Script:TangoScreenGlyph.MidDot
     $h = $V2Data.home
-    $ruler = Build-WhenRuler -OffsetSec $h.offsetSec -UncertaintySec $h.uncertaintySec -RulerWidth 51 -OfflineReason ([string]$h.offlineReason)
+    $ruler = Build-FractionClockRuler -OffsetSec $h.offsetSec -UncertaintySec $h.uncertaintySec -RulerWidth 51 -OfflineReason ([string]$h.offlineReason)
 
     $out = New-Object System.Collections.Generic.List[object]
     if ($null -ne $h.offsetSec) {
@@ -638,8 +634,8 @@ function Build-WhenHomeBodyLines {
     return $out.ToArray()
 }
 
-function Build-WhenHomeScreen {
-    <# Builds the Home screen object from Build-WhenV2Data (or a lazy SNTP resolver for live pacing). #>
+function Build-FractionClockHomeScreen {
+    <# Builds the Home screen object from Build-FractionClockV2Data (or a lazy SNTP resolver for live pacing). #>
     param(
         [Parameter(Mandatory = $true)]$V2Data,
         [scriptblock]$AnswerResolver = $null,
@@ -661,7 +657,7 @@ function Build-WhenHomeScreen {
             -PendingText "asking $PendingServer ..." `
             -Resolve $AnswerResolver))
     } else {
-        foreach ($ln in (Build-WhenHomeBodyLines -V2Data $V2Data)) {
+        foreach ($ln in (Build-FractionClockHomeBodyLines -V2Data $V2Data)) {
             $bodyLines.Add($ln)
         }
     }
@@ -673,10 +669,10 @@ function Build-WhenHomeScreen {
         [ordered]@{ label = 'sync line'; reason = 'last system clock synchronization record'; source = 'w32time + eventlog'; provenance = 'S' }
     )
 
-    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-WhenVersion }
+    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-FractionClockVersion }
     return New-TangoScreen `
         -Id 'home' `
-        -Title "when $ver" `
+        -Title "fraction clock $ver" `
         -LocalTime ([string]$h.localTime) `
         -WhatYouAreLookingAt $whatLine `
         -Lines $bodyLines.ToArray() `
@@ -684,7 +680,7 @@ function Build-WhenHomeScreen {
         -WhyItems $whyItems
 }
 
-function Format-WhenScreenCheckLines {
+function Format-FractionClockScreenCheckLines {
     <# Converts a tangoSHELL check record into ScreenLine objects with status tag colour only in brackets. #>
     param(
         [Parameter(Mandatory = $true)]$Check,
@@ -726,7 +722,7 @@ function Format-WhenScreenCheckLines {
     )
 }
 
-function Build-WhenHowWeKnowBodyLines {
+function Build-FractionClockHowWeKnowBodyLines {
     <# Builds the chain-hop and checks body lines for the How We Know screen from V2Data. #>
     param(
         [Parameter(Mandatory = $true)]$V2Data,
@@ -773,14 +769,14 @@ function Build-WhenHowWeKnowBodyLines {
     )))
 
     foreach ($chk in $hk.checks) {
-        foreach ($cl in (Format-WhenScreenCheckLines -Check $chk -Width $Width)) {
+        foreach ($cl in (Format-FractionClockScreenCheckLines -Check $chk -Width $Width)) {
             $bodyLines.Add($cl)
         }
     }
     return $bodyLines.ToArray()
 }
 
-function Build-WhenHowWeKnowScreen {
+function Build-FractionClockHowWeKnowScreen {
     <# Builds the "how we know" screen: clock chain one hop per line plus local checks. #>
     param(
         [Parameter(Mandatory = $true)]$V2Data,
@@ -807,13 +803,13 @@ function Build-WhenHowWeKnowScreen {
     $lines = if ($null -ne $BodyResolver) {
         @((New-TangoScreenLine -Resolve $BodyResolver))
     } else {
-        Build-WhenHowWeKnowBodyLines -V2Data $V2Data -Width $Width
+        Build-FractionClockHowWeKnowBodyLines -V2Data $V2Data -Width $Width
     }
 
-    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-WhenVersion }
+    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-FractionClockVersion }
     return New-TangoScreen `
         -Id 'how-we-know' `
-        -Title ("when $ver " + $midDot + ' how we know') `
+        -Title ("fraction clock $ver " + $midDot + ' how we know') `
         -LocalTime ([string]$h.localTime) `
         -WhatYouAreLookingAt 'the chain of clocks from this laptop up to UTC, and two local checks' `
         -Lines $lines `
@@ -821,14 +817,14 @@ function Build-WhenHowWeKnowScreen {
         -WhyItems $whyItems.ToArray()
 }
 
-function Build-WhenFixScreen {
+function Build-FractionClockFixScreen {
     <# Builds the read-only "fix it" explanation screen; never executes w32tm /resync. #>
     param([Parameter(Mandatory = $true)]$V2Data)
     $midDot = $Script:TangoScreenGlyph.MidDot
     $h = $V2Data.home
-    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-WhenVersion }
+    $ver = if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) { [string]$V2Data.version } else { Get-FractionClockVersion }
     $lines = @(
-        (New-TangoScreenLine -Text 'when is strictly read-only and never alters your system clock.' -Ink 'bone'),
+        (New-TangoScreenLine -Text 'fraction clock is strictly read-only and never alters your system clock.' -Ink 'bone'),
         (New-TangoScreenLine -Text ''),
         (New-TangoScreenLine -Text 'on windows, w32tm /resync requires an administrator terminal:' -Ink 'ash'),
         (New-TangoScreenLine -Text '  1. open windows terminal or command prompt as administrator' -Ink 'bone'),
@@ -842,14 +838,14 @@ function Build-WhenFixScreen {
     )
     return New-TangoScreen `
         -Id 'fix-it' `
-        -Title ("when $ver " + $midDot + ' fix it') `
+        -Title ("fraction clock $ver " + $midDot + ' fix it') `
         -LocalTime ([string]$h.localTime) `
         -WhatYouAreLookingAt 'how to resync your laptop clock safely (read-only advice only)' `
         -Lines $lines `
         -Footer 'b back   q done'
 }
 
-function Show-WhenLogoDrop {
+function Show-FractionClockLogoDrop {
     <# Brief (~1 s) skippable opening t>s logo drop; never shown under -Plain or redirected output. #>
     param(
         [string]$Version = '',
@@ -881,7 +877,7 @@ function Show-WhenLogoDrop {
     $esc = [char]27
     $tri = [string][char]0x25B8
     $midDot = $Script:TangoScreenGlyph.MidDot
-    $sub = if ([string]::IsNullOrWhiteSpace($Version)) { "tangoSHELL $midDot when" } else { "tangoSHELL $midDot when $Version" }
+    $sub = if ([string]::IsNullOrWhiteSpace($Version)) { "tangoSHELL $midDot fraction clock" } else { "tangoSHELL $midDot fraction clock $Version" }
 
     $w = [Math]::Max(24, $Width)
     $h = [Math]::Max(8, $Height)

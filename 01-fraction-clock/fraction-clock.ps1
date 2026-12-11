@@ -1,4 +1,4 @@
-# 01-when/when.ps1
+# 01-fraction-clock/fraction-clock.ps1
 # Single chapter 1 instrument ("how does my laptop know what time it is").
 # Default v2 mode runs the 100-column paced screens (Home, How We Know, Fix-it);
 # -Detail preserves the full v1 evidence readout. Strictly read-only and 7-bit ASCII.
@@ -16,33 +16,33 @@ param(
     [switch]$Version
 )
 
-$Script:WhenDir = $PSScriptRoot
-$Script:WhenRepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$Script:WhenSharedDir = Join-Path $Script:WhenRepoRoot 'shared'
+$Script:FractionClockDir = $PSScriptRoot
+$Script:FractionClockRepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$Script:FractionClockSharedDir = Join-Path $Script:FractionClockRepoRoot 'shared'
 
 if (-not (Get-Command New-TangoReading -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenSharedDir 'TangoShell.ps1')
+    . (Join-Path $Script:FractionClockSharedDir 'TangoShell.ps1')
 }
 if (-not (Get-Command New-TangoScreen -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenSharedDir 'TangoScreen.ps1')
+    . (Join-Path $Script:FractionClockSharedDir 'TangoScreen.ps1')
 }
 if (-not (Get-Command Get-HostClockReadings -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenDir 'HostClock.ps1')
+    . (Join-Path $Script:FractionClockDir 'HostClock.ps1')
 }
 if (-not (Get-Command Get-W32TimeReadings -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenDir 'W32Time.ps1')
+    . (Join-Path $Script:FractionClockDir 'W32Time.ps1')
 }
 if (-not (Get-Command Get-SyncDiaryReadings -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenDir 'SyncDiary.ps1')
+    . (Join-Path $Script:FractionClockDir 'SyncDiary.ps1')
 }
 if (-not (Get-Command Get-SntpReadings -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenDir 'SntpClient.ps1')
+    . (Join-Path $Script:FractionClockDir 'SntpClient.ps1')
 }
-if (-not (Get-Command Build-WhenV2Data -ErrorAction SilentlyContinue)) {
-    . (Join-Path $Script:WhenDir 'WhenScreens.ps1')
+if (-not (Get-Command Build-FractionClockV2Data -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:FractionClockDir 'FractionClockScreens.ps1')
 }
 
-function Get-WhenReadingByKey {
+function Get-FractionClockReadingByKey {
     <# Returns the first reading matching Key, or $null when absent. #>
     param(
         $Readings,
@@ -55,7 +55,7 @@ function Get-WhenReadingByKey {
     return $null
 }
 
-function Get-WhenProbeUtcUncMs {
+function Get-FractionClockProbeUtcUncMs {
     <# Returns the positive UTC uncertainty floor in ms matching Build-SntpProbeReadings. #>
     param([Parameter(Mandatory = $true)]$Probe)
     $shortQuantumMs = 1000.0 / 65536.0
@@ -67,7 +67,7 @@ function Get-WhenProbeUtcUncMs {
     return [Math]::Max([double]$Probe.uncToUtcMs, [Math]::Max($delayQuant / 2.0, $shortQuantumMs))
 }
 
-function Select-WhenPrimarySntpProbe {
+function Select-FractionClockPrimarySntpProbe {
     <# Picks the answering SNTP probe with smallest +- to UTC (ties broken by lowest stratum, then order). #>
     param($Probes)
     if ($null -eq $Probes) { return $null }
@@ -76,7 +76,7 @@ function Select-WhenPrimarySntpProbe {
     $bestStratum = [int]::MaxValue
     foreach ($p in $Probes) {
         if ($null -eq $p -or $p.status -ne 'ok') { continue }
-        $u = Get-WhenProbeUtcUncMs -Probe $p
+        $u = Get-FractionClockProbeUtcUncMs -Probe $p
         $st = if ($null -ne $p.stratum) { [int]$p.stratum } else { [int]::MaxValue }
         if ($null -eq $best -or ($u -lt $bestUnc) -or ($u -eq $bestUnc -and $st -lt $bestStratum)) {
             $best = $p
@@ -87,7 +87,7 @@ function Select-WhenPrimarySntpProbe {
     return $best
 }
 
-function Build-WhenOfflineSntpResult {
+function Build-FractionClockOfflineSntpResult {
     <# Builds an offline SNTP result with zero network calls and -- ("offline") readings. #>
     param(
         [Parameter(Mandatory = $true)][DateTime]$NowUtc,
@@ -120,7 +120,7 @@ function Build-WhenOfflineSntpResult {
     }
 }
 
-function Format-WhenAnswerReading {
+function Format-FractionClockAnswerReading {
     <# Builds the single computed one-line ANSWER reading from the best SNTP, W32Time, and SyncDiary evidence. #>
     param(
         $PrimaryProbe,
@@ -136,7 +136,7 @@ function Format-WhenAnswerReading {
     $note = ''
     if ($null -ne $PrimaryProbe) {
         $offsetSec = [double]$PrimaryProbe.offsetMs / 1000.0
-        $uncSec = (Get-WhenProbeUtcUncMs -Probe $PrimaryProbe) / 1000.0
+        $uncSec = (Get-FractionClockProbeUtcUncMs -Probe $PrimaryProbe) / 1000.0
         $absStr = Format-TangoPrecisionValue -Value ([Math]::Abs($offsetSec)) -Uncertainty $uncSec
         $uncStr = Format-TangoPrecisionValue -Value $uncSec -Uncertainty $uncSec
         $roundedAbs = 0.0
@@ -153,8 +153,8 @@ function Format-WhenAnswerReading {
         $offsetPart = if ($Offline) { '-- (offline)' } else { '-- (no server answered)' }
     }
 
-    $w32LastSync = Get-WhenReadingByKey -Readings $W32TimeResult.readings -Key 'last sync'
-    $diaryLastSync = Get-WhenReadingByKey -Readings $SyncDiaryResult.readings -Key 'last sync event'
+    $w32LastSync = Get-FractionClockReadingByKey -Readings $W32TimeResult.readings -Key 'last sync'
+    $diaryLastSync = Get-FractionClockReadingByKey -Readings $SyncDiaryResult.readings -Key 'last sync event'
     if ($null -ne $w32LastSync -and $null -ne $w32LastSync.value) {
         $lastSyncPart = "last synced $($w32LastSync.value)"
     } elseif ($null -ne $diaryLastSync -and $null -ne $diaryLastSync.value -and [bool]$W32TimeResult.isWindows) {
@@ -170,7 +170,7 @@ function Format-WhenAnswerReading {
         $lastSyncPart = 'last synced -- (never in 90 days)'
     }
 
-    $activeSrc = Get-WhenReadingByKey -Readings $W32TimeResult.readings -Key 'active source'
+    $activeSrc = Get-FractionClockReadingByKey -Readings $W32TimeResult.readings -Key 'active source'
     if ($null -ne $activeSrc -and $null -ne $activeSrc.value) {
         $sourcePart = "source $($activeSrc.value)"
     } else {
@@ -183,13 +183,13 @@ function Format-WhenAnswerReading {
         -Value "this laptop is $offsetPart, $lastSyncPart, $sourcePart" `
         -Provenance 'C' `
         -Inputs @('sntp_offset', 'sntp_unc_to_utc', 'last_sync', 'active_source') `
-        -Source '01-when/when.ps1' `
+        -Source '01-fraction-clock/fraction-clock.ps1' `
         -ObservedAtUtc $obs `
         -ValiditySeconds 10 `
         -Note $note
 }
 
-function Build-WhenKerberosCheck {
+function Build-FractionClockKerberosCheck {
     <# Evaluates |offset| + +- to UTC against Microsoft MaxClockSkew (300 s) and 60 s warn margin. #>
     param(
         $PrimaryProbe,
@@ -208,7 +208,7 @@ function Build-WhenKerberosCheck {
             -ObservedAtUtc $obs
     }
 
-    $uncMs = Get-WhenProbeUtcUncMs -Probe $PrimaryProbe
+    $uncMs = Get-FractionClockProbeUtcUncMs -Probe $PrimaryProbe
     $uncSec = $uncMs / 1000.0
     $boundSec = ([Math]::Abs([double]$PrimaryProbe.offsetMs) + $uncMs) / 1000.0
     $boundStr = Format-TangoPrecisionValue -Value $boundSec -Uncertainty $uncSec
@@ -233,7 +233,7 @@ function Build-WhenKerberosCheck {
         -ObservedAtUtc $obs
 }
 
-function Build-WhenReport {
+function Build-FractionClockReport {
     <# Assembles the unified chapter 1 report (ANSWER first, evidence sections, then CHECKS). #>
     param(
         [Parameter(Mandatory = $true)]$HostClockResult,
@@ -252,8 +252,8 @@ function Build-WhenReport {
         [DateTime]::UtcNow
     }
 
-    $primaryProbe = if ($Offline) { $null } else { Select-WhenPrimarySntpProbe -Probes $SntpResult.probes }
-    $answerReading = Format-WhenAnswerReading `
+    $primaryProbe = if ($Offline) { $null } else { Select-FractionClockPrimarySntpProbe -Probes $SntpResult.probes }
+    $answerReading = Format-FractionClockAnswerReading `
         -PrimaryProbe $primaryProbe `
         -W32TimeResult $W32TimeResult `
         -SyncDiaryResult $SyncDiaryResult `
@@ -295,7 +295,7 @@ function Build-WhenReport {
     }
 
     $checks = New-Object System.Collections.Generic.List[object]
-    $checks.Add((Build-WhenKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $obs))
+    $checks.Add((Build-FractionClockKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $obs))
 
     if (-not [bool]$W32TimeResult.isWindows) {
         $checks.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail '-- (windows only)' -Provenance 'S' -Source 'w32time' -ObservedAtUtc $obs))
@@ -323,24 +323,25 @@ function Build-WhenReport {
     $checks.Add((New-TangoCheck -Key 'query budget' -Status $budgetStatus -Detail "$($SntpResult.queriesUsed) of $($SntpResult.maxQueries) used" -Provenance 'C' -Source 'sntp:budget' -ObservedAtUtc $obs))
 
     $rep = New-TangoReport `
-        -Instrument '01-when' `
+        -Instrument '01-fraction-clock' `
         -Sections $sections.ToArray() `
         -Checks $checks.ToArray() `
         -Strict:$Strict `
         -GeneratedAtUtc $obs
-    $rep['version'] = (Get-WhenVersion)
+    $rep['app'] = 'fraction clock'
+    $rep['version'] = (Get-FractionClockVersion)
     return $rep
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
     if ($Version) {
         Set-TangoConsoleUtf8
-        Write-Output (Get-WhenVersion)
+        Write-Output (Get-FractionClockVersion)
         exit 0
     }
     $exitCode = 0
     if ($Detail) {
-        Invoke-TangoMain -Instrument '01-when' -Json:$Json -Plain:$Plain -Width $Width -ExitCode ([ref]$exitCode) -Body {
+        Invoke-TangoMain -Instrument '01-fraction-clock' -Json:$Json -Plain:$Plain -Width $Width -ExitCode ([ref]$exitCode) -Body {
             if ($Width -lt 0) {
                 throw (New-TangoUsageException -Why "Width ($Width) must be >= 0." -Try 'omit -Width or pass a positive integer')
             }
@@ -349,11 +350,11 @@ if ($MyInvocation.InvocationName -ne '.') {
             $hostClk = Get-HostClockReadings -SyncUncertaintyReason $syncReason
             $diary = Get-SyncDiaryReadings
             $sntp = if ($Offline) {
-                Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+                Build-FractionClockOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
             } else {
                 Get-SntpReadings
             }
-            return Build-WhenReport `
+            return Build-FractionClockReport `
                 -HostClockResult $hostClk `
                 -W32TimeResult $w32 `
                 -SyncDiaryResult $diary `
@@ -379,11 +380,11 @@ if ($MyInvocation.InvocationName -ne '.') {
 
         if ($Offline -or $Json -or $Plain -or $NoAnim -or ($Screen -eq 'know')) {
             $sntp = if ($Offline) {
-                Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+                Build-FractionClockOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
             } else {
                 Get-SntpReadings
             }
-            $v2 = Build-WhenV2Data `
+            $v2 = Build-FractionClockV2Data `
                 -HostClockResult $hostClk `
                 -W32TimeResult $w32 `
                 -SyncDiaryResult $diary `
@@ -396,8 +397,8 @@ if ($MyInvocation.InvocationName -ne '.') {
                 Write-Output (ConvertTo-Json -InputObject $v2 -Depth 10)
             } elseif ($Plain) {
                 $targetScreen = if ([string]::IsNullOrEmpty($Screen)) { 'all' } else { $Screen }
-                $homeScreen = Build-WhenHomeScreen -V2Data $v2
-                $knowScreen = Build-WhenHowWeKnowScreen -V2Data $v2 -Width $effWidth
+                $homeScreen = Build-FractionClockHomeScreen -V2Data $v2
+                $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2 -Width $effWidth
                 if ($targetScreen -eq 'home') {
                     foreach ($l in (Render-TangoScreen -Screen $homeScreen -Width $effWidth -Plain)) { Write-Output $l }
                 } elseif ($targetScreen -eq 'know') {
@@ -408,10 +409,10 @@ if ($MyInvocation.InvocationName -ne '.') {
                     foreach ($l in (Render-TangoScreen -Screen $knowScreen -Width $effWidth -Plain)) { Write-Output $l }
                 }
             } else {
-                $null = Show-WhenLogoDrop -Version (Get-WhenVersion) -Width $effWidth -NoAnim:$NoAnim
-                $homeScreen = Build-WhenHomeScreen -V2Data $v2
-                $knowScreen = Build-WhenHowWeKnowScreen -V2Data $v2 -Width $effWidth
-                $fixScreen = Build-WhenFixScreen -V2Data $v2
+                $null = Show-FractionClockLogoDrop -Version (Get-FractionClockVersion) -Width $effWidth -NoAnim:$NoAnim
+                $homeScreen = Build-FractionClockHomeScreen -V2Data $v2
+                $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2 -Width $effWidth
+                $fixScreen = Build-FractionClockFixScreen -V2Data $v2
                 $screens = if ($Screen -eq 'know') { @($knowScreen) } else { @($homeScreen, $knowScreen) }
                 $null = Invoke-TangoScreenSession -Screens $screens -FixScreen $fixScreen -Width $effWidth -NoAnim:$NoAnim
             }
@@ -425,8 +426,8 @@ if ($MyInvocation.InvocationName -ne '.') {
             if ($isInteractiveOut) {
                 try {
                     $bgPs = [powershell]::Create()
-                    $tangoPath = Join-Path $Script:WhenSharedDir 'TangoShell.ps1'
-                    $sntpPath = Join-Path $Script:WhenDir 'SntpClient.ps1'
+                    $tangoPath = Join-Path $Script:FractionClockSharedDir 'TangoShell.ps1'
+                    $sntpPath = Join-Path $Script:FractionClockDir 'SntpClient.ps1'
                     [void]$bgPs.AddScript('param($tangoFile, $sntpFile) . $tangoFile; . $sntpFile; Get-SntpReadings').AddArgument($tangoPath).AddArgument($sntpPath)
                     $bgAsync = $bgPs.BeginInvoke()
                 } catch {
@@ -434,11 +435,11 @@ if ($MyInvocation.InvocationName -ne '.') {
                     $bgPs = $null
                     $bgAsync = $null
                 }
-                $null = Show-WhenLogoDrop -Version (Get-WhenVersion) -Width $effWidth -NoAnim:$NoAnim
+                $null = Show-FractionClockLogoDrop -Version (Get-FractionClockVersion) -Width $effWidth -NoAnim:$NoAnim
             }
 
-            $placeholderSntp = Build-WhenOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
-            $placeholderV2 = Build-WhenV2Data `
+            $placeholderSntp = Build-FractionClockOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
+            $placeholderV2 = Build-FractionClockV2Data `
                 -HostClockResult $hostClk `
                 -W32TimeResult $w32 `
                 -SyncDiaryResult $diary `
@@ -475,7 +476,7 @@ if ($MyInvocation.InvocationName -ne '.') {
                     if ($null -eq $state.sntp) {
                         $state.sntp = Get-SntpReadings
                     }
-                    $state.v2 = Build-WhenV2Data `
+                    $state.v2 = Build-FractionClockV2Data `
                         -HostClockResult $hostClk `
                         -W32TimeResult $w32 `
                         -SyncDiaryResult $diary `
@@ -483,8 +484,8 @@ if ($MyInvocation.InvocationName -ne '.') {
                         -Offline:$false `
                         -Strict:$Strict `
                         -GeneratedAtUtc ([DateTime]::UtcNow)
-                    $builtHome = Build-WhenHomeScreen -V2Data $state.v2
-                    $builtKnow = Build-WhenHowWeKnowScreen -V2Data $state.v2 -Width $effWidth
+                    $builtHome = Build-FractionClockHomeScreen -V2Data $state.v2
+                    $builtKnow = Build-FractionClockHowWeKnowScreen -V2Data $state.v2 -Width $effWidth
                     if ($null -ne $state.homeScreen) {
                         $state.homeScreen['whatYouAreLookingAt'] = $builtHome.whatYouAreLookingAt
                         $state.homeScreen['whyItems'] = $builtHome.whyItems
@@ -497,17 +498,17 @@ if ($MyInvocation.InvocationName -ne '.') {
 
             $homeResolver = {
                 & $resolveV2
-                return Build-WhenHomeBodyLines -V2Data $state.v2
+                return Build-FractionClockHomeBodyLines -V2Data $state.v2
             }
             $knowResolver = {
                 & $resolveV2
-                return Build-WhenHowWeKnowBodyLines -V2Data $state.v2 -Width $effWidth
+                return Build-FractionClockHowWeKnowBodyLines -V2Data $state.v2 -Width $effWidth
             }
 
-            $homeScreen = Build-WhenHomeScreen -V2Data $placeholderV2 -AnswerResolver $homeResolver -PendingServer 'time.nist.gov'
+            $homeScreen = Build-FractionClockHomeScreen -V2Data $placeholderV2 -AnswerResolver $homeResolver -PendingServer 'time.nist.gov'
             $homeScreen['whatYouAreLookingAt'] = 'your laptop clock compared with an atomic time server over the network'
-            $knowScreen = Build-WhenHowWeKnowScreen -V2Data $placeholderV2 -Width $effWidth -BodyResolver $knowResolver
-            $fixScreen = Build-WhenFixScreen -V2Data $placeholderV2
+            $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $placeholderV2 -Width $effWidth -BodyResolver $knowResolver
+            $fixScreen = Build-FractionClockFixScreen -V2Data $placeholderV2
             $state.homeScreen = $homeScreen
             $state.knowScreen = $knowScreen
 
@@ -530,14 +531,15 @@ if ($MyInvocation.InvocationName -ne '.') {
         if ($null -ne $ex.Data -and $ex.Data.Contains('TangoExitCode') -and [int]$ex.Data['TangoExitCode'] -eq 2) {
             $tryHint = if ($ex.Data.Contains('TangoTry')) { [string]$ex.Data['TangoTry'] } else { 'check flags and re-run' }
             $errRec = New-TangoError -Word 'usage' -Why $ex.Message -Try $tryHint
-            $errReport = New-TangoReport -Instrument '01-when' -Errors @($errRec) -ExitCode 2
+            $errReport = New-TangoReport -Instrument '01-fraction-clock' -Errors @($errRec) -ExitCode 2
             Write-TangoOutput -Report $errReport -Json:$Json -Plain:$Plain -Width $Width
             $exitCode = 2
         } else {
             $whyMsg = if ([string]::IsNullOrWhiteSpace($ex.Message)) { 'unhandled runtime exception' } else { ($ex.Message -replace '\r?\n', ' ') }
             if ($Json) {
                 $crashObj = [ordered]@{
-                    instrument     = '01-when'
+                    instrument     = '01-fraction-clock'
+                    app            = 'fraction clock'
                     schemaVersion  = 2
                     generatedAtUtc = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
                     exitRule       = 'hummer-warn-1'

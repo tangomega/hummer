@@ -1,6 +1,6 @@
 #!/bin/sh
-# when.sh - launcher for 01-when/when.ps1 on Linux (Raspberry Pi 5).
-# runs when.ps1 with pwsh, waits for a key, passes the exit code through. ASCII only.
+# fraction-clock.sh - launcher for 01-fraction-clock/fraction-clock.ps1 on Linux (Raspberry Pi 5).
+# runs fraction-clock.ps1 with pwsh, waits for a key, passes the exit code through. ASCII only.
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
@@ -21,11 +21,11 @@ if [ -f "$DIR/VERSION" ]; then
   VER="$(tr -d '\r\n' < "$DIR/VERSION")"
 fi
 if [ -n "$VER" ]; then
-  printf '\033]0;when %s\007' "$VER"
+  printf '\033]0;fraction clock %s\007' "$VER"
 else
-  printf '\033]0;when\007'
+  printf '\033]0;fraction clock\007'
 fi
-pwsh -NoProfile -File "$DIR/when.ps1" "$@"
+pwsh -NoProfile -File "$DIR/fraction-clock.ps1" "$@"
 RC=$?
 
 echo

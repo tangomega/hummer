@@ -4,7 +4,7 @@ A house of small, honest instruments, one folder per question. Built on a Window
 
 - `shared/` output style, `±` and age handling, linter, and test harness (see `.agents/rules/shared.md`)
 - `tools/` build recorder and lifecycle hooks (see `.agents/rules/tools.md`)
-- `01-when/` how does my laptop know what time it is (see `.agents/rules/01-when.md`)
+- `01-fraction-clock/` how does my laptop know what time it is (see `.agents/rules/01-fraction-clock.md`)
 
 ## Core rules (tangoSHELL)
 The full style guide is `.agents/skills/tangoshell/SKILL.md`:
@@ -19,6 +19,7 @@ The full style guide is `.agents/skills/tangoshell/SKILL.md`:
 - PowerShell first, strictly 7-bit ASCII sources (glyphs from code points), working in both Windows PowerShell 5.1 and PowerShell 7 on Linux. Python twins come later.
 - No spinners or progress bars without a real counter behind them.
 - Voice: calm, plain, lowercase prose. No hype, no emoji, no apologies, no exclamation marks.
+- Naming (all chapters): an app is named for what its first screen shows, in plain literal objective words, lowercase with hyphens for files and spaces for display; no praise words or metaphors.
 
 ## How to work here
 - Plan first (`buildlog/plans/<nn>-<name>.md`), ask when unclear, and wait for approval before writing code.

@@ -19,7 +19,7 @@ Test-Case 'width clamping and non-overflow across 40, 60, 80, 120' {
     $sec = New-TangoSection -Id 'w32' -Label 'W32TIME' -Readings @($r) -Rows @(
         [ordered]@{ key = 'hop 1'; value = '168.61.215.74 s3 rtt 24 ms offset +12 +-12 ms' }
     )
-    $rep = New-TangoReport -Instrument '01-when' -Sections @($sec) -Checks @($chk) -GeneratedAtUtc $now
+    $rep = New-TangoReport -Instrument '01-fraction-clock' -Sections @($sec) -Checks @($chk) -GeneratedAtUtc $now
 
     foreach ($w in @(40, 60, 80, 120)) {
         $plainLines = Render-TangoReport -Report $rep -Width $w -Plain -NowUtc $now
@@ -120,7 +120,7 @@ Test-Case '-Plain and NO_COLOR=1 emit zero ANSI escapes' {
         $env:NO_COLOR = ''
         $now = [DateTime]::SpecifyKind([DateTime]'2026-12-11T18:00:00Z', [DateTimeKind]::Utc)
         $r = New-TangoReading -Key 'offset' -Value 5 -Unit 'ms' -Uncertainty 2 -Provenance 'C' -Inputs @('T1','T2','T3','T4') -Source 'sntp' -ObservedAtUtc $now -ValiditySeconds 10
-        $rep = New-TangoReport -Instrument '01-when' -Sections @(New-TangoSection -Id 's' -Label 'TEST' -Readings @($r)) -GeneratedAtUtc $now
+        $rep = New-TangoReport -Instrument '01-fraction-clock' -Sections @(New-TangoSection -Id 's' -Label 'TEST' -Readings @($r)) -GeneratedAtUtc $now
 
         $plain = Render-TangoReport -Report $rep -Width 60 -Plain -NowUtc $now
         Assert-Equal 0 (Test-TangoOutputLint -Lines $plain -Width 60 -Plain -Report $rep).Count
@@ -138,11 +138,11 @@ Test-Case 'JSON projection round-trips sections, rows, checks, and exitRule' {
     $r = New-TangoReading -Key 'offset' -Value 12 -Unit 'ms' -Uncertainty 4 -Provenance 'C' -Inputs @('T1','T2','T3','T4') -Source 'sntp' -ObservedAtUtc $now -ValiditySeconds 10
     $chk = New-TangoCheck -Key 'work login' -Status 'OK' -Detail 'margin 299 s' -Provenance 'C' -Source 'sntp' -ObservedAtUtc $now
     $sec = New-TangoSection -Id 'chain' -Label 'SNTP CHAIN' -Readings @($r) -Rows @([ordered]@{ key = 'hop 1'; value = 'gps s1' })
-    $rep = New-TangoReport -Instrument '01-when' -Sections @($sec) -Checks @($chk) -GeneratedAtUtc $now
+    $rep = New-TangoReport -Instrument '01-fraction-clock' -Sections @($sec) -Checks @($chk) -GeneratedAtUtc $now
 
     $jsonOut = Write-TangoOutput -Report $rep -Json
     $obj = ConvertFrom-Json ($jsonOut -join "`n")
-    Assert-Equal '01-when' $obj.instrument
+    Assert-Equal '01-fraction-clock' $obj.instrument
     Assert-Equal 'hummer-warn-1' $obj.exitRule
     Assert-Equal 0 $obj.exitCode
     Assert-Equal 1 @($obj.sections).Count

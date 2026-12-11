@@ -1,6 +1,6 @@
 # ntp and sntp v4 (`RFC 5905` and `RFC 4330`)
 
-short reference for the wire protocol, timestamp math, uncertainty bounds, and chain climb used by `01-when/SntpClient.ps1`.
+short reference for the wire protocol, timestamp math, uncertainty bounds, and chain climb used by `01-fraction-clock/SntpClient.ps1`.
 
 ## 48-byte packet layout (UDP port 123)
 
@@ -44,7 +44,7 @@ given client transmit time $T_1$, server receive time $T_2$, server transmit tim
 ## client rate limiting and kiss-o'-death backoff
 
 - RFC 4330 section 10 recommends SNTP clients never poll a server more frequently than strictly needed and enforce a minimum spacing between packets, while RFC 5905 section 7.4 / RFC 4330 section 8 require clients receiving a Kiss-o'-Death packet (`RATE`, `DENY`, `RSTR`) to back off immediately and avoid retrying the server.
-- `01-when/SntpClient.ps1` enforces at most 1 query per server per run, a 4-second minimum interval per endpoint, and a hard 6-query ceiling across initial probes and chain climbs.
+- `01-fraction-clock/SntpClient.ps1` enforces at most 1 query per server per run, a 4-second minimum interval per endpoint, and a hard 6-query ceiling across initial probes and chain climbs.
 - **sources:** IETF RFC 4330, sections 8 (*Kiss-o'-Death Packet*) and 10 (*Best Practices*); IETF RFC 5905, section 7.4 (*The Kiss-o'-Death Packet*).
 
 ## reference identifier (`RefID`) and climbing the chain

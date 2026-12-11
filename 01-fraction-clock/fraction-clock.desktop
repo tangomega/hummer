@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=when
+Name=fraction clock
 Comment=how does my computer know what time it is
-Exec=sh -c 'cd "$(dirname "$(readlink -f "%k")")" && exec ./when.sh'
+Exec=sh -c 'cd "$(dirname "$(readlink -f "%k")")" && exec ./fraction-clock.sh'
 Terminal=true
 Icon=preferences-system-time
 Categories=Utility;

@@ -1,17 +1,17 @@
-# 01-when/tests/SntpClient.Tests.ps1
+# 01-fraction-clock/tests/SntpClient.Tests.ps1
 # Strictly offline tests for SntpClient.ps1 using pure fixtures and loopback FakeSntpServer.ps1.
 # Never queries live DNS or external NTP servers. Strictly 7-bit ASCII.
 
 $ErrorActionPreference = 'Stop'
 
-$whenDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$repoRoot = (Resolve-Path -LiteralPath (Join-Path $whenDir '..')).Path
+$appDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $appDir '..')).Path
 $sharedDir = Join-Path $repoRoot 'shared'
 
 . (Join-Path $sharedDir 'TangoShell.ps1')
 . (Join-Path $sharedDir 'TangoLint.ps1')
 . (Join-Path $sharedDir 'TestHarness.ps1')
-. (Join-Path $whenDir 'SntpClient.ps1')
+. (Join-Path $appDir 'SntpClient.ps1')
 . (Join-Path $PSScriptRoot 'FakeSntpServer.ps1')
 
 Reset-TestSuite

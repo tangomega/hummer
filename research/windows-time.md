@@ -1,6 +1,6 @@
 # windows time (`w32time`, kernel clock, event log, kerberos)
 
-short reference for the Windows-side claims used by `01-when/`.
+short reference for the Windows-side claims used by `01-fraction-clock/`.
 
 ## windows time service (`w32time`) and registry flags
 
@@ -17,7 +17,7 @@ short reference for the Windows-side claims used by `01-when/`.
 
 - observed locally on Windows 11 (`PowerShell 5.1.26100.10248`, `2026-12-11`, standard non-elevated shell):
   - `Get-Service w32time`, `HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\Parameters`, `w32tm /query /status /verbose`, and `w32tm /query /peers` succeed without administrator elevation.
-  - `w32tm /query /source` fails unprivileged with `Access is denied. (0x80070005)`. `01-when/` therefore reads `Source:` from `w32tm /query /status /verbose`.
+  - `w32tm /query /source` fails unprivileged with `Access is denied. (0x80070005)`. `01-fraction-clock/` therefore reads `Source:` from `w32tm /query /status /verbose`.
 - when `w32time` has not completed a sync, `w32tm /query /status /verbose` reports `Leap Indicator: 3(not synchronized)`, `Stratum: 0 (unspecified)`, `Last Successful Sync Time: unspecified`, and `Source: Local CMOS Clock`.
 
 ## kernel clock tick adjustment and monotonic counter
@@ -40,7 +40,7 @@ short reference for the Windows-side claims used by `01-when/`.
     - `34`: *"The time service has detected that the system time needs to be changed by %1 seconds. The time service will not change the system time by more than %2 seconds..."*
     - `50`: *"The time service detected a time difference of greater than %1 milliseconds for %2 seconds... The time service is no longer synchronized..."*
     - `142`: *"The time service has stopped advertising as a time source because the local clock is not synchronized."*
-- what counts as a sync in `01-when/`: only `35` ("now synchronizing the system time with the time source") is the service actually synchronizing the clock. `37` only says the NtpClient provider is receiving valid time data from a peer; it does not say the clock was set or that `w32time` is synchronized (observed on this host: `37` at `2026-12-11T15:46:14Z` while `w32tm /query /status` showed `Leap Indicator: 3(not synchronized)`, `Last Successful Sync Time: unspecified`). `01-when/` therefore reports `37` separately as `last time-data event`, never as a sync.
+- what counts as a sync in `01-fraction-clock/`: only `35` ("now synchronizing the system time with the time source") is the service actually synchronizing the clock. `37` only says the NtpClient provider is receiving valid time data from a peer; it does not say the clock was set or that `w32time` is synchronized (observed on this host: `37` at `2026-12-11T15:46:14Z` while `w32tm /query /status` showed `Leap Indicator: 3(not synchronized)`, `Last Successful Sync Time: unspecified`). `01-fraction-clock/` therefore reports `37` separately as `last time-data event`, never as a sync.
 - if no event in the window records a numeric step magnitude, the instrument reports `--` with the reason rather than inventing a delta.
 - **sources:** direct `System` event log and `Get-WinEvent -ListProvider 'Microsoft-Windows-Time-Service'` inspection on this host (`2026-12-11`); Microsoft Learn, *Troubleshoot Windows Time service*, https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/troubleshoot-windows-time-service ; Microsoft Learn, *Windows Time service tools and settings*, https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings
 
@@ -48,5 +48,5 @@ short reference for the Windows-side claims used by `01-when/`.
 
 - Kerberos V5 timestamps authentication tickets to prevent replay attacks. RFC 4120 recommends a default maximum clock skew of `5 minutes` (`300 s`).
 - Windows Active Directory applies the same `5 minutes` (`300 s`) default (commonly referred to as Kerberos `MaxClockSkew`) via Group Policy `Computer Configuration\Windows Settings\Security Settings\Account Policies\Kerberos Policy` — *Maximum tolerance for computer clock synchronization*. if client-to-KDC clock offset reaches or exceeds `300 s`, Kerberos authentication fails (`KRB_AP_ERR_SKEW`, error `0x25`).
-- `01-when/when.ps1` checks the worst-case UTC bound (`|offset| + ± to UTC`) against `300 s` (`FAIL` at or above `300 s`, `OK` below `300 s`), adding an instrument early-warning margin (`WARN` above `60 s`, 20% of the `300 s` limit).
+- `01-fraction-clock/fraction-clock.ps1` checks the worst-case UTC bound (`|offset| + ± to UTC`) against `300 s` (`FAIL` at or above `300 s`, `OK` below `300 s`), adding an instrument early-warning margin (`WARN` above `60 s`, 20% of the `300 s` limit).
 - **sources:** IETF RFC 4120 (*The Kerberos Network Authentication Service (V5)*, section 10 / default `clockskew` 5 minutes), https://www.rfc-editor.org/rfc/rfc4120 ; Microsoft Learn, *Maximum tolerance for computer clock synchronization*, https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization

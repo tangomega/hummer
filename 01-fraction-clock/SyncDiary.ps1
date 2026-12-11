@@ -1,4 +1,4 @@
-# 01-when/SyncDiary.ps1
+# 01-fraction-clock/SyncDiary.ps1
 # Read-only 90-day diary from System event log (Microsoft-Windows-Time-Service).
 # On non-Windows systems (Raspberry Pi 5 / Linux), prints -- with "windows only".
 # Works on Windows PowerShell 5.1 and PowerShell 7. Strictly 7-bit ASCII.

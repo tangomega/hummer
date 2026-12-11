@@ -9800,3 +9800,570 @@
 {"t":"2026-12-11T22:15:49.714Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"fatal: Unable to create \u0027C:/hummer/.git/index.lock\u0027: Permission denied"}
 {"t":"2026-12-11T22:15:49.725Z","kind":"exit","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":128}
 {"t":"2026-12-11T22:15:59.466Z","kind":"start","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T22:15:59.563Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027.agents/rules/01-when.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.574Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/WhenScreens.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.579Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/tests/WhenV2.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.582Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u002701-when/when.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.591Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.610Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/plans/08-commit10-screen-home.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.617Z","kind":"err","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T22:15:59.627Z","kind":"exit","cmd":"git add .agents/rules/01-when.md 01-when/WhenScreens.ps1 01-when/when.ps1 01-when/tests/WhenV2.Tests.ps1 buildlog/plans/08-commit10-screen-home.md buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T22:16:05.814Z","kind":"start","cmd":"git commit --amend --no-edit","line":""}
+{"t":"2026-12-11T22:16:05.931Z","kind":"err","cmd":"git commit --amend --no-edit","line":"fatal: Unable to create \u0027C:/hummer/.git/index.lock\u0027: Permission denied"}
+{"t":"2026-12-11T22:16:05.943Z","kind":"exit","cmd":"git commit --amend --no-edit","line":"","exit":128}
+{"t":"2026-12-11T22:16:25.661Z","kind":"start","cmd":"git commit --amend --no-edit","line":""}
+{"t":"2026-12-11T22:16:26.417Z","kind":"commit","cmd":"git commit","line":"when v2 step 2: 100-col screen engine, home/how-we-know screens, and rec.ps1 escaped-email scrub","hash":"cf54cb7faeb9dfc7d5b395c69856489352bc1c9f","message":"when v2 step 2: 100-col screen engine, home/how-we-know screens, and rec.ps1 escaped-email scrub","files":[".agents/rules/01-when.md","01-when/VERSION","01-when/WhenScreens.ps1","01-when/tests/Launcher.Tests.ps1","01-when/tests/WhenV2.Tests.ps1","01-when/when.cmd","01-when/when.ps1","01-when/when.sh","buildlog/2026-12-11.jsonl","buildlog/plans/08-commit10-screen-home.md","buildlog/steps.md","research/the-chain.md","shared/TangoScreen.ps1","shared/TangoShell.ps1","shared/tests/TangoScreen.Tests.ps1","tools/rec.ps1","tools/tests/Rec.Tests.ps1"]}
+{"t":"2026-12-11T22:16:26.506Z","kind":"out","cmd":"git commit --amend --no-edit","line":"[main cf54cb7] when v2 step 2: 100-col screen engine, home/how-we-know screens, and rec.ps1 escaped-email scrub"}
+{"t":"2026-12-11T22:16:26.510Z","kind":"out","cmd":"git commit --amend --no-edit","line":" Date: Fri Dec 11 16:03:33 2026 -0600"}
+{"t":"2026-12-11T22:16:26.513Z","kind":"out","cmd":"git commit --amend --no-edit","line":" 17 files changed, 5642 insertions(+), 126 deletions(-)"}
+{"t":"2026-12-11T22:16:26.515Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-when/VERSION"}
+{"t":"2026-12-11T22:16:26.516Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-when/WhenScreens.ps1"}
+{"t":"2026-12-11T22:16:26.517Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-when/tests/WhenV2.Tests.ps1"}
+{"t":"2026-12-11T22:16:26.520Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 buildlog/plans/08-commit10-screen-home.md"}
+{"t":"2026-12-11T22:16:26.521Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 shared/TangoScreen.ps1"}
+{"t":"2026-12-11T22:16:26.523Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 shared/tests/TangoScreen.Tests.ps1"}
+{"t":"2026-12-11T22:16:26.528Z","kind":"exit","cmd":"git commit --amend --no-edit","line":"","exit":0}
+{"t":"2026-12-11T22:19:03.251Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-11T22:19:03.441Z","kind":"err","cmd":"git push origin main","line":"fatal: unable to access \u0027https://github.com/tangomega/hummer.git/\u0027: Could not resolve host: github.com"}
+{"t":"2026-12-11T22:19:03.452Z","kind":"exit","cmd":"git push origin main","line":"","exit":128}
+{"t":"2026-12-11T22:19:26.218Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-11T22:19:28.703Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T22:19:28.709Z","kind":"err","cmd":"git push origin main","line":"   0ac7e6e..cf54cb7  main -\u003e main"}
+{"t":"2026-12-11T22:19:28.726Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}
+{"t":"2026-12-11T22:19:34.398Z","kind":"start","cmd":"git status -sb","line":""}
+{"t":"2026-12-11T22:19:34.525Z","kind":"out","cmd":"git status -sb","line":"## main...origin/main"}
+{"t":"2026-12-11T22:19:34.533Z","kind":"out","cmd":"git status -sb","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T22:19:34.541Z","kind":"exit","cmd":"git status -sb","line":"","exit":0}
+{"t":"2026-12-11T22:23:40.922Z","kind":"start","cmd":"git mv 01-when 01-fraction-clock","line":""}
+{"t":"2026-12-11T22:23:41.046Z","kind":"err","cmd":"git mv 01-when 01-fraction-clock","line":"fatal: Unable to create \u0027C:/hummer/.git/index.lock\u0027: Permission denied"}
+{"t":"2026-12-11T22:23:41.068Z","kind":"exit","cmd":"git mv 01-when 01-fraction-clock","line":"","exit":128}
+{"t":"2026-12-11T22:23:54.577Z","kind":"start","cmd":"git mv 01-when 01-fraction-clock","line":""}
+{"t":"2026-12-11T22:23:54.694Z","kind":"exit","cmd":"git mv 01-when 01-fraction-clock","line":"","exit":0}
+{"t":"2026-12-11T22:23:55.075Z","kind":"start","cmd":"git mv 01-fraction-clock/when.ps1 01-fraction-clock/fraction-clock.ps1","line":""}
+{"t":"2026-12-11T22:23:55.190Z","kind":"exit","cmd":"git mv 01-fraction-clock/when.ps1 01-fraction-clock/fraction-clock.ps1","line":"","exit":0}
+{"t":"2026-12-11T22:23:55.552Z","kind":"start","cmd":"git mv 01-fraction-clock/when.cmd 01-fraction-clock/fraction-clock.cmd","line":""}
+{"t":"2026-12-11T22:23:55.664Z","kind":"exit","cmd":"git mv 01-fraction-clock/when.cmd 01-fraction-clock/fraction-clock.cmd","line":"","exit":0}
+{"t":"2026-12-11T22:23:56.068Z","kind":"start","cmd":"git mv 01-fraction-clock/when.sh 01-fraction-clock/fraction-clock.sh","line":""}
+{"t":"2026-12-11T22:23:56.173Z","kind":"exit","cmd":"git mv 01-fraction-clock/when.sh 01-fraction-clock/fraction-clock.sh","line":"","exit":0}
+{"t":"2026-12-11T22:23:56.548Z","kind":"start","cmd":"git mv 01-fraction-clock/when.desktop 01-fraction-clock/fraction-clock.desktop","line":""}
+{"t":"2026-12-11T22:23:56.651Z","kind":"exit","cmd":"git mv 01-fraction-clock/when.desktop 01-fraction-clock/fraction-clock.desktop","line":"","exit":0}
+{"t":"2026-12-11T22:23:57.042Z","kind":"start","cmd":"git mv 01-fraction-clock/WhenScreens.ps1 01-fraction-clock/FractionClockScreens.ps1","line":""}
+{"t":"2026-12-11T22:23:57.143Z","kind":"exit","cmd":"git mv 01-fraction-clock/WhenScreens.ps1 01-fraction-clock/FractionClockScreens.ps1","line":"","exit":0}
+{"t":"2026-12-11T22:23:57.510Z","kind":"start","cmd":"git mv 01-fraction-clock/tests/When.Tests.ps1 01-fraction-clock/tests/FractionClock.Tests.ps1","line":""}
+{"t":"2026-12-11T22:23:57.603Z","kind":"exit","cmd":"git mv 01-fraction-clock/tests/When.Tests.ps1 01-fraction-clock/tests/FractionClock.Tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T22:23:58.007Z","kind":"start","cmd":"git mv 01-fraction-clock/tests/WhenV2.Tests.ps1 01-fraction-clock/tests/FractionClockV2.Tests.ps1","line":""}
+{"t":"2026-12-11T22:23:58.107Z","kind":"exit","cmd":"git mv 01-fraction-clock/tests/WhenV2.Tests.ps1 01-fraction-clock/tests/FractionClockV2.Tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T22:23:58.491Z","kind":"start","cmd":"git mv .agents/rules/01-when.md .agents/rules/01-fraction-clock.md","line":""}
+{"t":"2026-12-11T22:23:58.595Z","kind":"exit","cmd":"git mv .agents/rules/01-when.md .agents/rules/01-fraction-clock.md","line":"","exit":0}
+{"t":"2026-12-11T22:26:52.934Z","kind":"start","cmd":"run-tests.ps1","line":""}
+{"t":"2026-12-11T22:26:53.692Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-11T22:26:54.070Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T22:26:55.949Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.964Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.965Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.966Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.967Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.970Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.970Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.971Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.972Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.973Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.974Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.975Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T22:26:55.976Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:26:55.976Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-11T22:27:03.069Z","kind":"out","cmd":"run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.070Z","kind":"out","cmd":"run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.072Z","kind":"out","cmd":"run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.073Z","kind":"out","cmd":"run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.074Z","kind":"out","cmd":"run-tests.ps1","line":"  Kerberos check thresholds (\u003c 60 OK, \u003e 60 WARN, \u003e= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.075Z","kind":"out","cmd":"run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.076Z","kind":"out","cmd":"run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.077Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.078Z","kind":"out","cmd":"run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.079Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:27:03.080Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:03.080Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-11T22:27:18.644Z","kind":"out","cmd":"run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.655Z","kind":"out","cmd":"run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.657Z","kind":"out","cmd":"run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.658Z","kind":"out","cmd":"run-tests.ps1","line":"  Stratum \u003e 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.660Z","kind":"out","cmd":"run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.660Z","kind":"out","cmd":"run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.661Z","kind":"out","cmd":"run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.663Z","kind":"out","cmd":"run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.665Z","kind":"out","cmd":"run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.667Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:27:18.667Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:18.668Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-11T22:27:19.389Z","kind":"out","cmd":"run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.390Z","kind":"out","cmd":"run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.391Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.392Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.394Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.395Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.396Z","kind":"out","cmd":"run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.397Z","kind":"out","cmd":"run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.397Z","kind":"out","cmd":"run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.399Z","kind":"out","cmd":"run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:27:19.399Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:19.400Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T22:27:22.437Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.448Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.450Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.451Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.452Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.453Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.453Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.454Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.454Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.455Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.456Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.457Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T22:27:22.458Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:22.459Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-11T22:27:23.242Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-11T22:27:23.251Z","kind":"out","cmd":"run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-11T22:27:23.252Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-11T22:27:23.253Z","kind":"out","cmd":"run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-11T22:27:23.255Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T22:27:23.255Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:23.255Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T22:27:24.971Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.978Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.979Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.979Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.980Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.981Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.982Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.983Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.983Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.984Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.985Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.985Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.986Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.988Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.989Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.989Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T22:27:24.990Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:24.991Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T22:27:32.362Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T22:27:32.364Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:32.365Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T22:27:32.367Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T22:27:32.368Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T22:27:32.370Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:32.371Z","kind":"out","cmd":"run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T22:27:37.771Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.776Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.777Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.778Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.779Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.780Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.780Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T22:27:37.781Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:37.782Z","kind":"out","cmd":"run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-11T22:27:38.256Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-11T22:27:40.036Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.050Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.051Z","kind":"out","cmd":"run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.052Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.053Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.056Z","kind":"out","cmd":"run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.058Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.061Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.064Z","kind":"out","cmd":"run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.066Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.069Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.071Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T22:27:40.074Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:40.075Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-11T22:27:46.521Z","kind":"out","cmd":"run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.530Z","kind":"out","cmd":"run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.530Z","kind":"out","cmd":"run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.531Z","kind":"out","cmd":"run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.533Z","kind":"out","cmd":"run-tests.ps1","line":"  Kerberos check thresholds (\u003c 60 OK, \u003e 60 WARN, \u003e= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.534Z","kind":"out","cmd":"run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.535Z","kind":"out","cmd":"run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.537Z","kind":"out","cmd":"run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.538Z","kind":"out","cmd":"run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.539Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:27:46.541Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:27:46.541Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-11T22:28:02.736Z","kind":"out","cmd":"run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.738Z","kind":"out","cmd":"run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.739Z","kind":"out","cmd":"run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.740Z","kind":"out","cmd":"run-tests.ps1","line":"  Stratum \u003e 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.741Z","kind":"out","cmd":"run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.741Z","kind":"out","cmd":"run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.742Z","kind":"out","cmd":"run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.743Z","kind":"out","cmd":"run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.744Z","kind":"out","cmd":"run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.744Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:28:02.746Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:02.746Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-11T22:28:03.532Z","kind":"out","cmd":"run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.535Z","kind":"out","cmd":"run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.538Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.539Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.540Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.541Z","kind":"out","cmd":"run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.542Z","kind":"out","cmd":"run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.543Z","kind":"out","cmd":"run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.544Z","kind":"out","cmd":"run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.544Z","kind":"out","cmd":"run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-11T22:28:03.545Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:03.546Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-11T22:28:06.671Z","kind":"out","cmd":"run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.674Z","kind":"out","cmd":"run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.674Z","kind":"out","cmd":"run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.675Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.676Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.677Z","kind":"out","cmd":"run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.678Z","kind":"out","cmd":"run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.679Z","kind":"out","cmd":"run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.680Z","kind":"out","cmd":"run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.681Z","kind":"out","cmd":"run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.682Z","kind":"out","cmd":"run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.683Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T22:28:06.684Z","kind":"out","cmd":"run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:06.685Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-11T22:28:07.486Z","kind":"out","cmd":"run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-11T22:28:07.496Z","kind":"out","cmd":"run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-11T22:28:07.497Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-11T22:28:07.498Z","kind":"out","cmd":"run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-11T22:28:07.499Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T22:28:07.500Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:07.501Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T22:28:09.013Z","kind":"out","cmd":"run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.013Z","kind":"out","cmd":"run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.018Z","kind":"out","cmd":"run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.019Z","kind":"out","cmd":"run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.020Z","kind":"out","cmd":"run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.021Z","kind":"out","cmd":"run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.021Z","kind":"out","cmd":"run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.022Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.023Z","kind":"out","cmd":"run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.024Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.025Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.026Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.027Z","kind":"out","cmd":"run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.027Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.028Z","kind":"out","cmd":"run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.029Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-11T22:28:09.030Z","kind":"out","cmd":"run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:09.031Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-11T22:28:17.306Z","kind":"out","cmd":"run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-11T22:28:17.308Z","kind":"out","cmd":"run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:17.310Z","kind":"out","cmd":"run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-11T22:28:17.311Z","kind":"out","cmd":"run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-11T22:28:17.311Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-11T22:28:17.312Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:17.313Z","kind":"out","cmd":"run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T22:28:23.370Z","kind":"out","cmd":"run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.371Z","kind":"out","cmd":"run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.373Z","kind":"out","cmd":"run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.374Z","kind":"out","cmd":"run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.376Z","kind":"out","cmd":"run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.377Z","kind":"out","cmd":"run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T22:28:23.378Z","kind":"out","cmd":"run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-11T22:28:23.380Z","kind":"out","cmd":"run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-11T22:28:24.257Z","kind":"out","cmd":"run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T22:28:24.262Z","kind":"out","cmd":"run-tests.ps1","line":"all suites ..... 18 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-11T22:28:24.274Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T22:28:32.715Z","kind":"start","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.042Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev                                                2026-12-11T16:28:35-06:00"}
+{"t":"2026-12-11T22:28:36.053Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.055Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: your laptop clock compared with network time servers (none answered)"}
+{"t":"2026-12-11T22:28:36.056Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.076Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"your laptop is -- (no server answered)  M"}
+{"t":"2026-12-11T22:28:36.079Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.080Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"                             0                         "}
+{"t":"2026-12-11T22:28:36.082Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"    ─────────────────────────│─────────────────────────"}
+{"t":"2026-12-11T22:28:36.083Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"                         true time   -- (no server answered)"}
+{"t":"2026-12-11T22:28:36.084Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.086Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"last sync -- (Attempted to perform an unauthorized operation.) - running on its own crystal · S"}
+{"t":"2026-12-11T22:28:36.087Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.088Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"enter how we know   f fix it   ? why   q done"}
+{"t":"2026-12-11T22:28:36.090Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.091Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev · how we know                                  2026-12-11T16:28:35-06:00"}
+{"t":"2026-12-11T22:28:36.094Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.095Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: the chain of clocks from this laptop up to UTC, and two local checks"}
+{"t":"2026-12-11T22:28:36.097Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.099Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"this laptop · -- (Access is denied. (0x80070005)) · M · 0 s ago"}
+{"t":"2026-12-11T22:28:36.100Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ network time server · -- (no server answered) · M"}
+{"t":"2026-12-11T22:28:36.101Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC(NIST) · not reached (no server answered) · S"}
+{"t":"2026-12-11T22:28:36.102Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC · from about 450 clocks in about 80 labs, computed near Paris a month later · S"}
+{"t":"2026-12-11T22:28:36.103Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.105Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"── CHECKS ──────────────────────────────────────────────────────────────────────────────────────────"}
+{"t":"2026-12-11T22:28:36.105Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"work login (Kerberos) ............................................... -- (no server answered) [WARN]"}
+{"t":"2026-12-11T22:28:36.106Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"w32time sync .................................................... w32time service not running [FAIL]"}
+{"t":"2026-12-11T22:28:36.107Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:28:36.108Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"b back   ? why   q done"}
+{"t":"2026-12-11T22:28:36.111Z","kind":"exit","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"","exit":3}
+{"t":"2026-12-11T22:28:39.101Z","kind":"start","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.372Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"{"}
+{"t":"2026-12-11T22:28:42.378Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"instrument\":  \"01-fraction-clock\","}
+{"t":"2026-12-11T22:28:42.379Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"schemaVersion\":  2,"}
+{"t":"2026-12-11T22:28:42.380Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"generatedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.381Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"exitRule\":  \"hummer-warn-1\","}
+{"t":"2026-12-11T22:28:42.397Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"exitCode\":  3,"}
+{"t":"2026-12-11T22:28:42.398Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"sections\":  ["}
+{"t":"2026-12-11T22:28:42.400Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                     {"}
+{"t":"2026-12-11T22:28:42.400Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"id\":  \"home\","}
+{"t":"2026-12-11T22:28:42.401Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"label\":  \"HOME\","}
+{"t":"2026-12-11T22:28:42.402Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"readings\":  ["}
+{"t":"2026-12-11T22:28:42.403Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.403Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"local time\","}
+{"t":"2026-12-11T22:28:42.404Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  \"2026-12-11T16:28:41-06:00\","}
+{"t":"2026-12-11T22:28:42.405Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.406Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.407Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"C\","}
+{"t":"2026-12-11T22:28:42.408Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"dotnet:TimeZoneInfo.ConvertTimeFromUtc\","}
+{"t":"2026-12-11T22:28:42.408Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.409Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                             \"utc_now\","}
+{"t":"2026-12-11T22:28:42.410Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                             \"timezone\""}
+{"t":"2026-12-11T22:28:42.410Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.411Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:41.707Z\","}
+{"t":"2026-12-11T22:28:42.412Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  1,"}
+{"t":"2026-12-11T22:28:42.413Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"\","}
+{"t":"2026-12-11T22:28:42.415Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.415Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          },"}
+{"t":"2026-12-11T22:28:42.416Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.417Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"clock offset\","}
+{"t":"2026-12-11T22:28:42.417Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  null,"}
+{"t":"2026-12-11T22:28:42.418Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.419Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.420Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.421Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"sntp:udp/123\","}
+{"t":"2026-12-11T22:28:42.421Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.422Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.423Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.424Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.425Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  null,"}
+{"t":"2026-12-11T22:28:42.426Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"offline\","}
+{"t":"2026-12-11T22:28:42.426Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.427Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          },"}
+{"t":"2026-12-11T22:28:42.428Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.428Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"last sync\","}
+{"t":"2026-12-11T22:28:42.429Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  null,"}
+{"t":"2026-12-11T22:28:42.429Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.429Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.429Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"S\","}
+{"t":"2026-12-11T22:28:42.432Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"w32time+eventlog\","}
+{"t":"2026-12-11T22:28:42.432Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.432Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.432Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.436Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.436Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  null,"}
+{"t":"2026-12-11T22:28:42.438Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"Attempted to perform an unauthorized operation.\","}
+{"t":"2026-12-11T22:28:42.438Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.438Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          }"}
+{"t":"2026-12-11T22:28:42.440Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                      ],"}
+{"t":"2026-12-11T22:28:42.440Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"rows\":  ["}
+{"t":"2026-12-11T22:28:42.442Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.442Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                  ]"}
+{"t":"2026-12-11T22:28:42.444Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                     },"}
+{"t":"2026-12-11T22:28:42.444Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                     {"}
+{"t":"2026-12-11T22:28:42.444Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"id\":  \"how-we-know\","}
+{"t":"2026-12-11T22:28:42.446Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"label\":  \"HOW WE KNOW\","}
+{"t":"2026-12-11T22:28:42.446Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"readings\":  ["}
+{"t":"2026-12-11T22:28:42.448Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.448Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"hop 0 (laptop)\","}
+{"t":"2026-12-11T22:28:42.448Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  \"-- (Access is denied. (0x80070005))\","}
+{"t":"2026-12-11T22:28:42.450Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.450Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.450Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"host-clock+w32time\","}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  10,"}
+{"t":"2026-12-11T22:28:42.452Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"\","}
+{"t":"2026-12-11T22:28:42.458Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.458Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          },"}
+{"t":"2026-12-11T22:28:42.458Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.460Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"hop 1 (sntp)\","}
+{"t":"2026-12-11T22:28:42.460Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  null,"}
+{"t":"2026-12-11T22:28:42.462Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.462Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.462Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.462Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"sntp:udp/123\","}
+{"t":"2026-12-11T22:28:42.462Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.468Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.468Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.468Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  null,"}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"offline\","}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          },"}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          {"}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"key\":  \"UTC\","}
+{"t":"2026-12-11T22:28:42.472Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"value\":  \"from about 450 clocks in about 80 labs, computed near Paris a month later\","}
+{"t":"2026-12-11T22:28:42.478Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"unit\":  \"\","}
+{"t":"2026-12-11T22:28:42.478Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"uncertainty\":  null,"}
+{"t":"2026-12-11T22:28:42.478Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"provenance\":  \"S\","}
+{"t":"2026-12-11T22:28:42.483Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"source\":  \"bipm:circular-t\","}
+{"t":"2026-12-11T22:28:42.483Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"inputs\":  ["}
+{"t":"2026-12-11T22:28:42.483Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                                         ],"}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\","}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"validitySeconds\":  null,"}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"reason\":  \"\","}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                              \"note\":  \"\""}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                          }"}
+{"t":"2026-12-11T22:28:42.488Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                      ],"}
+{"t":"2026-12-11T22:28:42.499Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                         \"rows\":  ["}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                  ]"}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                     }"}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 ],"}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"checks\":  ["}
+{"t":"2026-12-11T22:28:42.500Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                   {"}
+{"t":"2026-12-11T22:28:42.509Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"key\":  \"work login (Kerberos)\","}
+{"t":"2026-12-11T22:28:42.509Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"status\":  \"WARN\","}
+{"t":"2026-12-11T22:28:42.509Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"detail\":  \"-- (offline)\","}
+{"t":"2026-12-11T22:28:42.509Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"provenance\":  \"C\","}
+{"t":"2026-12-11T22:28:42.516Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"source\":  \"sntp:utc-bound\","}
+{"t":"2026-12-11T22:28:42.516Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\""}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                   },"}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                   {"}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"key\":  \"w32time sync\","}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"status\":  \"FAIL\","}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"detail\":  \"w32time service not running\","}
+{"t":"2026-12-11T22:28:42.519Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.528Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"source\":  \"service:w32time\","}
+{"t":"2026-12-11T22:28:42.529Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                       \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\""}
+{"t":"2026-12-11T22:28:42.531Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                   }"}
+{"t":"2026-12-11T22:28:42.531Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"               ],"}
+{"t":"2026-12-11T22:28:42.534Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"errors\":  ["}
+{"t":"2026-12-11T22:28:42.534Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":""}
+{"t":"2026-12-11T22:28:42.534Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"               ],"}
+{"t":"2026-12-11T22:28:42.540Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"app\":  \"fraction clock\","}
+{"t":"2026-12-11T22:28:42.540Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"version\":  \"2.0.0-dev\","}
+{"t":"2026-12-11T22:28:42.540Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"home\":  {"}
+{"t":"2026-12-11T22:28:42.540Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"localTime\":  \"2026-12-11T16:28:41-06:00\","}
+{"t":"2026-12-11T22:28:42.540Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"answerText\":  \"your laptop is -- (offline)  M\","}
+{"t":"2026-12-11T22:28:42.545Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"offsetSec\":  null,"}
+{"t":"2026-12-11T22:28:42.547Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"uncertaintySec\":  null,"}
+{"t":"2026-12-11T22:28:42.547Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"absStr\":  null,"}
+{"t":"2026-12-11T22:28:42.547Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"uncStr\":  null,"}
+{"t":"2026-12-11T22:28:42.547Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"direction\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"primaryHost\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"ageSeconds\":  0,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"offlineReason\":  \"offline\","}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"ruler\":  {"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"width\":  51,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"halfSpanSec\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"centerCol\":  25,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"laptopCol\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"barStartCol\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"barEndCol\":  null,"}
+{"t":"2026-12-11T22:28:42.550Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               \"hasReading\":  false"}
+{"t":"2026-12-11T22:28:42.560Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                           },"}
+{"t":"2026-12-11T22:28:42.560Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"syncLine\":  \"last sync -- (Attempted to perform an unauthorized operation.) - running on its own crystal\","}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                 \"syncReason\":  \"Attempted to perform an unauthorized operation.\""}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"             },"}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"    \"howWeKnow\":  {"}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                      \"hops\":  ["}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   {"}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"name\":  \"this laptop\","}
+{"t":"2026-12-11T22:28:42.563Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"detail\":  \"-- (Access is denied. (0x80070005))\","}
+{"t":"2026-12-11T22:28:42.571Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"source\":  \"host-clock+w32time\","}
+{"t":"2026-12-11T22:28:42.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"ageSeconds\":  0,"}
+{"t":"2026-12-11T22:28:42.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"verified\":  false"}
+{"t":"2026-12-11T22:28:42.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   },"}
+{"t":"2026-12-11T22:28:42.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   {"}
+{"t":"2026-12-11T22:28:42.576Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"name\":  \"network time server\","}
+{"t":"2026-12-11T22:28:42.576Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"detail\":  \"-- (offline)\","}
+{"t":"2026-12-11T22:28:42.578Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.578Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"source\":  \"sntp:udp/123\","}
+{"t":"2026-12-11T22:28:42.578Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"verified\":  false"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   },"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   {"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"name\":  \"UTC(NIST)\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"detail\":  \"not reached (offline)\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"provenance\":  \"S\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"source\":  \"nist:utc-nist\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"verified\":  false"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   },"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   {"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"name\":  \"UTC\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"detail\":  \"from about 450 clocks in about 80 labs, computed near Paris a month later\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"provenance\":  \"S\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"source\":  \"bipm:circular-t\","}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                       \"verified\":  false"}
+{"t":"2026-12-11T22:28:42.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                   }"}
+{"t":"2026-12-11T22:28:42.592Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                               ],"}
+{"t":"2026-12-11T22:28:42.592Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                      \"checks\":  ["}
+{"t":"2026-12-11T22:28:42.592Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                     {"}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"key\":  \"work login (Kerberos)\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"status\":  \"WARN\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"detail\":  \"-- (offline)\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"provenance\":  \"C\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"source\":  \"sntp:utc-bound\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\""}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                     },"}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                     {"}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"key\":  \"w32time sync\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"status\":  \"FAIL\","}
+{"t":"2026-12-11T22:28:42.594Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"detail\":  \"w32time service not running\","}
+{"t":"2026-12-11T22:28:42.602Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"provenance\":  \"M\","}
+{"t":"2026-12-11T22:28:42.602Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"source\":  \"service:w32time\","}
+{"t":"2026-12-11T22:28:42.602Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                         \"observedAtUtc\":  \"2026-12-11T22:28:42.137Z\""}
+{"t":"2026-12-11T22:28:42.602Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                     }"}
+{"t":"2026-12-11T22:28:42.605Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                                 ]"}
+{"t":"2026-12-11T22:28:42.605Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"                  }"}
+{"t":"2026-12-11T22:28:42.605Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"}"}
+{"t":"2026-12-11T22:28:42.610Z","kind":"exit","cmd":"01-fraction-clock/fraction-clock.ps1 -Offline -Json","line":"","exit":3}
+{"t":"2026-12-11T22:28:45.412Z","kind":"start","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":""}
+{"t":"2026-12-11T22:28:45.851Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"At line:1 char:272"}
+{"t":"2026-12-11T22:28:45.857Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"+ ... sitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber): $($_.Li ..."}
+{"t":"2026-12-11T22:28:45.858Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"+                                                ~~~~~~~~~~~~~~~~~~"}
+{"t":"2026-12-11T22:28:45.860Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"Unexpected token \u0027:$($_.LineNumber):\u0027 in expression or statement."}
+{"t":"2026-12-11T22:28:45.863Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException"}
+{"t":"2026-12-11T22:28:45.864Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"    + FullyQualifiedErrorId : UnexpectedToken"}
+{"t":"2026-12-11T22:28:45.866Z","kind":"err","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":" "}
+{"t":"2026-12-11T22:28:45.873Z","kind":"exit","cmd":"powershell.exe -NoProfile -Command \"Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch \u0027\\\\(\\.git|buildlog)\\\\\u0027 } | Select-String -Pattern \u002701-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN\u0027 -CaseSensitive:$false | ForEach-Object { $($_.Path):$($_.LineNumber):\" \"$($_.Line.Trim()) }\"","line":"","exit":1}
+{"t":"2026-12-11T22:29:00.291Z","kind":"start","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.112Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev                                                2026-12-11T16:29:01-06:00"}
+{"t":"2026-12-11T22:29:05.112Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.122Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: your laptop clock compared with an atomic time server over the network"}
+{"t":"2026-12-11T22:29:05.159Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.167Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"your laptop is 0.11 s slow ± 0.02 s  M · 2 s ago · via time.nist.gov"}
+{"t":"2026-12-11T22:29:05.168Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.170Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"    -0.2 s                   0                   +0.2 s"}
+{"t":"2026-12-11T22:29:05.172Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"    ─────────━━●━━───────────│─────────────────────────"}
+{"t":"2026-12-11T22:29:05.174Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"              you        true time"}
+{"t":"2026-12-11T22:29:05.176Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.178Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"set 12/11/2026 2:18:04 PM - running on its own crystal since · S"}
+{"t":"2026-12-11T22:29:05.180Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.182Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"enter how we know   f fix it   ? why   q done"}
+{"t":"2026-12-11T22:29:05.184Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.188Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev · how we know                                  2026-12-11T16:29:01-06:00"}
+{"t":"2026-12-11T22:29:05.190Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.192Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: the chain of clocks from this laptop up to UTC, and two local checks"}
+{"t":"2026-12-11T22:29:05.193Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.195Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"this laptop · time.windows.com,0x9 · M · 0 s ago"}
+{"t":"2026-12-11T22:29:05.197Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ time.nist.gov (stratum 1, rtt 37 ms, ± 19 ms) · M · 2 s ago"}
+{"t":"2026-12-11T22:29:05.199Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC(NIST) · primary atomic clock reference · S"}
+{"t":"2026-12-11T22:29:05.201Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC · from about 450 clocks in about 80 labs, computed near Paris a month later · S"}
+{"t":"2026-12-11T22:29:05.203Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.203Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"── CHECKS ──────────────────────────────────────────────────────────────────────────────────────────"}
+{"t":"2026-12-11T22:29:05.206Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"work login (Kerberos) ......................................... 0.13 s \u003c 300 s (MaxClockSkew) [ OK ]"}
+{"t":"2026-12-11T22:29:05.206Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"w32time sync .................................................. synced (time.windows.com,0x9) [ OK ]"}
+{"t":"2026-12-11T22:29:05.211Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T22:29:05.211Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"b back   ? why   q done"}
+{"t":"2026-12-11T22:29:05.222Z","kind":"exit","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"","exit":0}
+{"t":"2026-12-11T22:29:07.878Z","kind":"start","cmd":"git grep -inE 01-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN -- . :!buildlog","line":""}
+{"t":"2026-12-11T22:29:07.980Z","kind":"out","cmd":"git grep -inE 01-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN -- . :!buildlog","line":"01-fraction-clock/tests/fixtures/sntp-live-capture.json:8:                            \"t▸ 01-WHEN/SNTP\","}
+{"t":"2026-12-11T22:29:07.992Z","kind":"out","cmd":"git grep -inE 01-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN -- . :!buildlog","line":"01-fraction-clock/tests/fixtures/sntp-live-capture.json:73:                   \"instrument\":  \"01-when/sntp\","}
+{"t":"2026-12-11T22:29:07.999Z","kind":"exit","cmd":"git grep -inE 01-when|when\\.ps1|when\\.cmd|when\\.sh|when\\.desktop|when\\.lnk|WhenScreens|When\\.Tests|WhenV2|01-WHEN -- . :!buildlog","line":"","exit":0}
+{"t":"2026-12-11T22:29:14.893Z","kind":"start","cmd":"git grep -nE When[A-Z]|whenDir|whenScript|WhenScreens -- 01-fraction-clock tools shared run-tests.ps1","line":""}
+{"t":"2026-12-11T22:29:15.051Z","kind":"exit","cmd":"git grep -nE When[A-Z]|whenDir|whenScript|WhenScreens -- 01-fraction-clock tools shared run-tests.ps1","line":"","exit":1}
+{"t":"2026-12-11T22:31:08.916Z","kind":"start","cmd":"git add -A","line":""}
+{"t":"2026-12-11T22:31:09.052Z","kind":"err","cmd":"git add -A","line":"fatal: Unable to create \u0027C:/hummer/.git/index.lock\u0027: Permission denied"}
+{"t":"2026-12-11T22:31:09.063Z","kind":"exit","cmd":"git add -A","line":"","exit":128}
+{"t":"2026-12-11T22:31:25.106Z","kind":"start","cmd":"git add -A","line":""}

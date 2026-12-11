@@ -1,4 +1,4 @@
-# 01-when/tests/FakeSntpServer.ps1
+# 01-fraction-clock/tests/FakeSntpServer.ps1
 # Loopback UDP fake SNTP server for offline tests in Windows PowerShell 5.1 and pwsh 7.
 # Strictly 7-bit ASCII.
 

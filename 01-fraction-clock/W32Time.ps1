@@ -1,4 +1,4 @@
-# 01-when/W32Time.ps1
+# 01-fraction-clock/W32Time.ps1
 # Read-only collector and pure parsers for Windows Time service (w32time).
 # On non-Windows systems (Raspberry Pi 5 / Linux), prints -- with "windows only".
 # Works on Windows PowerShell 5.1 and PowerShell 7. Strictly 7-bit ASCII.

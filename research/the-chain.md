@@ -1,6 +1,6 @@
 # the chain: quartz, stratum 1, and the SI second
 
-short reference for the physical chain below `01-when/`: from the oscillator inside the laptop to the definition of the second.
+short reference for the physical chain below `01-fraction-clock/`: from the oscillator inside the laptop to the definition of the second.
 
 ## the local quartz crystal (`32 768 Hz`)
 

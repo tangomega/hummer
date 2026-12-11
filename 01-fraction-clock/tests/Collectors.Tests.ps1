@@ -1,20 +1,20 @@
-# 01-when/tests/Collectors.Tests.ps1
+# 01-fraction-clock/tests/Collectors.Tests.ps1
 # Offline fixture tests for HostClock.ps1, W32Time.ps1, and SyncDiary.ps1.
 # Never reads live system clock or live Windows state. Strictly 7-bit ASCII.
 
 $ErrorActionPreference = 'Stop'
 
-$whenDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$repoRoot = (Resolve-Path -LiteralPath (Join-Path $whenDir '..')).Path
+$appDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $appDir '..')).Path
 $sharedDir = Join-Path $repoRoot 'shared'
 $fixDir = Join-Path $PSScriptRoot 'fixtures'
 
 . (Join-Path $sharedDir 'TangoShell.ps1')
 . (Join-Path $sharedDir 'TangoLint.ps1')
 . (Join-Path $sharedDir 'TestHarness.ps1')
-. (Join-Path $whenDir 'HostClock.ps1')
-. (Join-Path $whenDir 'W32Time.ps1')
-. (Join-Path $whenDir 'SyncDiary.ps1')
+. (Join-Path $appDir 'HostClock.ps1')
+. (Join-Path $appDir 'W32Time.ps1')
+. (Join-Path $appDir 'SyncDiary.ps1')
 
 Reset-TestSuite
 
@@ -216,7 +216,7 @@ Test-Case 'Rendered reports from all collectors pass TangoLint in Windows and Li
     $rawDiary = Get-Content -LiteralPath (Join-Path $fixDir 'sync-diary-90d.json') -Raw | ConvertFrom-Json
     $sdWin = Build-SyncDiaryReadings -Events $rawDiary.events -NowUtc (Parse-DiaryUtcTime $rawDiary.capturedAtUtc) -WindowDays 90 -OnWindows $true
 
-    $repWin = New-TangoReport -Instrument '01-when' -GeneratedAtUtc $now -Sections @(
+    $repWin = New-TangoReport -Instrument '01-fraction-clock' -GeneratedAtUtc $now -Sections @(
         (New-TangoSection -Id 'host' -Label 'HOST CLOCK' -Readings $hcWin.readings),
         (New-TangoSection -Id 'w32' -Label 'W32TIME' -Readings $w32Win.readings),
         (New-TangoSection -Id 'diary' -Label 'SYNC DIARY' -Readings $sdWin.readings)
@@ -231,7 +231,7 @@ Test-Case 'Rendered reports from all collectors pass TangoLint in Windows and Li
     $hcLin = Build-HostClockReadings -NowUtc $now -TimeZone ([TimeZoneInfo]::Utc) -OnWindows $false -StopwatchFrequencyHz 1000000000 -StopwatchIsHighResolution $true -ProcUptimeText '1200.5 2400.0'
     $w32Lin = Build-W32TimeReadings -OnWindows $false -ObservedAtUtc $now
     $sdLin = Build-SyncDiaryReadings -NowUtc $now -OnWindows $false
-    $repLin = New-TangoReport -Instrument '01-when' -GeneratedAtUtc $now -Sections @(
+    $repLin = New-TangoReport -Instrument '01-fraction-clock' -GeneratedAtUtc $now -Sections @(
         (New-TangoSection -Id 'host' -Label 'HOST CLOCK' -Readings $hcLin.readings),
         (New-TangoSection -Id 'w32' -Label 'W32TIME' -Readings $w32Lin.readings),
         (New-TangoSection -Id 'diary' -Label 'SYNC DIARY' -Readings $sdLin.readings)

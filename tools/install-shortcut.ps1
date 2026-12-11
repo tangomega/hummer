@@ -1,5 +1,5 @@
 # tools/install-shortcut.ps1
-# Makes a desktop shortcut "when" that points at 01-when/when.cmd.
+# Makes a desktop shortcut "fraction clock" that points at 01-fraction-clock/fraction-clock.cmd.
 # Runs only when the user runs it. Uses a built-in Windows icon, so no binary
 # files are kept in the repo. Windows only. ASCII-only; Windows PowerShell 5.1 and 7.
 # usage: tools/install-shortcut.ps1 [-Desktop <folder>]
@@ -21,12 +21,12 @@ function Write-ShortcutError {
 
 $isWin = ($PSVersionTable.PSEdition -ne 'Core') -or $IsWindows
 if (-not $isWin) {
-    Write-ShortcutError 'unsupported' 'desktop shortcuts are made on Windows only' 'on the Pi, copy 01-when/when.desktop to your desktop'
+    Write-ShortcutError 'unsupported' 'desktop shortcuts are made on Windows only' 'on the Pi, copy 01-fraction-clock/fraction-clock.desktop to your desktop'
     exit 3
 }
 
 $repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$target = Join-Path (Join-Path $repoRoot '01-when') 'when.cmd'
+$target = Join-Path (Join-Path $repoRoot '01-fraction-clock') 'fraction-clock.cmd'
 if (-not (Test-Path -LiteralPath $target)) {
     Write-ShortcutError 'missing' "launcher not found: $target" 'run this from a complete checkout'
     exit 3
@@ -40,13 +40,13 @@ if ([string]::IsNullOrWhiteSpace($Desktop) -or -not (Test-Path -LiteralPath $Des
     exit 3
 }
 
-$linkPath = Join-Path $Desktop 'when.lnk'
+$linkPath = Join-Path $Desktop 'fraction clock.lnk'
 try {
     $shell = New-Object -ComObject WScript.Shell
     $lnk = $shell.CreateShortcut($linkPath)
     $lnk.TargetPath = $target
     $lnk.WorkingDirectory = Split-Path -Parent $target
-    $lnk.Description = 'when: how does my computer know what time it is'
+    $lnk.Description = 'fraction clock: how does my computer know what time it is'
     $lnk.IconLocation = (Join-Path (Join-Path $env:SystemRoot 'System32') 'timedate.cpl') + ',0'
     $lnk.WindowStyle = 1
     $lnk.Save()

@@ -1,6 +1,6 @@
 @echo off
-rem when.cmd - double-click launcher for 01-when\when.ps1.
-rem opens its own console window titled "when" (100x34), runs when.ps1,
+rem fraction-clock.cmd - double-click launcher for 01-fraction-clock\fraction-clock.ps1.
+rem opens its own console window titled "fraction clock" (100x34), runs fraction-clock.ps1,
 rem waits for a key, and passes the exit code through. ASCII only.
 setlocal
 
@@ -13,13 +13,13 @@ set "_cl=%cmdcmdline%"
 set "_x=%_cl:/c=%"
 if "%_x%"=="%_cl%" goto relaunch
 
-if defined VER (title when %VER%) else (title when)
+if defined VER (title fraction clock %VER%) else (title fraction clock)
 mode con: cols=100 lines=34 >nul 2>&1
 
 set "PSEXE=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
 if exist "C:\Program Files\PowerShell\7\pwsh.exe" set "PSEXE=C:\Program Files\PowerShell\7\pwsh.exe"
 
-"%PSEXE%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0when.ps1" %*
+"%PSEXE%" -NoProfile -ExecutionPolicy Bypass -File "%~dp0fraction-clock.ps1" %*
 set "RC=%errorlevel%"
 
 echo.
@@ -28,5 +28,5 @@ pause >nul
 exit /b %RC%
 
 :relaunch
-if defined VER (start "when %VER%" /wait cmd /d /c ""%~f0" %*") else (start "when" /wait cmd /d /c ""%~f0" %*")
+if defined VER (start "fraction clock %VER%" /wait cmd /d /c ""%~f0" %*") else (start "fraction clock" /wait cmd /d /c ""%~f0" %*")
 exit /b %errorlevel%

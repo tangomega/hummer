@@ -1,4 +1,4 @@
-# 01-when/HostClock.ps1
+# 01-fraction-clock/HostClock.ps1
 # Read-only collector for local clock, timezone, kernel tick, monotonic counter, and uptime.
 # Works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux). Strictly 7-bit ASCII.
 

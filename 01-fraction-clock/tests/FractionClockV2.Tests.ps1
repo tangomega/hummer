@@ -1,11 +1,11 @@
-# 01-when/tests/WhenV2.Tests.ps1
-# Strictly offline tests for 01-when v2 screens, ruler maths, v2 JSON schema, and -Detail compat.
+# 01-fraction-clock/tests/FractionClockV2.Tests.ps1
+# Strictly offline tests for 01-fraction-clock v2 screens, ruler maths, v2 JSON schema, and -Detail compat.
 # Never reads live system clock, live OS state, or the internet. Strictly 7-bit ASCII.
 
 $ErrorActionPreference = 'Stop'
 
-$whenDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$repoRoot = (Resolve-Path -LiteralPath (Join-Path $whenDir '..')).Path
+$appDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $appDir '..')).Path
 $sharedDir = Join-Path $repoRoot 'shared'
 $fixDir = Join-Path $PSScriptRoot 'fixtures'
 
@@ -13,7 +13,7 @@ $fixDir = Join-Path $PSScriptRoot 'fixtures'
 . (Join-Path $sharedDir 'TangoLint.ps1')
 . (Join-Path $sharedDir 'TangoScreen.ps1')
 . (Join-Path $sharedDir 'TestHarness.ps1')
-. (Join-Path $whenDir 'when.ps1')
+. (Join-Path $appDir 'fraction-clock.ps1')
 
 Reset-TestSuite
 
@@ -118,11 +118,11 @@ function New-V2TestBundle {
 }
 
 Test-Case 'Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline --' {
-    Assert-Equal 0.5 (Select-WhenRulerHalfSpan -OffsetSec 0.36 -UncertaintySec 0.02)
-    Assert-Equal 0.05 (Select-WhenRulerHalfSpan -OffsetSec 0.005 -UncertaintySec 0.01)
-    Assert-Equal 2000.0 (Select-WhenRulerHalfSpan -OffsetSec 1000.0 -UncertaintySec 1.0)
+    Assert-Equal 0.5 (Select-FractionClockRulerHalfSpan -OffsetSec 0.36 -UncertaintySec 0.02)
+    Assert-Equal 0.05 (Select-FractionClockRulerHalfSpan -OffsetSec 0.005 -UncertaintySec 0.01)
+    Assert-Equal 2000.0 (Select-FractionClockRulerHalfSpan -OffsetSec 1000.0 -UncertaintySec 1.0)
 
-    $rSlow = Build-WhenRuler -OffsetSec 0.36 -UncertaintySec 0.02 -RulerWidth 51
+    $rSlow = Build-FractionClockRuler -OffsetSec 0.36 -UncertaintySec 0.02 -RulerWidth 51
     Assert-True $rSlow.hasReading
     Assert-Equal 25 $rSlow.centerCol
     Assert-Equal 7 $rSlow.laptopCol
@@ -130,15 +130,15 @@ Test-Case 'Ruler maths scales 1-2-5, places slow left / fast right, handles zero
     Assert-Equal 8 $rSlow.barEndCol
     Assert-Equal 3 $rSlow.lines.Count
 
-    $rFast = Build-WhenRuler -OffsetSec -0.25 -UncertaintySec 0.02 -RulerWidth 51
+    $rFast = Build-FractionClockRuler -OffsetSec -0.25 -UncertaintySec 0.02 -RulerWidth 51
     Assert-Equal 0.5 $rFast.halfSpanSec
     Assert-True ($rFast.laptopCol -gt $rFast.centerCol) 'fast clock sits right of true time'
 
-    $rZero = Build-WhenRuler -OffsetSec 0.0 -UncertaintySec 0.01 -RulerWidth 51
+    $rZero = Build-FractionClockRuler -OffsetSec 0.0 -UncertaintySec 0.01 -RulerWidth 51
     Assert-Equal 25 $rZero.laptopCol
     Assert-Equal 4 $rZero.lines.Count 'colliding you and true time labels split cleanly to two lines'
 
-    $rOff = Build-WhenRuler -OffsetSec $null -UncertaintySec $null -RulerWidth 51 -OfflineReason 'offline'
+    $rOff = Build-FractionClockRuler -OffsetSec $null -UncertaintySec $null -RulerWidth 51 -OfflineReason 'offline'
     Assert-False $rOff.hasReading
     Assert-Equal $null $rOff.laptopCol
     $offTxt = ($rOff.lines | ForEach-Object { Format-TangoScreenLine -Line $_ -Width 100 }) -join "`n"
@@ -152,8 +152,8 @@ Test-Case 'Home screen -Plain renders answer, ruler, sync line, footer and passe
     $p = New-V2TestProbe -OffsetMs 360.0 -UncToUtcMs 20.0 -DelayMs 38.0 -ObservedAtUtc $b.nowUtc
     $sntp = [ordered]@{ probes = @($p); chains = @(); queriesUsed = 1; maxQueries = 6 }
 
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
-    $homeScr = Build-WhenHomeScreen -V2Data $v2
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $homeScr = Build-FractionClockHomeScreen -V2Data $v2
     $lines = Render-TangoScreen -Screen $homeScr -Width 100 -Plain
     $joined = $lines -join "`n"
 
@@ -174,18 +174,23 @@ Test-Case 'How We Know screen -Plain renders full clock chain and checks cleanly
     $p = New-V2TestProbe -HostName 'time.nist.gov' -Stratum 1 -RefId 'NIST' -OffsetMs 360.0 -DelayMs 37.92 -UncToUtcMs 20.0 -ObservedAtUtc $b.nowUtc
     $sntp = [ordered]@{ probes = @($p); chains = @(); queriesUsed = 1; maxQueries = 6 }
 
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
-    $knowScr = Build-WhenHowWeKnowScreen -V2Data $v2 -Width 100
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $knowScr = Build-FractionClockHowWeKnowScreen -V2Data $v2 -Width 100
     $lines = Render-TangoScreen -Screen $knowScr -Width 100 -Plain
     $joined = $lines -join "`n"
 
     Assert-Match $joined 'this laptop'
-    Assert-Match $joined ("time\.nist\.gov \(stratum 1, rtt 37\.920 ms, " + [regex]::Escape($pm) + " 20 ms\)")
+    Assert-Match $joined ("time\.nist\.gov \(stratum 1, rtt 38 ms, " + [regex]::Escape($pm) + " 20 ms\)")
     Assert-Match $joined 'UTC\(NIST\)'
     Assert-Match $joined 'about 450 clocks in about 80 labs, computed near Paris a month later'
     Assert-Match $joined 'work login \(Kerberos\)'
     Assert-Match $joined 'w32time sync'
     Assert-Match $joined '\[ OK \]'
+
+    $pFrac = New-V2TestProbe -HostName 'time.nist.gov' -Stratum 1 -RefId 'NIST' -OffsetMs 120.0 -DelayMs 38.4110 -UncToUtcMs 20.0 -ObservedAtUtc $b.nowUtc
+    $v2Frac = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult ([ordered]@{ probes = @($pFrac); chains = @(); queriesUsed = 1; maxQueries = 6 }) -GeneratedAtUtc $b.nowUtc
+    $knowFrac = (Render-TangoScreen -Screen (Build-FractionClockHowWeKnowScreen -V2Data $v2Frac -Width 100) -Width 100 -Plain) -join "`n"
+    Assert-Match $knowFrac ("time\.nist\.gov \(stratum 1, rtt 38 ms, " + [regex]::Escape($pm) + " 20 ms\)")
 
     $lint = Test-TangoOutputLint -Lines $lines -Width 100 -Plain
     Assert-Equal 0 $lint.Count ($lint -join '; ')
@@ -202,8 +207,8 @@ Test-Case 'Stratum > 1 chain stopping early degrades primary reference to -- ins
         observedAtUtc = $b.nowUtc
     }
     $sntp = [ordered]@{ probes = @($p2); chains = @($ch); queriesUsed = 1; maxQueries = 6 }
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
-    $knowScr = Build-WhenHowWeKnowScreen -V2Data $v2 -Width 100
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $knowScr = Build-FractionClockHowWeKnowScreen -V2Data $v2 -Width 100
     $joined = (Render-TangoScreen -Screen $knowScr -Width 100 -Plain) -join "`n"
 
     Assert-NotMatch $joined 'UTC\(NIST\)'
@@ -216,9 +221,9 @@ Test-Case 'Stratum > 1 chain stopping early degrades primary reference to -- ins
 
 Test-Case 'Fix-it screen explains w32tm /resync needs admin and never modifies state' {
     $b = New-V2TestBundle -SyncedW32 $false -EmptyDiary $true
-    $sOff = Build-WhenOfflineSntpResult -NowUtc $b.nowUtc
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sOff -Offline -GeneratedAtUtc $b.nowUtc
-    $fixScr = Build-WhenFixScreen -V2Data $v2
+    $sOff = Build-FractionClockOfflineSntpResult -NowUtc $b.nowUtc
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sOff -Offline -GeneratedAtUtc $b.nowUtc
+    $fixScr = Build-FractionClockFixScreen -V2Data $v2
     $lines = Render-TangoScreen -Screen $fixScr -Width 100 -Plain
     $joined = $lines -join "`n"
 
@@ -234,13 +239,14 @@ Test-Case 'v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and 
     $p = New-V2TestProbe -OffsetMs 360.0 -UncToUtcMs 20.0 -ObservedAtUtc $b.nowUtc
     $sntp = [ordered]@{ probes = @($p); chains = @(); queriesUsed = 1; maxQueries = 6 }
 
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
     $lint = Test-TangoOutputLint -Report $v2
     Assert-Equal 0 $lint.Count ($lint -join '; ')
 
     $jsonText = ConvertTo-Json -InputObject $v2 -Depth 10
     $rt = $jsonText | ConvertFrom-Json
-    Assert-Equal '01-when' $rt.instrument
+    Assert-Equal '01-fraction-clock' $rt.instrument
+    Assert-Equal 'fraction clock' $rt.app
     Assert-Equal 2 ([int]$rt.schemaVersion)
     Assert-Equal 'hummer-warn-1' $rt.exitRule
     Assert-Equal 1 ([int]$rt.exitCode)
@@ -255,11 +261,11 @@ Test-Case 'CLI offline -Plain renders v2 screens and -Detail preserves v1 full r
     $isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
     $currentExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
     $psExe = if ($currentExe -match '(?i)pwsh|powershell') { $currentExe } elseif ($isUnix) { 'pwsh' } else { 'powershell.exe' }
-    $whenScript = Join-Path $whenDir 'when.ps1'
+    $appScript = Join-Path $appDir 'fraction-clock.ps1'
 
     $runCli = {
         param([string[]]$Extra)
-        $argList = if ($isUnix) { @('-NoProfile', '-File', $whenScript) + $Extra } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $whenScript) + $Extra }
+        $argList = if ($isUnix) { @('-NoProfile', '-File', $appScript) + $Extra } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $appScript) + $Extra }
         $psi = New-Object System.Diagnostics.ProcessStartInfo
         $psi.FileName = $psExe
         if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
@@ -293,35 +299,35 @@ Test-Case 'CLI offline -Plain renders v2 screens and -Detail preserves v1 full r
 }
 
 Test-Case 'VERSION file matches screen headers, -Json, -Detail, and -Version switch' {
-    $expectedVer = [System.IO.File]::ReadAllText((Join-Path $whenDir 'VERSION'), [System.Text.Encoding]::ASCII).Trim()
+    $expectedVer = [System.IO.File]::ReadAllText((Join-Path $appDir 'VERSION'), [System.Text.Encoding]::ASCII).Trim()
     Assert-Equal '2.0.0-dev' $expectedVer
-    Assert-Equal $expectedVer (Get-WhenVersion)
+    Assert-Equal $expectedVer (Get-FractionClockVersion)
 
     $b = New-V2TestBundle -SyncedW32 $true -EmptyDiary $true
     $p = New-V2TestProbe -OffsetMs 100.0 -UncToUtcMs 20.0 -ObservedAtUtc $b.nowUtc
     $sntp = [ordered]@{ probes = @($p); chains = @(); queriesUsed = 1; maxQueries = 6 }
 
-    $v2 = Build-WhenV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $v2 = Build-FractionClockV2Data -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
     Assert-Equal $expectedVer $v2.version
     $v2Rt = (ConvertTo-Json -InputObject $v2 -Depth 10) | ConvertFrom-Json
     Assert-Equal $expectedVer $v2Rt.version
 
     $mark = 't' + [char]0x25B8
-    $homeLines = Render-TangoScreen -Screen (Build-WhenHomeScreen -V2Data $v2) -Width 100 -Plain
-    $knowLines = Render-TangoScreen -Screen (Build-WhenHowWeKnowScreen -V2Data $v2 -Width 100) -Width 100 -Plain
-    Assert-True ($homeLines[0].StartsWith("$mark when $expectedVer")) "home header missing version: $($homeLines[0])"
-    Assert-True ($knowLines[0].StartsWith("$mark when $expectedVer")) "know header missing version: $($knowLines[0])"
+    $homeLines = Render-TangoScreen -Screen (Build-FractionClockHomeScreen -V2Data $v2) -Width 100 -Plain
+    $knowLines = Render-TangoScreen -Screen (Build-FractionClockHowWeKnowScreen -V2Data $v2 -Width 100) -Width 100 -Plain
+    Assert-True ($homeLines[0].StartsWith("$mark fraction clock $expectedVer")) "home header missing version: $($homeLines[0])"
+    Assert-True ($knowLines[0].StartsWith("$mark fraction clock $expectedVer")) "know header missing version: $($knowLines[0])"
 
-    $v1 = Build-WhenReport -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
+    $v1 = Build-FractionClockReport -HostClockResult $b.hostClk -W32TimeResult $b.w32 -SyncDiaryResult $b.diary -SntpResult $sntp -GeneratedAtUtc $b.nowUtc
     Assert-Equal $expectedVer $v1.version
     $v1Lines = Render-TangoReport -Report $v1 -Width 80 -Plain -NowUtc $b.nowUtc
-    Assert-Equal "$mark 01-WHEN $expectedVer" $v1Lines[0]
+    Assert-Equal "$mark 01-FRACTION-CLOCK $expectedVer" $v1Lines[0]
 
     $isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
     $currentExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
     $psExe = if ($currentExe -match '(?i)pwsh|powershell') { $currentExe } elseif ($isUnix) { 'pwsh' } else { 'powershell.exe' }
-    $whenScript = Join-Path $whenDir 'when.ps1'
-    $argList = if ($isUnix) { @('-NoProfile', '-File', $whenScript, '-Version') } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $whenScript, '-Version') }
+    $appScript = Join-Path $appDir 'fraction-clock.ps1'
+    $argList = if ($isUnix) { @('-NoProfile', '-File', $appScript, '-Version') } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $appScript, '-Version') }
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $psExe
     if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {
@@ -350,12 +356,12 @@ Test-Case 'Logo drop never appears in -Plain, returns instantly with -NoAnim, an
     $midDot = [string][char]0x00B7
 
     $plainFrames = New-Object System.Collections.Generic.List[string]
-    $resPlain = Show-WhenLogoDrop -Version '2.0.0-dev' -Plain -ForceRender -FrameWriter { param($f) $plainFrames.Add($f) }
+    $resPlain = Show-FractionClockLogoDrop -Version '2.0.0-dev' -Plain -ForceRender -FrameWriter { param($f) $plainFrames.Add($f) }
     Assert-False $resPlain.shown
     Assert-Equal 0 $plainFrames.Count
 
     $fastFrames = New-Object System.Collections.Generic.List[string]
-    $resFast = Show-WhenLogoDrop -Version '2.0.0-dev' -NoAnim -ForceRender -FrameWriter { param($f) $fastFrames.Add($f) }
+    $resFast = Show-FractionClockLogoDrop -Version '2.0.0-dev' -NoAnim -ForceRender -FrameWriter { param($f) $fastFrames.Add($f) }
     Assert-True $resFast.shown
     Assert-True ($resFast.elapsedMs -lt 250) "expected instant -NoAnim logo drop (<250 ms), got $($resFast.elapsedMs) ms"
     Assert-Equal 6 $fastFrames.Count
@@ -364,10 +370,10 @@ Test-Case 'Logo drop never appears in -Plain, returns instantly with -NoAnim, an
     Assert-Equal ('t' + $tri + 's') $fastFrames[2]
     Assert-Equal ('t' + $tri + 's (tick)') $fastFrames[3]
     Assert-Equal ('t' + $tri + 's') $fastFrames[4]
-    Assert-Equal ("tangoSHELL $midDot when 2.0.0-dev") $fastFrames[5]
+    Assert-Equal ("tangoSHELL $midDot fraction clock 2.0.0-dev") $fastFrames[5]
 
     $pacedFrames = New-Object System.Collections.Generic.List[string]
-    $resPaced = Show-WhenLogoDrop -Version '2.0.0-dev' -ForceRender -FrameWriter { param($f) $pacedFrames.Add($f) }
+    $resPaced = Show-FractionClockLogoDrop -Version '2.0.0-dev' -ForceRender -FrameWriter { param($f) $pacedFrames.Add($f) }
     Assert-True $resPaced.shown
     Assert-True ($resPaced.elapsedMs -ge 800 -and $resPaced.elapsedMs -lt 1500) "expected paced logo drop in 800..1499 ms, got $($resPaced.elapsedMs) ms"
     Assert-Equal 6 $pacedFrames.Count
@@ -376,8 +382,8 @@ Test-Case 'Logo drop never appears in -Plain, returns instantly with -NoAnim, an
     $isUnix = ($PSVersionTable.PSEdition -eq 'Core') -and ($IsLinux -or $IsMacOS)
     $currentExe = [System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName
     $psExe = if ($currentExe -match '(?i)pwsh|powershell') { $currentExe } elseif ($isUnix) { 'pwsh' } else { 'powershell.exe' }
-    $whenScript = Join-Path $whenDir 'when.ps1'
-    $argList = if ($isUnix) { @('-NoProfile', '-File', $whenScript, '-Offline', '-Plain') } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $whenScript, '-Offline', '-Plain') }
+    $appScript = Join-Path $appDir 'fraction-clock.ps1'
+    $argList = if ($isUnix) { @('-NoProfile', '-File', $appScript, '-Offline', '-Plain') } else { @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $appScript, '-Offline', '-Plain') }
     $psi = New-Object System.Diagnostics.ProcessStartInfo
     $psi.FileName = $psExe
     if ($psi.PSObject.Properties.Match('ArgumentList').Count -gt 0) {

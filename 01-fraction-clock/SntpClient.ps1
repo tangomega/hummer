@@ -1,4 +1,4 @@
-# 01-when/SntpClient.ps1
+# 01-fraction-clock/SntpClient.ps1
 # Read-only RFC 4330 / RFC 5905 SNTP probe and upward refid chain climb.
 # Works on Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux) via .NET UDP.
 # Never modifies system time, calls w32tm /resync, or alters OS settings.
@@ -1023,7 +1023,7 @@ function Build-SntpReport {
     $checks.Add((New-TangoCheck -Key 'query budget' -Status $budgetStatus -Detail "$($SntpResult.queriesUsed) of $($SntpResult.maxQueries) used" -Provenance 'C' -Source 'sntp:budget' -ObservedAtUtc $GeneratedAtUtc))
 
     return New-TangoReport `
-        -Instrument '01-when/sntp' `
+        -Instrument '01-fraction-clock/sntp' `
         -Sections $sections.ToArray() `
         -Checks $checks.ToArray() `
         -Strict:$Strict `
