@@ -57,3 +57,11 @@ add `shared/TestHarness.ps1` (zero-dependency PS 5.1 / PS 7 assertion runner), `
 
 **what happened**
 pushed `main` (`225b935..63ce83e`) to `origin`. wrote `shared/TestHarness.ps1`, `shared/TangoLint.ps1`, `shared/tests/TangoShell.Tests.ps1`, and `run-tests.ps1` (all 7-bit ASCII, PS 5.1 + PS 7 Linux compatible, nested `Join-Path` only). fixed `Complete-TestSuite` to return exit code via `[ref]$ExitCode` so its `summary .....` line is never swallowed into the caller variable. ran `run-tests.ps1` through `tools/rec.ps1`: `TangoShell.Tests.ps1` (`11 passed, 0 failed`), `Rec.Tests.ps1` (`5 passed, 0 failed`), `repo source lint ..... [ OK ]`, `all suites ..... 2 run, 0 failed`.
+
+## commit 5b (fix) — enforce L2 precision for non-integer readings
+
+**plan**
+remove the `'0.###'` fallback in `Format-TangoPrecisionValue` so non-integer values without a positive numeric `±` uncertainty can never invent decimals. require `-Uncertainty` for non-integer readings in `New-TangoReading` and `Format-TangoPrecisionValue`, add a `"precision"` rule to `shared/TangoLint.ps1`, and add tests in `shared/tests/TangoShell.Tests.ps1` catching a decimal reading with no `±`.
+
+**what happened**
+pushed `main` (`63ce83e..014f701`) to `origin`. added `Test-TangoIsNonIntegerNumeric` to `shared/TangoShell.ps1`, enforced positive numeric `-Uncertainty` for non-integer readings in `New-TangoReading` and `Format-TangoPrecisionValue` (removing the `'0.###'` fallback), added the `"precision"` check to `shared/TangoLint.ps1`, and added tests in `shared/tests/TangoShell.Tests.ps1`. ran `run-tests.ps1` through `tools/rec.ps1`: `TangoShell.Tests.ps1` (`12 passed, 0 failed`), `Rec.Tests.ps1` (`5 passed, 0 failed`), `repo source lint ..... [ OK ]`, `all suites ..... 2 run, 0 failed`.

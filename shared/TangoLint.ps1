@@ -147,6 +147,9 @@ function Test-TangoOutputLint {
                         if ([string]::IsNullOrWhiteSpace([string]$r.observedAtUtc)) {
                             $violations.Add("stale: reading '$k' missing observedAtUtc")
                         }
+                        if ((Test-TangoIsNonIntegerNumeric $r.value) -and ($null -eq (Get-TangoDecimalPlaces -Uncertainty $r.uncertainty))) {
+                            $violations.Add("precision: reading '$k' has decimal value without numeric uncertainty")
+                        }
                     }
                 }
             }

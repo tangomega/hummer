@@ -408,3 +408,85 @@
 {"t":"2026-12-11T18:13:12.367Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 2 run, 0 failed"}
 {"t":"2026-12-11T18:13:12.383Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
 {"t":"2026-12-11T18:13:26.388Z","kind":"start","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:13:26.476Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.484Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.486Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027run-tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.488Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/TangoLint.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.489Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/TestHarness.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.491Z","kind":"err","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/tests/TangoShell.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:13:26.498Z","kind":"exit","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:13:26.524Z","kind":"start","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":""}
+{"t":"2026-12-11T18:13:27.013Z","kind":"commit","cmd":"git commit","line":"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1","hash":"014f7016712139e919cf4e86583647f686b5a68e","message":"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1","files":["buildlog/2026-12-11.jsonl","buildlog/steps.md","run-tests.ps1","shared/TangoLint.ps1","shared/TestHarness.ps1","shared/tests/TangoShell.Tests.ps1"]}
+{"t":"2026-12-11T18:13:27.122Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":"[main 014f701] shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1"}
+{"t":"2026-12-11T18:13:27.126Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":" 6 files changed, 722 insertions(+)"}
+{"t":"2026-12-11T18:13:27.127Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":" create mode 100644 run-tests.ps1"}
+{"t":"2026-12-11T18:13:27.129Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":" create mode 100644 shared/TangoLint.ps1"}
+{"t":"2026-12-11T18:13:27.131Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":" create mode 100644 shared/TestHarness.ps1"}
+{"t":"2026-12-11T18:13:27.132Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":" create mode 100644 shared/tests/TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:13:27.135Z","kind":"exit","cmd":"git -C c:\\hummer commit -m \"shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1\"","line":"","exit":0}
+{"t":"2026-12-11T18:13:27.149Z","kind":"start","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.199Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 014f7016712139e919cf4e86583647f686b5a68e"}
+{"t":"2026-12-11T18:13:27.205Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:13:27.207Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:13:26 2026 -0600"}
+{"t":"2026-12-11T18:13:27.209Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.211Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    shared: add tangoSHELL linter, test harness, unit tests, and run-tests.ps1"}
+{"t":"2026-12-11T18:13:27.213Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.214Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl         | 115 +++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.215Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md                 |   8 ++"}
+{"t":"2026-12-11T18:13:27.216Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" run-tests.ps1                     | 109 ++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.218Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoLint.ps1              | 167 ++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.219Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TestHarness.ps1            | 113 ++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.221Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/tests/TangoShell.Tests.ps1 | 210 ++++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.222Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 6 files changed, 722 insertions(+)"}
+{"t":"2026-12-11T18:13:27.223Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.225Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 63ce83e9a5a925b025816449a111d9f3e26104a8"}
+{"t":"2026-12-11T18:13:27.227Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:13:27.228Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:09:02 2026 -0600"}
+{"t":"2026-12-11T18:13:27.231Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.249Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    chore: add Linux/PS7 cross-platform rule and harden tools and shared"}
+{"t":"2026-12-11T18:13:27.250Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:13:27.251Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" AGENTS.md                 |  1 +"}
+{"t":"2026-12-11T18:13:27.253Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl | 53 +++++++++++++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:13:27.255Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md         |  8 +++++++"}
+{"t":"2026-12-11T18:13:27.256Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoShell.ps1     | 11 +++++++++-"}
+{"t":"2026-12-11T18:13:27.259Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/install-hooks.ps1   | 15 +++++++++++---"}
+{"t":"2026-12-11T18:13:27.260Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/post-commit.ps1     |  2 +-"}
+{"t":"2026-12-11T18:13:27.262Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/rec.ps1             | 22 ++++++++++++++------"}
+{"t":"2026-12-11T18:13:27.264Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/tests/Rec.Tests.ps1 | 46 ++++++++++++++++++++++++++++------------"}
+{"t":"2026-12-11T18:13:27.265Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 8 files changed, 134 insertions(+), 24 deletions(-)"}
+{"t":"2026-12-11T18:13:27.267Z","kind":"exit","cmd":"git -C c:\\hummer log --stat -n 2","line":"","exit":0}
+{"t":"2026-12-11T18:13:27.280Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:13:27.323Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:13:27.327Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T18:22:27.487Z","kind":"start","cmd":"git -C c:\\hummer push origin main","line":""}
+{"t":"2026-12-11T18:22:29.668Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T18:22:29.671Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"   63ce83e..014f701  main -\u003e main"}
+{"t":"2026-12-11T18:22:29.681Z","kind":"exit","cmd":"git -C c:\\hummer push origin main","line":"","exit":0}
+{"t":"2026-12-11T18:22:45.111Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:22:45.612Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:22:47.035Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.039Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.040Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.041Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs, missing reason, missing uncertainty, and unlisted words ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.043Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.044Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.045Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.046Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.047Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.047Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.048Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.049Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.050Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-11T18:22:47.051Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:22:47.052Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:22:50.691Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.695Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.696Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.698Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.699Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.699Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 5 passed, 0 failed"}
+{"t":"2026-12-11T18:22:50.701Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.894Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:22:50.897Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 2 run, 0 failed"}
+{"t":"2026-12-11T18:22:50.909Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:23:00.342Z","kind":"start","cmd":"git -C c:\\hummer add shared/TangoShell.ps1 shared/TangoLint.ps1 shared/tests/TangoShell.Tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}

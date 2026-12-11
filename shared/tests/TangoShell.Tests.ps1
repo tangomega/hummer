@@ -66,12 +66,42 @@ Test-Case 'precision formatting matches measured uncertainty and renders null as
     Assert-Equal '0.42' (Format-TangoPrecisionValue -Value 0.4219 -Uncertainty 0.05)
     Assert-Equal '15.625' (Format-TangoPrecisionValue -Value 15.625 -Uncertainty 0.001)
     Assert-Equal '--' (Format-TangoPrecisionValue -Value $null -Uncertainty 1)
+    Assert-Throws { Format-TangoPrecisionValue -Value 12.34 } 'Uncertainty'
 }
 
-Test-Case 'reading and error validation rejects missing inputs, missing reason, and unlisted words' {
+Test-Case 'reading and error validation rejects missing inputs, missing reason, missing uncertainty, and unlisted words' {
     Assert-Throws { New-TangoReading -Key 'x' -Value 10 -Provenance 'C' -Source 'calc' } 'Inputs'
     Assert-Throws { New-TangoReading -Key 'y' -Value $null -Provenance 'M' -Source 'probe' } 'Reason'
+    Assert-Throws { New-TangoReading -Key 'drift' -Value 12.34 -Provenance 'M' -Source 'probe' } 'Uncertainty'
     Assert-Throws { New-TangoError -Word 'invented' -Why 'bad' -Try 'fix' } 'closed tangoSHELL'
+}
+
+Test-Case 'precision lint catches decimal reading with no +- uncertainty' {
+    $badReport = [ordered]@{
+        sections = @(
+            [ordered]@{
+                readings = @(
+                    [ordered]@{
+                        key           = 'drift'
+                        value         = 12.34
+                        uncertainty   = $null
+                        provenance    = 'M'
+                        source        = 'probe'
+                        inputs        = @()
+                        observedAtUtc = '2026-12-11T18:00:00.000Z'
+                        reason        = ''
+                    }
+                )
+            }
+        )
+        errors = @()
+    }
+    $issuesMem = Test-TangoOutputLint -Lines @() -Width 60 -Report $badReport
+    Assert-Match ($issuesMem -join "`n") 'precision:'
+
+    $roundTripped = ConvertFrom-Json (ConvertTo-Json -InputObject $badReport -Depth 6)
+    $issuesJson = Test-TangoOutputLint -Lines @() -Width 60 -Report $roundTripped
+    Assert-Match ($issuesJson -join "`n") 'precision:'
 }
 
 Test-Case '-Plain and NO_COLOR=1 emit zero ANSI escapes' {

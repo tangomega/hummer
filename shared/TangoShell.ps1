@@ -118,6 +118,12 @@ function Get-TangoWidth {
     return $measured
 }
 
+function Test-TangoIsNonIntegerNumeric {
+    <# Returns $true for floating-point or decimal values (non-integer numeric types). #>
+    param($Value)
+    return ($Value -is [single] -or $Value -is [double] -or $Value -is [decimal])
+}
+
 function New-TangoReading {
     <# Creates a canonical reading with provenance (M/C/S), source, uncertainty, and age. #>
     param(
@@ -138,6 +144,9 @@ function New-TangoReading {
     }
     if ($null -eq $Value -and [string]::IsNullOrWhiteSpace($Reason)) {
         throw "Unknown reading '$Key' requires non-empty -Reason."
+    }
+    if ($null -ne $Value -and (Test-TangoIsNonIntegerNumeric $Value) -and ($null -eq (Get-TangoDecimalPlaces -Uncertainty $Uncertainty))) {
+        throw "Non-integer reading '$Key' requires positive numeric -Uncertainty (L2 precision)."
     }
     $obsStr = $null
     if ($null -ne $ObservedAtUtc) {
@@ -246,7 +255,7 @@ function Format-TangoPrecisionValue {
         if ($Value -is [byte] -or $Value -is [int16] -or $Value -is [int32] -or $Value -is [int64]) {
             return ([int64]$Value).ToString('0', $inv)
         }
-        return $num.ToString('0.###', $inv)
+        throw "Non-integer value '$num' requires positive numeric -Uncertainty (no invented decimals)."
     }
     return [string]$Value
 }
