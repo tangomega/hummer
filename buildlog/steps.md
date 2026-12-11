@@ -49,3 +49,11 @@ add the cross-platform rule to `AGENTS.md` (Windows PowerShell 5.1 plus PowerShe
 
 **what happened**
 added the Raspberry Pi 5 (Linux) / PowerShell 7 rule to `AGENTS.md`. updated `tools/rec.ps1`, `tools/install-hooks.ps1`, `tools/post-commit.ps1`, and `tools/tests/Rec.Tests.ps1` to auto-select `pwsh` vs `powershell.exe`, use `ArgumentList` on .NET Core, remove backslash `Join-Path` literals, and `chmod +x` the hook on Unix. added `Test-TangoIsWindows` to `shared/TangoShell.ps1`. reinstalled `.git/hooks/post-commit`, passed `Rec.Tests.ps1` (`5 passed, 0 failed`), and verified 5 `.ps1` files for ASCII, syntax, `Join-Path` portability, and `Test-TangoIsWindows` through `tools/rec.ps1`.
+
+## commit 5 — shared linter, test harness, unit tests, and `run-tests.ps1`
+
+**plan**
+add `shared/TestHarness.ps1` (zero-dependency PS 5.1 / PS 7 assertion runner), `shared/TangoLint.ps1` (automated checks for ASCII source, overflow, plain/NO_COLOR ANSI leaks, full-box, voice marks, and JSON reading provenance/age/reason), `shared/tests/TangoShell.Tests.ps1`, and top-level `run-tests.ps1`. run all tests offline through `tools/rec.ps1`.
+
+**what happened**
+pushed `main` (`225b935..63ce83e`) to `origin`. wrote `shared/TestHarness.ps1`, `shared/TangoLint.ps1`, `shared/tests/TangoShell.Tests.ps1`, and `run-tests.ps1` (all 7-bit ASCII, PS 5.1 + PS 7 Linux compatible, nested `Join-Path` only). fixed `Complete-TestSuite` to return exit code via `[ref]$ExitCode` so its `summary .....` line is never swallowed into the caller variable. ran `run-tests.ps1` through `tools/rec.ps1`: `TangoShell.Tests.ps1` (`11 passed, 0 failed`), `Rec.Tests.ps1` (`5 passed, 0 failed`), `repo source lint ..... [ OK ]`, `all suites ..... 2 run, 0 failed`.

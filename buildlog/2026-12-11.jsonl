@@ -293,3 +293,118 @@
 {"t":"2026-12-11T18:08:49.962Z","kind":"out","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$files = Get-ChildItem -LiteralPath \u0027c:\\hummer\\tools\u0027,\u0027c:\\hummer\\shared\u0027 -Recurse -Filter \u0027*.ps1\u0027\nforeach ($f in $files) {\n    $bytes = [System.IO.File]::ReadAllBytes($f.FullName)\n    $bad = ($bytes | Where-Object { $_ -gt 127 }).Count\n    if ($bad -gt 0) { throw \\\"non-ASCII in $($f.FullName): $bad\\\" }\n    $tokens = $null\n    $errs = $null\n    [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errs)\n    if ($errs.Count -gt 0) { throw \\\"parse error in $($f.FullName): $($errs[0].Message)\\\" }\n    $raw = Get-Content -LiteralPath $f.FullName -Raw\n    if ($raw -match \u0027Join-Path[^\r\n]*\\\\\u0027) { throw \\\"backslash in Join-Path in $($f.FullName)\\\" }\n}\n. \u0027c:\\hummer\\shared\\TangoShell.ps1\u0027\nif (-not (Test-TangoIsWindows)) { throw \u0027Test-TangoIsWindows should be True on Windows\u0027 }\nWrite-Output (\\\"verified \\\" + $files.Count + \\\" ps1 files (ASCII, PS5.1 parse, Join-Path portability, Test-TangoIsWindows=True)\\\")\"","line":"verified 5 ps1 files (ASCII, PS5.1 parse, Join-Path portability, Test-TangoIsWindows=True)"}
 {"t":"2026-12-11T18:08:49.983Z","kind":"exit","cmd":"powershell -NoProfile -Command \"$ErrorActionPreference = \u0027Stop\u0027\n$files = Get-ChildItem -LiteralPath \u0027c:\\hummer\\tools\u0027,\u0027c:\\hummer\\shared\u0027 -Recurse -Filter \u0027*.ps1\u0027\nforeach ($f in $files) {\n    $bytes = [System.IO.File]::ReadAllBytes($f.FullName)\n    $bad = ($bytes | Where-Object { $_ -gt 127 }).Count\n    if ($bad -gt 0) { throw \\\"non-ASCII in $($f.FullName): $bad\\\" }\n    $tokens = $null\n    $errs = $null\n    [void][System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errs)\n    if ($errs.Count -gt 0) { throw \\\"parse error in $($f.FullName): $($errs[0].Message)\\\" }\n    $raw = Get-Content -LiteralPath $f.FullName -Raw\n    if ($raw -match \u0027Join-Path[^\r\n]*\\\\\u0027) { throw \\\"backslash in Join-Path in $($f.FullName)\\\" }\n}\n. \u0027c:\\hummer\\shared\\TangoShell.ps1\u0027\nif (-not (Test-TangoIsWindows)) { throw \u0027Test-TangoIsWindows should be True on Windows\u0027 }\nWrite-Output (\\\"verified \\\" + $files.Count + \\\" ps1 files (ASCII, PS5.1 parse, Join-Path portability, Test-TangoIsWindows=True)\\\")\"","line":"","exit":0}
 {"t":"2026-12-11T18:09:01.900Z","kind":"start","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
+{"t":"2026-12-11T18:09:02.011Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027AGENTS.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.017Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.018Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.021Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027shared/TangoShell.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.023Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/install-hooks.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.024Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/post-commit.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.027Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/rec.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.029Z","kind":"err","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"warning: in the working copy of \u0027tools/tests/Rec.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T18:09:02.038Z","kind":"exit","cmd":"git -C c:\\hummer add AGENTS.md tools/ shared/TangoShell.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":"","exit":0}
+{"t":"2026-12-11T18:09:02.069Z","kind":"start","cmd":"git -C c:\\hummer commit -m \"chore: add Linux/PS7 cross-platform rule and harden tools and shared\"","line":""}
+{"t":"2026-12-11T18:09:02.540Z","kind":"commit","cmd":"git commit","line":"chore: add Linux/PS7 cross-platform rule and harden tools and shared","hash":"63ce83e9a5a925b025816449a111d9f3e26104a8","message":"chore: add Linux/PS7 cross-platform rule and harden tools and shared","files":["AGENTS.md","buildlog/2026-12-11.jsonl","buildlog/steps.md","shared/TangoShell.ps1","tools/install-hooks.ps1","tools/post-commit.ps1","tools/rec.ps1","tools/tests/Rec.Tests.ps1"]}
+{"t":"2026-12-11T18:09:02.629Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Linux/PS7 cross-platform rule and harden tools and shared\"","line":"[main 63ce83e] chore: add Linux/PS7 cross-platform rule and harden tools and shared"}
+{"t":"2026-12-11T18:09:02.631Z","kind":"out","cmd":"git -C c:\\hummer commit -m \"chore: add Linux/PS7 cross-platform rule and harden tools and shared\"","line":" 8 files changed, 134 insertions(+), 24 deletions(-)"}
+{"t":"2026-12-11T18:09:02.634Z","kind":"exit","cmd":"git -C c:\\hummer commit -m \"chore: add Linux/PS7 cross-platform rule and harden tools and shared\"","line":"","exit":0}
+{"t":"2026-12-11T18:09:02.654Z","kind":"start","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.708Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 63ce83e9a5a925b025816449a111d9f3e26104a8"}
+{"t":"2026-12-11T18:09:02.710Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:09:02.712Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:09:02 2026 -0600"}
+{"t":"2026-12-11T18:09:02.713Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.715Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    chore: add Linux/PS7 cross-platform rule and harden tools and shared"}
+{"t":"2026-12-11T18:09:02.716Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.717Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" AGENTS.md                 |  1 +"}
+{"t":"2026-12-11T18:09:02.719Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl | 53 +++++++++++++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:09:02.720Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md         |  8 +++++++"}
+{"t":"2026-12-11T18:09:02.721Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" shared/TangoShell.ps1     | 11 +++++++++-"}
+{"t":"2026-12-11T18:09:02.722Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/install-hooks.ps1   | 15 +++++++++++---"}
+{"t":"2026-12-11T18:09:02.723Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/post-commit.ps1     |  2 +-"}
+{"t":"2026-12-11T18:09:02.725Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/rec.ps1             | 22 ++++++++++++++------"}
+{"t":"2026-12-11T18:09:02.726Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" tools/tests/Rec.Tests.ps1 | 46 ++++++++++++++++++++++++++++------------"}
+{"t":"2026-12-11T18:09:02.727Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 8 files changed, 134 insertions(+), 24 deletions(-)"}
+{"t":"2026-12-11T18:09:02.728Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.730Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"commit 758c9a036a972f766418c460d19194f050d72f90"}
+{"t":"2026-12-11T18:09:02.731Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Author: Frank Skedel \u003cfrskedel@gmail.com\u003e"}
+{"t":"2026-12-11T18:09:02.732Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"Date:   Fri Dec 11 12:07:03 2026 -0600"}
+{"t":"2026-12-11T18:09:02.734Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.735Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":"    docs: update leap-second vote, crystal sources, and event ID provenance"}
+{"t":"2026-12-11T18:09:02.754Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":""}
+{"t":"2026-12-11T18:09:02.755Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/2026-12-11.jsonl | 66 +++++++++++++++++++++++++++++++++++++++++++++++"}
+{"t":"2026-12-11T18:09:02.757Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" buildlog/steps.md         |  8 ++++++"}
+{"t":"2026-12-11T18:09:02.758Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" research/the-chain.md     |  9 ++++---"}
+{"t":"2026-12-11T18:09:02.760Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" research/windows-time.md  | 17 +++++++-----"}
+{"t":"2026-12-11T18:09:02.762Z","kind":"out","cmd":"git -C c:\\hummer log --stat -n 2","line":" 4 files changed, 89 insertions(+), 11 deletions(-)"}
+{"t":"2026-12-11T18:09:02.763Z","kind":"exit","cmd":"git -C c:\\hummer log --stat -n 2","line":"","exit":0}
+{"t":"2026-12-11T18:09:02.773Z","kind":"start","cmd":"git -C c:\\hummer status -s","line":""}
+{"t":"2026-12-11T18:09:02.828Z","kind":"out","cmd":"git -C c:\\hummer status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T18:09:02.831Z","kind":"exit","cmd":"git -C c:\\hummer status -s","line":"","exit":0}
+{"t":"2026-12-11T18:12:09.408Z","kind":"start","cmd":"git -C c:\\hummer push origin main","line":""}
+{"t":"2026-12-11T18:12:11.678Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T18:12:11.685Z","kind":"err","cmd":"git -C c:\\hummer push origin main","line":"   225b935..63ce83e  main -\u003e main"}
+{"t":"2026-12-11T18:12:11.693Z","kind":"exit","cmd":"git -C c:\\hummer push origin main","line":"","exit":0}
+{"t":"2026-12-11T18:12:49.899Z","kind":"start","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":""}
+{"t":"2026-12-11T18:12:50.722Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:50.753Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:12:50.785Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:12:50.847Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"reading and error validation rejects missing inputs, missing reason, and unlisted words ..... [ OK ]"}
+{"t":"2026-12-11T18:12:50.887Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"-Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.005Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.171Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.195Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.227Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.265Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.411Z","kind":"out","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:12:51.432Z","kind":"exit","cmd":"c:\\hummer\\shared\\tests\\TangoShell.Tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:12:51.432Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:12:51.908Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:12:53.224Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.226Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.227Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.229Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs, missing reason, and unlisted words ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.229Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.230Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.233Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.235Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.236Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.237Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.238Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.238Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:53.240Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:12:56.819Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:56.822Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:12:56.835Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:12:56.836Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:12:56.837Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:12:56.840Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 5 passed, 0 failed"}
+{"t":"2026-12-11T18:12:56.841Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:12:57.018Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:12:57.021Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 2 run, 0 failed"}
+{"t":"2026-12-11T18:12:57.034Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:13:06.532Z","kind":"start","cmd":"c:\\hummer\\run-tests.ps1","line":""}
+{"t":"2026-12-11T18:13:06.992Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-11T18:13:08.401Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.406Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.408Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.409Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  reading and error validation rejects missing inputs, missing reason, and unlisted words ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.410Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.411Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.412Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.414Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.415Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.416Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.417Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.419Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-11T18:13:08.420Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:13:08.421Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"suite ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-11T18:13:12.174Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.179Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.181Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.183Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.186Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.187Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"  summary ..... 5 passed, 0 failed"}
+{"t":"2026-12-11T18:13:12.189Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.361Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-11T18:13:12.367Z","kind":"out","cmd":"c:\\hummer\\run-tests.ps1","line":"all suites ..... 2 run, 0 failed"}
+{"t":"2026-12-11T18:13:12.383Z","kind":"exit","cmd":"c:\\hummer\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-11T18:13:26.388Z","kind":"start","cmd":"git -C c:\\hummer add shared/TangoLint.ps1 shared/TestHarness.ps1 shared/tests/TangoShell.Tests.ps1 run-tests.ps1 buildlog/steps.md buildlog/2026-12-11.jsonl","line":""}
