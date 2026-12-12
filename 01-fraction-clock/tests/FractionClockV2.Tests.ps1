@@ -308,6 +308,24 @@ Test-Case 'Stratum > 1 chain stopping early degrades primary reference to -- ins
     Assert-Match $referenceReading.reason 'private'
 }
 
+Test-Case 'Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer)' {
+    $testBundle = New-V2TestBundle -SyncedW32 $false -EmptyDiary $true
+    $offlineSntp = Build-FractionClockOfflineSntpResult -NowUtc $testBundle.nowUtc
+    $v2Report = Build-FractionClockV2Data `
+        -HostClockResult $testBundle.hostClk `
+        -W32TimeResult $testBundle.w32 `
+        -SyncDiaryResult $testBundle.diary `
+        -SntpResult $offlineSntp `
+        -Offline `
+        -GeneratedAtUtc $testBundle.nowUtc
+    $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width 100
+    $joinedOutput = (Render-TangoScreen -Screen $knowScreen -Width 100 -Plain) -join "`n"
+
+    # No server answered, so which national lab sits upstream is unknown.
+    Assert-NotMatch $joinedOutput 'UTC\(NIST\)'
+    Assert-Match $joinedOutput "a lab's UTC\(k\) . not reached"
+}
+
 Test-Case 'Fix-it screen explains w32tm /resync needs admin and never modifies state' {
     $testBundle = New-V2TestBundle -SyncedW32 $false -EmptyDiary $true
     $offlineSntp = Build-FractionClockOfflineSntpResult -NowUtc $testBundle.nowUtc
@@ -603,14 +621,15 @@ Test-Case 'Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/
     Assert-Match $joinedOutput '(?m)^world\s+2026-12-11T20:40:07\.50Z .* \.\.+ M$'
     Assert-Match $joinedOutput '- months and years'
     Assert-Match $joinedOutput '(?m)^day count\s+JD 2461386\.3611979 .* 9868\.30499 turns .* \(UT1=UTC\).* \.\.+ C$'
-    Assert-Match $joinedOutput '- leap seconds \(37 so far\)'
+    # 27 leap seconds = TAI-UTC 37 s minus the 10 s UTC started with on 1972-01-01.
+    Assert-Match $joinedOutput '- leap seconds \(27 so far, since 1972\)'
     Assert-Match $joinedOutput '(?m)^atoms\s+2026-12-11T20:40:44\.50 TAI .* \(TAI-UTC = 37 s, 158 d ago\).* \.\.+ S$'
     Assert-Match $joinedOutput '\+ 32\.184 s, defined for astronomers'
     Assert-Match $joinedOutput '(?m)^astronomers\s+2026-12-11T20:41:16\.68 TT .* \(J2000 \+9841\.3619987 .* \.\.+ C$'
     Assert-Match $joinedOutput "- the Earth's and Sun's gravity"
     Assert-Match $joinedOutput '(?m)^sun-free\s+2026-12-11T20:41:41\.12 TCB .* \(\+24\.44 s vs TT, defined\).* \.\.+ C$'
-    Assert-Match $joinedOutput '- everything human'
-    Assert-Match $joinedOutput ("(?m)^caesium\s+7 816 436 666\.1 x 10\^9 " + [regex]::Escape($plusMinusGlyph) + " 0\.2 x 10\^9 \(since J2000\) \.\.+ C$")
+    Assert-Match $joinedOutput '- every human unit \(back to TAI: count the caesium waves\)'
+    Assert-Match $joinedOutput ("(?m)^caesium\s+7 816 436 666\.1 x 10\^9 " + [regex]::Escape($plusMinusGlyph) + " 0\.2 x 10\^9 \(TAI s since J2000 x 9 192 631 770\) \.\.+ C$")
     Assert-Match $joinedOutput 'enter the ladder   b back   \? why   q done'
 
     foreach ($screenLine in $renderedLines) {

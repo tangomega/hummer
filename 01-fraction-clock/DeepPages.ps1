@@ -878,10 +878,14 @@ function Build-FractionClockDeepRungModel {
             $offLineText = "your laptop's $plusMinusGlyph is -- ($offlineReason) against this 3 600 s hour"
         }
         if ($factsList.Count -gt 0) {
-            $factsList[0] = 'the Moon moves about 0.5 deg per hour against the stars on average (roughly its own width)'
+            # 360 deg / (sidereal month 27.321 661 d x 24 h) = 0.549 deg per hour (mean; Meeus ch. 49).
+            # The old wording "roughly its own width" was dropped: the Moon's width varies 0.49-0.57 deg.
+            $factsList[0] = 'the Moon moves 0.549 deg per hour against the stars on average (360 deg / sidereal month 27.322 d)'
         }
         if ($factsList.Count -gt 1) {
-            $factsList[1] = "jupiter's light takes 33 to 53 min to reach earth (about 40.5 min on 11 dec 2026)"
+            # Earth-Jupiter distance spans about 588 to 968 million km (NASA Jupiter fact sheet);
+            # / c = 32.7 to 53.8 min. The dated "40.5 min on 11 dec 2026" was a snapshot, so it is gone.
+            $factsList[1] = "jupiter's light takes 33 to 54 min to reach earth, depending on where both planets are"
         }
     } elseif ($RungId -eq 'day') {
         $headlineText = "$($localWall.Hour) h $($localWall.Minute) m in"
@@ -1011,7 +1015,18 @@ function Build-FractionClockDeepRungModel {
             $offLineText = "your laptop's $plusMinusGlyph is -- ($offlineReason) $midDotGlyph Moon's algorithm $plusMinusGlyph 2 min"
         }
         if ($factsList.Count -gt 0) {
-            $factsList[0] = "on 11 dec 2026 at 12:45 am CST the Moon was its farthest of 2026; 24 dec, its closest ($plusMinusGlyph 5 min)"
+            # The apogee/perigee dates below were looked up for December 2026 only, so show them only then.
+            # In any other month show the range instead of a stale date.
+            if ($localWall.Year -eq 2026 -and $localWall.Month -eq 12) {
+                $factsList[0] = "on 11 dec 2026 at 12:45 am CST the Moon was its farthest of 2026; 24 dec, its closest ($plusMinusGlyph 5 min)"
+            } else {
+                # Source: NASA Moon fact sheet (perigee/apogee extremes) and Meeus ch. 49 (anomalistic month).
+                $factsList[0] = 'the Moon swings between about 356 400 and 406 700 km from earth, once every 27.555 d (anomalistic month)'
+                # Fact 2 talks about "that full moon" (24 dec 2026); replace it outside December 2026.
+                if ($factsList.Count -gt 1) {
+                    $factsList[1] = 'a full moon near perigee looks about 14 % wider than one near apogee (406 700 / 356 400 km)'
+                }
+            }
         }
     } elseif ($RungId -eq 'year') {
         $solsticeInfo = $ladderData.solstice
@@ -1043,8 +1058,21 @@ function Build-FractionClockDeepRungModel {
         } else {
             $offLineText = "your laptop's $plusMinusGlyph is -- ($offlineReason) $midDotGlyph the sky's own $plusMinusGlyph is ~2 min"
         }
+        # Fact 1 names winter 2026-27 and says "earth moves fastest now": true only from the
+        # december 2026 solstice to the march 2027 equinox; outside that, state the season lengths instead.
+        if ($factsList.Count -gt 0) {
+            $winterStartLocal = New-Object DateTime(2026, 12, 1, 0, 0, 0, $localWall.Kind)
+            $winterEndLocal = New-Object DateTime(2027, 3, 21, 0, 0, 0, $localWall.Kind)
+            if ($localWall -lt $winterStartLocal -or $localWall -ge $winterEndLocal) {
+                # Source: Meeus ch. 27 season lengths near 2000 (northern hemisphere): winter 88.99 d,
+                # summer 93.65 d (Meeus, Astronomical Algorithms, table 27.D era values, rounded).
+                $factsList[0] = 'northern winter is the shortest season (about 89.0 d) and summer the longest (about 93.7 d): earth is fastest in january'
+            }
+        }
         if ($factsList.Count -gt 1) {
-            $factsList[1] = "on 11 dec 2026 earth's speed was 30.26 km/s; 885.9 million km around the sun since 1 jan 2026"
+            # The old line gave the speed and distance for 11 dec 2026 only (a snapshot).
+            # Source: NASA Earth fact sheet, orbital velocity min 29.29 km/s, max 30.29 km/s.
+            $factsList[1] = "earth's orbital speed runs from 29.29 km/s (aphelion, early july) to 30.29 km/s (perihelion, early january)"
         }
     } elseif ($RungId -eq 'decade') {
         $decadeStartYear = [int][Math]::Floor($localWall.Year / 10.0) * 10
@@ -1095,8 +1123,12 @@ function Build-FractionClockDeepRungModel {
         } else {
             $offLineText = "your laptop's $plusMinusGlyph is -- ($offlineReason) against this century"
         }
-        if ($factsList.Count -gt 1 -and $null -ne $V2Data.descent -and $null -ne $V2Data.descent.tt -and $V2Data.descent.tt.valid) {
-            $julianCenturiesT = [double]$V2Data.descent.tt.j2000Day / 36525.0
+        # The day count since J2000.0 lives in descent.j2000Day (descent.tt holds only the TT instant);
+        # reading it from descent.tt gave $null, which cast to 0 and printed T = ~0.0000.
+        $descentJ2000Result = if ($null -ne $V2Data.descent) { $V2Data.descent.j2000Day } else { $null }
+        if ($factsList.Count -gt 1 -and $null -ne $descentJ2000Result -and $descentJ2000Result.valid) {
+            # Julian centuries T = days since J2000.0 TT / 36525 (IAU; IERS Conventions 2010, section 5).
+            $julianCenturiesT = [double]$descentJ2000Result.j2000Day / 36525.0
             if ($hasLiveUnc) {
                 $tUnc = $liveUncSec / (36525.0 * 86400.0)
                 $tValText = Format-TimeScaleDecimal -Value $julianCenturiesT -Uncertainty $tUnc -MaxDecimals 12

@@ -160,7 +160,9 @@ function Get-FractionClockReceiptDirectory {
             $fallbackHome = if (-not [string]::IsNullOrWhiteSpace($HomePath)) { $HomePath } else { $HOME }
             $documentsRoot = Join-Path $fallbackHome 'Documents'
         }
-        return Join-Path $documentsRoot 'fraction-clock'
+        # [System.IO.Path]::Combine, not Join-Path: Join-Path on pwsh for Linux checks that a
+        # drive such as C: exists, so a Windows path given as a test override would throw there.
+        return [System.IO.Path]::Combine($documentsRoot, 'fraction-clock')
     }
 
     if (-not [string]::IsNullOrWhiteSpace($HomePath)) {
