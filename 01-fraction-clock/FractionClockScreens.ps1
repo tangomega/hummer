@@ -1565,7 +1565,7 @@ function Format-FractionClockLadderRowLines {
     <#
     What it does:
       Formats one ladder rung (and optional indented sub-line) strictly within Width columns:
-      rung(11) + bar(14) + value/%(25) + ' ' + prov(1) + '  ' + +/-(17) + ' ' + keeper(ash).
+      rung(12) + bar(14) + value/%(23) + ' ' + prov(1) + ' ' + +/-(17) + ' ' + keeper(ash).
     Inputs:
       Rung [hashtable] - rung record from Build-LadderData.
       Width [int] - target terminal width in columns (default 100).
@@ -1581,9 +1581,11 @@ function Format-FractionClockLadderRowLines {
         [bool]$IncludeSubLine = $true
     )
 
-    # Clarity pass: 12 columns so full unit names fit ('millisecond' is 11); value column gives one back.
+    # Clarity pass: 12 columns so full unit names fit ('millisecond' is 11); value column is 23
+    # (max value text is 22 chars) and prov uses 1 space on each side so the fixed prefix is 70
+    # columns, leaving 30 columns for keeper ('oldest meteorite grains (U-Pb)' is 30 chars).
     $rungColWidth = 12
-    $valueColWidth = 24
+    $valueColWidth = 23
     $uncColWidth = 17
 
     $rungLabel = [string]$Rung.name
@@ -1606,8 +1608,8 @@ function Format-FractionClockLadderRowLines {
     }
     $paddedUnc = $uncRawText.PadRight($uncColWidth)
 
-    # Fixed prefix length: 12 + 14 + 24 + 1 + 2 + 17 + 1 = 71 columns; remaining columns hold keeper.
-    $keeperMaxWidth = [Math]::Max(0, $Width - 71)
+    # Fixed prefix length: 12 + 14 + 23 + 1 + 1 + 1 + 17 + 1 = 70 columns; remaining columns hold keeper.
+    $keeperMaxWidth = [Math]::Max(0, $Width - 70)
     $keeperText = [string]$Rung.keeper
     if ($keeperText.Length -gt $keeperMaxWidth) {
         $keeperText = $keeperText.Substring(0, $keeperMaxWidth)
@@ -1629,7 +1631,7 @@ function Format-FractionClockLadderRowLines {
     } else {
         $rowSpans.Add((New-TangoScreenSpan -Text $paddedValue -Ink 'bone'))
     }
-    $rowSpans.Add((New-TangoScreenSpan -Text (' ' + $provText + '  ') -Ink 'ash'))
+    $rowSpans.Add((New-TangoScreenSpan -Text (' ' + $provText + ' ') -Ink 'ash'))
     $rowSpans.Add((New-TangoScreenSpan -Text ($paddedUnc + ' ') -Ink 'plum-text'))
     if (-not [string]::IsNullOrEmpty($keeperText)) {
         # Use ash (#8A7C73) rather than dim (#5C4A42) so readable keeper text meets 4.5:1 contrast.
@@ -1745,7 +1747,8 @@ function Build-FractionClockLadderLongerBodyLines {
     foreach ($longerRung in @($ladderData.longerRungs)) {
         if ($longerRung.id -eq $ladderData.handover.beforeRungId) {
             $handoverLabel = "$ruleGlyph$ruleGlyph $($ladderData.handover.description) "
-            $tailLength = [Math]::Max(2, $Width - $handoverLabel.Length)
+            # Never force a 2-char tail when fewer than 2 columns remain, or the divider wraps an orphan rule glyph.
+            $tailLength = $Width - $handoverLabel.Length
             if ($handoverLabel.Length -ge $Width) {
                 $handoverText = $handoverLabel.Substring(0, $Width)
                 $bodyLines.Add((New-TangoScreenLine -Text $handoverText -Ink 'plum-text'))

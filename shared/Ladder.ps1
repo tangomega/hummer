@@ -1303,8 +1303,9 @@ function Build-LadderData {
     }
     if ($null -ne $numericUncertaintySec) {
         $laptopUncDisplay = "$plusMinusGlyph $liveUncSecText s"
-        # Clarity pass: plain words for the handover (no "open-ended", no "vs").
-        $handoverDescription = "from here up, rock dates ($plusMinusGlyph $($ageRung.uncertaintyYears) yr or more) outweigh your laptop's $laptopUncDisplay; no end yet, so no %"
+        # Clarity pass: plain words for the handover (no "open-ended", no "vs"); kept short enough
+        # that the 100-column divider keeps its trailing rule glyphs even with 3-4 decimal +- values.
+        $handoverDescription = "from here up, rock dates ($plusMinusGlyph $($ageRung.uncertaintyYears) yr+) outweigh your laptop's $laptopUncDisplay; no end yet, so no %"
     } else {
         $handoverDescription = "from here up, dates come from rock and stars ($plusMinusGlyph $($ageRung.uncertaintyYears) yr or more); no end yet, so no %"
     }

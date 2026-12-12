@@ -751,6 +751,13 @@ Test-Case 'Ladder -Plain lists shorter then longer labelled, -Json passes TangoL
     $shorterHeaderPos = $plainJoined.IndexOf('SHORTER THAN A SECOND')
     $longerHeaderPos = $plainJoined.IndexOf('LONGER THAN A SECOND')
     Assert-True ($shorterHeaderPos -ge 0 -and $longerHeaderPos -gt $shorterHeaderPos) 'plain ladder must print shorter list then longer list'
+    Assert-Match $plainJoined '(?m)^gigayear\s+.*oldest meteorite grains \(U-Pb\)$'
+    # Handover divider must stay on one 100-column line with trailing rule glyphs and no orphan rule line.
+    $handoverLineIdx = [Array]::FindIndex($plainLines, [Predicate[string]]{ param($lineItem) $lineItem -match 'from here up,' })
+    Assert-True ($handoverLineIdx -ge 0) 'plain ladder must include the handover divider'
+    Assert-True ($plainLines[$handoverLineIdx].Length -le 100) 'handover divider must not exceed 100 columns'
+    Assert-Match $plainLines[$handoverLineIdx] 'so no % '
+    Assert-Match $plainLines[$handoverLineIdx + 1] '^age\s+'
     Assert-Equal 0 (Test-TangoOutputLint -Lines $plainLines -Width 100 -Plain -Report $v2Report).Count
 
     $jsonRoundTrip = (ConvertTo-Json -InputObject $v2Report -Depth 10) | ConvertFrom-Json
