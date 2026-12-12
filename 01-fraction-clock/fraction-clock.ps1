@@ -61,6 +61,9 @@ if (-not (Get-Command Get-SntpReadings -ErrorAction SilentlyContinue)) {
 if (-not (Get-Command Build-FractionClockV2Data -ErrorAction SilentlyContinue)) {
     . (Join-Path $Script:FractionClockDir 'FractionClockScreens.ps1')
 }
+if (-not (Get-Command Save-FractionClockReceipt -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:FractionClockDir 'Receipt.ps1')
+}
 
 function Get-FractionClockReadingByKey {
     <#
@@ -682,13 +685,18 @@ if ($MyInvocation.InvocationName -ne '.') {
                 } else {
                     $screenStack = @($homeScreen, $knowScreen, $descentScreen, $ladderScreen)
                 }
+                $saveReceiptAction = {
+                    param($activeScreen)
+                    return Save-FractionClockReceipt -V2Data $v2Report -ActiveScreen $activeScreen
+                }
                 $null = Invoke-TangoScreenSession `
                     -Screens $screenStack `
                     -FixScreen $fixScreen `
                     -Width $effectiveWidth `
                     -NoAnim:$NoAnim `
                     -InitialScreenIndex $initialScreenIndex `
-                    -InitialDeepPageIndex $initialDeepPageIndex
+                    -InitialDeepPageIndex $initialDeepPageIndex `
+                    -OnSave $saveReceiptAction
             }
             $exitCode = [int]$v2Report.exitCode
         } else {
@@ -822,10 +830,18 @@ if ($MyInvocation.InvocationName -ne '.') {
             $sessionState.ladderScreen = $ladderScreen
 
             try {
+                $saveLiveReceiptAction = {
+                    param($activeScreen)
+                    if ($null -eq $sessionState.v2) {
+                        & $resolveLiveReport
+                    }
+                    return Save-FractionClockReceipt -V2Data $sessionState.v2 -ActiveScreen $activeScreen
+                }
                 $null = Invoke-TangoScreenSession `
                     -Screens @($homeScreen, $knowScreen, $descentScreen, $ladderScreen) `
                     -FixScreen $fixScreen `
-                    -Width $effectiveWidth
+                    -Width $effectiveWidth `
+                    -OnSave $saveLiveReceiptAction
                 if ($null -eq $sessionState.v2) {
                     & $resolveLiveReport
                 }

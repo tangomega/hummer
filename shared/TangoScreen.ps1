@@ -485,7 +485,7 @@ function Resolve-TangoScreenAction {
     Inputs:
       Key [string] - normalized key name or character token.
     Outputs:
-      [string] one of: 'next', 'back', 'shorter', 'longer', 'all', 'quit', 'why', 'fix', 'none'.
+      [string] one of: 'next', 'back', 'shorter', 'longer', 'all', 'save', 'quit', 'why', 'fix', 'none'.
     Units:
       None.
     #>
@@ -510,6 +510,7 @@ function Resolve-TangoScreenAction {
         'uparrow'    { return 'longer' }
         ']'          { return 'longer' }
         'a'          { return 'all' }
+        's'          { return 'save' }
         'q'          { return 'quit' }
         'escape'     { return 'quit' }
         '?'          { return 'why' }
@@ -616,8 +617,9 @@ function Invoke-TangoScreenSession {
     <#
     What it does:
       Runs an interactive or scripted multi-screen session with one-line-at-a-time paced
-      reveal, async network line overwrite, '?' WHY toggle, 'f' Fix-it view, and exclusive
-      sub-view navigation (shorter/longer/all) with optional transition animations.
+      reveal, async network line overwrite, '?' WHY toggle, 'f' Fix-it view, 's' receipt
+      save via OnSave (with footer status notice), and exclusive sub-view navigation
+      (shorter/longer/all) with optional transition animations.
     Inputs:
       Screens [object[]] - ordered screen stack.
       FixScreen [hashtable or null] - optional read-only Fix-it screen.
@@ -629,6 +631,8 @@ function Invoke-TangoScreenSession {
       OutWriter [scriptblock or null] - test sink capturing emitted lines.
       InitialScreenIndex [int] - starting screen index in Screens (default 0).
       InitialDeepPageIndex [int] - optional deep-page index to open immediately (-1 = none).
+      OnSave [scriptblock or null] - optional callback invoked on 's' to save a receipt
+        and return a footer notice string or hashtable with a 'message' key.
     Outputs:
       Ordered telemetry hashtable: visited [string[]], actions [string[]], lines [string[]].
     Units:
@@ -644,7 +648,8 @@ function Invoke-TangoScreenSession {
         [string[]]$ScriptedKeys = $null,
         [scriptblock]$OutWriter = $null,
         [int]$InitialScreenIndex = 0,
-        [int]$InitialDeepPageIndex = -1
+        [int]$InitialDeepPageIndex = -1,
+        [scriptblock]$OnSave = $null
     )
 
     if ($null -eq $Screens -or $Screens.Count -eq 0) {
@@ -682,6 +687,8 @@ function Invoke-TangoScreenSession {
     }
     $selectedCursorByView = @{}
     $showWhy = $false
+    $saveNoticeText = ''
+    $saveNoticeInk = 'verdigris'
     $keyPosition = 0
     $shouldRender = $true
 
@@ -799,10 +806,26 @@ function Invoke-TangoScreenSession {
                 }
             }
 
-            if (-not [string]::IsNullOrWhiteSpace([string]$currentScreen.footer)) {
+            $footerDisplay = [string]$currentScreen.footer
+            if ($null -ne $OnSave -and -not [string]::IsNullOrWhiteSpace($footerDisplay) -and ($footerDisplay -notmatch '(?i)\bs\s+receipt\b')) {
+                # Advertise the save control in every screen footer when OnSave is wired (L4 affordance).
+                if ($footerDisplay -match '\s+q\s+done$') {
+                    $footerDisplay = [regex]::Replace($footerDisplay, '(\s+q\s+done)$', '   s receipt$1')
+                } else {
+                    $footerDisplay = $footerDisplay + '   s receipt'
+                }
+            }
+            if (-not [string]::IsNullOrWhiteSpace($footerDisplay) -or -not [string]::IsNullOrWhiteSpace($saveNoticeText)) {
                 & $emitLine ''
-                foreach ($chunkText in @(Split-TangoWrapLines -Text ([string]$currentScreen.footer) -MaxWidth $effectiveWidth)) {
-                    & $emitLine (Format-TangoInk -Text $chunkText -Ink 'ash' -ColorEnabled:$colorEnabled)
+                if (-not [string]::IsNullOrWhiteSpace($footerDisplay)) {
+                    foreach ($chunkText in @(Split-TangoWrapLines -Text $footerDisplay -MaxWidth $effectiveWidth)) {
+                        & $emitLine (Format-TangoInk -Text $chunkText -Ink 'ash' -ColorEnabled:$colorEnabled)
+                    }
+                }
+                if (-not [string]::IsNullOrWhiteSpace($saveNoticeText)) {
+                    foreach ($noticeChunk in @(Split-TangoWrapLines -Text $saveNoticeText -MaxWidth $effectiveWidth)) {
+                        & $emitLine (Format-TangoInk -Text $noticeChunk -Ink $saveNoticeInk -ColorEnabled:$colorEnabled)
+                    }
                 }
             }
         }
@@ -836,9 +859,33 @@ function Invoke-TangoScreenSession {
         if ($actionName -eq 'quit') {
             $actionHistory.Add($actionName)
             break
+        } elseif ($actionName -eq 'save') {
+            $actionHistory.Add($actionName)
+            if ($null -ne $OnSave) {
+                try {
+                    $saveOutput = & $OnSave $currentScreen
+                    if ($saveOutput -is [System.Collections.IDictionary] -and $saveOutput.Contains('message') -and -not [string]::IsNullOrWhiteSpace([string]$saveOutput['message'])) {
+                        $saveNoticeText = [string]$saveOutput['message']
+                    } elseif ($saveOutput -is [string] -and -not [string]::IsNullOrWhiteSpace($saveOutput)) {
+                        $saveNoticeText = $saveOutput
+                    } else {
+                        $saveNoticeText = 'receipt saved'
+                    }
+                    $saveNoticeInk = 'verdigris'
+                } catch {
+                    $saveErrorReason = ($_.Exception.Message -replace '\r?\n', ' ').Trim()
+                    if ([string]::IsNullOrWhiteSpace($saveErrorReason)) {
+                        $saveErrorReason = 'write failed'
+                    }
+                    $saveNoticeText = "receipt not saved -- ($saveErrorReason)"
+                    $saveNoticeInk = 'ash'
+                }
+                $shouldRender = $true
+            }
         } elseif ($actionName -eq 'why') {
             $actionHistory.Add($actionName)
             $showWhy = -not $showWhy
+            $saveNoticeText = ''
             $shouldRender = $true
         } elseif ($null -ne $activeDeepPageIndex) {
             if ($normalizedKey -eq 'left' -or $normalizedKey -eq 'leftarrow') {
@@ -846,6 +893,7 @@ function Invoke-TangoScreenSession {
                 if ($activeDeepPageIndex -gt 0) {
                     $activeDeepPageIndex--
                     $showWhy = $false
+                    $saveNoticeText = ''
                     $shouldRender = $true
                 }
             } elseif ($normalizedKey -eq 'right' -or $normalizedKey -eq 'rightarrow') {
@@ -853,12 +901,14 @@ function Invoke-TangoScreenSession {
                 if ($activeDeepPageIndex -lt ($parentDeepPages.Count - 1)) {
                     $activeDeepPageIndex++
                     $showWhy = $false
+                    $saveNoticeText = ''
                     $shouldRender = $true
                 }
             } elseif ($normalizedKey -eq 'b' -or $normalizedKey -eq 'backspace') {
                 $actionHistory.Add('back')
                 $activeDeepPageIndex = $null
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             } else {
                 $actionHistory.Add('none')
@@ -869,6 +919,7 @@ function Invoke-TangoScreenSession {
             if ([int]$selectedCursorByView[$viewIdKey] -gt 0) {
                 $selectedCursorByView[$viewIdKey] = [int]$selectedCursorByView[$viewIdKey] - 1
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             }
         } elseif ($hasSelectionCursor -and ($normalizedKey -eq 'down' -or $normalizedKey -eq 'downarrow' -or $normalizedKey -eq 'j')) {
@@ -877,6 +928,7 @@ function Invoke-TangoScreenSession {
             if ([int]$selectedCursorByView[$viewIdKey] -lt ($selectableIds.Count - 1)) {
                 $selectedCursorByView[$viewIdKey] = [int]$selectedCursorByView[$viewIdKey] + 1
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             }
         } elseif ($hasSelectionCursor -and ($normalizedKey -eq 'enter' -or $normalizedKey -eq 'return') -and $parentDeepPages.Count -gt 0) {
@@ -885,6 +937,7 @@ function Invoke-TangoScreenSession {
                 if ([string]$parentDeepPages[$deepIndex].rungId -eq $selectedRungId) {
                     $activeDeepPageIndex = $deepIndex
                     $showWhy = $false
+                    $saveNoticeText = ''
                     $shouldRender = $true
                     break
                 }
@@ -900,17 +953,20 @@ function Invoke-TangoScreenSession {
             }
             $activeDeepPageIndex = $secondPageIndex
             $showWhy = $false
+            $saveNoticeText = ''
             $shouldRender = $true
         } elseif ($actionName -eq 'next') {
             $actionHistory.Add($actionName)
             if (-not $onFixScreen -and $null -eq $activeSubViewKey -and ($screenIndex + 1) -lt $Screens.Count) {
                 $showWhy = $false
+                $saveNoticeText = ''
                 $screenIndex++
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'back') {
             $actionHistory.Add($actionName)
             $showWhy = $false
+            $saveNoticeText = ''
             if ($onFixScreen) {
                 $onFixScreen = $false
                 $screenIndex = $savedIndex
@@ -922,6 +978,7 @@ function Invoke-TangoScreenSession {
                 $screenIndex--
                 $shouldRender = $true
             }
+
         } elseif ($actionName -eq 'fix') {
             $actionHistory.Add($actionName)
             $allowFixHere = ($null -eq $currentScreen.allowFix) -or [bool]$currentScreen.allowFix
@@ -929,6 +986,7 @@ function Invoke-TangoScreenSession {
                 $savedIndex = $screenIndex
                 $onFixScreen = $true
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'shorter' -or $actionName -eq 'longer') {
@@ -942,6 +1000,7 @@ function Invoke-TangoScreenSession {
                 }
                 $activeSubViewKey = $actionName
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'all') {
@@ -949,6 +1008,7 @@ function Invoke-TangoScreenSession {
             if (-not $onFixScreen -and $activeSubViewKey -ne 'all' -and $null -ne $parentScreen.subViews -and $parentScreen.subViews.Contains('all')) {
                 $activeSubViewKey = 'all'
                 $showWhy = $false
+                $saveNoticeText = ''
                 $shouldRender = $true
             }
         } else {
