@@ -5476,3 +5476,813 @@
 {"t":"2026-12-12T04:05:21.910Z","kind":"out","cmd":".\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
 {"t":"2026-12-12T04:05:21.911Z","kind":"out","cmd":".\\run-tests.ps1","line":"all suites ..... 28 runs across 2 engine(s), 0 failed, 0 warned"}
 {"t":"2026-12-12T04:05:21.931Z","kind":"exit","cmd":".\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-12T03:54:23.668Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of '01-fraction-clock/DeepPages.ps1', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-12T03:54:23.692Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of '01-fraction-clock/tests/DeepPages.Tests.ps1', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-12T03:54:23.699Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of 'buildlog/2026-12-12.jsonl', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-12T03:54:23.702Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of 'buildlog/steps.md', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-12T03:54:23.709Z","kind":"exit","cmd":"git add -A","line":"","exit":0}
+{"t":"2026-12-12T03:54:24.281Z","kind":"start","cmd":"git commit --amend --no-edit","line":""}
+{"t":"2026-12-12T03:54:24.992Z","kind":"commit","cmd":"git commit","line":"Commit 13: fraction clock v2 step 5 - deep pages and anno Domini lines","hash":"3faf60f4862c1ce3dda7d85528763a3803a06195","message":"Commit 13: fraction clock v2 step 5 - deep pages and anno Domini lines","files":["01-fraction-clock/DeepPages.ps1","01-fraction-clock/FractionClockScreens.ps1","01-fraction-clock/data/rungs/FACTPASS.md","01-fraction-clock/data/rungs/FORMAT.md","01-fraction-clock/data/rungs/attosecond.json","01-fraction-clock/data/rungs/century.json","01-fraction-clock/data/rungs/day.json","01-fraction-clock/data/rungs/decade.json","01-fraction-clock/data/rungs/eon.json","01-fraction-clock/data/rungs/epoch.json","01-fraction-clock/data/rungs/era.json","01-fraction-clock/data/rungs/femtosecond.json","01-fraction-clock/data/rungs/geologic-age.json","01-fraction-clock/data/rungs/gigayear.json","01-fraction-clock/data/rungs/hour.json","01-fraction-clock/data/rungs/microsecond.json","01-fraction-clock/data/rungs/millennium.json","01-fraction-clock/data/rungs/millisecond.json","01-fraction-clock/data/rungs/minute.json","01-fraction-clock/data/rungs/month.json","01-fraction-clock/data/rungs/nanosecond.json","01-fraction-clock/data/rungs/period.json","01-fraction-clock/data/rungs/picosecond.json","01-fraction-clock/data/rungs/second.json","01-fraction-clock/data/rungs/universe-zoom.json","01-fraction-clock/data/rungs/universe.json","01-fraction-clock/data/rungs/week.json","01-fraction-clock/data/rungs/year.json","01-fraction-clock/data/rungs/yoctosecond.json","01-fraction-clock/data/rungs/zeptosecond.json","01-fraction-clock/fraction-clock.ps1","01-fraction-clock/tests/DeepPages.Tests.ps1","buildlog/2026-12-12.jsonl","buildlog/plans/12-commit13-deep-pages.md","buildlog/steps.md","research/anno-domini.md","shared/Ladder.ps1","shared/TangoScreen.ps1","shared/tests/TangoScreen.Tests.ps1"]}
+{"t":"2026-12-12T03:54:25.125Z","kind":"out","cmd":"git commit --amend --no-edit","line":"[main 3faf60f] Commit 13: fraction clock v2 step 5 - deep pages and anno Domini lines"}
+{"t":"2026-12-12T03:54:25.138Z","kind":"out","cmd":"git commit --amend --no-edit","line":" Date: Fri Dec 11 21:46:29 2026 -0600"}
+{"t":"2026-12-12T03:54:25.141Z","kind":"out","cmd":"git commit --amend --no-edit","line":" 39 files changed, 6754 insertions(+), 83 deletions(-)"}
+{"t":"2026-12-12T03:54:25.144Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/DeepPages.ps1"}
+{"t":"2026-12-12T03:54:25.147Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/FACTPASS.md"}
+{"t":"2026-12-12T03:54:25.150Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/FORMAT.md"}
+{"t":"2026-12-12T03:54:25.154Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/attosecond.json"}
+{"t":"2026-12-12T03:54:25.157Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/century.json"}
+{"t":"2026-12-12T03:54:25.159Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/day.json"}
+{"t":"2026-12-12T03:54:25.162Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/decade.json"}
+{"t":"2026-12-12T03:54:25.165Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/eon.json"}
+{"t":"2026-12-12T03:54:25.167Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/epoch.json"}
+{"t":"2026-12-12T03:54:25.169Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/era.json"}
+{"t":"2026-12-12T03:54:25.171Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/femtosecond.json"}
+{"t":"2026-12-12T03:54:25.175Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/geologic-age.json"}
+{"t":"2026-12-12T03:54:25.178Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/gigayear.json"}
+{"t":"2026-12-12T03:54:25.181Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/hour.json"}
+{"t":"2026-12-12T03:54:25.183Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/microsecond.json"}
+{"t":"2026-12-12T03:54:25.186Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/millennium.json"}
+{"t":"2026-12-12T03:54:25.188Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/millisecond.json"}
+{"t":"2026-12-12T03:54:25.192Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/minute.json"}
+{"t":"2026-12-12T03:54:25.194Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/month.json"}
+{"t":"2026-12-12T03:54:25.197Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/nanosecond.json"}
+{"t":"2026-12-12T03:54:25.199Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/period.json"}
+{"t":"2026-12-12T03:54:25.201Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/picosecond.json"}
+{"t":"2026-12-12T03:54:25.203Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/second.json"}
+{"t":"2026-12-12T03:54:25.206Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/universe-zoom.json"}
+{"t":"2026-12-12T03:54:25.210Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/universe.json"}
+{"t":"2026-12-12T03:54:25.212Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/week.json"}
+{"t":"2026-12-12T03:54:25.214Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/year.json"}
+{"t":"2026-12-12T03:54:25.216Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/yoctosecond.json"}
+{"t":"2026-12-12T03:54:25.218Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/data/rungs/zeptosecond.json"}
+{"t":"2026-12-12T03:54:25.220Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 01-fraction-clock/tests/DeepPages.Tests.ps1"}
+{"t":"2026-12-12T03:54:25.223Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 buildlog/plans/12-commit13-deep-pages.md"}
+{"t":"2026-12-12T03:54:25.228Z","kind":"out","cmd":"git commit --amend --no-edit","line":" create mode 100644 research/anno-domini.md"}
+{"t":"2026-12-12T03:54:25.235Z","kind":"exit","cmd":"git commit --amend --no-edit","line":"","exit":0}
+{"t":"2026-12-12T03:58:44.573Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-12T03:58:47.579Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-12T03:58:47.592Z","kind":"err","cmd":"git push origin main","line":"   bdb1b24..3faf60f  main -> main"}
+{"t":"2026-12-12T03:58:47.601Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}
+{"t":"2026-12-12T04:13:34.346Z","kind":"start","cmd":"-- git fetch origin","line":""}
+{"t":"2026-12-12T04:13:34.422Z","kind":"err","cmd":"-- git fetch origin","line":"Exception calling \"Start\" with \"0\" argument(s): \"An error occurred trying to start process '--' with working directory 'C:\\hummer'. The system cannot find the file specified.\""}
+{"t":"2026-12-12T04:13:34.433Z","kind":"exit","cmd":"-- git fetch origin","line":"","exit":127}
+{"t":"2026-12-12T04:13:38.945Z","kind":"start","cmd":"-- git status --short --branch","line":""}
+{"t":"2026-12-12T04:13:39.018Z","kind":"err","cmd":"-- git status --short --branch","line":"Exception calling \"Start\" with \"0\" argument(s): \"An error occurred trying to start process '--' with working directory 'C:\\hummer'. The system cannot find the file specified.\""}
+{"t":"2026-12-12T04:13:39.026Z","kind":"exit","cmd":"-- git status --short --branch","line":"","exit":127}
+{"t":"2026-12-12T04:13:43.683Z","kind":"start","cmd":"-- git log -n 3 \"--format=%h %an <%ae> %s\"","line":""}
+{"t":"2026-12-12T04:13:43.742Z","kind":"err","cmd":"-- git log -n 3 \"--format=%h %an <%ae> %s\"","line":"Exception calling \"Start\" with \"0\" argument(s): \"An error occurred trying to start process '--' with working directory 'C:\\hummer'. The system cannot find the file specified.\""}
+{"t":"2026-12-12T04:13:43.748Z","kind":"exit","cmd":"-- git log -n 3 \"--format=%h %an <%ae> %s\"","line":"","exit":127}
+{"t":"2026-12-12T04:13:53.121Z","kind":"start","cmd":"git fetch origin","line":""}
+{"t":"2026-12-12T04:13:53.242Z","kind":"err","cmd":"git fetch origin","line":"error: cannot open '.git/FETCH_HEAD': Permission denied"}
+{"t":"2026-12-12T04:13:53.276Z","kind":"exit","cmd":"git fetch origin","line":"","exit":255}
+{"t":"2026-12-12T04:13:56.555Z","kind":"start","cmd":"git status --short --branch","line":""}
+{"t":"2026-12-12T04:13:56.720Z","kind":"out","cmd":"git status --short --branch","line":"## main...origin/main"}
+{"t":"2026-12-12T04:13:56.737Z","kind":"out","cmd":"git status --short --branch","line":" M buildlog/2026-12-12.jsonl"}
+{"t":"2026-12-12T04:13:56.755Z","kind":"exit","cmd":"git status --short --branch","line":"","exit":0}
+{"t":"2026-12-12T04:14:00.117Z","kind":"start","cmd":"git log -n 3 --format=%h_%an_%ae_%s","line":""}
+{"t":"2026-12-12T04:14:00.234Z","kind":"out","cmd":"git log -n 3 --format=%h_%an_%ae_%s","line":"217fc11_Frank <email>_Commit 14: fraction clock v2 step 6 - receipt and shared HonestNow stamp"}
+{"t":"2026-12-12T04:14:00.247Z","kind":"out","cmd":"git log -n 3 --format=%h_%an_%ae_%s","line":"3faf60f_Frank <email>_Commit 13: fraction clock v2 step 5 - deep pages and anno Domini lines"}
+{"t":"2026-12-12T04:14:00.270Z","kind":"out","cmd":"git log -n 3 --format=%h_%an_%ae_%s","line":"bdb1b24_Frank <email>_Commit 12: fraction clock v2 step 4 - the ladder"}
+{"t":"2026-12-12T04:14:00.278Z","kind":"exit","cmd":"git log -n 3 --format=%h_%an_%ae_%s","line":"","exit":0}
+{"t":"2026-12-12T04:14:11.825Z","kind":"start","cmd":"git fetch origin","line":""}
+{"t":"2026-12-12T04:14:12.656Z","kind":"err","cmd":"git fetch origin","line":"From https://github.com/tangomega/hummer"}
+{"t":"2026-12-12T04:14:12.667Z","kind":"err","cmd":"git fetch origin","line":"   8fb769a..ec3e77c  claude/project-thread-y5niyc -> origin/claude/project-thread-y5niyc"}
+{"t":"2026-12-12T04:14:12.682Z","kind":"exit","cmd":"git fetch origin","line":"","exit":0}
+{"t":"2026-12-12T04:14:23.540Z","kind":"start","cmd":"git rev-parse main origin/main","line":""}
+{"t":"2026-12-12T04:14:23.678Z","kind":"out","cmd":"git rev-parse main origin/main","line":"217fc11beee0d0274b7d7db16e51903460b9e26d"}
+{"t":"2026-12-12T04:14:23.695Z","kind":"out","cmd":"git rev-parse main origin/main","line":"217fc11beee0d0274b7d7db16e51903460b9e26d"}
+{"t":"2026-12-12T04:14:23.718Z","kind":"exit","cmd":"git rev-parse main origin/main","line":"","exit":0}
+{"t":"2026-12-12T04:14:27.163Z","kind":"start","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":""}
+{"t":"2026-12-12T04:14:27.293Z","kind":"err","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"fatal: update_ref failed for ref 'ORIG_HEAD': cannot lock ref 'ORIG_HEAD': Unable to create 'C:/hummer/.git/ORIG_HEAD.lock': Permission denied"}
+{"t":"2026-12-12T04:14:27.304Z","kind":"exit","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"","exit":128}
+{"t":"2026-12-12T04:14:41.278Z","kind":"start","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":""}
+{"t":"2026-12-12T04:14:41.422Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"Updating 217fc11..ec3e77c"}
+{"t":"2026-12-12T04:14:41.442Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"Fast-forward"}
+{"t":"2026-12-12T04:14:41.445Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"Squash commit -- not updating HEAD"}
+{"t":"2026-12-12T04:14:41.446Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/DeepPages.ps1                   | 44 +++++++++++++++++++----"}
+{"t":"2026-12-12T04:14:41.447Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/FractionClockScreens.ps1        | 12 +++++--"}
+{"t":"2026-12-12T04:14:41.449Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/Receipt.ps1                     |  4 ++-"}
+{"t":"2026-12-12T04:14:41.450Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/data/rungs/eon.json             |  2 +-"}
+{"t":"2026-12-12T04:14:41.452Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/data/rungs/era.json             |  2 +-"}
+{"t":"2026-12-12T04:14:41.453Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/tests/DeepPages.Tests.ps1       | 25 +++++++++++++"}
+{"t":"2026-12-12T04:14:41.454Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/tests/FractionClockV2.Tests.ps1 | 25 +++++++++++--"}
+{"t":"2026-12-12T04:14:41.455Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 01-fraction-clock/tests/Receipt.Tests.ps1         |  3 +-"}
+{"t":"2026-12-12T04:14:41.457Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" shared/Ladder.ps1                                 |  4 ++-"}
+{"t":"2026-12-12T04:14:41.459Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" shared/TimeScales.ps1                             | 19 +++++++---"}
+{"t":"2026-12-12T04:14:41.460Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" shared/data/ladder-rungs.json                     | 14 ++++----"}
+{"t":"2026-12-12T04:14:41.462Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" shared/tests/Ladder.Tests.ps1                     |  7 +++-"}
+{"t":"2026-12-12T04:14:41.463Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" shared/tests/TimeScales.Tests.ps1                 |  2 +-"}
+{"t":"2026-12-12T04:14:41.465Z","kind":"out","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":" 13 files changed, 133 insertions(+), 30 deletions(-)"}
+{"t":"2026-12-12T04:14:41.470Z","kind":"exit","cmd":"git merge --squash origin/claude/project-thread-y5niyc","line":"","exit":0}
+{"t":"2026-12-12T04:14:51.552Z","kind":"start","cmd":"git diff --cached","line":""}
+{"t":"2026-12-12T04:14:51.706Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/DeepPages.ps1 b/01-fraction-clock/DeepPages.ps1"}
+{"t":"2026-12-12T04:14:51.721Z","kind":"out","cmd":"git diff --cached","line":"index 5c1d1fd..49ca74d 100644"}
+{"t":"2026-12-12T04:14:51.740Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/DeepPages.ps1"}
+{"t":"2026-12-12T04:14:51.742Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/DeepPages.ps1"}
+{"t":"2026-12-12T04:14:51.744Z","kind":"out","cmd":"git diff --cached","line":"@@ -878,10 +878,14 @@ function Build-FractionClockDeepRungModel {"}
+{"t":"2026-12-12T04:14:51.746Z","kind":"out","cmd":"git diff --cached","line":"             $offLineText = \"your laptop's $plusMinusGlyph is -- ($offlineReason) against this 3 600 s hour\""}
+{"t":"2026-12-12T04:14:51.747Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.748Z","kind":"out","cmd":"git diff --cached","line":"         if ($factsList.Count -gt 0) {"}
+{"t":"2026-12-12T04:14:51.749Z","kind":"out","cmd":"git diff --cached","line":"-            $factsList[0] = 'the Moon moves about 0.5 deg per hour against the stars on average (roughly its own width)'"}
+{"t":"2026-12-12T04:14:51.751Z","kind":"out","cmd":"git diff --cached","line":"+            # 360 deg / (sidereal month 27.321 661 d x 24 h) = 0.549 deg per hour (mean; Meeus ch. 49)."}
+{"t":"2026-12-12T04:14:51.753Z","kind":"out","cmd":"git diff --cached","line":"+            # The old wording \"roughly its own width\" was dropped: the Moon's width varies 0.49-0.57 deg."}
+{"t":"2026-12-12T04:14:51.755Z","kind":"out","cmd":"git diff --cached","line":"+            $factsList[0] = 'the Moon moves 0.549 deg per hour against the stars on average (360 deg / sidereal month 27.322 d)'"}
+{"t":"2026-12-12T04:14:51.758Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.759Z","kind":"out","cmd":"git diff --cached","line":"         if ($factsList.Count -gt 1) {"}
+{"t":"2026-12-12T04:14:51.762Z","kind":"out","cmd":"git diff --cached","line":"-            $factsList[1] = \"jupiter's light takes 33 to 53 min to reach earth (about 40.5 min on 11 dec 2026)\""}
+{"t":"2026-12-12T04:14:51.763Z","kind":"out","cmd":"git diff --cached","line":"+            # Earth-Jupiter distance spans about 588 to 968 million km (NASA Jupiter fact sheet);"}
+{"t":"2026-12-12T04:14:51.764Z","kind":"out","cmd":"git diff --cached","line":"+            # / c = 32.7 to 53.8 min. The dated \"40.5 min on 11 dec 2026\" was a snapshot, so it is gone."}
+{"t":"2026-12-12T04:14:51.766Z","kind":"out","cmd":"git diff --cached","line":"+            $factsList[1] = \"jupiter's light takes 33 to 54 min to reach earth, depending on where both planets are\""}
+{"t":"2026-12-12T04:14:51.767Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.770Z","kind":"out","cmd":"git diff --cached","line":"     } elseif ($RungId -eq 'day') {"}
+{"t":"2026-12-12T04:14:51.773Z","kind":"out","cmd":"git diff --cached","line":"         $headlineText = \"$($localWall.Hour) h $($localWall.Minute) m in\""}
+{"t":"2026-12-12T04:14:51.774Z","kind":"out","cmd":"git diff --cached","line":"@@ -1011,7 +1015,18 @@ function Build-FractionClockDeepRungModel {"}
+{"t":"2026-12-12T04:14:51.776Z","kind":"out","cmd":"git diff --cached","line":"             $offLineText = \"your laptop's $plusMinusGlyph is -- ($offlineReason) $midDotGlyph Moon's algorithm $plusMinusGlyph 2 min\""}
+{"t":"2026-12-12T04:14:51.778Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.780Z","kind":"out","cmd":"git diff --cached","line":"         if ($factsList.Count -gt 0) {"}
+{"t":"2026-12-12T04:14:51.781Z","kind":"out","cmd":"git diff --cached","line":"-            $factsList[0] = \"on 11 dec 2026 at 12:45 am CST the Moon was its farthest of 2026; 24 dec, its closest ($plusMinusGlyph 5 min)\""}
+{"t":"2026-12-12T04:14:51.782Z","kind":"out","cmd":"git diff --cached","line":"+            # The apogee/perigee dates below were looked up for December 2026 only, so show them only then."}
+{"t":"2026-12-12T04:14:51.784Z","kind":"out","cmd":"git diff --cached","line":"+            # In any other month show the range instead of a stale date."}
+{"t":"2026-12-12T04:14:51.786Z","kind":"out","cmd":"git diff --cached","line":"+            if ($localWall.Year -eq 2026 -and $localWall.Month -eq 12) {"}
+{"t":"2026-12-12T04:14:51.787Z","kind":"out","cmd":"git diff --cached","line":"+                $factsList[0] = \"on 11 dec 2026 at 12:45 am CST the Moon was its farthest of 2026; 24 dec, its closest ($plusMinusGlyph 5 min)\""}
+{"t":"2026-12-12T04:14:51.789Z","kind":"out","cmd":"git diff --cached","line":"+            } else {"}
+{"t":"2026-12-12T04:14:51.792Z","kind":"out","cmd":"git diff --cached","line":"+                # Source: NASA Moon fact sheet (perigee/apogee extremes) and Meeus ch. 49 (anomalistic month)."}
+{"t":"2026-12-12T04:14:51.794Z","kind":"out","cmd":"git diff --cached","line":"+                $factsList[0] = 'the Moon swings between about 356 400 and 406 700 km from earth, once every 27.555 d (anomalistic month)'"}
+{"t":"2026-12-12T04:14:51.796Z","kind":"out","cmd":"git diff --cached","line":"+                # Fact 2 talks about \"that full moon\" (24 dec 2026); replace it outside December 2026."}
+{"t":"2026-12-12T04:14:51.798Z","kind":"out","cmd":"git diff --cached","line":"+                if ($factsList.Count -gt 1) {"}
+{"t":"2026-12-12T04:14:51.799Z","kind":"out","cmd":"git diff --cached","line":"+                    $factsList[1] = 'a full moon near perigee looks about 14 % wider than one near apogee (406 700 / 356 400 km)'"}
+{"t":"2026-12-12T04:14:51.801Z","kind":"out","cmd":"git diff --cached","line":"+                }"}
+{"t":"2026-12-12T04:14:51.802Z","kind":"out","cmd":"git diff --cached","line":"+            }"}
+{"t":"2026-12-12T04:14:51.804Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.805Z","kind":"out","cmd":"git diff --cached","line":"     } elseif ($RungId -eq 'year') {"}
+{"t":"2026-12-12T04:14:51.807Z","kind":"out","cmd":"git diff --cached","line":"         $solsticeInfo = $ladderData.solstice"}
+{"t":"2026-12-12T04:14:51.810Z","kind":"out","cmd":"git diff --cached","line":"@@ -1043,8 +1058,21 @@ function Build-FractionClockDeepRungModel {"}
+{"t":"2026-12-12T04:14:51.812Z","kind":"out","cmd":"git diff --cached","line":"         } else {"}
+{"t":"2026-12-12T04:14:51.813Z","kind":"out","cmd":"git diff --cached","line":"             $offLineText = \"your laptop's $plusMinusGlyph is -- ($offlineReason) $midDotGlyph the sky's own $plusMinusGlyph is ~2 min\""}
+{"t":"2026-12-12T04:14:51.819Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.821Z","kind":"out","cmd":"git diff --cached","line":"+        # Fact 1 names winter 2026-27 and says \"earth moves fastest now\": true only from the"}
+{"t":"2026-12-12T04:14:51.822Z","kind":"out","cmd":"git diff --cached","line":"+        # december 2026 solstice to the march 2027 equinox; outside that, state the season lengths instead."}
+{"t":"2026-12-12T04:14:51.825Z","kind":"out","cmd":"git diff --cached","line":"+        if ($factsList.Count -gt 0) {"}
+{"t":"2026-12-12T04:14:51.827Z","kind":"out","cmd":"git diff --cached","line":"+            $winterStartLocal = New-Object DateTime(2026, 12, 1, 0, 0, 0, $localWall.Kind)"}
+{"t":"2026-12-12T04:14:51.829Z","kind":"out","cmd":"git diff --cached","line":"+            $winterEndLocal = New-Object DateTime(2027, 3, 21, 0, 0, 0, $localWall.Kind)"}
+{"t":"2026-12-12T04:14:51.831Z","kind":"out","cmd":"git diff --cached","line":"+            if ($localWall -lt $winterStartLocal -or $localWall -ge $winterEndLocal) {"}
+{"t":"2026-12-12T04:14:51.833Z","kind":"out","cmd":"git diff --cached","line":"+                # Source: Meeus ch. 27 season lengths near 2000 (northern hemisphere): winter 88.99 d,"}
+{"t":"2026-12-12T04:14:51.836Z","kind":"out","cmd":"git diff --cached","line":"+                # summer 93.65 d (Meeus, Astronomical Algorithms, table 27.D era values, rounded)."}
+{"t":"2026-12-12T04:14:51.838Z","kind":"out","cmd":"git diff --cached","line":"+                $factsList[0] = 'northern winter is the shortest season (about 89.0 d) and summer the longest (about 93.7 d): earth is fastest in january'"}
+{"t":"2026-12-12T04:14:51.840Z","kind":"out","cmd":"git diff --cached","line":"+            }"}
+{"t":"2026-12-12T04:14:51.842Z","kind":"out","cmd":"git diff --cached","line":"+        }"}
+{"t":"2026-12-12T04:14:51.845Z","kind":"out","cmd":"git diff --cached","line":"         if ($factsList.Count -gt 1) {"}
+{"t":"2026-12-12T04:14:51.847Z","kind":"out","cmd":"git diff --cached","line":"-            $factsList[1] = \"on 11 dec 2026 earth's speed was 30.26 km/s; 885.9 million km around the sun since 1 jan 2026\""}
+{"t":"2026-12-12T04:14:51.849Z","kind":"out","cmd":"git diff --cached","line":"+            # The old line gave the speed and distance for 11 dec 2026 only (a snapshot)."}
+{"t":"2026-12-12T04:14:51.851Z","kind":"out","cmd":"git diff --cached","line":"+            # Source: NASA Earth fact sheet, orbital velocity min 29.29 km/s, max 30.29 km/s."}
+{"t":"2026-12-12T04:14:51.854Z","kind":"out","cmd":"git diff --cached","line":"+            $factsList[1] = \"earth's orbital speed runs from 29.29 km/s (aphelion, early july) to 30.29 km/s (perihelion, early january)\""}
+{"t":"2026-12-12T04:14:51.855Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.857Z","kind":"out","cmd":"git diff --cached","line":"     } elseif ($RungId -eq 'decade') {"}
+{"t":"2026-12-12T04:14:51.860Z","kind":"out","cmd":"git diff --cached","line":"         $decadeStartYear = [int][Math]::Floor($localWall.Year / 10.0) * 10"}
+{"t":"2026-12-12T04:14:51.862Z","kind":"out","cmd":"git diff --cached","line":"@@ -1095,8 +1123,12 @@ function Build-FractionClockDeepRungModel {"}
+{"t":"2026-12-12T04:14:51.864Z","kind":"out","cmd":"git diff --cached","line":"         } else {"}
+{"t":"2026-12-12T04:14:51.866Z","kind":"out","cmd":"git diff --cached","line":"             $offLineText = \"your laptop's $plusMinusGlyph is -- ($offlineReason) against this century\""}
+{"t":"2026-12-12T04:14:51.867Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.868Z","kind":"out","cmd":"git diff --cached","line":"-        if ($factsList.Count -gt 1 -and $null -ne $V2Data.descent -and $null -ne $V2Data.descent.tt -and $V2Data.descent.tt.valid) {"}
+{"t":"2026-12-12T04:14:51.870Z","kind":"out","cmd":"git diff --cached","line":"-            $julianCenturiesT = [double]$V2Data.descent.tt.j2000Day / 36525.0"}
+{"t":"2026-12-12T04:14:51.871Z","kind":"out","cmd":"git diff --cached","line":"+        # The day count since J2000.0 lives in descent.j2000Day (descent.tt holds only the TT instant);"}
+{"t":"2026-12-12T04:14:51.873Z","kind":"out","cmd":"git diff --cached","line":"+        # reading it from descent.tt gave $null, which cast to 0 and printed T = ~0.0000."}
+{"t":"2026-12-12T04:14:51.875Z","kind":"out","cmd":"git diff --cached","line":"+        $descentJ2000Result = if ($null -ne $V2Data.descent) { $V2Data.descent.j2000Day } else { $null }"}
+{"t":"2026-12-12T04:14:51.877Z","kind":"out","cmd":"git diff --cached","line":"+        if ($factsList.Count -gt 1 -and $null -ne $descentJ2000Result -and $descentJ2000Result.valid) {"}
+{"t":"2026-12-12T04:14:51.879Z","kind":"out","cmd":"git diff --cached","line":"+            # Julian centuries T = days since J2000.0 TT / 36525 (IAU; IERS Conventions 2010, section 5)."}
+{"t":"2026-12-12T04:14:51.880Z","kind":"out","cmd":"git diff --cached","line":"+            $julianCenturiesT = [double]$descentJ2000Result.j2000Day / 36525.0"}
+{"t":"2026-12-12T04:14:51.882Z","kind":"out","cmd":"git diff --cached","line":"             if ($hasLiveUnc) {"}
+{"t":"2026-12-12T04:14:51.883Z","kind":"out","cmd":"git diff --cached","line":"                 $tUnc = $liveUncSec / (36525.0 * 86400.0)"}
+{"t":"2026-12-12T04:14:51.884Z","kind":"out","cmd":"git diff --cached","line":"                 $tValText = Format-TimeScaleDecimal -Value $julianCenturiesT -Uncertainty $tUnc -MaxDecimals 12"}
+{"t":"2026-12-12T04:14:51.886Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/FractionClockScreens.ps1 b/01-fraction-clock/FractionClockScreens.ps1"}
+{"t":"2026-12-12T04:14:51.887Z","kind":"out","cmd":"git diff --cached","line":"index 4b9d7ae..1a13535 100644"}
+{"t":"2026-12-12T04:14:51.887Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/FractionClockScreens.ps1"}
+{"t":"2026-12-12T04:14:51.888Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/FractionClockScreens.ps1"}
+{"t":"2026-12-12T04:14:51.889Z","kind":"out","cmd":"git diff --cached","line":"@@ -789,8 +789,12 @@ function Build-FractionClockV2Data {"}
+{"t":"2026-12-12T04:14:51.891Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:51.892Z","kind":"out","cmd":"git diff --cached","line":"         if ($topHop.stratum -eq 1) {"}
+{"t":"2026-12-12T04:14:51.893Z","kind":"out","cmd":"git diff --cached","line":"             $topRefId = [string]$topHop.refId"}
+{"t":"2026-12-12T04:14:51.894Z","kind":"out","cmd":"git diff --cached","line":"-            if ($topRefId -eq 'NIST' -or [string]::IsNullOrWhiteSpace($topRefId)) {"}
+{"t":"2026-12-12T04:14:51.896Z","kind":"out","cmd":"git diff --cached","line":"+            # Name UTC(NIST) only when the stratum-1 server itself says so (refid NIST)."}
+{"t":"2026-12-12T04:14:51.897Z","kind":"out","cmd":"git diff --cached","line":"+            # A blank refid proves nothing about which lab is upstream, so say that instead."}
+{"t":"2026-12-12T04:14:51.899Z","kind":"out","cmd":"git diff --cached","line":"+            if ($topRefId -eq 'NIST') {"}
+{"t":"2026-12-12T04:14:51.907Z","kind":"out","cmd":"git diff --cached","line":"                 $referenceLabel = 'UTC(NIST)'"}
+{"t":"2026-12-12T04:14:51.909Z","kind":"out","cmd":"git diff --cached","line":"+            } elseif ([string]::IsNullOrWhiteSpace($topRefId)) {"}
+{"t":"2026-12-12T04:14:51.910Z","kind":"out","cmd":"git diff --cached","line":"+                $referenceLabel = 'stratum 1 (refid not given)'"}
+{"t":"2026-12-12T04:14:51.912Z","kind":"out","cmd":"git diff --cached","line":"             } else {"}
+{"t":"2026-12-12T04:14:51.913Z","kind":"out","cmd":"git diff --cached","line":"                 $referenceLabel = $topRefId"}
+{"t":"2026-12-12T04:14:51.914Z","kind":"out","cmd":"git diff --cached","line":"             }"}
+{"t":"2026-12-12T04:14:51.915Z","kind":"out","cmd":"git diff --cached","line":"@@ -844,10 +848,12 @@ function Build-FractionClockV2Data {"}
+{"t":"2026-12-12T04:14:51.916Z","kind":"out","cmd":"git diff --cached","line":"             -ObservedAtUtc $observationUtc `"}
+{"t":"2026-12-12T04:14:51.917Z","kind":"out","cmd":"git diff --cached","line":"             -Reason $offlineReason))"}
+{"t":"2026-12-12T04:14:51.918Z","kind":"out","cmd":"git diff --cached","line":"         $chainHops.Add([ordered]@{"}
+{"t":"2026-12-12T04:14:51.920Z","kind":"out","cmd":"git diff --cached","line":"-            name       = 'UTC(NIST)'"}
+{"t":"2026-12-12T04:14:51.921Z","kind":"out","cmd":"git diff --cached","line":"+            # Offline we never heard from a server, so we cannot know which lab's UTC(k) is upstream:"}
+{"t":"2026-12-12T04:14:51.923Z","kind":"out","cmd":"git diff --cached","line":"+            # name the kind of hop, not a specific lab."}
+{"t":"2026-12-12T04:14:51.926Z","kind":"out","cmd":"git diff --cached","line":"+            name       = \"a lab's UTC(k)\""}
+{"t":"2026-12-12T04:14:51.928Z","kind":"out","cmd":"git diff --cached","line":"             detail     = \"not reached ($offlineReason)\""}
+{"t":"2026-12-12T04:14:51.930Z","kind":"out","cmd":"git diff --cached","line":"             provenance = 'S'"}
+{"t":"2026-12-12T04:14:51.932Z","kind":"out","cmd":"git diff --cached","line":"-            source     = 'nist:utc-nist'"}
+{"t":"2026-12-12T04:14:51.935Z","kind":"out","cmd":"git diff --cached","line":"+            source     = 'bipm:utc-k'"}
+{"t":"2026-12-12T04:14:51.937Z","kind":"out","cmd":"git diff --cached","line":"             verified   = $false"}
+{"t":"2026-12-12T04:14:51.939Z","kind":"out","cmd":"git diff --cached","line":"         })"}
+{"t":"2026-12-12T04:14:51.941Z","kind":"out","cmd":"git diff --cached","line":"     }"}
+{"t":"2026-12-12T04:14:51.943Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/Receipt.ps1 b/01-fraction-clock/Receipt.ps1"}
+{"t":"2026-12-12T04:14:51.951Z","kind":"out","cmd":"git diff --cached","line":"index 0b4bb58..94da16f 100644"}
+{"t":"2026-12-12T04:14:51.954Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/Receipt.ps1"}
+{"t":"2026-12-12T04:14:51.955Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/Receipt.ps1"}
+{"t":"2026-12-12T04:14:51.957Z","kind":"out","cmd":"git diff --cached","line":"@@ -160,7 +160,9 @@ function Get-FractionClockReceiptDirectory {"}
+{"t":"2026-12-12T04:14:51.958Z","kind":"out","cmd":"git diff --cached","line":"             $fallbackHome = if (-not [string]::IsNullOrWhiteSpace($HomePath)) { $HomePath } else { $HOME }"}
+{"t":"2026-12-12T04:14:51.959Z","kind":"out","cmd":"git diff --cached","line":"             $documentsRoot = Join-Path $fallbackHome 'Documents'"}
+{"t":"2026-12-12T04:14:51.963Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:51.965Z","kind":"out","cmd":"git diff --cached","line":"-        return Join-Path $documentsRoot 'fraction-clock'"}
+{"t":"2026-12-12T04:14:51.966Z","kind":"out","cmd":"git diff --cached","line":"+        # [System.IO.Path]::Combine, not Join-Path: Join-Path on pwsh for Linux checks that a"}
+{"t":"2026-12-12T04:14:51.968Z","kind":"out","cmd":"git diff --cached","line":"+        # drive such as C: exists, so a Windows path given as a test override would throw there."}
+{"t":"2026-12-12T04:14:51.969Z","kind":"out","cmd":"git diff --cached","line":"+        return [System.IO.Path]::Combine($documentsRoot, 'fraction-clock')"}
+{"t":"2026-12-12T04:14:51.970Z","kind":"out","cmd":"git diff --cached","line":"     }"}
+{"t":"2026-12-12T04:14:51.972Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:51.973Z","kind":"out","cmd":"git diff --cached","line":"     if (-not [string]::IsNullOrWhiteSpace($HomePath)) {"}
+{"t":"2026-12-12T04:14:51.974Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/data/rungs/eon.json b/01-fraction-clock/data/rungs/eon.json"}
+{"t":"2026-12-12T04:14:51.975Z","kind":"out","cmd":"git diff --cached","line":"index 4c63789..7bbeffc 100644"}
+{"t":"2026-12-12T04:14:51.978Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/data/rungs/eon.json"}
+{"t":"2026-12-12T04:14:51.981Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/data/rungs/eon.json"}
+{"t":"2026-12-12T04:14:51.984Z","kind":"out","cmd":"git diff --cached","line":"@@ -48,7 +48,7 @@"}
+{"t":"2026-12-12T04:14:51.987Z","kind":"out","cmd":"git diff --cached","line":"       },"}
+{"t":"2026-12-12T04:14:51.990Z","kind":"out","cmd":"git diff --cached","line":"       {"}
+{"t":"2026-12-12T04:14:51.992Z","kind":"out","cmd":"git diff --cached","line":"         \"pos\": 0.8774,"}
+{"t":"2026-12-12T04:14:51.995Z","kind":"out","cmd":"git diff --cached","line":"-        \"label\": \"66.038±0.011\","}
+{"t":"2026-12-12T04:14:51.997Z","kind":"out","cmd":"git diff --cached","line":"+        \"label\": \"66.05±0.04\","}
+{"t":"2026-12-12T04:14:52.002Z","kind":"out","cmd":"git diff --cached","line":"         \"row\": 2"}
+{"t":"2026-12-12T04:14:52.004Z","kind":"out","cmd":"git diff --cached","line":"       }"}
+{"t":"2026-12-12T04:14:52.006Z","kind":"out","cmd":"git diff --cached","line":"     ],"}
+{"t":"2026-12-12T04:14:52.008Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/data/rungs/era.json b/01-fraction-clock/data/rungs/era.json"}
+{"t":"2026-12-12T04:14:52.009Z","kind":"out","cmd":"git diff --cached","line":"index a84beee..04d79e0 100644"}
+{"t":"2026-12-12T04:14:52.011Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/data/rungs/era.json"}
+{"t":"2026-12-12T04:14:52.012Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/data/rungs/era.json"}
+{"t":"2026-12-12T04:14:52.015Z","kind":"out","cmd":"git diff --cached","line":"@@ -3,7 +3,7 @@"}
+{"t":"2026-12-12T04:14:52.016Z","kind":"out","cmd":"git diff --cached","line":"   \"title\": \"era · kept by the rocks\","}
+{"t":"2026-12-12T04:14:52.018Z","kind":"out","cmd":"git diff --cached","line":"   \"headline\": \"cenozoic · 66.0 million years in\","}
+{"t":"2026-12-12T04:14:52.019Z","kind":"out","cmd":"git diff --cached","line":"   \"headline_accent\": \"through --\","}
+{"t":"2026-12-12T04:14:52.020Z","kind":"out","cmd":"git diff --cached","line":"-  \"subline\": \"began in spring, 66.05 ± 0.04 million years ago · no end is defined\","}
+{"t":"2026-12-12T04:14:52.022Z","kind":"out","cmd":"git diff --cached","line":"+  \"subline\": \"began in spring, 66.05 ± 0.04 million years ago (U-Pb, Sprain 2019) · no end is defined\","}
+{"t":"2026-12-12T04:14:52.023Z","kind":"out","cmd":"git diff --cached","line":"   \"ruler\": {"}
+{"t":"2026-12-12T04:14:52.024Z","kind":"out","cmd":"git diff --cached","line":"     \"left\": \"66.0 Ma\","}
+{"t":"2026-12-12T04:14:52.025Z","kind":"out","cmd":"git diff --cached","line":"     \"right\": \"--\","}
+{"t":"2026-12-12T04:14:52.027Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/tests/DeepPages.Tests.ps1 b/01-fraction-clock/tests/DeepPages.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.029Z","kind":"out","cmd":"git diff --cached","line":"index 60a9602..8c68f0c 100644"}
+{"t":"2026-12-12T04:14:52.031Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/tests/DeepPages.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.034Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/tests/DeepPages.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.036Z","kind":"out","cmd":"git diff --cached","line":"@@ -202,6 +202,31 @@ Test-Case 'Deep pages recompute live now values from Ladder.ps1 across distinct"}
+{"t":"2026-12-12T04:14:52.039Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $eonAlpha '0\\.2 Myr'"}
+{"t":"2026-12-12T04:14:52.041Z","kind":"out","cmd":"git diff --cached","line":" }"}
+{"t":"2026-12-12T04:14:52.043Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.045Z","kind":"out","cmd":"git diff --cached","line":"+Test-Case 'Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed' {"}
+{"t":"2026-12-12T04:14:52.048Z","kind":"out","cmd":"git diff --cached","line":"+    # A different instant, offset and +- from the 2026-12-11 20:40:07.5 UTC snapshot the rung JSONs were written at."}
+{"t":"2026-12-12T04:14:52.051Z","kind":"out","cmd":"git diff --cached","line":"+    $v2Other = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-07-04T12:15:30Z') -OffsetMs -120.0 -UncToUtcMs 50.0"}
+{"t":"2026-12-12T04:14:52.054Z","kind":"out","cmd":"git diff --cached","line":"+    $v2Off = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-07-04T12:15:30Z') -Offline $true"}
+{"t":"2026-12-12T04:14:52.057Z","kind":"out","cmd":"git diff --cached","line":"+    # Snapshot strings that must never survive: the 0.36 s / 0.02 s reading, the 20:40:07.5 clock time,"}
+{"t":"2026-12-12T04:14:52.059Z","kind":"out","cmd":"git diff --cached","line":"+    # \"~500 million ns\" and \"about 4.6 billion caesium waves\" (both only true at that instant)."}
+{"t":"2026-12-12T04:14:52.062Z","kind":"out","cmd":"git diff --cached","line":"+    # Also dated sky facts that were only true around 11 dec 2026 (Jupiter 40.5 min, Earth 30.26 km/s,"}
+{"t":"2026-12-12T04:14:52.064Z","kind":"out","cmd":"git diff --cached","line":"+    # \"that full moon\", \"earth moves fastest now\")."}
+{"t":"2026-12-12T04:14:52.067Z","kind":"out","cmd":"git diff --cached","line":"+    $snapshotPattern = '(?<!\\d)(?:0\\.36 s|0\\.02 s|20:40:07|500 million ns|4\\.6 billion caesium|11 dec 2026|40\\.5 min|30\\.26 km/s|that full moon|fastest now)'"}
+{"t":"2026-12-12T04:14:52.069Z","kind":"out","cmd":"git diff --cached","line":"+    foreach ($rungId in @($Script:DeepPageRungFileMap.Keys)) {"}
+{"t":"2026-12-12T04:14:52.072Z","kind":"out","cmd":"git diff --cached","line":"+        foreach ($bundle in @($v2Other, $v2Off)) {"}
+{"t":"2026-12-12T04:14:52.075Z","kind":"out","cmd":"git diff --cached","line":"+            $pageText = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId $rungId -V2Data $bundle -Width 100) -Width 100 -Plain) -join \"`n\""}
+{"t":"2026-12-12T04:14:52.077Z","kind":"out","cmd":"git diff --cached","line":"+            Assert-NotMatch $pageText $snapshotPattern \"snapshot value leaked into $rungId\""}
+{"t":"2026-12-12T04:14:52.079Z","kind":"out","cmd":"git diff --cached","line":"+        }"}
+{"t":"2026-12-12T04:14:52.081Z","kind":"out","cmd":"git diff --cached","line":"+    }"}
+{"t":"2026-12-12T04:14:52.083Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.085Z","kind":"out","cmd":"git diff --cached","line":"+    # Julian centuries since J2000.0 TT at 2026-07-04T12:15:30Z: (JD_TT - 2451545.0) / 36525 = 0.26505 (shown rounded, 0.2651)."}
+{"t":"2026-12-12T04:14:52.089Z","kind":"out","cmd":"git diff --cached","line":"+    # It used to read the day count from the wrong field and print T = ~0.0000."}
+{"t":"2026-12-12T04:14:52.091Z","kind":"out","cmd":"git diff --cached","line":"+    $centuryOff = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId 'century' -V2Data $v2Off -Width 100) -Width 100 -Plain) -join \"`n\""}
+{"t":"2026-12-12T04:14:52.093Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $centuryOff 'T = ~0\\.2651 julian centuries since J2000\\.0'"}
+{"t":"2026-12-12T04:14:52.095Z","kind":"out","cmd":"git diff --cached","line":"+    $centuryOn = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId 'century' -V2Data $v2Other -Width 100) -Width 100 -Plain) -join \"`n\""}
+{"t":"2026-12-12T04:14:52.097Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $centuryOn 'T = 0\\.26'"}
+{"t":"2026-12-12T04:14:52.098Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-NotMatch $centuryOn 'T = ~?0\\.0000'"}
+{"t":"2026-12-12T04:14:52.099Z","kind":"out","cmd":"git diff --cached","line":"+}"}
+{"t":"2026-12-12T04:14:52.101Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.103Z","kind":"out","cmd":"git diff --cached","line":" Test-Case 'Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date' {"}
+{"t":"2026-12-12T04:14:52.106Z","kind":"out","cmd":"git diff --cached","line":"     $plusMinusGlyph = $Script:TangoScreenGlyph.PlusMinus"}
+{"t":"2026-12-12T04:14:52.108Z","kind":"out","cmd":"git diff --cached","line":"     $v2TwoDecimals = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-12-11T20:40:07Z') -OffsetMs 500.0 -UncToUtcMs 20.0"}
+{"t":"2026-12-12T04:14:52.111Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/tests/FractionClockV2.Tests.ps1 b/01-fraction-clock/tests/FractionClockV2.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.113Z","kind":"out","cmd":"git diff --cached","line":"index e44cb8f..d5aeda4 100644"}
+{"t":"2026-12-12T04:14:52.115Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/tests/FractionClockV2.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.117Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/tests/FractionClockV2.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.120Z","kind":"out","cmd":"git diff --cached","line":"@@ -308,6 +308,24 @@ Test-Case 'Stratum > 1 chain stopping early degrades primary reference to -- ins"}
+{"t":"2026-12-12T04:14:52.122Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $referenceReading.reason 'private'"}
+{"t":"2026-12-12T04:14:52.125Z","kind":"out","cmd":"git diff --cached","line":" }"}
+{"t":"2026-12-12T04:14:52.128Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.130Z","kind":"out","cmd":"git diff --cached","line":"+Test-Case 'Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer)' {"}
+{"t":"2026-12-12T04:14:52.133Z","kind":"out","cmd":"git diff --cached","line":"+    $testBundle = New-V2TestBundle -SyncedW32 $false -EmptyDiary $true"}
+{"t":"2026-12-12T04:14:52.135Z","kind":"out","cmd":"git diff --cached","line":"+    $offlineSntp = Build-FractionClockOfflineSntpResult -NowUtc $testBundle.nowUtc"}
+{"t":"2026-12-12T04:14:52.137Z","kind":"out","cmd":"git diff --cached","line":"+    $v2Report = Build-FractionClockV2Data `"}
+{"t":"2026-12-12T04:14:52.139Z","kind":"out","cmd":"git diff --cached","line":"+        -HostClockResult $testBundle.hostClk `"}
+{"t":"2026-12-12T04:14:52.142Z","kind":"out","cmd":"git diff --cached","line":"+        -W32TimeResult $testBundle.w32 `"}
+{"t":"2026-12-12T04:14:52.144Z","kind":"out","cmd":"git diff --cached","line":"+        -SyncDiaryResult $testBundle.diary `"}
+{"t":"2026-12-12T04:14:52.147Z","kind":"out","cmd":"git diff --cached","line":"+        -SntpResult $offlineSntp `"}
+{"t":"2026-12-12T04:14:52.149Z","kind":"out","cmd":"git diff --cached","line":"+        -Offline `"}
+{"t":"2026-12-12T04:14:52.152Z","kind":"out","cmd":"git diff --cached","line":"+        -GeneratedAtUtc $testBundle.nowUtc"}
+{"t":"2026-12-12T04:14:52.154Z","kind":"out","cmd":"git diff --cached","line":"+    $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width 100"}
+{"t":"2026-12-12T04:14:52.156Z","kind":"out","cmd":"git diff --cached","line":"+    $joinedOutput = (Render-TangoScreen -Screen $knowScreen -Width 100 -Plain) -join \"`n\""}
+{"t":"2026-12-12T04:14:52.158Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.160Z","kind":"out","cmd":"git diff --cached","line":"+    # No server answered, so which national lab sits upstream is unknown."}
+{"t":"2026-12-12T04:14:52.162Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-NotMatch $joinedOutput 'UTC\\(NIST\\)'"}
+{"t":"2026-12-12T04:14:52.163Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $joinedOutput \"a lab's UTC\\(k\\) . not reached\""}
+{"t":"2026-12-12T04:14:52.164Z","kind":"out","cmd":"git diff --cached","line":"+}"}
+{"t":"2026-12-12T04:14:52.166Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.167Z","kind":"out","cmd":"git diff --cached","line":" Test-Case 'Fix-it screen explains w32tm /resync needs admin and never modifies state' {"}
+{"t":"2026-12-12T04:14:52.168Z","kind":"out","cmd":"git diff --cached","line":"     $testBundle = New-V2TestBundle -SyncedW32 $false -EmptyDiary $true"}
+{"t":"2026-12-12T04:14:52.171Z","kind":"out","cmd":"git diff --cached","line":"     $offlineSntp = Build-FractionClockOfflineSntpResult -NowUtc $testBundle.nowUtc"}
+{"t":"2026-12-12T04:14:52.173Z","kind":"out","cmd":"git diff --cached","line":"@@ -603,14 +621,15 @@ Test-Case 'Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/"}
+{"t":"2026-12-12T04:14:52.176Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '(?m)^world\\s+2026-12-11T20:40:07\\.50Z .* \\.\\.+ M$'"}
+{"t":"2026-12-12T04:14:52.177Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '- months and years'"}
+{"t":"2026-12-12T04:14:52.179Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '(?m)^day count\\s+JD 2461386\\.3611979 .* 9868\\.30499 turns .* \\(UT1=UTC\\).* \\.\\.+ C$'"}
+{"t":"2026-12-12T04:14:52.180Z","kind":"out","cmd":"git diff --cached","line":"-    Assert-Match $joinedOutput '- leap seconds \\(37 so far\\)'"}
+{"t":"2026-12-12T04:14:52.181Z","kind":"out","cmd":"git diff --cached","line":"+    # 27 leap seconds = TAI-UTC 37 s minus the 10 s UTC started with on 1972-01-01."}
+{"t":"2026-12-12T04:14:52.183Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $joinedOutput '- leap seconds \\(27 so far, since 1972\\)'"}
+{"t":"2026-12-12T04:14:52.185Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '(?m)^atoms\\s+2026-12-11T20:40:44\\.50 TAI .* \\(TAI-UTC = 37 s, 158 d ago\\).* \\.\\.+ S$'"}
+{"t":"2026-12-12T04:14:52.188Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '\\+ 32\\.184 s, defined for astronomers'"}
+{"t":"2026-12-12T04:14:52.190Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '(?m)^astronomers\\s+2026-12-11T20:41:16\\.68 TT .* \\(J2000 \\+9841\\.3619987 .* \\.\\.+ C$'"}
+{"t":"2026-12-12T04:14:52.192Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput \"- the Earth's and Sun's gravity\""}
+{"t":"2026-12-12T04:14:52.195Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput '(?m)^sun-free\\s+2026-12-11T20:41:41\\.12 TCB .* \\(\\+24\\.44 s vs TT, defined\\).* \\.\\.+ C$'"}
+{"t":"2026-12-12T04:14:52.198Z","kind":"out","cmd":"git diff --cached","line":"-    Assert-Match $joinedOutput '- everything human'"}
+{"t":"2026-12-12T04:14:52.200Z","kind":"out","cmd":"git diff --cached","line":"-    Assert-Match $joinedOutput (\"(?m)^caesium\\s+7 816 436 666\\.1 x 10\\^9 \" + [regex]::Escape($plusMinusGlyph) + \" 0\\.2 x 10\\^9 \\(since J2000\\) \\.\\.+ C$\")"}
+{"t":"2026-12-12T04:14:52.202Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $joinedOutput '- every human unit \\(back to TAI: count the caesium waves\\)'"}
+{"t":"2026-12-12T04:14:52.205Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $joinedOutput (\"(?m)^caesium\\s+7 816 436 666\\.1 x 10\\^9 \" + [regex]::Escape($plusMinusGlyph) + \" 0\\.2 x 10\\^9 \\(TAI s since J2000 x 9 192 631 770\\) \\.\\.+ C$\")"}
+{"t":"2026-12-12T04:14:52.207Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $joinedOutput 'enter the ladder   b back   \\? why   q done'"}
+{"t":"2026-12-12T04:14:52.209Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.210Z","kind":"out","cmd":"git diff --cached","line":"     foreach ($screenLine in $renderedLines) {"}
+{"t":"2026-12-12T04:14:52.212Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/01-fraction-clock/tests/Receipt.Tests.ps1 b/01-fraction-clock/tests/Receipt.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.213Z","kind":"out","cmd":"git diff --cached","line":"index a532cc5..30f0c0c 100644"}
+{"t":"2026-12-12T04:14:52.214Z","kind":"out","cmd":"git diff --cached","line":"--- a/01-fraction-clock/tests/Receipt.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.215Z","kind":"out","cmd":"git diff --cached","line":"+++ b/01-fraction-clock/tests/Receipt.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.216Z","kind":"out","cmd":"git diff --cached","line":"@@ -205,7 +205,8 @@ Test-Case 'Receipt scrubs computer name, user name, user paths, emails, and omit"}
+{"t":"2026-12-12T04:14:52.217Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.219Z","kind":"out","cmd":"git diff --cached","line":" Test-Case 'Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux' {"}
+{"t":"2026-12-12T04:14:52.220Z","kind":"out","cmd":"git diff --cached","line":"     $winDir = Get-FractionClockReceiptDirectory -OnWindows $true -DocumentsPath 'C:/FakeDocs'"}
+{"t":"2026-12-12T04:14:52.221Z","kind":"out","cmd":"git diff --cached","line":"-    Assert-Equal (Join-Path 'C:/FakeDocs' 'fraction-clock') $winDir"}
+{"t":"2026-12-12T04:14:52.222Z","kind":"out","cmd":"git diff --cached","line":"+    # Path.Combine so the expected value also builds on Linux, where Join-Path rejects the C: drive."}
+{"t":"2026-12-12T04:14:52.223Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Equal ([System.IO.Path]::Combine('C:/FakeDocs', 'fraction-clock')) $winDir"}
+{"t":"2026-12-12T04:14:52.225Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.227Z","kind":"out","cmd":"git diff --cached","line":"     $linuxDir = Get-FractionClockReceiptDirectory -OnWindows $false -HomePath '/home/USER'"}
+{"t":"2026-12-12T04:14:52.231Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal (Join-Path '/home/USER' 'fraction-clock') $linuxDir"}
+{"t":"2026-12-12T04:14:52.234Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/shared/Ladder.ps1 b/shared/Ladder.ps1"}
+{"t":"2026-12-12T04:14:52.236Z","kind":"out","cmd":"git diff --cached","line":"index 36d971a..7ef2087 100644"}
+{"t":"2026-12-12T04:14:52.238Z","kind":"out","cmd":"git diff --cached","line":"--- a/shared/Ladder.ps1"}
+{"t":"2026-12-12T04:14:52.240Z","kind":"out","cmd":"git diff --cached","line":"+++ b/shared/Ladder.ps1"}
+{"t":"2026-12-12T04:14:52.241Z","kind":"out","cmd":"git diff --cached","line":"@@ -1319,7 +1319,9 @@ function Build-LadderData {"}
+{"t":"2026-12-12T04:14:52.242Z","kind":"out","cmd":"git diff --cached","line":"         zBosonSeconds        = [double]$allOfTimeBounds.zBosonLifetimeSeconds"}
+{"t":"2026-12-12T04:14:52.246Z","kind":"out","cmd":"git diff --cached","line":"         zBosonSource         = [string]$allOfTimeBounds.zBosonSource"}
+{"t":"2026-12-12T04:14:52.249Z","kind":"out","cmd":"git diff --cached","line":"         leftBoundText        = '--'"}
+{"t":"2026-12-12T04:14:52.252Z","kind":"out","cmd":"git diff --cached","line":"-        leftBoundReason      = 'left of Z boson lifetime (~2.6 x 10^-25 s)'"}
+{"t":"2026-12-12T04:14:52.254Z","kind":"out","cmd":"git diff --cached","line":"+        # Z lifetime = hbar / Gamma_Z = 6.582119569e-25 GeV s / (2.4955 +/- 0.0023 GeV) (PDG 2024)"}
+{"t":"2026-12-12T04:14:52.256Z","kind":"out","cmd":"git diff --cached","line":"+        # = (2.638 +/- 0.002) x 10^-25 s; the +/- is carried from the measured width."}
+{"t":"2026-12-12T04:14:52.258Z","kind":"out","cmd":"git diff --cached","line":"+        leftBoundReason      = \"left of Z boson lifetime ((2.638 $plusMinusGlyph 0.002) x 10^-25 s, hbar/width)\""}
+{"t":"2026-12-12T04:14:52.260Z","kind":"out","cmd":"git diff --cached","line":"         rightBoundText       = '--'"}
+{"t":"2026-12-12T04:14:52.262Z","kind":"out","cmd":"git diff --cached","line":"         rightBoundReason     = 'older than the universe (13.787 Ga, read through the standard model)'"}
+{"t":"2026-12-12T04:14:52.265Z","kind":"out","cmd":"git diff --cached","line":"         oneSecondNormalized  = $oneSecondNormalized"}
+{"t":"2026-12-12T04:14:52.267Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/shared/TimeScales.ps1 b/shared/TimeScales.ps1"}
+{"t":"2026-12-12T04:14:52.269Z","kind":"out","cmd":"git diff --cached","line":"index 4181726..f875ae2 100644"}
+{"t":"2026-12-12T04:14:52.272Z","kind":"out","cmd":"git diff --cached","line":"--- a/shared/TimeScales.ps1"}
+{"t":"2026-12-12T04:14:52.274Z","kind":"out","cmd":"git diff --cached","line":"+++ b/shared/TimeScales.ps1"}
+{"t":"2026-12-12T04:14:52.276Z","kind":"out","cmd":"git diff --cached","line":"@@ -44,10 +44,17 @@ $Script:TimeScaleTtMinusTaiTicks = 321840000L"}
+{"t":"2026-12-12T04:14:52.278Z","kind":"out","cmd":"git diff --cached","line":" $Script:TimeScaleJ2000Jd = 2451545.0"}
+{"t":"2026-12-12T04:14:52.281Z","kind":"out","cmd":"git diff --cached","line":" $Script:TimeScaleJ2000EpochDt = New-Object DateTime(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Utc)"}
+{"t":"2026-12-12T04:14:52.284Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.286Z","kind":"out","cmd":"git diff --cached","line":"-# At J2000.0 (2000-01-01), 32 integer leap seconds separated TAI from UTC (effective 1999-01-01)."}
+{"t":"2026-12-12T04:14:52.289Z","kind":"out","cmd":"git diff --cached","line":"+# At J2000.0 (2000-01-01), TAI-UTC was 32 s (effective 1999-01-01): the 10 s offset UTC started with"}
+{"t":"2026-12-12T04:14:52.291Z","kind":"out","cmd":"git diff --cached","line":"+# on 1972-01-01 plus 22 leap seconds inserted since."}
+{"t":"2026-12-12T04:14:52.294Z","kind":"out","cmd":"git diff --cached","line":" # Source: IERS Bulletin C / leap-seconds.list."}
+{"t":"2026-12-12T04:14:52.296Z","kind":"out","cmd":"git diff --cached","line":" $Script:TimeScaleJ2000TaiMinusUtcSec = 32"}
+{"t":"2026-12-12T04:14:52.298Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.301Z","kind":"out","cmd":"git diff --cached","line":"+# On 1972-01-01, when UTC switched to whole SI seconds, TAI-UTC was set to exactly 10 s."}
+{"t":"2026-12-12T04:14:52.303Z","kind":"out","cmd":"git diff --cached","line":"+# Every second added to TAI-UTC after that is one inserted leap second, so"}
+{"t":"2026-12-12T04:14:52.305Z","kind":"out","cmd":"git diff --cached","line":"+# leap seconds so far = (TAI-UTC) - 10. Today TAI-UTC = 37 s, so 27 leap seconds."}
+{"t":"2026-12-12T04:14:52.306Z","kind":"out","cmd":"git diff --cached","line":"+# Source: IERS leap-seconds.list (first entry: 1972-01-01, 10 s); IERS Bulletin C."}
+{"t":"2026-12-12T04:14:52.307Z","kind":"out","cmd":"git diff --cached","line":"+$Script:TimeScaleTaiMinusUtcAt1972Sec = 10"}
+{"t":"2026-12-12T04:14:52.308Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.309Z","kind":"out","cmd":"git diff --cached","line":" # IAU 2000 Earth Rotation Angle: theta(UT1) = 2*pi*(0.7790572732640 + 1.00273781191135448 * Tu) rad."}
+{"t":"2026-12-12T04:14:52.310Z","kind":"out","cmd":"git diff --cached","line":" # Source: IAU 2000 Resolution B1.8 and IERS Conventions (2010), equation 5.15."}
+{"t":"2026-12-12T04:14:52.311Z","kind":"out","cmd":"git diff --cached","line":" $Script:TimeScaleEraPhaseTurns = 0.7790572732640"}
+{"t":"2026-12-12T04:14:52.312Z","kind":"out","cmd":"git diff --cached","line":"@@ -903,7 +910,9 @@ function Build-TimeScaleDescent {"}
+{"t":"2026-12-12T04:14:52.313Z","kind":"out","cmd":"git diff --cached","line":"             $taiUncertaintyTail = \"$plusMinusGlyph --\""}
+{"t":"2026-12-12T04:14:52.315Z","kind":"out","cmd":"git diff --cached","line":"         }"}
+{"t":"2026-12-12T04:14:52.318Z","kind":"out","cmd":"git diff --cached","line":"         $atomsLineText = \"$taiTimestampText $taiUncertaintyTail (TAI-UTC = $($taiResult.taiMinusUtcSeconds) s, $($taiResult.tableAgeText))\""}
+{"t":"2026-12-12T04:14:52.320Z","kind":"out","cmd":"git diff --cached","line":"-        $leapOpinionLine = \"- leap seconds ($($taiResult.taiMinusUtcSeconds) so far)\""}
+{"t":"2026-12-12T04:14:52.322Z","kind":"out","cmd":"git diff --cached","line":"+        # TAI-UTC (37 s) is not the leap-second count: subtract the 10 s UTC started with in 1972."}
+{"t":"2026-12-12T04:14:52.323Z","kind":"out","cmd":"git diff --cached","line":"+        $leapSecondsInsertedCount = [int]$taiResult.taiMinusUtcSeconds - $Script:TimeScaleTaiMinusUtcAt1972Sec"}
+{"t":"2026-12-12T04:14:52.324Z","kind":"out","cmd":"git diff --cached","line":"+        $leapOpinionLine = \"- leap seconds ($leapSecondsInsertedCount so far, since 1972)\""}
+{"t":"2026-12-12T04:14:52.326Z","kind":"out","cmd":"git diff --cached","line":"     } else {"}
+{"t":"2026-12-12T04:14:52.327Z","kind":"out","cmd":"git diff --cached","line":"         $atomsLineText = \"-- ($($taiResult.reason))\""}
+{"t":"2026-12-12T04:14:52.328Z","kind":"out","cmd":"git diff --cached","line":"         $leapOpinionLine = '- leap seconds (-- table expired)'"}
+{"t":"2026-12-12T04:14:52.329Z","kind":"out","cmd":"git diff --cached","line":"@@ -948,7 +957,9 @@ function Build-TimeScaleDescent {"}
+{"t":"2026-12-12T04:14:52.331Z","kind":"out","cmd":"git diff --cached","line":"     }"}
+{"t":"2026-12-12T04:14:52.332Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.334Z","kind":"out","cmd":"git diff --cached","line":"     if ($caesiumResult.valid) {"}
+{"t":"2026-12-12T04:14:52.335Z","kind":"out","cmd":"git diff --cached","line":"-        $caesiumLineText = \"$($caesiumResult.formattedValue) $plusMinusGlyph $($caesiumResult.formattedUncertainty) (since J2000)\""}
+{"t":"2026-12-12T04:14:52.338Z","kind":"out","cmd":"git diff --cached","line":"+        # The count is TAI seconds since J2000 x 9 192 631 770, i.e. waves counted on Earth's atomic"}
+{"t":"2026-12-12T04:14:52.340Z","kind":"out","cmd":"git diff --cached","line":"+        # clocks, not on TCB; say so on the line so it does not read as derived from the row above."}
+{"t":"2026-12-12T04:14:52.342Z","kind":"out","cmd":"git diff --cached","line":"+        $caesiumLineText = \"$($caesiumResult.formattedValue) $plusMinusGlyph $($caesiumResult.formattedUncertainty) (TAI s since J2000 x 9 192 631 770)\""}
+{"t":"2026-12-12T04:14:52.344Z","kind":"out","cmd":"git diff --cached","line":"     } else {"}
+{"t":"2026-12-12T04:14:52.346Z","kind":"out","cmd":"git diff --cached","line":"         $caesiumLineText = \"-- ($($caesiumResult.reason))\""}
+{"t":"2026-12-12T04:14:52.349Z","kind":"out","cmd":"git diff --cached","line":"     }"}
+{"t":"2026-12-12T04:14:52.351Z","kind":"out","cmd":"git diff --cached","line":"@@ -994,7 +1005,7 @@ function Build-TimeScaleDescent {"}
+{"t":"2026-12-12T04:14:52.353Z","kind":"out","cmd":"git diff --cached","line":"             label        = 'sun-free'"}
+{"t":"2026-12-12T04:14:52.355Z","kind":"out","cmd":"git diff --cached","line":"             text         = $sunFreeLineText"}
+{"t":"2026-12-12T04:14:52.357Z","kind":"out","cmd":"git diff --cached","line":"             provenance   = 'C'"}
+{"t":"2026-12-12T04:14:52.359Z","kind":"out","cmd":"git diff --cached","line":"-            opinionAfter = '- everything human'"}
+{"t":"2026-12-12T04:14:52.362Z","kind":"out","cmd":"git diff --cached","line":"+            opinionAfter = '- every human unit (back to TAI: count the caesium waves)'"}
+{"t":"2026-12-12T04:14:52.364Z","kind":"out","cmd":"git diff --cached","line":"         },"}
+{"t":"2026-12-12T04:14:52.366Z","kind":"out","cmd":"git diff --cached","line":"         [ordered]@{"}
+{"t":"2026-12-12T04:14:52.368Z","kind":"out","cmd":"git diff --cached","line":"             id           = 'caesium'"}
+{"t":"2026-12-12T04:14:52.371Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/shared/data/ladder-rungs.json b/shared/data/ladder-rungs.json"}
+{"t":"2026-12-12T04:14:52.373Z","kind":"out","cmd":"git diff --cached","line":"index 0c19a65..3a8ac7e 100644"}
+{"t":"2026-12-12T04:14:52.375Z","kind":"out","cmd":"git diff --cached","line":"--- a/shared/data/ladder-rungs.json"}
+{"t":"2026-12-12T04:14:52.378Z","kind":"out","cmd":"git diff --cached","line":"+++ b/shared/data/ladder-rungs.json"}
+{"t":"2026-12-12T04:14:52.380Z","kind":"out","cmd":"git diff --cached","line":"@@ -60,11 +60,11 @@"}
+{"t":"2026-12-12T04:14:52.383Z","kind":"out","cmd":"git diff --cached","line":"       \"name\": \"Cenozoic\","}
+{"t":"2026-12-12T04:14:52.385Z","kind":"out","cmd":"git diff --cached","line":"       \"rank\": \"era\","}
+{"t":"2026-12-12T04:14:52.388Z","kind":"out","cmd":"git diff --cached","line":"       \"kind\": \"ma\","}
+{"t":"2026-12-12T04:14:52.390Z","kind":"out","cmd":"git diff --cached","line":"-      \"startMa\": 66.05,"}
+{"t":"2026-12-12T04:14:52.392Z","kind":"out","cmd":"git diff --cached","line":"-      \"uncertaintyMa\": 0.04,"}
+{"t":"2026-12-12T04:14:52.394Z","kind":"out","cmd":"git diff --cached","line":"-      \"method\": \"ICS International Chronostratigraphic Chart\","}
+{"t":"2026-12-12T04:14:52.396Z","kind":"out","cmd":"git diff --cached","line":"-      \"keeper\": \"ICS stratigraphy\","}
+{"t":"2026-12-12T04:14:52.398Z","kind":"out","cmd":"git diff --cached","line":"-      \"source\": \"ICS International Chronostratigraphic Chart\","}
+{"t":"2026-12-12T04:14:52.400Z","kind":"out","cmd":"git diff --cached","line":"+      \"startMa\": 66.052,"}
+{"t":"2026-12-12T04:14:52.402Z","kind":"out","cmd":"git diff --cached","line":"+      \"uncertaintyMa\": 0.043,"}
+{"t":"2026-12-12T04:14:52.405Z","kind":"out","cmd":"git diff --cached","line":"+      \"method\": \"U-Pb zircon dating of the K-Pg boundary (Deccan Traps ash beds); the ICS chart rounds it to 66.0 Ma with no +/-\","}
+{"t":"2026-12-12T04:14:52.406Z","kind":"out","cmd":"git diff --cached","line":"+      \"keeper\": \"Sprain et al. 2019 (U-Pb)\","}
+{"t":"2026-12-12T04:14:52.408Z","kind":"out","cmd":"git diff --cached","line":"+      \"source\": \"Sprain et al. 2019, Science 363:866-870 (K-Pg boundary 66.052 +/- 0.043 Ma, full uncertainty)\","}
+{"t":"2026-12-12T04:14:52.409Z","kind":"out","cmd":"git diff --cached","line":"       \"provenance\": \"S\","}
+{"t":"2026-12-12T04:14:52.410Z","kind":"out","cmd":"git diff --cached","line":"       \"endDefined\": false"}
+{"t":"2026-12-12T04:14:52.411Z","kind":"out","cmd":"git diff --cached","line":"     },"}
+{"t":"2026-12-12T04:14:52.413Z","kind":"out","cmd":"git diff --cached","line":"@@ -74,8 +74,8 @@"}
+{"t":"2026-12-12T04:14:52.415Z","kind":"out","cmd":"git diff --cached","line":"       \"rank\": \"eon\","}
+{"t":"2026-12-12T04:14:52.417Z","kind":"out","cmd":"git diff --cached","line":"       \"kind\": \"ma\","}
+{"t":"2026-12-12T04:14:52.419Z","kind":"out","cmd":"git diff --cached","line":"       \"startMa\": 538.8,"}
+{"t":"2026-12-12T04:14:52.422Z","kind":"out","cmd":"git diff --cached","line":"-      \"uncertaintyMa\": 0.6,"}
+{"t":"2026-12-12T04:14:52.424Z","kind":"out","cmd":"git diff --cached","line":"-      \"method\": \"ICS International Chronostratigraphic Chart\","}
+{"t":"2026-12-12T04:14:52.426Z","kind":"out","cmd":"git diff --cached","line":"+      \"uncertaintyMa\": 0.2,"}
+{"t":"2026-12-12T04:14:52.427Z","kind":"out","cmd":"git diff --cached","line":"+      \"method\": \"ICS International Chronostratigraphic Chart v2024/12 (Cambrian base 538.8 +/- 0.2 Ma)\","}
+{"t":"2026-12-12T04:14:52.428Z","kind":"out","cmd":"git diff --cached","line":"       \"keeper\": \"ICS stratigraphy\","}
+{"t":"2026-12-12T04:14:52.429Z","kind":"out","cmd":"git diff --cached","line":"       \"source\": \"ICS International Chronostratigraphic Chart\","}
+{"t":"2026-12-12T04:14:52.430Z","kind":"out","cmd":"git diff --cached","line":"       \"provenance\": \"S\","}
+{"t":"2026-12-12T04:14:52.432Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/shared/tests/Ladder.Tests.ps1 b/shared/tests/Ladder.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.433Z","kind":"out","cmd":"git diff --cached","line":"index 8382be4..332c7ce 100644"}
+{"t":"2026-12-12T04:14:52.434Z","kind":"out","cmd":"git diff --cached","line":"--- a/shared/tests/Ladder.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.435Z","kind":"out","cmd":"git diff --cached","line":"+++ b/shared/tests/Ladder.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.436Z","kind":"out","cmd":"git diff --cached","line":"@@ -133,10 +133,15 @@ Test-Case 'Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches"}
+{"t":"2026-12-12T04:14:52.439Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Match $periodRung.uncertaintyReason 'ICS chart gives no \\+/-'"}
+{"t":"2026-12-12T04:14:52.440Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal '--' $periodRung.percentText"}
+{"t":"2026-12-12T04:14:52.441Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.442Z","kind":"out","cmd":"git diff --cached","line":"+    # Sprain et al. 2019: K-Pg boundary 66.052 +/- 0.043 Ma, shown at the +/- precision."}
+{"t":"2026-12-12T04:14:52.444Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal \"$plusMinusGlyph 0.04 Ma\" $eraRung.uncertaintyText"}
+{"t":"2026-12-12T04:14:52.445Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $eraRung.keeper 'Sprain et al\\. 2019'"}
+{"t":"2026-12-12T04:14:52.446Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Match $eonRung.source 'International Chronostratigraphic Chart'"}
+{"t":"2026-12-12T04:14:52.447Z","kind":"out","cmd":"git diff --cached","line":"+"}
+{"t":"2026-12-12T04:14:52.448Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal '--' $eraRung.percentText"}
+{"t":"2026-12-12T04:14:52.450Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.451Z","kind":"out","cmd":"git diff --cached","line":"-    Assert-Equal \"$plusMinusGlyph 0.6 Ma\" $eonRung.uncertaintyText"}
+{"t":"2026-12-12T04:14:52.452Z","kind":"out","cmd":"git diff --cached","line":"+    # ICS chart: Cambrian (Phanerozoic) base 538.8 +/- 0.2 Ma."}
+{"t":"2026-12-12T04:14:52.453Z","kind":"out","cmd":"git diff --cached","line":"+    Assert-Equal \"$plusMinusGlyph 0.2 Ma\" $eonRung.uncertaintyText"}
+{"t":"2026-12-12T04:14:52.454Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal '--' $eonRung.percentText"}
+{"t":"2026-12-12T04:14:52.456Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.457Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal '56.73 %' $gigayearRung.percentText"}
+{"t":"2026-12-12T04:14:52.459Z","kind":"out","cmd":"git diff --cached","line":"diff --git a/shared/tests/TimeScales.Tests.ps1 b/shared/tests/TimeScales.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.460Z","kind":"out","cmd":"git diff --cached","line":"index b4af31e..756e1d3 100644"}
+{"t":"2026-12-12T04:14:52.461Z","kind":"out","cmd":"git diff --cached","line":"--- a/shared/tests/TimeScales.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.462Z","kind":"out","cmd":"git diff --cached","line":"+++ b/shared/tests/TimeScales.Tests.ps1"}
+{"t":"2026-12-12T04:14:52.463Z","kind":"out","cmd":"git diff --cached","line":"@@ -55,7 +55,7 @@ Test-Case 'Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at"}
+{"t":"2026-12-12T04:14:52.464Z","kind":"out","cmd":"git diff --cached","line":"     $j2000Utc = [DateTime]::SpecifyKind((New-Object DateTime(2000, 1, 1, 12, 0, 0)), [DateTimeKind]::Utc)"}
+{"t":"2026-12-12T04:14:52.465Z","kind":"out","cmd":"git diff --cached","line":"     $taiAtJ2000 = ConvertFrom-UtcToTai -Utc $j2000Utc -Table $leapTable"}
+{"t":"2026-12-12T04:14:52.466Z","kind":"out","cmd":"git diff --cached","line":"     Assert-True $taiAtJ2000.valid"}
+{"t":"2026-12-12T04:14:52.467Z","kind":"out","cmd":"git diff --cached","line":"-    # 32 leap seconds separated TAI and UTC at J2000 (effective 1999-01-01)."}
+{"t":"2026-12-12T04:14:52.469Z","kind":"out","cmd":"git diff --cached","line":"+    # TAI-UTC was 32 s at J2000 (effective 1999-01-01): 10 s from 1972 plus 22 leap seconds."}
+{"t":"2026-12-12T04:14:52.471Z","kind":"out","cmd":"git diff --cached","line":"     Assert-Equal 32 $taiAtJ2000.taiMinusUtcSeconds"}
+{"t":"2026-12-12T04:14:52.472Z","kind":"out","cmd":"git diff --cached","line":" }"}
+{"t":"2026-12-12T04:14:52.473Z","kind":"out","cmd":"git diff --cached","line":" "}
+{"t":"2026-12-12T04:14:52.481Z","kind":"exit","cmd":"git diff --cached","line":"","exit":0}
+{"t":"2026-12-12T04:15:34.636Z","kind":"start","cmd":"pwsh -NoProfile -File run-tests.ps1","line":""}
+{"t":"2026-12-12T04:15:35.574Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-12T04:15:35.962Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-12T04:15:37.790Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.800Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.803Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.805Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.810Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-12T04:15:37.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:15:37.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-12T04:16:03.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.816Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.818Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.820Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.822Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-12T04:16:03.823Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:03.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-12T04:16:08.853Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.856Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.857Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.858Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.859Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.862Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.864Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.865Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.866Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-12T04:16:08.869Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:08.872Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-12T04:16:36.689Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.690Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.692Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.693Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.693Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.694Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.695Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.696Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.697Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.698Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.699Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.700Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.701Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.701Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.702Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-12T04:16:36.703Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:36.704Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-12T04:16:37.386Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.388Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.390Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.391Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.391Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.392Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.393Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.394Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.395Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.397Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-12T04:16:37.398Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:37.399Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-12T04:16:42.707Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.708Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.709Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.710Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.711Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.712Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.713Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:16:42.714Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:42.714Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-12T04:16:45.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.856Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.857Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.858Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.860Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.863Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.864Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.865Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.865Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.866Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.866Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-12T04:16:45.867Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:45.868Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-12T04:16:46.965Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.966Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.967Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.968Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.969Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.969Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.971Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:16:46.972Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:46.972Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-12T04:16:48.414Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-12T04:16:48.415Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-12T04:16:48.416Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-12T04:16:48.417Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:16:48.418Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-12T04:16:48.419Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:48.420Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-12T04:16:49.472Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.474Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.475Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.476Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.477Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.477Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.478Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:16:49.479Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:49.480Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-12T04:16:51.550Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.551Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.552Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.554Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.555Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.556Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.557Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.558Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.559Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.559Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.560Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.561Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.562Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.562Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.563Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.565Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-12T04:16:51.566Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:51.567Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-12T04:16:52.671Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.672Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.673Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.674Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.675Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.676Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.677Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:16:52.678Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:52.679Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-12T04:16:59.848Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-12T04:16:59.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-12T04:16:59.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-12T04:16:59.851Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-12T04:16:59.852Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-12T04:16:59.853Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:16:59.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-12T04:17:05.350Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.351Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.352Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.354Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.355Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.356Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.357Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:17:05.358Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-12T04:17:05.359Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-12T04:17:05.784Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-12T04:17:07.447Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.448Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.449Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.457Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.458Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.459Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.461Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.462Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.464Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.464Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.466Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.467Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-12T04:17:07.468Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:17:07.470Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-12T04:17:30.170Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.171Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.172Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.173Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.174Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.175Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.175Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.176Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.177Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-12T04:17:30.178Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:17:30.179Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-12T04:17:35.228Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.229Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.230Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.232Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.233Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.234Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.236Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.239Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.241Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.243Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-12T04:17:35.244Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:17:35.245Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-12T04:18:02.350Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.352Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.354Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.356Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.357Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.359Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.360Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.361Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.362Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.363Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.363Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.364Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.365Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.366Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.367Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-12T04:18:02.368Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:02.369Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-12T04:18:03.203Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.204Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.206Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.207Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.207Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.208Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.209Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.210Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-12T04:18:03.212Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:03.214Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-12T04:18:08.840Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.841Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.842Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.844Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:18:08.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:08.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-12T04:18:11.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.803Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-12T04:18:11.816Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:11.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-12T04:18:12.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.852Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.857Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.858Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:18:12.859Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:12.860Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-12T04:18:14.061Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-12T04:18:14.062Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-12T04:18:14.063Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-12T04:18:14.065Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:18:14.066Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-12T04:18:14.067Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:14.068Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-12T04:18:15.197Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.198Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.199Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.201Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.202Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.203Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.204Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:18:15.204Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:15.205Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-12T04:18:17.222Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.223Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.225Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.226Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.228Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.229Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.230Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.233Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.234Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.235Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.236Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.237Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.238Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.239Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.240Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.242Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-12T04:18:17.243Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:17.244Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-12T04:18:18.422Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.425Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.428Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.432Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.434Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.435Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.436Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:18:18.437Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:18.438Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-12T04:18:27.120Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-12T04:18:27.121Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:27.123Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-12T04:18:27.124Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-12T04:18:27.126Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-12T04:18:27.127Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:27.128Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-12T04:18:33.507Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.508Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.509Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.510Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.512Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.513Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-12T04:18:33.514Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-12T04:18:33.515Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-12T04:18:35.387Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-12T04:18:35.389Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"all suites ..... 28 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-12T04:18:35.409Z","kind":"exit","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-12T04:20:14.144Z","kind":"start","cmd":"git add buildlog/plans/14-commit15-fact-pass.md buildlog/steps.md buildlog/2026-12-12.jsonl","line":""}
+{"t":"2026-12-12T04:20:14.273Z","kind":"err","cmd":"git add buildlog/plans/14-commit15-fact-pass.md buildlog/steps.md buildlog/2026-12-12.jsonl","line":"fatal: Unable to create 'C:/hummer/.git/index.lock': Permission denied"}
+{"t":"2026-12-12T04:20:14.291Z","kind":"exit","cmd":"git add buildlog/plans/14-commit15-fact-pass.md buildlog/steps.md buildlog/2026-12-12.jsonl","line":"","exit":128}
+{"t":"2026-12-12T04:20:25.985Z","kind":"start","cmd":"git add buildlog/plans/14-commit15-fact-pass.md buildlog/steps.md buildlog/2026-12-12.jsonl","line":""}
