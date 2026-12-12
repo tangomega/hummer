@@ -1319,7 +1319,9 @@ function Build-LadderData {
         zBosonSeconds        = [double]$allOfTimeBounds.zBosonLifetimeSeconds
         zBosonSource         = [string]$allOfTimeBounds.zBosonSource
         leftBoundText        = '--'
-        leftBoundReason      = 'left of Z boson lifetime (~2.6 x 10^-25 s)'
+        # Z lifetime = hbar / Gamma_Z = 6.582119569e-25 GeV s / (2.4955 +/- 0.0023 GeV) (PDG 2024)
+        # = (2.638 +/- 0.002) x 10^-25 s; the +/- is carried from the measured width.
+        leftBoundReason      = "left of Z boson lifetime ((2.638 $plusMinusGlyph 0.002) x 10^-25 s, hbar/width)"
         rightBoundText       = '--'
         rightBoundReason     = 'older than the universe (13.787 Ga, read through the standard model)'
         oneSecondNormalized  = $oneSecondNormalized

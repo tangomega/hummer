@@ -208,7 +208,9 @@ Test-Case 'Fact pass (commit 15): every deep page drops snapshot values at anoth
     $v2Off = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-07-04T12:15:30Z') -Offline $true
     # Snapshot strings that must never survive: the 0.36 s / 0.02 s reading, the 20:40:07.5 clock time,
     # "~500 million ns" and "about 4.6 billion caesium waves" (both only true at that instant).
-    $snapshotPattern = '(?<!\d)(?:0\.36 s|0\.02 s|20:40:07|500 million ns|4\.6 billion caesium)'
+    # Also dated sky facts that were only true around 11 dec 2026 (Jupiter 40.5 min, Earth 30.26 km/s,
+    # "that full moon", "earth moves fastest now").
+    $snapshotPattern = '(?<!\d)(?:0\.36 s|0\.02 s|20:40:07|500 million ns|4\.6 billion caesium|11 dec 2026|40\.5 min|30\.26 km/s|that full moon|fastest now)'
     foreach ($rungId in @($Script:DeepPageRungFileMap.Keys)) {
         foreach ($bundle in @($v2Other, $v2Off)) {
             $pageText = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId $rungId -V2Data $bundle -Width 100) -Width 100 -Plain) -join "`n"
