@@ -37,7 +37,7 @@
   "zoom": null,
   "off_line": "your ± 0.02 s is 2 × 10^19 zs; one caesium wave is 1.088 × 10^11 zs, exactly by definition",
   "facts": [
-    "247 zs: light crossing one hydrogen molecule, read from an electron interference pattern",
+    "247 zs: light crossing one hydrogen molecule (0.74 Å / c); the 2020 delay was read at this scale, no ± published",
     "the shortest light flash measured is 18 ± 2 as, still 73 times longer than the record",
     "one caesium wave lasts 108.8 billion zeptoseconds; no clock ticks anywhere near this"
   ],

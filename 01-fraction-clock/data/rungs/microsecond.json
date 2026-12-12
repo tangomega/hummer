@@ -2,7 +2,7 @@
   "rung": "microsecond",
   "title": "microsecond · carried by gps",
   "headline": "20 000 µs either side of now",
-  "headline_accent": "07.5????? unsure",
+  "headline_accent": "which microsecond: --",
   "subline": "20:40:07.5 utc ± 0.02 s · real now is somewhere in 07.480 000 to 07.520 000",
   "ruler": {
     "left": "-20 000 µs",
