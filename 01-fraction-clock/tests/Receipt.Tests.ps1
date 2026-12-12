@@ -179,10 +179,10 @@ Test-Case 'Build-FractionClockReceiptLines emits strict 7-bit ASCII with version
 
     # Ladder positions (shorter, anchor, longer, handover, and cosmos).
     Assert-Match $joinedReceipt '-- THE LADDER --'
-    foreach ($rungName in @('yocto', 'milli', 'second', 'minute', 'hour', 'day', 'week', 'month', 'year', 'decade', 'century', 'millennium', 'age', 'epoch', 'period', 'era', 'eon', 'gigayear', 'universe')) {
+    foreach ($rungName in @('yoctosecond', 'millisecond', 'second', 'minute', 'hour', 'day', 'week', 'month', 'year', 'decade', 'century', 'millennium', 'age', 'epoch', 'period', 'era', 'eon', 'gigayear', 'universe')) {
         Assert-Match $joinedReceipt ("(?m)^" + [regex]::Escape($rungName) + '\s+')
     }
-    Assert-Match $joinedReceipt '-- handover:'
+    Assert-Match $joinedReceipt '-- from here up, '
 }
 
 Test-Case 'Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail' {

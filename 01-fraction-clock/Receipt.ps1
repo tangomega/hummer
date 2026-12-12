@@ -338,20 +338,19 @@ function Build-FractionClockReceiptLines {
     $rawLines.Add('')
     $rawLines.Add('-- THE LADDER --')
     if ($null -ne $V2Data.ladder) {
-        $rungNameWidth = 11
+        # 12 columns so 'millisecond' keeps a space after it (matches the ladder screen).
+        $rungNameWidth = 12
         $formatRungLine = {
             param($RungItem)
             $paddedName = ([string]$RungItem.name).PadRight($rungNameWidth)
+            # No '(--)' on rock rows: the line above them says there is no end and so no %.
             $valueDisplay = [string]$RungItem.valueText
-            if ($RungItem.openEnded) {
-                $valueDisplay = "$valueDisplay (--)"
-            }
-            $paddedVal = $valueDisplay.PadRight(25)
+            $paddedVal = $valueDisplay.PadRight(24)
             $paddedUnc = ([string]$RungItem.uncertaintyText).PadRight(17)
             return "$paddedName$paddedVal $($RungItem.provenance)  $paddedUnc $($RungItem.keeper)"
         }
 
-        $rawLines.Add('shorter (yocto to milli):')
+        $rawLines.Add('shorter than a second:')
         foreach ($shorterRung in @($V2Data.ladder.shorterRungs)) {
             $rawLines.Add((& $formatRungLine $shorterRung))
         }
@@ -361,10 +360,10 @@ function Build-FractionClockReceiptLines {
             $rawLines.Add((& $formatRungLine $V2Data.ladder.secondRung))
         }
 
-        $rawLines.Add('longer (minute to universe):')
+        $rawLines.Add('longer than a second:')
         foreach ($longerRung in @($V2Data.ladder.longerRungs)) {
             if ($null -ne $V2Data.ladder.handover -and $longerRung.id -eq $V2Data.ladder.handover.beforeRungId) {
-                $rawLines.Add("-- handover: $($V2Data.ladder.handover.description) --")
+                $rawLines.Add("-- $($V2Data.ladder.handover.description) --")
             }
             $rawLines.Add((& $formatRungLine $longerRung))
             if (-not [string]::IsNullOrWhiteSpace([string]$longerRung.detailNote)) {

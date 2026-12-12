@@ -95,7 +95,8 @@ Test-Case 'Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches 
     Assert-Equal '12.50 %' $minuteRung.percentText
     Assert-Equal '66.875 %' $hourRung.percentText
     Assert-Equal '61.12 %' $dayRung.percentText
-    Assert-Match $dayRung.detailNote 'Kansas City 39\.0997 N 94\.5786 W \(stand-in\)'
+    Assert-Match $dayRung.detailNote 'Kansas City stands in for yours'
+    Assert-Match $dayRung.detailNote '\(UTC[+-]\d\d:\d\d, '
     Assert-Match $dayRung.detailNote 'sunrise 07:2[78]'
     Assert-Match $dayRung.detailNote 'sunset 16:5[56]'
 
@@ -129,8 +130,8 @@ Test-Case 'Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches 
     Assert-Equal '--' $epochRung.percentText
 
     Assert-Match $periodRung.valueText 'Quaternary 2\.58 Ma'
-    Assert-Equal "$plusMinusGlyph --" $periodRung.uncertaintyText
-    Assert-Match $periodRung.uncertaintyReason 'ICS chart gives no \+/-'
+    Assert-Equal "$plusMinusGlyph -- (none given)" $periodRung.uncertaintyText
+    Assert-Match $periodRung.uncertaintyReason 'the ICS chart gives no uncertainty'
     Assert-Equal '--' $periodRung.percentText
 
     # Sprain et al. 2019: K-Pg boundary 66.052 +/- 0.043 Ma, shown at the +/- precision.
@@ -169,7 +170,10 @@ Test-Case 'Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05
     }
     foreach ($shorterEntry in $ladder02.shorterRungs) {
         Assert-Equal 'which one: --' $shorterEntry.positionText
-        Assert-Equal $expected02[$shorterEntry.id] $shorterEntry.valueText
+        # Clarity pass: the value column says the unit is finer than the +-; the count lives in the +- column.
+        Assert-Equal "-- (finer than your $([char]0x00B1))" $shorterEntry.valueText
+        Assert-Equal "$([char]0x00B1) $($expected02[$shorterEntry.id])" $shorterEntry.uncertaintyText
+        Assert-True (-not $shorterEntry.hasPosition)
     }
     # Order check: yocto at top (index 0), milli just above second (index 7).
     Assert-Equal 'yocto' $ladder02.shorterRungs[0].id
@@ -179,8 +183,14 @@ Test-Case 'Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05
     $ladder05 = Build-LadderData -Utc $fixedInstantUtc -UncertaintySec 0.05 -ObservedAtUtc $fixedInstantUtc
     $milli05 = Get-LadderTestRungById -LadderData $ladder05 -RungId 'milli'
     $yocto05 = Get-LadderTestRungById -LadderData $ladder05 -RungId 'yocto'
-    Assert-Equal '50 ms' $milli05.valueText
-    Assert-Equal '5 x 10^22 ys' $yocto05.valueText
+    Assert-Equal "$([char]0x00B1) 50 ms" $milli05.uncertaintyText
+    Assert-Equal "$([char]0x00B1) 5 x 10^22 ys" $yocto05.uncertaintyText
+
+    # A unit coarser than the +- (milli with +- 0.2 ms) is placed: bar position and a % value.
+    $ladderFine = Build-LadderData -Utc $fixedInstantUtc.AddTicks(1234567) -UncertaintySec 0.0002 -ObservedAtUtc $fixedInstantUtc
+    $milliFine = Get-LadderTestRungById -LadderData $ladderFine -RungId 'milli'
+    Assert-True $milliFine.hasPosition
+    Assert-Match $milliFine.valueText ' %$'
 }
 
 Test-Case 'Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries' {
@@ -212,13 +222,15 @@ Test-Case 'Offline mode (null uncertainty) degrades short/second rungs to -- wit
     $minuteOffline = Get-LadderTestRungById -LadderData $offlineLadder -RungId 'minute'
     $monthOffline = Get-LadderTestRungById -LadderData $offlineLadder -RungId 'month'
     $yoctoOffline = Get-LadderTestRungById -LadderData $offlineLadder -RungId 'yocto'
-    Assert-Match $secondOffline.valueText '-- \(offline\)'
+    # Clarity pass: offline the second is placed from the laptop's reading, like the minute (+- --).
+    Assert-Equal '0 %' $secondOffline.valueText
+    Assert-Equal "$([char]0x00B1) --" $secondOffline.uncertaintyText
     Assert-Equal '12 %' $minuteOffline.percentText
     Assert-Equal '3 d' $monthOffline.lunarAgeText
     # Offline unverified clock degrades +- to -- and drops decimals (9.476 % -> 9 %); online with +- 2 min shows 9.5 %.
     Assert-Equal '9 %' $monthOffline.percentText
     Assert-Match $monthOffline.uncertaintyText '--$'
-    Assert-Match $yoctoOffline.valueText '-- \(offline\)'
+    Assert-Equal '--' $yoctoOffline.valueText
     Assert-Equal $null $offlineLadder.allOfTime.liveUncNormalized
 
     $testReport = New-TangoReport `

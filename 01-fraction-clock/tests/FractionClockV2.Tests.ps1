@@ -207,7 +207,8 @@ Test-Case 'Ruler maths scales 1-2-5, places slow left / fast right, handles zero
         $offlineTextLines.Add((Format-TangoScreenLine -Line $rulerLine -Width 100))
     }
     $offlineRulerText = ($offlineTextLines.ToArray()) -join "`n"
-    Assert-Match $offlineRulerText '-- \(offline\)'
+    # Clarity pass: offline the ruler is replaced by one line instead of an empty scale.
+    Assert-Match $offlineRulerText 'nothing to plot \(offline\)'
     Assert-NotMatch $offlineRulerText '\byou\b'
 }
 
@@ -432,9 +433,9 @@ Test-Case 'CLI offline -Plain renders v2 screens and -Detail preserves v1 full r
 
     $ladderOnlyResult = & $invokeCliSubprocess @('-Offline', '-Plain', '-Screen', 'ladder')
     Assert-Equal $v2CliResult.code $ladderOnlyResult.code
-    Assert-Match $ladderOnlyResult.out 'SHORTER \(YOCTO TO SECOND\)'
-    Assert-Match $ladderOnlyResult.out 'LONGER \(SECOND TO UNIVERSE\)'
-    Assert-Match $ladderOnlyResult.out 'ALL OF TIME \(1 YS TO UNIVERSE\)'
+    Assert-Match $ladderOnlyResult.out 'SHORTER THAN A SECOND'
+    Assert-Match $ladderOnlyResult.out 'LONGER THAN A SECOND'
+    Assert-Match $ladderOnlyResult.out 'ALL OF TIME \(1 ys TO 13\.787 Ga\)'
 
     $v1CliResult = & $invokeCliSubprocess @('-Offline', '-Plain', '-Detail', '-Width', '80')
     Assert-Equal $v2CliResult.code $v1CliResult.code
@@ -620,14 +621,14 @@ Test-Case 'Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/
     Assert-Match $joinedOutput '- your time zone'
     Assert-Match $joinedOutput '(?m)^world\s+2026-12-11T20:40:07\.50Z .* \.\.+ M$'
     Assert-Match $joinedOutput '- months and years'
-    Assert-Match $joinedOutput '(?m)^day count\s+JD 2461386\.3611979 .* 9868\.30499 turns .* \(UT1=UTC\).* \.\.+ C$'
+    Assert-Match $joinedOutput '(?m)^day count\s+JD 2461386\.3611979 .* 9868\.30499 turns .* \(spin taken as UTC\).* \.\.+ C$'
     # 27 leap seconds = TAI-UTC 37 s minus the 10 s UTC started with on 1972-01-01.
     Assert-Match $joinedOutput '- leap seconds \(27 so far, since 1972\)'
-    Assert-Match $joinedOutput '(?m)^atoms\s+2026-12-11T20:40:44\.50 TAI .* \(TAI-UTC = 37 s, 158 d ago\).* \.\.+ S$'
-    Assert-Match $joinedOutput '\+ 32\.184 s, defined for astronomers'
+    Assert-Match $joinedOutput '(?m)^atoms\s+2026-12-11T20:40:44\.50 TAI .* \(TAI-UTC = 37 s, IERS table 158 d old\).* \.\.+ S$'
+    Assert-Match $joinedOutput '\+ 32\.184 s, so TT carries on from the old ephemeris time'
     Assert-Match $joinedOutput '(?m)^astronomers\s+2026-12-11T20:41:16\.68 TT .* \(J2000 \+9841\.3619987 .* \.\.+ C$'
-    Assert-Match $joinedOutput "- the Earth's and Sun's gravity"
-    Assert-Match $joinedOutput '(?m)^sun-free\s+2026-12-11T20:41:41\.12 TCB .* \(\+24\.44 s vs TT, defined\).* \.\.+ C$'
+    Assert-Match $joinedOutput "- the solar system's gravity and Earth's motion around the Sun"
+    Assert-Match $joinedOutput '(?m)^sun-free\s+2026-12-11T20:41:41\.12 TCB .* \(\+24\.44 s ahead of TT\).* \.\.+ C$'
     Assert-Match $joinedOutput '- every human unit \(back to TAI: count the caesium waves\)'
     Assert-Match $joinedOutput ("(?m)^caesium\s+7 816 436 666\.1 x 10\^9 " + [regex]::Escape($plusMinusGlyph) + " 0\.2 x 10\^9 \(TAI s since J2000 x 9 192 631 770\) \.\.+ C$")
     Assert-Match $joinedOutput 'enter the ladder   b back   \? why   q done'
@@ -690,7 +691,7 @@ Test-Case 'Enter from opinions-taken-off reaches the-ladder and navigates shorte
     Assert-Match $ladderHomeText 'what you are looking at:'
     Assert-Match $ladderHomeText '(?m)^second\s'
     Assert-NotMatch $ladderHomeText '(?m)^minute\s'
-    Assert-NotMatch $ladderHomeText '(?m)^milli\s'
+    Assert-NotMatch $ladderHomeText '(?m)^millisecond\s'
     Assert-Match $ladderHomeText 'down/\[ shorter   up/\] longer   a all of time   b back   \? why   q done'
     Assert-Equal 0 (Test-TangoOutputLint -Lines $ladderHomeLines -Width 100 -Plain).Count
 
@@ -700,8 +701,8 @@ Test-Case 'Enter from opinions-taken-off reaches the-ladder and navigates shorte
     Assert-NotMatch $shorterText '(?m)^minute\s'
     Assert-NotMatch $shorterText '(?m)^universe\s'
     Assert-Match $shorterText 'a all of time   b back   \? why   q done'
-    $yoctoIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^yocto\s' })
-    $milliIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^milli\s' })
+    $yoctoIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^yoctosecond\s' })
+    $milliIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^millisecond\s' })
     $secondIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^second\s' })
     Assert-True ($yoctoIdx -ge 0 -and $milliIdx -gt $yoctoIdx -and $secondIdx -eq ($milliIdx + 1)) 'shorter view must order yocto at top and milli immediately above second'
     Assert-Equal 0 (Test-TangoOutputLint -Lines $shorterLines -Width 100 -Plain).Count
@@ -709,9 +710,9 @@ Test-Case 'Enter from opinions-taken-off reaches the-ladder and navigates shorte
     $longerLines = Render-TangoScreen -Screen $ladderScreen.subViews['longer'] -Width 100 -Plain
     $longerText = $longerLines -join "`n"
     Assert-Match $longerText 'what you are looking at:'
-    Assert-NotMatch $longerText '(?m)^yocto\s'
-    Assert-NotMatch $longerText '(?m)^milli\s'
-    Assert-Match $longerText 'handover:'
+    Assert-NotMatch $longerText '(?m)^yoctosecond\s'
+    Assert-NotMatch $longerText '(?m)^millisecond\s'
+    Assert-Match $longerText 'from here up, '
     Assert-Match $longerText 'read through the standard model'
     Assert-Match $longerText 'a all of time   b back   \? why   q done'
     $longerSecondIdx = [Array]::FindIndex($longerLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^second\s' })
@@ -725,8 +726,8 @@ Test-Case 'Enter from opinions-taken-off reaches the-ladder and navigates shorte
     Assert-Match $allText 'what you are looking at:'
     Assert-Match $allText '1 ys'
     Assert-Match $allText '13\.787 Ga'
-    Assert-Match $allText 'left of Z boson'
-    Assert-Match $allText 'older than univ'
+    Assert-Match $allText 'shorter than 1 ys'
+    Assert-Match $allText 'over 13\.787 Ga'
     Assert-Match $allText 'b back   \? why   q done'
     Assert-Equal 0 (Test-TangoOutputLint -Lines $allLines -Width 100 -Plain).Count
 }
@@ -747,8 +748,8 @@ Test-Case 'Ladder -Plain lists shorter then longer labelled, -Json passes TangoL
     $plainLadderScreen = Build-FractionClockLadderPlainScreen -V2Data $v2Report -Width 100
     $plainLines = Render-TangoScreen -Screen $plainLadderScreen -Width 100 -Plain
     $plainJoined = $plainLines -join "`n"
-    $shorterHeaderPos = $plainJoined.IndexOf('SHORTER (YOCTO TO SECOND)')
-    $longerHeaderPos = $plainJoined.IndexOf('LONGER (SECOND TO UNIVERSE)')
+    $shorterHeaderPos = $plainJoined.IndexOf('SHORTER THAN A SECOND')
+    $longerHeaderPos = $plainJoined.IndexOf('LONGER THAN A SECOND')
     Assert-True ($shorterHeaderPos -ge 0 -and $longerHeaderPos -gt $shorterHeaderPos) 'plain ladder must print shorter list then longer list'
     Assert-Equal 0 (Test-TangoOutputLint -Lines $plainLines -Width 100 -Plain -Report $v2Report).Count
 

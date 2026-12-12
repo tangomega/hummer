@@ -226,10 +226,14 @@ function Build-FractionClockRuler {
             barStartCol = $null
             barEndCol   = $null
             hasReading  = $false
+            # Clarity pass: with no reading, an empty scale with a bare '0' is an instrument showing
+            # nothing. Say so in one line instead. (The scale/track/label lines above are kept for
+            # callers that inspect them, but are no longer drawn.)
             lines       = @(
-                $scaleLine,
-                (New-TangoScreenLine -Spans $trackSpans),
-                (New-TangoScreenLine -Spans $labelSpans)
+                (New-TangoScreenLine -Spans @(
+                    (New-TangoScreenSpan -Text $leftPadding -Ink 'ash'),
+                    (New-TangoScreenSpan -Text "nothing to plot ($OfflineReason)" -Ink 'ash')
+                ))
             )
         }
     }
@@ -496,7 +500,8 @@ function Format-FractionClockV2SyncSummary {
     }
 
     if (-not [bool]$W32TimeResult.isWindows) {
-        return [ordered]@{ text = 'last sync -- (windows only)'; value = $null; reason = 'windows only' }
+        # Clarity pass: 'windows only' read as 'wrong kind of laptop'; the sync record just isn't read here yet.
+        return [ordered]@{ text = 'last sync -- (not read on this system yet)'; value = $null; reason = 'windows only' }
     }
 
     if ($null -ne $diaryLastSync -and -not [string]::IsNullOrWhiteSpace([string]$diaryLastSync.reason) -and ([string]$diaryLastSync.reason -notmatch '^no sync event in last')) {
@@ -698,12 +703,18 @@ function Build-FractionClockV2Data {
 
     # Build How We Know chain hops from laptop up to stratum 1 and BIPM UTC.
     $activeSourceReading = Get-FractionClockV2Reading -Readings $W32TimeResult.readings -Key 'active source'
+    # Clarity pass: name what the value is ("time source"), and say "not read on this system yet"
+    # rather than "windows only" (which read as "this is the wrong kind of laptop").
+    $laptopHasSource = $false
     if ($null -ne $activeSourceReading -and $null -ne $activeSourceReading.value) {
-        $laptopSourceText = [string]$activeSourceReading.value
+        $laptopSourceText = "time source $([string]$activeSourceReading.value)"
+        $laptopHasSource = $true
+    } elseif ($null -ne $activeSourceReading -and [string]$activeSourceReading.reason -eq 'windows only') {
+        $laptopSourceText = 'time source -- (not read on this system yet)'
     } elseif ($null -ne $activeSourceReading -and -not [string]::IsNullOrWhiteSpace([string]$activeSourceReading.reason)) {
-        $laptopSourceText = "-- ($($activeSourceReading.reason))"
+        $laptopSourceText = "time source -- ($($activeSourceReading.reason))"
     } else {
-        $laptopSourceText = '-- (unknown)'
+        $laptopSourceText = 'time source -- (unknown)'
     }
 
     $chainHops = New-Object System.Collections.Generic.List[object]
@@ -712,7 +723,8 @@ function Build-FractionClockV2Data {
         detail     = $laptopSourceText
         provenance = 'M'
         source     = 'host-clock+w32time'
-        ageSeconds = 0
+        # No age on a value that was never read ('0 s ago' on nothing read as a fresh measurement).
+        ageSeconds = $(if ($laptopHasSource) { 0 } else { $null })
         verified   = $false
     })
 
@@ -878,7 +890,8 @@ function Build-FractionClockV2Data {
     $checksList = New-Object System.Collections.Generic.List[object]
     $checksList.Add((Build-FractionClockKerberosCheck -PrimaryProbe $primaryProbe -Offline ([bool]$Offline) -NowUtc $observationUtc))
     if (-not [bool]$W32TimeResult.isWindows) {
-        $checksList.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail '-- (windows only)' -Provenance 'S' -Source 'w32time' -ObservedAtUtc $observationUtc))
+        # WARN here means "not checked", not "broken": say so in the detail.
+        $checksList.Add((New-TangoCheck -Key 'w32time sync' -Status 'WARN' -Detail '-- (windows-only check, not run here)' -Provenance 'S' -Source 'w32time' -ObservedAtUtc $observationUtc))
     } elseif ($W32TimeResult.serviceRunning -eq $false) {
         $checksList.Add((New-TangoCheck -Key 'w32time sync' -Status 'FAIL' -Detail 'w32time service not running' -Provenance 'M' -Source 'service:w32time' -ObservedAtUtc $observationUtc))
     } elseif ([bool]$W32TimeResult.isSynced) {
@@ -1211,9 +1224,11 @@ function Build-FractionClockHowWeKnowBodyLines {
     for ($i = 0; $i -lt $hopsArray.Count; $i++) {
         $hopRecord = $hopsArray[$i]
         if ($i -eq 0) {
+            # The age is shown only when something was actually read (ageSeconds not null).
+            $firstHopAgeTail = if ($null -ne $hopRecord.ageSeconds) { " $midDotGlyph $($hopRecord.ageSeconds) s ago" } else { '' }
             $bodyLines.Add((New-TangoScreenLine -Spans @(
                 (New-TangoScreenSpan -Text "$($hopRecord.name) " -Ink 'bone'),
-                (New-TangoScreenSpan -Text "$midDotGlyph $($hopRecord.detail) $midDotGlyph $($hopRecord.provenance) $midDotGlyph $($hopRecord.ageSeconds) s ago" -Ink 'ash')
+                (New-TangoScreenSpan -Text "$midDotGlyph $($hopRecord.detail) $midDotGlyph $($hopRecord.provenance)$firstHopAgeTail" -Ink 'ash')
             )))
         } elseif ($null -ne $hopRecord.rttStr) {
             $bodyLines.Add((New-TangoScreenLine -Spans @(
@@ -1503,8 +1518,10 @@ function Format-FractionClockLadderBarSpans {
     $dotGlyph = $Script:TangoScreenGlyph.Dot
     $midDotGlyph = $Script:TangoScreenGlyph.MidDot
 
-    if ($Rung.group -eq 'shorter') {
-        return @((New-TangoScreenSpan -Text 'which one: -- ' -Ink 'ash'))
+    if ($Rung.group -eq 'shorter' -and -not $Rung.hasPosition) {
+        # Clarity pass: a unit finer than the +- cannot be placed; draw a dotted (unknowable) track
+        # instead of the old 'which one: --' text. Coarser units fall through to the normal track.
+        return @((New-TangoScreenSpan -Text (($midDotGlyph * 12) + '  ') -Ink 'dim'))
     }
 
     if ($Rung.id -eq 'universe') {
@@ -1564,8 +1581,9 @@ function Format-FractionClockLadderRowLines {
         [bool]$IncludeSubLine = $true
     )
 
-    $rungColWidth = 11
-    $valueColWidth = 25
+    # Clarity pass: 12 columns so full unit names fit ('millisecond' is 11); value column gives one back.
+    $rungColWidth = 12
+    $valueColWidth = 24
     $uncColWidth = 17
 
     $rungLabel = [string]$Rung.name
@@ -1574,11 +1592,8 @@ function Format-FractionClockLadderRowLines {
     }
     $paddedRung = $rungLabel.PadRight($rungColWidth)
 
+    # The banner above the rock rungs already says there is no end and so no %; no '(--)' per row.
     $rawValueText = [string]$Rung.valueText
-    if ($Rung.openEnded) {
-        # Show explicit % = -- when no end is defined (Meghalayan through Phanerozoic, universe).
-        $rawValueText = "$rawValueText (--)"
-    }
     if ($rawValueText.Length -gt $valueColWidth) {
         $rawValueText = $rawValueText.Substring(0, $valueColWidth)
     }
@@ -1591,7 +1606,7 @@ function Format-FractionClockLadderRowLines {
     }
     $paddedUnc = $uncRawText.PadRight($uncColWidth)
 
-    # Fixed prefix length: 11 + 14 + 25 + 1 + 2 + 17 + 1 = 71 columns; remaining columns hold keeper.
+    # Fixed prefix length: 12 + 14 + 24 + 1 + 2 + 17 + 1 = 71 columns; remaining columns hold keeper.
     $keeperMaxWidth = [Math]::Max(0, $Width - 71)
     $keeperText = [string]$Rung.keeper
     if ($keeperText.Length -gt $keeperMaxWidth) {
@@ -1626,9 +1641,8 @@ function Format-FractionClockLadderRowLines {
 
     if ($IncludeSubLine -and -not [string]::IsNullOrWhiteSpace([string]$Rung.detailNote)) {
         $showSub = $false
+        # The period's 'no uncertainty given' now sits in its +- column, so it has no sub-line.
         if ($Rung.id -in @('day', 'month', 'year', 'decade', 'universe')) {
-            $showSub = $true
-        } elseif ($Rung.id -eq 'period' -and -not [string]::IsNullOrWhiteSpace([string]$Rung.uncertaintyReason)) {
             $showSub = $true
         }
         if ($showSub) {
@@ -1730,7 +1744,7 @@ function Build-FractionClockLadderLongerBodyLines {
 
     foreach ($longerRung in @($ladderData.longerRungs)) {
         if ($longerRung.id -eq $ladderData.handover.beforeRungId) {
-            $handoverLabel = "$ruleGlyph$ruleGlyph handover: $($ladderData.handover.description) "
+            $handoverLabel = "$ruleGlyph$ruleGlyph $($ladderData.handover.description) "
             $tailLength = [Math]::Max(2, $Width - $handoverLabel.Length)
             if ($handoverLabel.Length -ge $Width) {
                 $handoverText = $handoverLabel.Substring(0, $Width)
@@ -1738,7 +1752,7 @@ function Build-FractionClockLadderLongerBodyLines {
             } else {
                 $bodyLines.Add((New-TangoScreenLine -Spans @(
                     (New-TangoScreenSpan -Text "$ruleGlyph$ruleGlyph " -Ink 'dim'),
-                    (New-TangoScreenSpan -Text "handover: $($ladderData.handover.description) " -Ink 'plum-text'),
+                    (New-TangoScreenSpan -Text "$($ladderData.handover.description) " -Ink 'plum-text'),
                     (New-TangoScreenSpan -Text ($ruleGlyph * $tailLength) -Ink 'dim')
                 )))
             }
@@ -1858,21 +1872,21 @@ function Build-FractionClockAllOfTimeLines {
 
     $lines.Add((New-TangoScreenLine -Text ''))
     $lines.Add((New-TangoScreenLine -Spans @(
-        (New-TangoScreenSpan -Text '  left of Z boson   ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text '  shorter than 1 ys ' -Ink 'ash'),
         (New-TangoScreenSpan -Text '-- ' -Ink 'bone'),
-        (New-TangoScreenSpan -Text "($($allTime.leftBoundReason); PDG 2024)" -Ink 'ash')
+        (New-TangoScreenSpan -Text "(not drawn; $($allTime.leftBoundReason); PDG 2024)" -Ink 'ash')
     )))
     $lines.Add((New-TangoScreenLine -Spans @(
-        (New-TangoScreenSpan -Text '  your live +/-     ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text ('  your ' + $Script:TangoScreenGlyph.PlusMinus + '            ') -Ink 'ash'),
         (New-TangoScreenSpan -Text ([string]$allTime.liveUncText) -Ink 'ember')
     )))
     $lines.Add((New-TangoScreenLine -Spans @(
         (New-TangoScreenSpan -Text '  one second        ' -Ink 'ash'),
         (New-TangoScreenSpan -Text '1 s ' -Ink 'verdigris'),
-        (New-TangoScreenSpan -Text '(0 on log10 scale)' -Ink 'ash')
+        (New-TangoScreenSpan -Text '(10^0 s: the middle of the scale, not the middle of time)' -Ink 'ash')
     )))
     $lines.Add((New-TangoScreenLine -Spans @(
-        (New-TangoScreenSpan -Text '  older than univ   ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text '  over 13.787 Ga    ' -Ink 'ash'),
         (New-TangoScreenSpan -Text '-- ' -Ink 'bone'),
         (New-TangoScreenSpan -Text "($($allTime.rightBoundReason))" -Ink 'ash')
     )))
@@ -1901,21 +1915,21 @@ function Build-FractionClockLadderPlainBodyLines {
     $ruleGlyph = $Script:TangoScreenGlyph.Rule
     $bodyLines = New-Object System.Collections.Generic.List[object]
 
-    $shorterTitle = "$ruleGlyph$ruleGlyph SHORTER (YOCTO TO SECOND) "
+    $shorterTitle = "$ruleGlyph$ruleGlyph SHORTER THAN A SECOND "
     $bodyLines.Add((New-TangoScreenLine -Text ($shorterTitle + ($ruleGlyph * [Math]::Max(2, $Width - $shorterTitle.Length))) -Ink 'ash'))
     foreach ($line in (Build-FractionClockLadderShorterBodyLines -V2Data $V2Data -Width $Width)) {
         $bodyLines.Add($line)
     }
 
     $bodyLines.Add((New-TangoScreenLine -Text ''))
-    $longerTitle = "$ruleGlyph$ruleGlyph LONGER (SECOND TO UNIVERSE) "
+    $longerTitle = "$ruleGlyph$ruleGlyph LONGER THAN A SECOND "
     $bodyLines.Add((New-TangoScreenLine -Text ($longerTitle + ($ruleGlyph * [Math]::Max(2, $Width - $longerTitle.Length))) -Ink 'ash'))
     foreach ($line in (Build-FractionClockLadderLongerBodyLines -V2Data $V2Data -Width $Width)) {
         $bodyLines.Add($line)
     }
 
     $bodyLines.Add((New-TangoScreenLine -Text ''))
-    $allTitle = "$ruleGlyph$ruleGlyph ALL OF TIME (1 YS TO UNIVERSE) "
+    $allTitle = "$ruleGlyph$ruleGlyph ALL OF TIME (1 ys TO 13.787 Ga) "
     $bodyLines.Add((New-TangoScreenLine -Text ($allTitle + ($ruleGlyph * [Math]::Max(2, $Width - $allTitle.Length))) -Ink 'ash'))
     foreach ($line in (Build-FractionClockAllOfTimeLines -V2Data $V2Data -Width $Width)) {
         $bodyLines.Add($line)
@@ -2160,7 +2174,7 @@ function Build-FractionClockLadderPlainScreen {
         -Id 'the-ladder-plain' `
         -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder') `
         -LocalTime ([string]$homeData.localTime) `
-        -WhatYouAreLookingAt 'the ladder of timescales from yocto up to the universe (shorter, longer, and all of time)' `
+        -WhatYouAreLookingAt '25 time units, yoctosecond to universe, and where now sits in each' `
         -Lines $plainLines `
         -Footer 'b back   q done' `
         -AllowFix $false
