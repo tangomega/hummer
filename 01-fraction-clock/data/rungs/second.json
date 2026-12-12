@@ -1,0 +1,77 @@
+{
+  "rung": "second",
+  "title": "second · kept by the caesium atom",
+  "headline": "about 4.6 billion caesium waves in",
+  "headline_accent": "0.50 through ± 0.02",
+  "subline": "20:40:07.5 utc · one second is exactly 9 192 631 770 caesium waves (1967)",
+  "ruler": {
+    "left": ":07.0",
+    "right": ":08.0",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.5,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "utc/tai/gps",
+        "row": 1
+      },
+      {
+        "pos": 0.684,
+        "label": "tt 0.68",
+        "row": 2
+      },
+      {
+        "pos": 1.0,
+        "label": "next second",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.48,
+        "to": 0.52,
+        "label": "± 0.02 s"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "inside one second (log, 1 to 9.2e9)",
+    "left": "1 per second",
+    "right": "caesium",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.148,
+        "label": "film 30",
+        "row": 1
+      },
+      {
+        "pos": 0.181,
+        "label": "timer 64",
+        "row": 2
+      },
+      {
+        "pos": 0.453,
+        "label": "quartz 32768",
+        "row": 1
+      },
+      {
+        "pos": 1.0,
+        "label": "9 192 631 770",
+        "row": 1
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop's ± 0.02 s is 2 % of this second, the only rung where it shows",
+  "facts": [
+    "utc, atomic time and gps share edges; sea-level time tt is defined 0.184 s apart",
+    "the laptop's own clock is a 32 768 Hz quartz fork: 2^15, so 15 halvings make a second",
+    "kept by about 450 clocks in 80+ labs, averaged monthly by the bipm in circular t"
+  ],
+  "why": "why the atom keeps it: the earth's spin and orbit wobble. in 1958 caesium was measured against the old astronomical second, and in 1967 that number became the definition.",
+  "labels": "S"
+}

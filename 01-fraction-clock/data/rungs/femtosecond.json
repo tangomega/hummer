@@ -1,0 +1,121 @@
+{
+  "rung": "femtosecond",
+  "title": "femtosecond · kept by the frequency comb",
+  "headline": "20 trillion inside your ± 0.02 s",
+  "headline_accent": "1 fs = 10^-15 s",
+  "subline": "cgpm added femto in 1964 · light goes 299.792 458 nm in one femtosecond (exact)",
+  "ruler": {
+    "left": "1 fs",
+    "right": "1 s",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.0245,
+        "label": "strontium tick",
+        "row": 1
+      },
+      {
+        "pos": 0.1534,
+        "label": "vision 200 fs",
+        "row": 2
+      },
+      {
+        "pos": 0.1642,
+        "label": "tau 290.3 fs",
+        "row": 1
+      },
+      {
+        "pos": 0.3358,
+        "label": "caesium wave",
+        "row": 2
+      },
+      {
+        "pos": 0.8867,
+        "label": "your ± 0.02 s",
+        "row": 1
+      },
+      {
+        "pos": 1.0,
+        "label": "one second",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "zoom": {
+    "title": "0 to 3 fs (linear)",
+    "left": "0",
+    "right": "3 fs",
+    "open_end": false,
+    "scale": "linear",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.1067,
+        "label": "link 0.32 fs",
+        "row": 1
+      },
+      {
+        "pos": 0.3333,
+        "label": "1 fs 299.8 nm",
+        "row": 2
+      },
+      {
+        "pos": 0.7766,
+        "label": "sr tick 2.33",
+        "row": 1
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop's ± 0.02 s holds 2 × 10^13 of these, so where now sits here is --",
+  "facts": [
+    "two lu+ ion clocks agreed to 5.7e-19; stated uncertainty 1e-19 (nature, 23 sep 2026)",
+    "retinal in your eye's rhodopsin flips shape within 200 fs: the first step of seeing",
+    "nist moved time 300 km through open air to 0.32 fs (nature, 2023)"
+  ],
+  "why": "why the comb keeps it: a strontium clock's light wave lasts 2.33 fs, too fast for electronics. femtosecond pulses gear it down to countable microwaves, tied to caesium.",
+  "labels": "C",
+  "for_scale": [
+    {
+      "label": "light travels (exact, by definition)",
+      "value": "299.792 458 nm per fs"
+    },
+    {
+      "label": "one strontium clock tick (bipm 2025)",
+      "value": "2.329 764 fs"
+    },
+    {
+      "label": "first step of seeing (nature 2023)",
+      "value": "within 200 fs"
+    },
+    {
+      "label": "a tau particle lives (pdg)",
+      "value": "290.3 ± 0.5 fs"
+    },
+    {
+      "label": "best time link, 300 km (nist 2023)",
+      "value": "0.32 fs"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "nothing this program measures lands here",
+      "value": "--"
+    },
+    {
+      "label": "one caesium wave (nearest)",
+      "value": "108 783 fs"
+    },
+    {
+      "label": "your ± 0.02 s",
+      "value": "20 000 000 000 000 fs"
+    },
+    {
+      "label": "your 0.36 s slow",
+      "value": "360 000 000 000 000 fs"
+    }
+  ]
+}

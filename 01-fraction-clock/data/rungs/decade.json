@@ -1,0 +1,62 @@
+{
+ "rung": "decade",
+ "title": "decade · kept by our ten fingers",
+ "headline": "year 7 of the 2020s",
+ "headline_accent": "69.44 % through",
+ "subline": "day 2 537 of 3 653 · counting from 2021 (no year 0) it is 59.44 %",
+ "ruler": {
+  "left": "1 jan 2020",
+  "right": "1 jan 2030",
+  "open_end": false,
+  "scale": "linear",
+  "now": 0.694,
+  "markers": [
+   {
+    "pos": 0.097,
+    "label": "jup+sat 0.1°",
+    "row": 1
+   },
+   {
+    "pos": 0.394,
+    "label": "halley",
+    "row": 2
+   },
+   {
+    "pos": 0.427,
+    "label": "eclipse",
+    "row": 1
+   },
+   {
+    "pos": 0.475,
+    "label": "sun peak 161",
+    "row": 2
+   },
+   {
+    "pos": 0.522,
+    "label": "rings edge-on",
+    "row": 1
+   }
+  ],
+  "bands": [
+   {
+    "from": 0.4,
+    "to": 0.6,
+    "label": "moon at peak"
+   },
+   {
+    "from": 0.0,
+    "to": 0.694,
+    "label": "no leap secs"
+   }
+  ]
+ },
+ "zoom": null,
+ "off_line": "your laptop is off by 1 in 16 billion of this decade (0.02 s of 3 653 days)",
+ "facts": [
+  "sun cycle 25: minimum dec 2019, peak oct 2024 at 161 (13-month smoothed, SILSO)",
+  "no leap second since 31 dec 2016 (IERS); the 2010s had three",
+  "shortest day on record: 5 jul 2024, 1.66 ms under 86 400 s (IERS)"
+ ],
+ "why": "why ten fingers keep it: nothing in the sky lasts exactly ten years. people count to ten.\nthe sun's measured cycles ran 9 to 14 years, about 11 on average.",
+ "labels": "C"
+}

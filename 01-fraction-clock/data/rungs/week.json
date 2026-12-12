@@ -1,0 +1,108 @@
+{
+ "rung": "week",
+ "title": "week · kept by people",
+ "headline": "friday · 2026-W50-5",
+ "headline_accent": "65.87 % through",
+ "subline": "iso week, monday start · counted from sunday: day 6 of 7, 80.16 % · ± 0.02 s",
+ "ruler": {
+  "left": "mon 7 dec",
+  "right": "mon 14 dec",
+  "open_end": false,
+  "scale": "linear",
+  "now": 0.6587,
+  "markers": [
+   {
+    "pos": 0.0,
+    "label": "mon",
+    "row": 1
+   },
+   {
+    "pos": 0.14285714285714285,
+    "label": "tue",
+    "row": 1
+   },
+   {
+    "pos": 0.2857142857142857,
+    "label": "wed",
+    "row": 1
+   },
+   {
+    "pos": 0.42857142857142855,
+    "label": "thu",
+    "row": 1
+   },
+   {
+    "pos": 0.5714285714285714,
+    "label": "fri",
+    "row": 1
+   },
+   {
+    "pos": 0.7142857142857143,
+    "label": "sat",
+    "row": 1
+   },
+   {
+    "pos": 0.8571428571428571,
+    "label": "sun",
+    "row": 1
+   },
+   {
+    "pos": 0.2550595238095238,
+    "label": "new moon ±1m",
+    "row": 2
+   }
+  ],
+  "bands": [
+   {
+    "from": 0.8571428571428571,
+    "to": 1.0,
+    "label": "no2 low"
+   }
+  ]
+ },
+ "zoom": {
+  "title": "iso 2026 · 53 weeks, a long year",
+  "left": "w1",
+  "right": "w53 ends 3 jan",
+  "open_end": false,
+  "scale": "linear",
+  "now": 0.9369566037735849,
+  "markers": [
+   {
+    "pos": 0.0,
+    "label": "w1",
+    "row": 1
+   },
+   {
+    "pos": 0.4716981132075472,
+    "label": "w26",
+    "row": 1
+   },
+   {
+    "pos": 0.9245283018867925,
+    "label": "w50",
+    "row": 2
+   },
+   {
+    "pos": 0.9811320754716981,
+    "label": "w53",
+    "row": 1
+   }
+  ],
+  "bands": [
+   {
+    "from": 0.9811320754716981,
+    "to": 1.0,
+    "label": "w53"
+   }
+  ]
+ },
+ "off_line": "your laptop's ± 0.02 s is 1 part in 30 million of this week",
+ "facts": [
+  "no2 over us, european and japanese cities drops 25–50 % on sundays, seen by satellite",
+  "1582 dropped ten dates, not weekdays: thu 4 oct was followed by fri 15 oct",
+  "gps keeps its own week: 2448, 506 425.5 s in (± 0.02 s); broadcast as 400"
+ ],
+ "why": "nothing in the sky is 7 days long: a quarter of the mean lunation (29.53 d) is 7.38 d. people keep it; 400 gregorian years are exactly 20 871 weeks.",
+ "labels": "C"
+}

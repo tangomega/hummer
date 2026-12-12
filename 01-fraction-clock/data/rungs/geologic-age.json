@@ -1,0 +1,47 @@
+{
+  "rung": "geologic-age",
+  "title": "age · kept by the rocks",
+  "headline": "meghalayan · 4 277 years in",
+  "headline_accent": "through --",
+  "subline": "began 4 250 b2k ≈ 2250 BCE · ± 30 yr (uranium–thorium, 2σ) · ratified 14 jun 2018",
+  "ruler": {
+    "left": "2250 BCE",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 0.85,
+    "markers": [
+      {"pos": 0.0, "label": "δ18O shift", "row": 1},
+      {"pos": 0.119, "label": "spike stops", "row": 2},
+      {"pos": 0.447, "label": "AD 1", "row": 1},
+      {"pos": 0.835, "label": "1950 · BP 0", "row": 2}
+    ],
+    "bands": []
+  },
+  "zoom": {
+    "title": "the holocene's three ages",
+    "left": "9700 BCE",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 0.92,
+    "markers": [
+      {"pos": 0.0, "label": "± 99 yr", "row": 2},
+      {"pos": 0.272, "label": "± 47 yr", "row": 2},
+      {"pos": 0.584, "label": "± 30 yr", "row": 2}
+    ],
+    "bands": [
+      {"from": 0.0, "to": 0.272, "label": "greenlandian"},
+      {"from": 0.272, "to": 0.584, "label": "northgrippian"},
+      {"from": 0.584, "to": 0.92, "label": "meghalayan"}
+    ]
+  },
+  "off_line": "above the handover: the rocks' ± is 30 yr, about 50 billion times your laptop's",
+  "facts": [
+    "golden spike: stalagmite KM-A, 31 cm, mawmluh cave, meghalaya, india",
+    "the boundary is a 1.5 ‰ jump in its oxygen-18, dated ± 20–30 yr (2σ)",
+    "the stalagmite stopped growing about 3 600 years ago (uranium–thorium)"
+  ],
+  "why": "why the rocks keep it: an age starts at one measured point in one rock. ages are layers, not lengths, so the one we're in has no end date.",
+  "labels": "S"
+}

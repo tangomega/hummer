@@ -1,0 +1,80 @@
+{
+  "rung": "yoctosecond",
+  "title": "yoctosecond · kept by the energy-time rule",
+  "headline": "2 × 10^22 yoctoseconds in your ±",
+  "headline_accent": "now: --",
+  "subline": "1 ys = 10^-24 s · never timed directly · lifetimes read from measured widths, τ = ħ/Γ",
+  "ruler": {
+    "left": "0.1 ys",
+    "right": "1 zs",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.105,
+        "label": "z 0.264 ys",
+        "row": 1
+      },
+      {
+        "pos": 0.122,
+        "label": "w 0.31 ys",
+        "row": 2
+      },
+      {
+        "pos": 0.437,
+        "label": "proton 5.61",
+        "row": 1
+      },
+      {
+        "pos": 0.835,
+        "label": "higgs ~219",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.791,
+        "to": 0.864,
+        "label": "higgs ±"
+      }
+    ]
+  },
+  "zoom": null,
+  "off_line": "your laptop's ± 0.02 s is 2 × 10^22 yoctoseconds",
+  "facts": [
+    "z boson lives 0.2638 ± 0.0002 ys, w boson 0.308 ± 0.007 ys (pdg 2026 widths)",
+    "light crosses a proton in 5.609 ± 0.004 ys (charge radius 0.84075 fm, codata 2022)",
+    "higgs lives about 219 ys (146 to 286) from its measured width, 3.0 +1.5 −0.7 mev"
+  ],
+  "why": "why the energy-time rule keeps it: nothing flashes this fast. a short-lived particle has a blurred mass, and the measured blur gives its life.",
+  "labels": "S",
+  "for_scale": [
+    {
+      "label": "z boson lives",
+      "value": "0.2638 ± 0.0002 ys"
+    },
+    {
+      "label": "w boson lives",
+      "value": "0.308 ± 0.007 ys"
+    },
+    {
+      "label": "light crosses a proton",
+      "value": "5.609 ± 0.004 ys"
+    },
+    {
+      "label": "higgs boson lives",
+      "value": "219 +67 −73 ys"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "none of this program's numbers land here",
+      "value": "--"
+    },
+    {
+      "label": "your ± 0.02 s",
+      "value": "2 × 10^22 ys"
+    }
+  ]
+}

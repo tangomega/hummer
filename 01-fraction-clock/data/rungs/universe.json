@@ -1,0 +1,30 @@
+{
+  "rung": "universe",
+  "title": "universe · kept by the oldest light",
+  "headline": "13 787 million years in",
+  "headline_accent": "± 20 million · through --",
+  "subline": "planck 2018 · the oldest light now: 2.72548 ± 0.00057 K (fixsen 2009) · no end known",
+  "ruler": {
+    "left": "start",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {"pos": 0.0, "label": "first light", "row": 1},
+      {"pos": 0.021, "label": "MoM-z14", "row": 2},
+      {"pos": 0.669, "label": "the sun", "row": 1},
+      {"pos": 0.681, "label": "oldest zircon", "row": 2}
+    ],
+    "bands": []
+  },
+  "zoom": null,
+  "off_line": "the oldest light's ± is 20 million years, 3 × 10^16 times your laptop's 0.02 s",
+  "facts": [
+    "about 411 photons of the oldest light are in every cubic centimetre around your laptop",
+    "earth moves 399.5 km/s through it (dipole ± 0.11); fastest of the year about 14 dec",
+    "sun's oldest solids: 4 567.30 ± 0.16 million years; earth's oldest grain 4 404 ± 8"
+  ],
+  "why": "why the oldest light keeps it: it is what's measured (its temperature, spots, stretch).\nthe oldest star clusters, dated on their own, agree: at least 13.57 billion years.",
+  "labels": "S"
+}

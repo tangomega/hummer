@@ -1,0 +1,51 @@
+{
+  "rung": "minute",
+  "title": "minute · kept by Babylon's sixty",
+  "headline": "7.5 s into this minute",
+  "headline_accent": "12.50 % through",
+  "subline": "1 min = 60 s exactly (SI) · IERS bulletin C 72: no leap second end of dec 2026",
+  "ruler": {
+    "left": "2:40:00 PM",
+    "right": "2:41:00 PM",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.125,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "1000 Hz tone",
+        "row": 1
+      },
+      {
+        "pos": 0.15,
+        "label": "wwvb marker 9",
+        "row": 2
+      },
+      {
+        "pos": 0.4833,
+        "label": "tick 29 silent",
+        "row": 1
+      },
+      {
+        "pos": 0.875,
+        "label": "wwv speaks",
+        "row": 2
+      },
+      {
+        "pos": 0.9833,
+        "label": "tick 59 silent",
+        "row": 1
+      }
+    ],
+    "bands": []
+  },
+  "zoom": null,
+  "off_line": "your laptop is off by 1 in 3 000 of this minute (± 0.02 s of 60 s)",
+  "facts": [
+    "551 557 906 200 caesium cycles fit in a minute; light covers 17 987 547 km",
+    "1 min of time = 15′ of longitude; your 0.36 s = 5.4″ = ~167 m at the equator",
+    "27 minutes since 1972 had 61 s; the last was 31 dec 2016, 5:59:60 PM Central"
+  ],
+  "why": "why Babylon keeps it: base 60; their UŠ was 4 minutes, one degree of sky turn. since 1972 IERS announces any leap second ahead of time.",
+  "labels": "C"
+}

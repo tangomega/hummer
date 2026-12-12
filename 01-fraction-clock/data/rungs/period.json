@@ -1,0 +1,87 @@
+{
+  "rung": "period",
+  "title": "period · kept by the ice",
+  "headline": "quaternary · 2.58 million yr in",
+  "headline_accent": "through --",
+  "subline": "an ice age about every 100 000 years lately · this warm gap: 11 727 ± 99 years",
+  "ruler": {
+    "left": "2.58 Ma",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 0.85,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "gelasian",
+        "row": 1
+      },
+      {
+        "pos": 0.257,
+        "label": "calabrian",
+        "row": 1
+      },
+      {
+        "pos": 0.595,
+        "label": "chibanian",
+        "row": 1
+      },
+      {
+        "pos": 0.746,
+        "label": "homo sapiens",
+        "row": 1
+      },
+      {
+        "pos": 0.0,
+        "label": "compass flips",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "zoom": {
+    "title": "zoom · the last 30 000 years",
+    "left": "30 000 yr ago",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 0.85,
+    "markers": [
+      {
+        "pos": 0.227,
+        "label": "footprints",
+        "row": 1
+      },
+      {
+        "pos": 0.518,
+        "label": "holocene",
+        "row": 1
+      },
+      {
+        "pos": 0.617,
+        "label": "8.2 ka",
+        "row": 2
+      },
+      {
+        "pos": 0.73,
+        "label": "meghalayan",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.099,
+        "to": 0.297,
+        "label": "ice peak"
+      }
+    ]
+  },
+  "off_line": "± from the rocks: none printed for the 2.58 Ma base · chibanian base 774.1 ± 5.0 ka",
+  "facts": [
+    "orbit periods measured in seafloor cores: science, 10 dec 1976, 50 years and a day ago",
+    "it opens 1 m above a compass flip; no full reversal in the last 774 000 years",
+    "air in antarctic ice, dated by argon, is ~6 million years old: older than the period"
+  ],
+  "why": "why the ice keeps it: the only period named for its climate. it starts where the northern ice sheets began coming and going, and it is still counting.",
+  "labels": "S"
+}

@@ -1,0 +1,76 @@
+{
+  "rung": "month",
+  "title": "month · kept by the Moon",
+  "headline": "moon 2.83 days old",
+  "headline_accent": "9.5 % through",
+  "subline": "new moon tue 8 dec 6:51 PM · next thu 7 jan 2:24 PM · 29 d 19 h 32 min, 7 h long",
+  "ruler": {
+    "left": "tue 8 dec",
+    "right": "thu 7 jan",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.095,
+    "markers": [
+      {
+        "pos": 0.075,
+        "label": "farthest",
+        "row": 2
+      },
+      {
+        "pos": 0.275,
+        "label": "first qtr",
+        "row": 1
+      },
+      {
+        "pos": 0.504,
+        "label": "full wed 23",
+        "row": 1
+      },
+      {
+        "pos": 0.514,
+        "label": "closest",
+        "row": 2
+      },
+      {
+        "pos": 0.73,
+        "label": "last qtr",
+        "row": 1
+      }
+    ],
+    "bands": []
+  },
+  "zoom": {
+    "title": "the calendar month (Rome)",
+    "left": "dec 1",
+    "right": "dec 31",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.342,
+    "markers": [
+      {
+        "pos": 0.251,
+        "label": "new moon",
+        "row": 1
+      },
+      {
+        "pos": 0.665,
+        "label": "solstice",
+        "row": 2
+      },
+      {
+        "pos": 0.736,
+        "label": "full moon",
+        "row": 1
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop is off by 0.36 s = 1 in 7 million of this month · the Moon's times ± 1 min",
+  "facts": [
+    "today 12:45 AM the Moon was its farthest of 2026; christmas eve, its closest (± 5 min)",
+    "that full moon is the closest since jan 2018, and the highest dec/jan one until 2042",
+    "measured by laser on Apollo's mirrors: the Moon backs away 3.8 cm a year, ~3 mm a month"
+  ],
+  "why": "why the Moon keeps it: a month is one round of phases. the calendar fakes it with 28 to 31 days, because twelve real ones fall 11 days short of a year.",
+  "labels": "C"
+}

@@ -1,0 +1,92 @@
+{
+  "rung": "millennium",
+  "title": "millennium · kept by our ten fingers",
+  "headline": "the third millennium, 2001-3000",
+  "headline_accent": "2.594 4 % through",
+  "subline": "9 475.86 days in · 365 242 days long by the gregorian rule · counted in UTC, no year 0",
+  "ruler": {
+    "left": "1 jan 2001",
+    "right": "31 dec 3000",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.02594,
+    "markers": [
+      {
+        "pos": 0.099,
+        "label": "2100 no leap",
+        "row": 1
+      },
+      {
+        "pos": 0.399,
+        "label": "2400 leap day",
+        "row": 2
+      },
+      {
+        "pos": 0.799,
+        "label": "2800 leap day",
+        "row": 2
+      },
+      {
+        "pos": 1.0,
+        "label": "3000 no leap",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.02594,
+        "label": "measured"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "what's been measured so far, 2001-2027",
+    "left": "2001",
+    "right": "now",
+    "open_end": false,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.133,
+        "label": "venus 2004",
+        "row": 1
+      },
+      {
+        "pos": 0.193,
+        "label": "leap s 2005",
+        "row": 2
+      },
+      {
+        "pos": 0.329,
+        "label": "eclipse 2009",
+        "row": 1
+      },
+      {
+        "pos": 0.406,
+        "label": "neptune 2011",
+        "row": 2
+      },
+      {
+        "pos": 0.441,
+        "label": "venus 2012",
+        "row": 1
+      },
+      {
+        "pos": 0.617,
+        "label": "last leap s",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop's ± 0.02 s is 1 part in 1.6 trillion of this millennium",
+  "facts": [
+    "5 leap seconds added since 2001 (2005, 2008, 2012, 2015, 2016); the last at end of 2016",
+    "venus crossed the sun 8 jun 2004 and 6 jun 2012; neptune's first lap ended 11 jul 2011",
+    "the day has lengthened 1.8 ms per century on average (eclipse records, 720 BC-AD 2015)"
+  ],
+  "why": "nothing in the sky lasts 1000 years; it's pure base-10 counting from dionysius's year 1,\nwith gregory's leap rule (only 2400 and 2800 keep 29 feb) setting its 365 242 days.",
+  "labels": "C"
+}

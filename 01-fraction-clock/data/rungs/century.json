@@ -1,0 +1,102 @@
+{
+ "rung": "century",
+ "title": "century · kept by people (base ten + Gregory)",
+ "headline": "21st century, day 9 476 of 36 524",
+ "headline_accent": "25.94 % through",
+ "subline": "1 jan 2001 to 31 dec 2100, from local midnight · laptop reading ± 0.02 s",
+ "ruler": {
+  "left": "1 jan 2001",
+  "right": "1 jan 2101",
+  "open_end": false,
+  "scale": "linear",
+  "now": 0.2594,
+  "markers": [
+   {
+    "pos": 0.034,
+    "label": "venus 2004",
+    "row": 1
+   },
+   {
+    "pos": 0.085,
+    "label": "2009 eclipse",
+    "row": 2
+   },
+   {
+    "pos": 0.114,
+    "label": "venus 2012",
+    "row": 1
+   },
+   {
+    "pos": 0.166,
+    "label": "us 2017",
+    "row": 2
+   },
+   {
+    "pos": 0.233,
+    "label": "us 2024",
+    "row": 1
+   },
+   {
+    "pos": 0.992,
+    "label": "no 29 feb",
+    "row": 2
+   }
+  ],
+  "bands": []
+ },
+ "zoom": {
+  "title": "the clocks' century so far",
+  "left": "1 jan 2001",
+  "right": "1 jan 2101",
+  "open_end": false,
+  "scale": "linear",
+  "now": 0.2594,
+  "markers": [
+   {
+    "pos": 0.05,
+    "label": "leap s 2005",
+    "row": 1
+   },
+   {
+    "pos": 0.062,
+    "label": "us dst 2007",
+    "row": 2
+   },
+   {
+    "pos": 0.08,
+    "label": "leap s 2008",
+    "row": 1
+   },
+   {
+    "pos": 0.115,
+    "label": "leap s 2012",
+    "row": 2
+   },
+   {
+    "pos": 0.16,
+    "label": "leap s 2016",
+    "row": 1
+   },
+   {
+    "pos": 0.183,
+    "label": "gps 2019",
+    "row": 2
+   }
+  ],
+  "bands": [
+   {
+    "from": 0.05,
+    "to": 0.16,
+    "label": "5 leap secs"
+   }
+  ]
+ },
+ "off_line": "your laptop is off by 6 in a trillion of this century",
+ "facts": [
+  "2100 skips 29 feb, so this century is 36 524 days, one short of the astronomers' 36 525",
+  "astronomers' time argument now: T = 0.269 442 julian centuries since J2000.0, ± 6e-12",
+  "five leap seconds this century (2005-2016); TAI-UTC has been exactly 37 s since 1 jan 2017"
+ ],
+ "why": "why people keep it: nothing in the sky lasts 100 years. base ten, Dionysius's year count (525) and Gregory's leap rule (1582) set where it starts and how long it is.",
+ "labels": "C"
+}
