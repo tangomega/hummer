@@ -6,7 +6,7 @@ What it does:
   The Ladder, Fix-it); -Detail preserves the full v1 evidence readout.
 Inputs:
   CLI switches: -Plain, -Json, -Width [int columns], -Offline, -Strict, -Detail, -NoAnim,
-  -Screen ('', 'home', 'know', 'descent', 'ladder', 'all'), -Version.
+  -Screen ('', 'home', 'know', 'descent', 'ladder', 'deep', 'all'), -Rung [rung id], -Version.
 Outputs:
   24-bit ANSI screens, -Plain text screens, or canonical -Json report; exits 0 (ok),
   1 (warn), 2 (usage), 3 (fail or warn under -Strict), or 4 (unhandled crash).
@@ -24,7 +24,8 @@ param(
     [switch]$Strict,
     [switch]$Detail,
     [switch]$NoAnim,
-    [ValidateSet('', 'home', 'know', 'descent', 'ladder', 'all')][string]$Screen = '',
+    [ValidateSet('', 'home', 'know', 'descent', 'ladder', 'deep', 'all')][string]$Screen = '',
+    [string]$Rung = '',
     [switch]$Version
 )
 
@@ -544,6 +545,20 @@ if ($MyInvocation.InvocationName -ne '.') {
         if ($Width -lt 0) {
             throw (New-TangoUsageException -Why "Width ($Width) must be >= 0." -Try 'omit -Width or pass a positive integer')
         }
+        $resolvedRungId = ''
+        $renderAllDeepPlain = $false
+        if (-not [string]::IsNullOrWhiteSpace($Rung)) {
+            if ($Rung.Trim().ToLowerInvariant() -eq 'all') {
+                $renderAllDeepPlain = $true
+            } else {
+                $resolvedRungId = Resolve-FractionClockRungId -RungName $Rung
+                if ($null -eq $resolvedRungId) {
+                    throw (New-TangoUsageException -Why "Unknown rung '$Rung'." -Try 'pass a valid rung name (e.g. second, minute, month, year, universe, or all)')
+                }
+            }
+        } elseif ($Screen -eq 'deep') {
+            $resolvedRungId = 'second'
+        }
         if ($Width -gt 0) {
             $effectiveWidth = $Width
         } else {
@@ -559,7 +574,8 @@ if ($MyInvocation.InvocationName -ne '.') {
         $hostClockResult = Get-HostClockReadings -SyncUncertaintyReason $syncReason
         $syncDiaryResult = Get-SyncDiaryReadings
 
-        if ($Offline -or $Json -or $Plain -or $NoAnim -or ($Screen -eq 'know') -or ($Screen -eq 'descent') -or ($Screen -eq 'ladder')) {
+        $hasExplicitStart = ($Screen -eq 'know') -or ($Screen -eq 'descent') -or ($Screen -eq 'ladder') -or ($Screen -eq 'deep') -or (-not [string]::IsNullOrWhiteSpace($Rung))
+        if ($Offline -or $Json -or $Plain -or $NoAnim -or $hasExplicitStart) {
             if ($Offline) {
                 $sntpResult = Build-FractionClockOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
             } else {
@@ -577,47 +593,64 @@ if ($MyInvocation.InvocationName -ne '.') {
             if ($Json) {
                 Write-Output (ConvertTo-Json -InputObject $v2Report -Depth 10)
             } elseif ($Plain) {
-                if ([string]::IsNullOrEmpty($Screen)) {
-                    $targetScreen = 'all'
+                if ($renderAllDeepPlain) {
+                    $allDeepPages = Build-FractionClockAllDeepPages -V2Data $v2Report -Width $effectiveWidth
+                    for ($deepIdx = 0; $deepIdx -lt $allDeepPages.Count; $deepIdx++) {
+                        if ($deepIdx -gt 0) {
+                            Write-Output ''
+                        }
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $allDeepPages[$deepIdx] -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                    }
+                } elseif (-not [string]::IsNullOrEmpty($resolvedRungId)) {
+                    $deepScreen = Build-FractionClockDeepPageScreen -RungId $resolvedRungId -V2Data $v2Report -Width $effectiveWidth
+                    foreach ($renderedLine in (Render-TangoScreen -Screen $deepScreen -Width $effectiveWidth -Plain)) {
+                        Write-Output $renderedLine
+                    }
                 } else {
-                    $targetScreen = $Screen
-                }
-                $homeScreen = Build-FractionClockHomeScreen -V2Data $v2Report
-                $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width $effectiveWidth
-                $descentScreen = Build-FractionClockDescentScreen -V2Data $v2Report -Width $effectiveWidth
-                $ladderPlainScreen = Build-FractionClockLadderPlainScreen -V2Data $v2Report -Width $effectiveWidth
+                    if ([string]::IsNullOrEmpty($Screen)) {
+                        $targetScreen = 'all'
+                    } else {
+                        $targetScreen = $Screen
+                    }
+                    $homeScreen = Build-FractionClockHomeScreen -V2Data $v2Report
+                    $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width $effectiveWidth
+                    $descentScreen = Build-FractionClockDescentScreen -V2Data $v2Report -Width $effectiveWidth
+                    $ladderPlainScreen = Build-FractionClockLadderPlainScreen -V2Data $v2Report -Width $effectiveWidth
 
-                if ($targetScreen -eq 'home') {
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $homeScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                } elseif ($targetScreen -eq 'know') {
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $knowScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                } elseif ($targetScreen -eq 'descent') {
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                } elseif ($targetScreen -eq 'ladder') {
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                } else {
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $homeScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                    Write-Output ''
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $knowScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                    Write-Output ''
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
-                    }
-                    Write-Output ''
-                    foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
-                        Write-Output $renderedLine
+                    if ($targetScreen -eq 'home') {
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $homeScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                    } elseif ($targetScreen -eq 'know') {
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $knowScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                    } elseif ($targetScreen -eq 'descent') {
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                    } elseif ($targetScreen -eq 'ladder') {
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                    } else {
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $homeScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                        Write-Output ''
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $knowScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                        Write-Output ''
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
+                        Write-Output ''
+                        foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
+                            Write-Output $renderedLine
+                        }
                     }
                 }
             } else {
@@ -628,7 +661,19 @@ if ($MyInvocation.InvocationName -ne '.') {
                 $ladderScreen = Build-FractionClockLadderScreen -V2Data $v2Report -Width $effectiveWidth
                 $fixScreen = Build-FractionClockFixScreen -V2Data $v2Report
 
-                if ($Screen -eq 'know') {
+                $initialScreenIndex = 0
+                $initialDeepPageIndex = -1
+                if ($renderAllDeepPlain) {
+                    $initialDeepPageIndex = 0
+                } elseif (-not [string]::IsNullOrEmpty($resolvedRungId)) {
+                    $deepOrder = Get-FractionClockDeepPageOrder
+                    $initialDeepPageIndex = [Array]::IndexOf($deepOrder, $resolvedRungId)
+                }
+
+                if ($initialDeepPageIndex -ge 0) {
+                    $screenStack = @($homeScreen, $knowScreen, $descentScreen, $ladderScreen)
+                    $initialScreenIndex = 3
+                } elseif ($Screen -eq 'know') {
                     $screenStack = @($knowScreen, $descentScreen, $ladderScreen)
                 } elseif ($Screen -eq 'descent') {
                     $screenStack = @($descentScreen, $ladderScreen)
@@ -637,7 +682,13 @@ if ($MyInvocation.InvocationName -ne '.') {
                 } else {
                     $screenStack = @($homeScreen, $knowScreen, $descentScreen, $ladderScreen)
                 }
-                $null = Invoke-TangoScreenSession -Screens $screenStack -FixScreen $fixScreen -Width $effectiveWidth -NoAnim:$NoAnim
+                $null = Invoke-TangoScreenSession `
+                    -Screens $screenStack `
+                    -FixScreen $fixScreen `
+                    -Width $effectiveWidth `
+                    -NoAnim:$NoAnim `
+                    -InitialScreenIndex $initialScreenIndex `
+                    -InitialDeepPageIndex $initialDeepPageIndex
             }
             $exitCode = [int]$v2Report.exitCode
         } else {
@@ -736,6 +787,7 @@ if ($MyInvocation.InvocationName -ne '.') {
                         $sessionState.ladderScreen['whyItems'] = $builtLadder.whyItems
                         $sessionState.ladderScreen['subViews'] = $builtLadder.subViews
                         $sessionState.ladderScreen['onTransition'] = $builtLadder.onTransition
+                        $sessionState.ladderScreen['deepPages'] = $builtLadder.deepPages
                     }
                 }
             }

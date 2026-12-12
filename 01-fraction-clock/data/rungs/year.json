@@ -1,0 +1,102 @@
+{
+  "rung": "year",
+  "title": "year · kept by the Sun",
+  "headline": "day 345 of 365",
+  "headline_accent": "94.41 % through",
+  "subline": "solstice mon 21 dec 2:50 PM · perihelion sat 2 jan 8:32 PM · seasons 72.90 %",
+  "ruler": {
+    "left": "thu 1 jan",
+    "right": "fri 1 jan",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.9441,
+    "markers": [
+      {
+        "pos": 0.0068,
+        "label": "perihelion",
+        "row": 2
+      },
+      {
+        "pos": 0.2147,
+        "label": "equinox",
+        "row": 1
+      },
+      {
+        "pos": 0.4688,
+        "label": "solstice",
+        "row": 1
+      },
+      {
+        "pos": 0.5109,
+        "label": "aphelion",
+        "row": 2
+      },
+      {
+        "pos": 0.7253,
+        "label": "equinox",
+        "row": 1
+      },
+      {
+        "pos": 0.9716,
+        "label": "solstice",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.2147,
+        "label": "winter"
+      },
+      {
+        "from": 0.9716,
+        "to": 1.0,
+        "label": "winter"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "this turn of the year · 1 dec to 7 jan",
+    "left": "tue 1 dec",
+    "right": "thu 7 jan",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.2792,
+    "markers": [
+      {
+        "pos": 0.176,
+        "label": "sunset 40°N",
+        "row": 1
+      },
+      {
+        "pos": 0.5426,
+        "label": "solstice",
+        "row": 1
+      },
+      {
+        "pos": 0.8158,
+        "label": "new year",
+        "row": 2
+      },
+      {
+        "pos": 0.8646,
+        "label": "perihelion",
+        "row": 1
+      },
+      {
+        "pos": 0.9028,
+        "label": "sunrise 40°N",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop is off by 1 in 1.6 billion of this year · the sky's own ± is about a minute",
+  "facts": [
+    "winter 2026-27 lasts 88.98 days ± 1 min, the shortest season: earth moves fastest now",
+    "earth's speed now 30.26 km/s; 885.9 million km around the sun since new year",
+    "1960 to 1967 the second was defined as 1/31 556 925.9747 of the year 1900 (exact)"
+  ],
+  "why": "why the Sun keeps it: the seasons are one lap around the Sun. the calendar is people's exact rule on top: 365 days, plus a leap day in years divisible by 4 (not 1900, yes 2000)",
+  "labels": "C"
+}

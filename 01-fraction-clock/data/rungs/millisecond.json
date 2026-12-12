@@ -1,0 +1,132 @@
+{
+  "rung": "millisecond",
+  "title": "millisecond · kept by spinning dead stars",
+  "headline": "which millisecond: --",
+  "headline_accent": "20 fit in your ± 0.02 s",
+  "subline": "20:40:07.5 utc ± 20 ms · the window \"now\" sits in is about 40 milliseconds wide",
+  "ruler": {
+    "left": "-20 ms",
+    "right": "+20 ms",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.5,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "-20 ms",
+        "row": 1
+      },
+      {
+        "pos": 0.5,
+        "label": "reading",
+        "row": 1
+      },
+      {
+        "pos": 0.891,
+        "label": "1 win tick",
+        "row": 2
+      },
+      {
+        "pos": 0.917,
+        "label": "1 frame 60 hz",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 1.0,
+        "label": "± 20 ms"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "around one millisecond (log, 0.1 to 100 ms)",
+    "left": "0.1 ms",
+    "right": "100 ms",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.333,
+        "label": "1 ms",
+        "row": 1
+      },
+      {
+        "pos": 0.382,
+        "label": "pulsar 1.40",
+        "row": 2
+      },
+      {
+        "pos": 0.406,
+        "label": "day -1.65",
+        "row": 1
+      },
+      {
+        "pos": 0.49,
+        "label": "j1909 2.95",
+        "row": 2
+      },
+      {
+        "pos": 0.731,
+        "label": "win tick 15.6",
+        "row": 1
+      },
+      {
+        "pos": 0.767,
+        "label": "your ± 20",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your ± 20 ms is about one windows clock tick: the laptop can't see one millisecond",
+  "facts": [
+    "fastest known pulsar spins 716 times a second, one turn in 1.40 ms: 14 turns in your ±",
+    "shortest day measured: 5 jul 2024, 1.651 ± 0.025 ms short of 86 400 s (iers c04)",
+    "this year's shortest: 27 jul 2026, 0.670 ± 0.020 ms short (iers c04)"
+  ],
+  "why": "why pulsars keep it: each turn sweeps a radio beam past us. telescopes time the pulses; j1909-3744 (2.95 ms a turn) wobbles by only 8.2 ± 0.1 ns pulse to pulse.",
+  "labels": "C",
+  "for_scale": [
+    {
+      "label": "caesium waves in 1 ms (exact)",
+      "value": "9 192 631.77"
+    },
+    {
+      "label": "light in 1 ms (exact)",
+      "value": "299.792 458 km"
+    },
+    {
+      "label": "fastest pulsar, one turn",
+      "value": "1.40 ms"
+    },
+    {
+      "label": "shortest day's shortfall (2024)",
+      "value": "1.651 ± 0.025 ms"
+    },
+    {
+      "label": "one 60 hz frame (exact)",
+      "value": "16.667 ms"
+    },
+    {
+      "label": "one 50 hz mains cycle (nominal)",
+      "value": "20 ms"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "your laptop's ±",
+      "value": "20 ms"
+    },
+    {
+      "label": "one windows clock tick (default)",
+      "value": "15.625 ms"
+    },
+    {
+      "label": "how slow the laptop was",
+      "value": "360 ± 20 ms"
+    }
+  ]
+}

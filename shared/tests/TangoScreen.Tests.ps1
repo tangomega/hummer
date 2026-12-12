@@ -160,6 +160,33 @@ Test-Case 'Sub-view navigation supports shorter/longer/all, runs transition call
     Assert-Equal 'shorter,longer' ($transitionCalls.ToArray() -join ',')
 }
 
+Test-Case 'Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back' {
+    $deepYocto = New-TangoScreen -Id 'deep-yocto' -Title 'yocto' -WhatYouAreLookingAt 'yocto deep' -Lines @((New-TangoScreenLine -Text 'yocto body')) -Footer 'b back' -AllowFix $false -RungId 'yocto'
+    $deepMilli = New-TangoScreen -Id 'deep-milli' -Title 'milli' -WhatYouAreLookingAt 'milli deep' -Lines @((New-TangoScreenLine -Text 'milli body')) -Footer 'b back' -AllowFix $false -RungId 'milli'
+    $deepSecond = New-TangoScreen -Id 'deep-second' -Title 'second' -WhatYouAreLookingAt 'second deep' -Lines @((New-TangoScreenLine -Text 'second body')) -Footer 'b back' -AllowFix $false -RungId 'second'
+    $shorterView = New-TangoScreen -Id 'ladder-shorter' -Title 'shorter' -WhatYouAreLookingAt 'shorter view' -Lines @((New-TangoScreenLine -Text 'milli')) -Footer 'b back' -AllowFix $false -SelectableRungIds @('yocto', 'milli', 'second') -DefaultSelectedRungId 'second'
+    $ladderHome = New-TangoScreen `
+        -Id 'ladder-home' `
+        -Title 'ladder' `
+        -WhatYouAreLookingAt 'second only' `
+        -Lines @((New-TangoScreenLine -Text 'second')) `
+        -Footer 'enter deep   b back' `
+        -SubViews ([ordered]@{ shorter = $shorterView }) `
+        -DeepPages @($deepYocto, $deepMilli, $deepSecond) `
+        -AllowFix $false
+
+    $sessionResult = Invoke-TangoScreenSession `
+        -Screens @($ladderHome) `
+        -Width 100 `
+        -PaceMs 0 `
+        -NoAnim `
+        -ScriptedKeys @('enter', 'b', '[', 'up', 'enter', 'left', 'left', 'right', 'b', 'b', 'q') `
+        -OutWriter { param($lineText) }
+
+    # From ladder-home: enter -> deep-second -> b -> ladder-home -> [ -> ladder-shorter -> up (select milli) -> enter -> deep-milli -> left -> deep-yocto -> left (clamped) -> right -> deep-milli -> b -> ladder-shorter -> b -> ladder-home.
+    Assert-Equal 'ladder-home,deep-second,ladder-home,ladder-shorter,ladder-shorter,deep-milli,deep-yocto,deep-milli,ladder-shorter,ladder-home' ($sessionResult.visited -join ',')
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode

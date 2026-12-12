@@ -117,6 +117,10 @@ function New-TangoScreen {
       SubViews [IDictionary] - optional named sub-view screens (e.g. shorter, longer, all).
       OnTransition [scriptblock] - optional transition hook invoked on sub-view switch.
       AllowFix [bool] - whether 'f' fix-it navigation is enabled on this screen.
+      SelectableRungIds [string[]] - optional ordered rung IDs selectable with up/down.
+      DefaultSelectedRungId [string] - initial selected rung ID when SelectableRungIds is set.
+      DeepPages [object[]] - optional ordered deep-page Screen objects attached to a ladder screen.
+      RungId [string] - optional rung identifier when this screen is a deep page.
     Outputs:
       Ordered screen hashtable.
     Units:
@@ -132,20 +136,28 @@ function New-TangoScreen {
         [object[]]$WhyItems = @(),
         $SubViews = $null,
         [scriptblock]$OnTransition = $null,
-        [bool]$AllowFix = $true
+        [bool]$AllowFix = $true,
+        [string[]]$SelectableRungIds = @(),
+        [string]$DefaultSelectedRungId = '',
+        [object[]]$DeepPages = @(),
+        [string]$RungId = ''
     )
 
     return [ordered]@{
-        id                  = $ScreenId
-        title               = $Title
-        localTime           = $LocalTime
-        whatYouAreLookingAt = $WhatYouAreLookingAt
-        lines               = @($Lines)
-        footer              = $Footer
-        whyItems            = @($WhyItems)
-        subViews            = $SubViews
-        onTransition        = $OnTransition
-        allowFix            = $AllowFix
+        id                    = $ScreenId
+        title                 = $Title
+        localTime             = $LocalTime
+        whatYouAreLookingAt   = $WhatYouAreLookingAt
+        lines                 = @($Lines)
+        footer                = $Footer
+        whyItems              = @($WhyItems)
+        subViews              = $SubViews
+        onTransition          = $OnTransition
+        allowFix              = $AllowFix
+        selectableRungIds     = @($SelectableRungIds)
+        defaultSelectedRungId = $DefaultSelectedRungId
+        deepPages             = @($DeepPages)
+        rungId                = $RungId
     }
 }
 
@@ -615,6 +627,8 @@ function Invoke-TangoScreenSession {
       NoAnim [switch] - disable pacing and animations while preserving navigation.
       ScriptedKeys [string[] or null] - deterministic key stream for offline testing.
       OutWriter [scriptblock or null] - test sink capturing emitted lines.
+      InitialScreenIndex [int] - starting screen index in Screens (default 0).
+      InitialDeepPageIndex [int] - optional deep-page index to open immediately (-1 = none).
     Outputs:
       Ordered telemetry hashtable: visited [string[]], actions [string[]], lines [string[]].
     Units:
@@ -628,7 +642,9 @@ function Invoke-TangoScreenSession {
         [switch]$Plain,
         [switch]$NoAnim,
         [string[]]$ScriptedKeys = $null,
-        [scriptblock]$OutWriter = $null
+        [scriptblock]$OutWriter = $null,
+        [int]$InitialScreenIndex = 0,
+        [int]$InitialDeepPageIndex = -1
     )
 
     if ($null -eq $Screens -or $Screens.Count -eq 0) {
@@ -655,22 +671,51 @@ function Invoke-TangoScreenSession {
         }
     }
 
-    $screenIndex = 0
-    $savedIndex = 0
+    $screenIndex = [Math]::Max(0, [Math]::Min($Screens.Count - 1, $InitialScreenIndex))
+    $savedIndex = $screenIndex
     $onFixScreen = $false
     $activeSubViewKey = $null
+    $activeDeepPageIndex = $null
+    $initialParentDeepPages = @($Screens[$screenIndex].deepPages)
+    if ($InitialDeepPageIndex -ge 0 -and $InitialDeepPageIndex -lt $initialParentDeepPages.Count) {
+        $activeDeepPageIndex = $InitialDeepPageIndex
+    }
+    $selectedCursorByView = @{}
     $showWhy = $false
     $keyPosition = 0
     $shouldRender = $true
 
     while ($true) {
         $parentScreen = $Screens[$screenIndex]
+        $parentDeepPages = @($parentScreen.deepPages)
         if ($onFixScreen -and $null -ne $FixScreen) {
             $currentScreen = $FixScreen
+        } elseif ($null -ne $activeDeepPageIndex -and $activeDeepPageIndex -ge 0 -and $activeDeepPageIndex -lt $parentDeepPages.Count) {
+            $currentScreen = $parentDeepPages[$activeDeepPageIndex]
         } elseif ($null -ne $activeSubViewKey -and $null -ne $parentScreen.subViews -and $parentScreen.subViews.Contains($activeSubViewKey)) {
             $currentScreen = $parentScreen.subViews[$activeSubViewKey]
         } else {
             $currentScreen = $parentScreen
+        }
+
+        $selectableIds = @($currentScreen.selectableRungIds)
+        $hasSelectionCursor = (-not $Plain) -and (-not $onFixScreen) -and ($null -eq $activeDeepPageIndex) -and ($selectableIds.Count -gt 0)
+        $selectedRungId = ''
+        if ($hasSelectionCursor) {
+            $viewIdKey = [string]$currentScreen.id
+            if (-not $selectedCursorByView.ContainsKey($viewIdKey)) {
+                $defaultIndex = 0
+                if (-not [string]::IsNullOrWhiteSpace([string]$currentScreen.defaultSelectedRungId)) {
+                    $foundDefaultIndex = [Array]::IndexOf($selectableIds, [string]$currentScreen.defaultSelectedRungId)
+                    if ($foundDefaultIndex -ge 0) {
+                        $defaultIndex = $foundDefaultIndex
+                    }
+                }
+                $selectedCursorByView[$viewIdKey] = $defaultIndex
+            }
+            $cursorIndex = [Math]::Max(0, [Math]::Min($selectableIds.Count - 1, [int]$selectedCursorByView[$viewIdKey]))
+            $selectedCursorByView[$viewIdKey] = $cursorIndex
+            $selectedRungId = [string]$selectableIds[$cursorIndex]
         }
 
         if ($shouldRender) {
@@ -736,6 +781,18 @@ function Invoke-TangoScreenSession {
                 }
             }
 
+            if ($hasSelectionCursor -and -not [string]::IsNullOrEmpty($selectedRungId)) {
+                & $emitLine ''
+                $selectionHintLine = New-TangoScreenLine -Spans @(
+                    (New-TangoScreenSpan -Text 'selected: ' -Ink 'ash'),
+                    (New-TangoScreenSpan -Text $selectedRungId -Ink 'ember'),
+                    (New-TangoScreenSpan -Text '  (up/down move, enter deep page)' -Ink 'ash')
+                )
+                foreach ($selectionRow in (Format-TangoScreenLine -Line $selectionHintLine -Width $effectiveWidth -ColorEnabled:$colorEnabled)) {
+                    & $emitLine $selectionRow
+                }
+            }
+
             if ($showWhy) {
                 foreach ($whyRow in (Format-TangoScreenWhyBlock -Screen $currentScreen -Width $effectiveWidth -ColorEnabled:$colorEnabled)) {
                     & $emitLine $whyRow
@@ -772,19 +829,87 @@ function Invoke-TangoScreenSession {
             break
         }
 
+        $normalizedKey = if ($null -eq $nextKeyToken) { '' } else { $nextKeyToken.ToLowerInvariant() }
         $actionName = Resolve-TangoScreenAction -Key $nextKeyToken
-        $actionHistory.Add($actionName)
         $shouldRender = $false
 
         if ($actionName -eq 'quit') {
+            $actionHistory.Add($actionName)
             break
+        } elseif ($actionName -eq 'why') {
+            $actionHistory.Add($actionName)
+            $showWhy = -not $showWhy
+            $shouldRender = $true
+        } elseif ($null -ne $activeDeepPageIndex) {
+            if ($normalizedKey -eq 'left' -or $normalizedKey -eq 'leftarrow') {
+                $actionHistory.Add('prev-rung')
+                if ($activeDeepPageIndex -gt 0) {
+                    $activeDeepPageIndex--
+                    $showWhy = $false
+                    $shouldRender = $true
+                }
+            } elseif ($normalizedKey -eq 'right' -or $normalizedKey -eq 'rightarrow') {
+                $actionHistory.Add('next-rung')
+                if ($activeDeepPageIndex -lt ($parentDeepPages.Count - 1)) {
+                    $activeDeepPageIndex++
+                    $showWhy = $false
+                    $shouldRender = $true
+                }
+            } elseif ($normalizedKey -eq 'b' -or $normalizedKey -eq 'backspace') {
+                $actionHistory.Add('back')
+                $activeDeepPageIndex = $null
+                $showWhy = $false
+                $shouldRender = $true
+            } else {
+                $actionHistory.Add('none')
+            }
+        } elseif ($hasSelectionCursor -and ($normalizedKey -eq 'up' -or $normalizedKey -eq 'uparrow' -or $normalizedKey -eq 'k')) {
+            $actionHistory.Add('select-up')
+            $viewIdKey = [string]$currentScreen.id
+            if ([int]$selectedCursorByView[$viewIdKey] -gt 0) {
+                $selectedCursorByView[$viewIdKey] = [int]$selectedCursorByView[$viewIdKey] - 1
+                $showWhy = $false
+                $shouldRender = $true
+            }
+        } elseif ($hasSelectionCursor -and ($normalizedKey -eq 'down' -or $normalizedKey -eq 'downarrow' -or $normalizedKey -eq 'j')) {
+            $actionHistory.Add('select-down')
+            $viewIdKey = [string]$currentScreen.id
+            if ([int]$selectedCursorByView[$viewIdKey] -lt ($selectableIds.Count - 1)) {
+                $selectedCursorByView[$viewIdKey] = [int]$selectedCursorByView[$viewIdKey] + 1
+                $showWhy = $false
+                $shouldRender = $true
+            }
+        } elseif ($hasSelectionCursor -and ($normalizedKey -eq 'enter' -or $normalizedKey -eq 'return') -and $parentDeepPages.Count -gt 0) {
+            $actionHistory.Add('open-deep')
+            for ($deepIndex = 0; $deepIndex -lt $parentDeepPages.Count; $deepIndex++) {
+                if ([string]$parentDeepPages[$deepIndex].rungId -eq $selectedRungId) {
+                    $activeDeepPageIndex = $deepIndex
+                    $showWhy = $false
+                    $shouldRender = $true
+                    break
+                }
+            }
+        } elseif (-not $onFixScreen -and $null -eq $activeSubViewKey -and $parentDeepPages.Count -gt 0 -and ($normalizedKey -eq 'enter' -or $normalizedKey -eq 'return')) {
+            $actionHistory.Add('open-deep')
+            $secondPageIndex = 0
+            for ($deepIndex = 0; $deepIndex -lt $parentDeepPages.Count; $deepIndex++) {
+                if ([string]$parentDeepPages[$deepIndex].rungId -eq 'second') {
+                    $secondPageIndex = $deepIndex
+                    break
+                }
+            }
+            $activeDeepPageIndex = $secondPageIndex
+            $showWhy = $false
+            $shouldRender = $true
         } elseif ($actionName -eq 'next') {
+            $actionHistory.Add($actionName)
             if (-not $onFixScreen -and $null -eq $activeSubViewKey -and ($screenIndex + 1) -lt $Screens.Count) {
                 $showWhy = $false
                 $screenIndex++
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'back') {
+            $actionHistory.Add($actionName)
             $showWhy = $false
             if ($onFixScreen) {
                 $onFixScreen = $false
@@ -797,10 +922,8 @@ function Invoke-TangoScreenSession {
                 $screenIndex--
                 $shouldRender = $true
             }
-        } elseif ($actionName -eq 'why') {
-            $showWhy = -not $showWhy
-            $shouldRender = $true
         } elseif ($actionName -eq 'fix') {
+            $actionHistory.Add($actionName)
             $allowFixHere = ($null -eq $currentScreen.allowFix) -or [bool]$currentScreen.allowFix
             if ($null -ne $FixScreen -and -not $onFixScreen -and $allowFixHere) {
                 $savedIndex = $screenIndex
@@ -809,6 +932,7 @@ function Invoke-TangoScreenSession {
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'shorter' -or $actionName -eq 'longer') {
+            $actionHistory.Add($actionName)
             if (-not $onFixScreen -and $null -eq $activeSubViewKey -and $null -ne $parentScreen.subViews -and $parentScreen.subViews.Contains($actionName)) {
                 if ($null -ne $parentScreen.onTransition) {
                     if (-not $Plain -and $canReadConsole -and $null -eq $OutWriter) {
@@ -821,11 +945,14 @@ function Invoke-TangoScreenSession {
                 $shouldRender = $true
             }
         } elseif ($actionName -eq 'all') {
+            $actionHistory.Add($actionName)
             if (-not $onFixScreen -and $activeSubViewKey -ne 'all' -and $null -ne $parentScreen.subViews -and $parentScreen.subViews.Contains('all')) {
                 $activeSubViewKey = 'all'
                 $showWhy = $false
                 $shouldRender = $true
             }
+        } else {
+            $actionHistory.Add($actionName)
         }
     }
 

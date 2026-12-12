@@ -1,0 +1,32 @@
+{
+  "rung": "universe-zoom",
+  "title": "universe · zoom to the start",
+  "headline": "earliest evidence: about 1 second in",
+  "headline_accent": "before that: --",
+  "subline": "log scale, 1 second to now (17.6 powers of ten) · times calculated from measured relics",
+  "ruler": {
+    "left": "~1 s",
+    "right": "now",
+    "open_end": false,
+    "scale": "log",
+    "now": 1.0,
+    "markers": [
+      {"pos": 0.0, "label": "neutrinos free", "row": 1},
+      {"pos": 0.128, "label": "deuterium", "row": 2},
+      {"pos": 0.175, "label": "helium done", "row": 1},
+      {"pos": 0.741, "label": "first light", "row": 2},
+      {"pos": 0.904, "label": "MoM-z14", "row": 1},
+      {"pos": 0.99, "label": "the sun", "row": 2}
+    ],
+    "bands": []
+  },
+  "zoom": null,
+  "off_line": "the age's ± of 20 million years is about 630 trillion times the unmeasured first second",
+  "facts": [
+    "neutrinos from the first second: N_eff 2.86 ± 0.13 measured (act 2025), 3.044 expected",
+    "deuterium from the first minutes: 2.510 ± 0.028 per 100 000 hydrogen (8 gas clouds)",
+    "helium from the first minutes: 24.58 ± 0.13 % of ordinary mass (lbt 2026)"
+  ],
+  "why": "why this is the edge: deuterium and the oldest light, made 372 000 years apart,\ngive the same amount of matter within 1 %. nothing older has been measured.",
+  "labels": "M"
+}

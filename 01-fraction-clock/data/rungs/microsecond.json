@@ -1,0 +1,118 @@
+{
+  "rung": "microsecond",
+  "title": "microsecond · carried by gps",
+  "headline": "20 000 µs either side of now",
+  "headline_accent": "which microsecond: --",
+  "subline": "20:40:07.5 utc ± 0.02 s · real now is somewhere in 07.480 000 to 07.520 000",
+  "ruler": {
+    "left": "-20 000 µs",
+    "right": "+20 000 µs",
+    "open_end": false,
+    "scale": "linear",
+    "now": 0.5,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "07.480 000",
+        "row": 1
+      },
+      {
+        "pos": 0.5,
+        "label": "07.500 000",
+        "row": 1
+      },
+      {
+        "pos": 1.0,
+        "label": "07.520 000",
+        "row": 1
+      },
+      {
+        "pos": 0.5,
+        "label": "hft ±100 µs",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.4975,
+        "to": 0.5025,
+        "label": "hft limit"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "inside your ± (log, 1 µs to 20 000 µs)",
+    "left": "1 µs",
+    "right": "20 000 µs",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.079,
+        "label": "muon 2.197",
+        "row": 1
+      },
+      {
+        "pos": 0.233,
+        "label": "ear 10-20",
+        "row": 2
+      },
+      {
+        "pos": 0.329,
+        "label": "grid 26",
+        "row": 1
+      },
+      {
+        "pos": 0.465,
+        "label": "hft 100",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "gps is held within 1 µs of utc, a few hundred ns in practice; your laptop, 20 000 µs",
+  "facts": [
+    "a muon at rest lives 2.196 980 3 µs ± 0.000 002 2 µs, measured by mulan (psi)",
+    "eu high-frequency traders must stay within 100 µs of utc, stamped to 1 µs",
+    "gps receivers can recover utc(usno) to within 40 ns (95 %), by the gps standards"
+  ],
+  "why": "why gps carries it: a µs is just 9 192.6 caesium waves. the hard part is moving it; gps brings utc anywhere on earth to within 1 µs.",
+  "labels": "S",
+  "for_scale": [
+    {
+      "label": "light travels (exact, by definition)",
+      "value": "299.792 458 m"
+    },
+    {
+      "label": "lightning test surge rises (iec 60060-1)",
+      "value": "1.2 µs"
+    },
+    {
+      "label": "a muon at rest decays (measured)",
+      "value": "2.197 µs ± 0.000 002 µs"
+    },
+    {
+      "label": "smallest left/right ear delay heard (measured)",
+      "value": "10-20 µs"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "your ± (measured)",
+      "value": "20 000 µs each side"
+    },
+    {
+      "label": "your laptop's offset (measured)",
+      "value": "360 000 µs slow ± 20 000"
+    },
+    {
+      "label": "one caesium tick (exact)",
+      "value": "0.000 108 8 µs"
+    },
+    {
+      "label": "windows stamps time to (microsoft spec)",
+      "value": "under 1 µs"
+    }
+  ]
+}

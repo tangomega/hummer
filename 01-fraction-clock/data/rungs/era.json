@@ -1,0 +1,113 @@
+{
+  "rung": "era",
+  "title": "era · kept by the rocks",
+  "headline": "cenozoic · 66.0 million years in",
+  "headline_accent": "through --",
+  "subline": "began in spring, 66.05 ± 0.04 million years ago · no end is defined",
+  "ruler": {
+    "left": "66.0 Ma",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "impact",
+        "row": 1
+      },
+      {
+        "pos": 0.152,
+        "label": "56 eocene",
+        "row": 2
+      },
+      {
+        "pos": 0.486,
+        "label": "33.9 ice",
+        "row": 1
+      },
+      {
+        "pos": 0.919,
+        "label": "5.33 pliocene",
+        "row": 2
+      },
+      {
+        "pos": 0.958,
+        "label": "2.8 panama",
+        "row": 1
+      },
+      {
+        "pos": 1.0,
+        "label": "you",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.651,
+        "label": "paleogene"
+      },
+      {
+        "from": 0.651,
+        "to": 0.961,
+        "label": "neogene"
+      },
+      {
+        "from": 0.961,
+        "to": 1.0,
+        "label": "q"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "the last 3.3 million years",
+    "left": "3.3 Ma",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.152,
+        "label": "panama",
+        "row": 1
+      },
+      {
+        "pos": 0.218,
+        "label": "ice ages",
+        "row": 2
+      },
+      {
+        "pos": 0.765,
+        "label": "last flip",
+        "row": 1
+      },
+      {
+        "pos": 0.905,
+        "label": "our species",
+        "row": 2
+      },
+      {
+        "pos": 0.996,
+        "label": "holocene",
+        "row": 1
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.218,
+        "to": 1.0,
+        "label": "quaternary"
+      }
+    ]
+  },
+  "off_line": "the rocks are off by ± 43 000 years · your laptop's 0.36 s is 2 × 10⁻¹⁶ of the era",
+  "facts": [
+    "the impact came in northern spring: fish bones at tanis stopped growing then",
+    "the quaternary's golden spike sits 1 m above a flip of earth's magnetic field",
+    "on this bar our species is the last 0.48 %; the holocene is thinner than the dot"
+  ],
+  "why": "why the rocks keep it: an era starts at a layer in a real rock face. this one is a clay in tunisia with the asteroid's iridium in it. no layer marks its end yet.",
+  "labels": "S"
+}

@@ -40,6 +40,10 @@ if (-not (Get-Command Build-LadderData -ErrorAction SilentlyContinue)) {
     $ladderPath = Join-Path (Join-Path $repoRootPath 'shared') 'Ladder.ps1'
     . $ladderPath
 }
+if (-not (Get-Command Build-FractionClockDeepPageScreen -ErrorAction SilentlyContinue)) {
+    $deepPagesPath = Join-Path $PSScriptRoot 'DeepPages.ps1'
+    . $deepPagesPath
+}
 
 $Script:FractionClockScreensDir = $PSScriptRoot
 
@@ -984,6 +988,23 @@ function Build-FractionClockV2Data {
     }
     $report['descent'] = $descentData
     $report['ladder'] = $ladderData
+    if (Get-Command Build-FractionClockDeepRungModel -ErrorAction SilentlyContinue) {
+        $deepSummaryList = New-Object System.Collections.Generic.List[object]
+        foreach ($deepRungId in (Get-FractionClockDeepPageOrder)) {
+            $deepModel = Build-FractionClockDeepRungModel -RungId $deepRungId -V2Data $report
+            $deepSummaryList.Add([ordered]@{
+                rung            = $deepModel.rung
+                title           = $deepModel.title
+                headline        = $deepModel.headline
+                headline_accent = $deepModel.headline_accent
+                subline         = $deepModel.subline
+                off_line        = $deepModel.off_line
+                provenance      = $deepModel.provenance
+                hasZoom         = ($null -ne $deepModel.zoom)
+            })
+        }
+        $report['deepPages'] = $deepSummaryList.ToArray()
+    }
     return $report
 }
 
@@ -1614,6 +1635,14 @@ function Format-FractionClockLadderRowLines {
         }
     }
 
+    if ($IncludeSubLine -and $Rung.id -eq 'year' -and -not [string]::IsNullOrWhiteSpace([string]$Rung.keeperNote)) {
+        $subIndent = ' ' * $rungColWidth
+        $maxKeeperWidth = [Math]::Max(16, $Width - $rungColWidth)
+        foreach ($keeperChunk in @(Split-TangoWrapLines -Text ([string]$Rung.keeperNote) -MaxWidth $maxKeeperWidth)) {
+            $lines.Add((New-TangoScreenLine -Text ($subIndent + $keeperChunk) -Ink 'ash'))
+        }
+    }
+
     return $lines.ToArray()
 }
 
@@ -2020,6 +2049,7 @@ function Build-FractionClockLadderScreen {
     $shorterLines = Build-FractionClockLadderShorterBodyLines -V2Data $V2Data -Width $Width
     $longerLines = Build-FractionClockLadderLongerBodyLines -V2Data $V2Data -Width $Width
     $allLines = Build-FractionClockAllOfTimeLines -V2Data $V2Data -Width $Width
+    $deepPageScreens = Build-FractionClockAllDeepPages -V2Data $V2Data -Width $Width
 
     $shorterScreen = New-TangoScreen `
         -Id 'the-ladder-shorter' `
@@ -2027,9 +2057,11 @@ function Build-FractionClockLadderScreen {
         -LocalTime ([string]$homeData.localTime) `
         -WhatYouAreLookingAt 'sub-second timescales above your live uncertainty (milli just above the second, yocto at the top)' `
         -Lines $shorterLines `
-        -Footer 'a all of time   b back   ? why   q done' `
+        -Footer 'up/down select   enter deep page   a all of time   b back   ? why   q done' `
         -WhyItems $ladderWhyItems `
-        -AllowFix $false
+        -AllowFix $false `
+        -SelectableRungIds @('yocto', 'zepto', 'atto', 'femto', 'pico', 'nano', 'micro', 'milli', 'second') `
+        -DefaultSelectedRungId 'second'
 
     $longerScreen = New-TangoScreen `
         -Id 'the-ladder-longer' `
@@ -2037,9 +2069,11 @@ function Build-FractionClockLadderScreen {
         -LocalTime ([string]$homeData.localTime) `
         -WhatYouAreLookingAt 'timescales from the second up to the universe (calendar, rock, and cosmos)' `
         -Lines $longerLines `
-        -Footer 'a all of time   b back   ? why   q done' `
+        -Footer 'up/down select   enter deep page   a all of time   b back   ? why   q done' `
         -WhyItems $ladderWhyItems `
-        -AllowFix $false
+        -AllowFix $false `
+        -SelectableRungIds @('second', 'minute', 'hour', 'day', 'week', 'month', 'year', 'decade', 'century', 'millennium', 'age', 'epoch', 'period', 'era', 'eon', 'gigayear', 'universe') `
+        -DefaultSelectedRungId 'second'
 
     $allScreen = New-TangoScreen `
         -Id 'the-ladder-all' `
@@ -2079,13 +2113,14 @@ function Build-FractionClockLadderScreen {
         -Id 'the-ladder' `
         -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder') `
         -LocalTime ([string]$homeData.localTime) `
-        -WhatYouAreLookingAt 'the second where now sits; down/[ for shorter, up/] for longer, or a for all of time' `
+        -WhatYouAreLookingAt 'the second where now sits; enter for its deep page, down/[ for shorter, up/] for longer, or a for all of time' `
         -Lines $homeLadderLines `
-        -Footer 'down/[ shorter   up/] longer   a all of time   b back   ? why   q done' `
+        -Footer 'enter deep page   down/[ shorter   up/] longer   a all of time   b back   ? why   q done' `
         -WhyItems $ladderWhyItems `
         -SubViews $subViewsMap `
         -OnTransition $transitionCallback `
-        -AllowFix $false
+        -AllowFix $false `
+        -DeepPages $deepPageScreens
 }
 
 function Build-FractionClockLadderPlainScreen {

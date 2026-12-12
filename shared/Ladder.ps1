@@ -819,7 +819,8 @@ function Build-LadderData {
       TtMinusUtcSeconds [double] - TT - UTC offset in seconds (default 69.184 s).
     Outputs:
       Ordered hashtable with allRungs (25), shorterRungs (8), secondRung, longerRungs (16),
-      handover, decadeAlt, sunriseSunset, lunar, solstice, allOfTime, and readings.
+      handover, decadeAlt, sunriseSunset, lunar, solstice, allOfTime, live timestamp fields,
+      and readings.
     Units:
       Offsets/uncertainties in s or min; calendar fractions in 0..1 and %; rock/cosmos in yr, Ma, Ga.
     #>
@@ -1080,6 +1081,8 @@ function Build-LadderData {
     $solsticeInfo = Get-LadderNextSolsticeMeeus -Utc $utcDateTime -TtMinusUtcSeconds $TtMinusUtcSeconds
     $solsticeLocal = [DateTime]::SpecifyKind($solsticeInfo.solsticeUtc.Add($LocalUtcOffset), [DateTimeKind]::Unspecified)
     $solsticeLocalText = $solsticeLocal.ToString('yyyy-MM-dd HH:mm', $invariantCulture)
+    # Source: Dionysius Exiguus, Liber de Paschate (AD 525), anno Domini count from the Incarnation.
+    $yearKeeperNote = "AD $($localWallDateTime.Year) $midDotGlyph anno Domini, `"in the year of the Lord`" $midDotGlyph years counted from the Incarnation (Dionysius Exiguus, AD 525)"
     $longerRungs.Add([ordered]@{
         id = 'year'; name = 'year'; group = 'calendar'; keeper = 'Earth orbit (Meeus ch. 27)'
         unitSeconds = $yearTotalSeconds; fraction = $yearFraction; hasPosition = $true
@@ -1087,6 +1090,7 @@ function Build-LadderData {
         valueText = "day $yearDayNumber/$yearTotalDays ($yearPercentText)"; percentText = $yearPercentText
         uncertaintyText = $calendarUncDisplay; provenance = 'C'; source = 'gregorian+meeus:ch27'
         openEnded = $false; detailNote = "next $($solsticeInfo.kind) $solsticeLocalText (local, $plusMinusGlyph 2 min)"
+        keeperNote = $yearKeeperNote
     })
 
     # Decade: cultural 2020-2029 plus dim line with ordinal 2021-2030 (no year 0).
@@ -1330,21 +1334,25 @@ function Build-LadderData {
     foreach ($item in $longerRungs) { $allRungsList.Add($item) }
 
     return [ordered]@{
-        totalRungs     = $allRungsList.Count
-        allRungs       = $allRungsList.ToArray()
-        shorterRungs   = $shorterRungs.ToArray()
-        secondRung     = $secondRung
-        longerRungs    = $longerRungs.ToArray()
-        handover       = $handoverInfo
-        solarStandIn   = $solarStandIn
-        sunriseSunset  = $solarInfo
-        lunar          = $lunarInfo
-        solstice       = $solsticeInfo
-        isoWeek        = $isoWeekInfo
-        decadeAlt      = [ordered]@{ label = $altDecadeLabel; percentText = $altDecadePercentText }
-        allOfTime      = $allOfTimeData
-        observedAtUtc  = $observedDateTime
-        ageSeconds     = $AgeSeconds
-        readings       = $readingsList.ToArray()
+        totalRungs            = $allRungsList.Count
+        allRungs              = $allRungsList.ToArray()
+        shorterRungs          = $shorterRungs.ToArray()
+        secondRung            = $secondRung
+        longerRungs           = $longerRungs.ToArray()
+        handover              = $handoverInfo
+        solarStandIn          = $solarStandIn
+        sunriseSunset         = $solarInfo
+        lunar                 = $lunarInfo
+        solstice              = $solsticeInfo
+        isoWeek               = $isoWeekInfo
+        decadeAlt             = [ordered]@{ label = $altDecadeLabel; percentText = $altDecadePercentText }
+        allOfTime             = $allOfTimeData
+        utcNow                = $utcDateTime
+        localWallDateTime     = $localWallDateTime
+        localUtcOffsetMinutes = [int]$LocalUtcOffset.TotalMinutes
+        uncertaintyReason     = $UncertaintyReason
+        observedAtUtc         = $observedDateTime
+        ageSeconds            = $AgeSeconds
+        readings              = $readingsList.ToArray()
     }
 }

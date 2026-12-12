@@ -1,0 +1,115 @@
+{
+  "rung": "picosecond",
+  "title": "picosecond · kept by the caesium atom",
+  "headline": "20 billion picoseconds in your ±",
+  "headline_accent": "through --",
+  "subline": "one caesium wave lasts 108.8 ps · log ruler, 1 ps to 1 s",
+  "ruler": {
+    "left": "1 ps",
+    "right": "1 s",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.17,
+        "label": "cs wave 109",
+        "row": 1
+      },
+      {
+        "pos": 0.197,
+        "label": "ntp step 233",
+        "row": 2
+      },
+      {
+        "pos": 0.25,
+        "label": "1 ns",
+        "row": 1
+      },
+      {
+        "pos": 0.5,
+        "label": "1 µs",
+        "row": 2
+      },
+      {
+        "pos": 0.75,
+        "label": "1 ms",
+        "row": 1
+      },
+      {
+        "pos": 0.858,
+        "label": "your ± 0.02 s",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.25,
+        "to": 0.276,
+        "label": "labs ~1-2 ns"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "one nanosecond = 1 000 ps (linear)",
+    "left": "0 ps",
+    "right": "1000 ps",
+    "open_end": false,
+    "scale": "linear",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.109,
+        "label": "cs wave",
+        "row": 1
+      },
+      {
+        "pos": 0.233,
+        "label": "ntp step",
+        "row": 2
+      },
+      {
+        "pos": 1.0,
+        "label": "light 30 cm",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "off_line": "your laptop's ± 0.02 s holds 20 000 000 000 of these; the labs agree to ~1 000-2 000",
+  "facts": [
+    "light goes 0.299 792 458 mm in one picosecond, exactly: c is fixed by definition",
+    "apollo times laser pulses to the moon's mirrors to ± a few ps, about 1 mm of distance",
+    "utc(nist) stayed within 1.7 ns of world utc through 2026 (bipm circular t)"
+  ],
+  "why": "why the atom keeps it: nothing ticks at one picosecond. it is a count of the second, and one caesium wave, 108.8 ps, is the tick everything is counted in.",
+  "labels": "C",
+  "for_scale": [
+    {
+      "label": "light travels 0.2998 mm (exact)",
+      "value": "1 ps"
+    },
+    {
+      "label": "a b0 meson (bottom quark) lives, measured",
+      "value": "1.5113 ± 0.0027 ps"
+    },
+    {
+      "label": "one caesium wave (exact, by definition)",
+      "value": "108.78 ps"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "the caesium tick under your reading",
+      "value": "108.8 ps"
+    },
+    {
+      "label": "ntp's smallest step in nist's reply",
+      "value": "232.8 ps"
+    },
+    {
+      "label": "your ± 0.02 s, in picoseconds",
+      "value": "20 000 000 000"
+    }
+  ]
+}

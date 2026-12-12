@@ -1,0 +1,78 @@
+{
+  "rung": "zeptosecond",
+  "title": "zeptosecond · kept by interference",
+  "headline": "2 × 10^19 zeptoseconds in your ±",
+  "headline_accent": "now: --",
+  "subline": "1 zs = 10^-21 s · record 247 zs (2020) · your ± 0.02 s holds this unit 2 × 10^19 times",
+  "ruler": {
+    "left": "1 zs",
+    "right": "100 as",
+    "open_end": false,
+    "scale": "log",
+    "now": null,
+    "markers": [
+      {
+        "pos": 0.479,
+        "label": "record 247",
+        "row": 1
+      },
+      {
+        "pos": 0.6,
+        "label": "1 as",
+        "row": 2
+      },
+      {
+        "pos": 0.851,
+        "label": "flash 18±2 as",
+        "row": 1
+      },
+      {
+        "pos": 0.877,
+        "label": "atomic 24 as",
+        "row": 2
+      }
+    ],
+    "bands": []
+  },
+  "zoom": null,
+  "off_line": "your ± 0.02 s is 2 × 10^19 zs; one caesium wave is 1.088 × 10^11 zs, exactly by definition",
+  "facts": [
+    "247 zs: light crossing one hydrogen molecule (0.74 Å / c); the 2020 delay was read at this scale, no ± published",
+    "the shortest light flash measured is 18 ± 2 as, still 73 times longer than the record",
+    "one caesium wave lasts 108.8 billion zeptoseconds; no clock ticks anywhere near this"
+  ],
+  "why": "why interference keeps it: no flash is this short. two electron waves from one photon overlap, and the tilt of their pattern gives the delay (frankfurt, petra iii, 2020).",
+  "labels": "S",
+  "for_scale": [
+    {
+      "label": "light goes 0.2998 picometres (c is exact)",
+      "value": "1 zs"
+    },
+    {
+      "label": "light crosses a hydrogen molecule (measured, 2020)",
+      "value": "247 zs"
+    },
+    {
+      "label": "shortest light flash (kansas state, 2026)",
+      "value": "18 ± 2 as"
+    },
+    {
+      "label": "atomic unit of time (codata)",
+      "value": "24.188 843 as"
+    }
+  ],
+  "you_here": [
+    {
+      "label": "none of this program's numbers land here",
+      "value": "--"
+    },
+    {
+      "label": "your ± 0.02 s",
+      "value": "2 × 10^19 zs"
+    },
+    {
+      "label": "one caesium tick (exact)",
+      "value": "1.088 × 10^11 zs"
+    }
+  ]
+}

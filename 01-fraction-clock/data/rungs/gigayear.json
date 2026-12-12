@@ -1,0 +1,59 @@
+{
+  "rung": "gigayear",
+  "title": "gigayear · kept by the meteorites",
+  "headline": "solar system 4.5673 Gyr in",
+  "headline_accent": "56.73 % through its 5th",
+  "subline": "meteorite grains (u-pb) ± 0.16 Myr · universe: 13.787 Gyr, 78.7 % through its 14th (model)",
+  "ruler": {
+    "left": "13.787 Ga",
+    "right": "now",
+    "open_end": false,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {"pos": 0.029, "label": "oldest stars", "row": 1},
+      {"pos": 0.202, "label": "big merger", "row": 2},
+      {"pos": 0.669, "label": "solar system", "row": 1},
+      {"pos": 0.824, "label": "oxygen", "row": 2},
+      {"pos": 0.961, "label": "animals", "row": 1}
+    ],
+    "bands": []
+  },
+  "zoom": {
+    "title": "earth's first 650 million years",
+    "left": "4.6 Ga",
+    "right": "3.95 Ga",
+    "open_end": false,
+    "scale": "linear",
+    "now": null,
+    "markers": [
+      {"pos": 0.05, "label": "oldest grains", "row": 1},
+      {"pos": 0.215, "label": "moon crystal", "row": 2},
+      {"pos": 0.302, "label": "jack hills", "row": 1},
+      {"pos": 0.875, "label": "acasta rock", "row": 2}
+    ],
+    "bands": [
+      {"from": 0.108, "to": 0.262, "label": "moon impact"}
+    ]
+  },
+  "off_line": "the meteorites' ± 0.16 Myr is 0.016 % of a Gyr; your laptop's 0.36 s is 1.1 × 10^-17",
+  "facts": [
+    "thorium-232's half-life, 14.0 Gyr, is about the age of the universe",
+    "the oldest crystal on earth, a jack hills zircon, is 4.404 billion years old",
+    "a geologist's gigayear and an astronomer's differ by about 21 000 years"
+  ],
+  "why": "why the meteorites keep it: their oldest grains are dated in the lab by uranium-lead,\natoms whose own half-lives run in gigayears. only the past is on this page.",
+  "labels": "S",
+  "for_scale": [
+    {"label": "uranium-235 half-life", "value": "0.704 Gyr"},
+    {"label": "potassium-40 half-life", "value": "1.25 Gyr"},
+    {"label": "uranium-238 half-life", "value": "4.5 Gyr"},
+    {"label": "thorium-232 half-life", "value": "14.0 Gyr"},
+    {"label": "rubidium-87 half-life", "value": "48.8 Gyr"}
+  ],
+  "you_here": [
+    {"label": "nothing of yours lands here", "value": "--"},
+    {"label": "laptop's 0.36 s as a share", "value": "1.1 × 10^-17 Gyr"},
+    {"label": "caesium ticks in 1 Gyr", "value": "2.9 × 10^26"}
+  ]
+}

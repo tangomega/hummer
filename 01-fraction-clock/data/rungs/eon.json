@@ -1,0 +1,133 @@
+{
+  "rung": "eon",
+  "title": "eon · kept by the first burrows",
+  "headline": "phanerozoic, 538.8 million years in",
+  "headline_accent": "through --",
+  "subline": "± 0.2 Myr (ICS chart) · \"visible life\" · nobody has picked a layer to end it",
+  "ruler": {
+    "left": "538.8 Ma",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.0,
+        "label": "first burrows",
+        "row": 1
+      },
+      {
+        "pos": 0.0,
+        "label": "538.8 ± 0.2",
+        "row": 2
+      },
+      {
+        "pos": 0.5325,
+        "label": "great dying",
+        "row": 1
+      },
+      {
+        "pos": 0.5325,
+        "label": "251.902±0.024",
+        "row": 2
+      },
+      {
+        "pos": 0.6262,
+        "label": "jurassic",
+        "row": 1
+      },
+      {
+        "pos": 0.6262,
+        "label": "201.4 ± 0.2",
+        "row": 2
+      },
+      {
+        "pos": 0.8774,
+        "label": "the impact",
+        "row": 1
+      },
+      {
+        "pos": 0.8774,
+        "label": "66.038±0.011",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.5325,
+        "label": "paleozoic"
+      },
+      {
+        "from": 0.5325,
+        "to": 0.8775,
+        "label": "mesozoic"
+      },
+      {
+        "from": 0.8775,
+        "to": 1.0,
+        "label": "cenozoic"
+      }
+    ]
+  },
+  "zoom": {
+    "title": "all of earth's time, four eons",
+    "left": "4567.30±0.16",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.0358,
+        "label": "zircon 4404±8",
+        "row": 1
+      },
+      {
+        "pos": 0.1174,
+        "label": "rock 4031 ± 3",
+        "row": 2
+      },
+      {
+        "pos": 0.843,
+        "label": "ice 716.9±0.6",
+        "row": 1
+      },
+      {
+        "pos": 0.882,
+        "label": "this eon",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.1174,
+        "label": "hadean"
+      },
+      {
+        "from": 0.1174,
+        "to": 0.4526,
+        "label": "archean"
+      },
+      {
+        "from": 0.4526,
+        "to": 0.882,
+        "label": "proterozoic"
+      },
+      {
+        "from": 0.882,
+        "to": 1.0,
+        "label": "phanerozoic"
+      }
+    ]
+  },
+  "off_line": "the rocks' ± 0.2 Myr is about 320 trillion times your laptop's ± 0.02 s",
+  "facts": [
+    "devonian corals laid about 400 daily lines per yearly band (wells 1963, an average; no ± given)",
+    "t. rex (68-66 Ma) lived closer in time to you than to stegosaurus (155-150 Ma)",
+    "the great dying is dated 251.902 ± 0.024 Ma by zircons at meishan: 1 part in 10 500"
+  ],
+  "why": "why a burrow keeps it: the eon starts at the lowest layer of a newfoundland cliff where one small animal's burrow shows up. the date comes from ash in namibia.",
+  "labels": "S"
+}

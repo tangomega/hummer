@@ -1,0 +1,62 @@
+{
+  "rung": "epoch",
+  "title": "epoch · kept by the Greenland ice",
+  "headline": "holocene, 11 727 years in",
+  "headline_accent": "through --",
+  "subline": "began 11 700 years before AD 2000 (about 9701 BC) · ± 99 yr · no boundary above us yet",
+  "ruler": {
+    "left": "9701 BC",
+    "right": "--",
+    "open_end": true,
+    "scale": "linear",
+    "now": 1.0,
+    "markers": [
+      {
+        "pos": 0.0145,
+        "label": "göbekli tepe",
+        "row": 1
+      },
+      {
+        "pos": 0.2954,
+        "label": "8.2 ka ±47",
+        "row": 2
+      },
+      {
+        "pos": 0.6076,
+        "label": "great pyramid",
+        "row": 1
+      },
+      {
+        "pos": 0.6353,
+        "label": "4.2 ka",
+        "row": 2
+      }
+    ],
+    "bands": [
+      {
+        "from": 0.0,
+        "to": 0.2954,
+        "label": "greenlandian"
+      },
+      {
+        "from": 0.2954,
+        "to": 0.6353,
+        "label": "northgrippian"
+      },
+      {
+        "from": 0.6353,
+        "to": 1.0,
+        "label": "meghalayan"
+      }
+    ]
+  },
+  "zoom": null,
+  "off_line": "the ice's ± is 99 years, 0.84 % of the epoch; your laptop's 0.02 s no longer counts",
+  "facts": [
+    "the boundary: greenland's snow source switched in 1 to 3 years, 1 492 m down in the ice",
+    "the great pyramid (about 2589-2566 BC) was built in the previous age, the northgrippian",
+    "anthropocene (crawford lake, about 1950) was voted down 12-4-3 in march 2024, so no end"
+  ],
+  "why": "why the ice keeps it: the start is dated by counting annual ice layers, one year a tick. an epoch only ends when a new boundary is set above it, and none has been.",
+  "labels": "S"
+}
