@@ -438,6 +438,33 @@ function Invoke-PhonePageServeOnce {
     )
 
     $tcpClient = $Listener.AcceptTcpClient()
+    return Invoke-PhonePageServeClient -TcpClient $tcpClient -LaptopStatusProvider $LaptopStatusProvider -Version $Version -ClockProvider $ClockProvider
+}
+
+function Invoke-PhonePageServeClient {
+    <#
+    What it does:
+      Serves one already-accepted connection: reads its request line, stamps the laptop clock
+      right then (before anything else), routes it, writes the response and closes it.
+      The connection is always closed, even when reading or writing fails.
+    Inputs:
+      TcpClient [System.Net.Sockets.TcpClient] - an accepted connection.
+      LaptopStatusProvider [scriptblock] - returns the current laptop status; given the path.
+      Version [string] - app version.
+      ClockProvider [scriptblock or null] - test hook returning the laptop UTC DateTime.
+    Outputs:
+      Ordered hashtable {path, status, laptopUnixMs}. Throws if the socket fails.
+    Units:
+      laptopUnixMs in milliseconds (ms).
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$TcpClient,
+        [Parameter(Mandatory = $true)][scriptblock]$LaptopStatusProvider,
+        [string]$Version = '--',
+        [scriptblock]$ClockProvider = $null
+    )
+
+    $tcpClient = $TcpClient
     try {
         $tcpClient.ReceiveTimeout = 3000
         $tcpClient.SendTimeout = 3000
@@ -492,7 +519,8 @@ function Get-PhonePageLanAddresses {
     <#
     What it does:
       Lists this machine's IPv4 addresses a phone on the same network could reach
-      (interfaces that are up; no loopback, no 169.254 link-local).
+      (interfaces that are up; no loopback, no 169.254 link-local; only interfaces with a
+      default gateway when any has one, so virtual WSL/Hyper-V adapters are left out).
     Inputs:
       None.
     Outputs:
@@ -501,21 +529,32 @@ function Get-PhonePageLanAddresses {
       None.
     #>
     $addressList = New-Object System.Collections.Generic.List[string]
+    # Addresses on interfaces that have a default gateway (the home router). WHY: virtual
+    # adapters (WSL, Hyper-V, Docker) have no gateway, and a phone can never reach them.
+    $gatewayAddressList = New-Object System.Collections.Generic.List[string]
     try {
         foreach ($networkInterface in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
             if ($networkInterface.OperationalStatus -ne [System.Net.NetworkInformation.OperationalStatus]::Up) { continue }
             if ($networkInterface.NetworkInterfaceType -eq [System.Net.NetworkInformation.NetworkInterfaceType]::Loopback) { continue }
-            foreach ($unicastInfo in $networkInterface.GetIPProperties().UnicastAddresses) {
+            $interfaceProperties = $networkInterface.GetIPProperties()
+            $hasIpv4Gateway = $false
+            foreach ($gatewayInfo in $interfaceProperties.GatewayAddresses) {
+                if ($null -ne $gatewayInfo.Address -and $gatewayInfo.Address.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork -and $gatewayInfo.Address.ToString() -ne '0.0.0.0') { $hasIpv4Gateway = $true }
+            }
+            foreach ($unicastInfo in $interfaceProperties.UnicastAddresses) {
                 $ipAddress = $unicastInfo.Address
                 if ($ipAddress.AddressFamily -ne [System.Net.Sockets.AddressFamily]::InterNetwork) { continue }
                 $addressText = $ipAddress.ToString()
                 if ($addressText.StartsWith('127.') -or $addressText.StartsWith('169.254.')) { continue }
                 if (-not $addressList.Contains($addressText)) { $addressList.Add($addressText) }
+                if ($hasIpv4Gateway -and -not $gatewayAddressList.Contains($addressText)) { $gatewayAddressList.Add($addressText) }
             }
         }
     } catch {
         # Some sandboxes block interface enumeration; the caller prints '--' with a reason.
     }
+    # Prefer the router-facing addresses; fall back to every address when none has a gateway.
+    if ($gatewayAddressList.Count -gt 0) { return $gatewayAddressList.ToArray() }
     return $addressList.ToArray()
 }
 
@@ -531,18 +570,24 @@ function Start-PhonePageServer {
       Version [string] - app version.
       SntpReader [scriptblock or null] - returns a Get-SntpReadings result (test hook).
       MaxRequests [int] - stop after this many requests (0 = no limit; tests use a small number).
+      ListenAddress [System.Net.IPAddress] - interface to bind (default Any; tests pass Loopback).
+      MaxWaitSeconds [double] - stop after this many seconds (0 = no limit; tests use a guard).
+      ReadySignal [System.Threading.ManualResetEventSlim or null] - set once the listener is bound (test hook).
     Outputs:
       Console lines (pipeline strings, streamed as they happen): the header, the address to open,
       and one line per page load.
     Units:
-      Port number; ages in seconds (s).
+      Port number; ages and wait limits in seconds (s).
     #>
     param(
         [int]$Port = 8642,
         [switch]$Offline,
         [string]$Version = '--',
         [scriptblock]$SntpReader = $null,
-        [int]$MaxRequests = 0
+        [int]$MaxRequests = 0,
+        [System.Net.IPAddress]$ListenAddress = [System.Net.IPAddress]::Any,
+        [double]$MaxWaitSeconds = 0,
+        [System.Threading.ManualResetEventSlim]$ReadySignal = $null
     )
 
     $midDotGlyph = [string][char]0x00B7
@@ -572,9 +617,15 @@ function Start-PhonePageServer {
         return (Build-PhonePageLaptopStatus -Probe $state.probe -NowUtc ([DateTime]::UtcNow) -Reason $state.reason)
     }
 
-    $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Any, $Port)
+    $listener = New-Object System.Net.Sockets.TcpListener($ListenAddress, $Port)
     $listener.Start()
+    if ($null -ne $ReadySignal) { $ReadySignal.Set() }
     $servedCount = 0
+    $serverStartedUtc = [DateTime]::UtcNow
+    # Accepted connections that have not sent their request yet (see the accept loop below).
+    $waitingClients = New-Object System.Collections.Generic.List[object]
+    # WHY 10 s: long enough for a slow phone on weak Wi-Fi, short enough that spare connections do not pile up.
+    $idleConnectionLimitSeconds = 10
     try {
         $triangleGlyph = [string][char]0x25B8
         Write-Output "t$triangleGlyph fraction clock $Version $midDotGlyph phone page"
@@ -601,14 +652,39 @@ function Start-PhonePageServer {
 
         while ($true) {
             if ($MaxRequests -gt 0 -and $servedCount -ge $MaxRequests) { break }
-            if ($listener.Pending()) {
-                $serveResult = Invoke-PhonePageServeOnce -Listener $listener -LaptopStatusProvider $statusProvider -Version $Version
-                $servedCount++
-                if ($serveResult.path.Split('?')[0] -ne '/now') {
-                    Write-Output ("{0} {1} {2}" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $serveResult.status, $serveResult.path)
-                }
-                continue
+            if ($MaxWaitSeconds -gt 0 -and ([DateTime]::UtcNow - $serverStartedUtc).TotalSeconds -ge $MaxWaitSeconds) { break }
+            # Accept every waiting connection without reading it yet. WHY: phone browsers
+            # (Safari, Chrome) open spare connections ahead of time and may never send on them;
+            # a blocking read on such a socket used to stall the page and then stop the server.
+            while ($listener.Pending()) {
+                $waitingClients.Add([pscustomobject]@{ client = $listener.AcceptTcpClient(); acceptedUtc = [DateTime]::UtcNow })
             }
+            $servedThisPass = $false
+            foreach ($waitingEntry in $waitingClients.ToArray()) {
+                $waitingSeconds = ([DateTime]::UtcNow - $waitingEntry.acceptedUtc).TotalSeconds
+                $bytesWaiting = 0
+                try { $bytesWaiting = $waitingEntry.client.Available } catch { $bytesWaiting = -1 }
+                if ($bytesWaiting -gt 0) {
+                    [void]$waitingClients.Remove($waitingEntry)
+                    try {
+                        $serveResult = Invoke-PhonePageServeClient -TcpClient $waitingEntry.client -LaptopStatusProvider $statusProvider -Version $Version
+                        $servedCount++
+                        $servedThisPass = $true
+                        if ($serveResult.path.Split('?')[0] -ne '/now') {
+                            Write-Output ("{0} {1} {2}" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $serveResult.status, $serveResult.path)
+                        }
+                        if ($MaxRequests -gt 0 -and $servedCount -ge $MaxRequests) { break }
+                    } catch {
+                        # One broken connection never stops the server; the phone simply retries.
+                        Write-Output ("{0} -- connection dropped ({1})" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $_.Exception.GetType().Name)
+                    }
+                } elseif ($bytesWaiting -lt 0 -or $waitingSeconds -ge $idleConnectionLimitSeconds) {
+                    # Spare connection that never sent a request: close it quietly.
+                    [void]$waitingClients.Remove($waitingEntry)
+                    try { $waitingEntry.client.Close() } catch { }
+                }
+            }
+            if ($servedThisPass) { continue }
             # Poll at a human pace; stop on q when a real console is attached.
             $keyWaiting = $false
             try { $keyWaiting = (-not [Console]::IsInputRedirected) -and [Console]::KeyAvailable } catch { $keyWaiting = $false }
@@ -619,6 +695,7 @@ function Start-PhonePageServer {
             Start-Sleep -Milliseconds 15
         }
     } finally {
+        foreach ($waitingEntry in $waitingClients) { try { $waitingEntry.client.Close() } catch { } }
         $listener.Stop()
     }
 }

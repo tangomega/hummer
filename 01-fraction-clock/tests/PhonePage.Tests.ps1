@@ -129,6 +129,56 @@ Test-Case 'One real request over loopback: stamp taken when the request arrives,
     }
 }
 
+Test-Case 'A spare connection that never sends (as phone browsers open) does not stall or stop the server' {
+    # Find a free loopback port, then let the server bind it.
+    $portFinder = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+    $portFinder.Start()
+    $freePort = ([System.Net.IPEndPoint]$portFinder.LocalEndpoint).Port
+    $portFinder.Stop()
+
+    # The phone side runs in its own opened runspace (works in 5.1 and 7): wait until the server
+    # listener is bound, open one idle socket first, then send a real request on a second socket.
+    $readySignal = New-Object System.Threading.ManualResetEventSlim($false)
+    $phoneRunspace = [runspacefactory]::CreateRunspace()
+    $phoneRunspace.Open()
+    $phoneSide = [powershell]::Create()
+    $phoneSide.Runspace = $phoneRunspace
+    [void]$phoneSide.AddScript({
+        param($targetPort, $serverReady)
+        $idleSocket = $null
+        $realSocket = $null
+        try {
+            if (-not $serverReady.Wait(5000)) { throw 'server did not signal ready within 5 s' }
+            $idleSocket = New-Object System.Net.Sockets.TcpClient([System.Net.Sockets.AddressFamily]::InterNetwork)
+            $idleSocket.Connect([System.Net.IPAddress]::Loopback, $targetPort)
+            $realSocket = New-Object System.Net.Sockets.TcpClient([System.Net.Sockets.AddressFamily]::InterNetwork)
+            $realSocket.Connect([System.Net.IPAddress]::Loopback, $targetPort)
+            $realSocket.ReceiveTimeout = 5000
+            $realStream = $realSocket.GetStream()
+            $requestBytes = [System.Text.Encoding]::ASCII.GetBytes("GET /now?n=0 HTTP/1.1`r`nHost: test`r`n`r`n")
+            $realStream.Write($requestBytes, 0, $requestBytes.Length)
+            $responseText = (New-Object System.IO.StreamReader($realStream, [System.Text.Encoding]::ASCII)).ReadToEnd()
+            return $responseText
+        } finally {
+            if ($null -ne $realSocket) { try { $realSocket.Close() } catch { } }
+            if ($null -ne $idleSocket) { try { $idleSocket.Close() } catch { } }
+        }
+    }).AddArgument($freePort).AddArgument($readySignal)
+    $phoneHandle = $phoneSide.BeginInvoke()
+    try {
+        $serverLines = @(Start-PhonePageServer -Port $freePort -Offline -MaxRequests 1 -ListenAddress ([System.Net.IPAddress]::Loopback) -MaxWaitSeconds 10 -ReadySignal $readySignal)
+        $phoneResponse = [string]($phoneSide.EndInvoke($phoneHandle) | Select-Object -First 1)
+    } finally {
+        $phoneSide.Dispose()
+        $phoneRunspace.Close()
+        $phoneRunspace.Dispose()
+        $readySignal.Dispose()
+    }
+    Assert-Match $phoneResponse '^HTTP/1\.1 200 OK'
+    Assert-Match $phoneResponse '"laptopUnixMs":'
+    Assert-True ($serverLines.Count -gt 0) 'server printed its banner'
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode
