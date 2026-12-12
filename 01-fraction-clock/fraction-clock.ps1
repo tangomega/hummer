@@ -6,7 +6,7 @@ What it does:
   The Ladder, Fix-it); -Detail preserves the full v1 evidence readout.
 Inputs:
   CLI switches: -Plain, -Json, -Width [int columns], -Offline, -Strict, -Detail, -NoAnim,
-  -Screen ('', 'home', 'know', 'descent', 'ladder', 'deep', 'all'), -Rung [rung id], -Version.
+  -Screen ('', 'home', 'know', 'descent', 'ladder', 'deep', 'all'), -Rung [rung id], -Version, -Serve [-Port 8642] (phone page on the same Wi-Fi).
 Outputs:
   24-bit ANSI screens, -Plain text screens, or canonical -Json report; exits 0 (ok),
   1 (warn), 2 (usage), 3 (fail or warn under -Strict), or 4 (unhandled crash).
@@ -26,7 +26,10 @@ param(
     [switch]$NoAnim,
     [ValidateSet('', 'home', 'know', 'descent', 'ladder', 'deep', 'all')][string]$Screen = '',
     [string]$Rung = '',
-    [switch]$Version
+    [switch]$Version,
+    # Phone page: serve fraction clock to a phone on the same Wi-Fi (01-fraction-clock/PhonePage.ps1).
+    [switch]$Serve,
+    [int]$Port = 8642
 )
 
 $Script:FractionClockDir = $PSScriptRoot
@@ -63,6 +66,9 @@ if (-not (Get-Command Build-FractionClockV2Data -ErrorAction SilentlyContinue)) 
 }
 if (-not (Get-Command Save-FractionClockReceipt -ErrorAction SilentlyContinue)) {
     . (Join-Path $Script:FractionClockDir 'Receipt.ps1')
+}
+if (-not (Get-Command Start-PhonePageServer -ErrorAction SilentlyContinue)) {
+    . (Join-Path $Script:FractionClockDir 'PhonePage.ps1')
 }
 
 function Get-FractionClockReadingByKey {
@@ -510,6 +516,32 @@ if ($MyInvocation.InvocationName -ne '.') {
         Set-TangoConsoleUtf8
         Write-Output (Get-FractionClockVersion)
         exit 0
+    }
+
+    if ($Serve) {
+        Set-TangoConsoleUtf8
+        # Usage check first: a port outside 1..65535 is a usage error (exit 2), not a crash.
+        if ($Port -lt 1 -or $Port -gt 65535) {
+            Write-Output "$([char]0x2715) usage"
+            Write-Output "why ..... port $Port is outside 1..65535"
+            Write-Output 'try ..... omit -Port (8642) or pass a free port such as 8643'
+            exit 2
+        }
+        try {
+            Start-PhonePageServer -Port $Port -Offline:$Offline -Version (Get-FractionClockVersion)
+            exit 0
+        } catch [System.Net.Sockets.SocketException] {
+            $nextPort = if ($Port -lt 65535) { $Port + 1 } else { 8642 }
+            Write-Output "$([char]0x2715) unreachable"
+            Write-Output "why ..... could not listen on port $Port ($($_.Exception.Message))"
+            Write-Output "try ..... pass -Port $nextPort or stop the program using port $Port"
+            exit 3
+        } catch {
+            Write-Output "$([char]0x2715) crash"
+            Write-Output "why ..... $($_.Exception.Message)"
+            Write-Output 'try ..... re-run with -Offline or check the port and network'
+            exit 4
+        }
     }
 
     $exitCode = 0
