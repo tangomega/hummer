@@ -3,7 +3,7 @@
   "title": "eon · kept by the first burrows",
   "headline": "phanerozoic, 538.8 million years in",
   "headline_accent": "through --",
-  "subline": "± 0.6 Myr from the rocks · \"visible life\" · nobody has picked a layer to end it",
+  "subline": "± 0.2 Myr (ICS chart) · \"visible life\" · nobody has picked a layer to end it",
   "ruler": {
     "left": "538.8 Ma",
     "right": "--",
@@ -18,7 +18,7 @@
       },
       {
         "pos": 0.0,
-        "label": "538.8 ± 0.6",
+        "label": "538.8 ± 0.2",
         "row": 2
       },
       {
@@ -122,7 +122,7 @@
       }
     ]
   },
-  "off_line": "the rocks' ± 0.6 Myr is about 950 trillion times your laptop's ± 0.02 s",
+  "off_line": "the rocks' ± 0.2 Myr is about 320 trillion times your laptop's ± 0.02 s",
   "facts": [
     "devonian corals laid about 400 daily lines per yearly band (wells 1963, an average; no ± given)",
     "t. rex (68-66 Ma) lived closer in time to you than to stegosaurus (155-150 Ma)",

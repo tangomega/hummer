@@ -38,3 +38,16 @@ Any of these in the data is the 2:40 PM snapshot. Replace with the live reading
 - no "BCE", " CE ", "Common Era", "unsure", "?" in any rendered screen;
 - every number on screen has a unit, a label (M/C/S) and a +/- or `--` with a reason;
 - every line <= 100 columns.
+
+## 4. Found by the cold read of commit 12 (review/clarity-cold-read-c12.md)
+- descent screen: "leap seconds (37 so far)" is wrong. 27 leap seconds have been added
+  since 1972; TAI-UTC is 37 s because it started at 10 s. Fix: "- leap seconds (27 so far,
+  TAI-UTC = 37 s)".
+- shared/data/ladder-rungs.json eon: Phanerozoic base is 538.8 +/- 0.2 Ma on the ICS chart
+  (not +/- 0.6). Fixed in eon.json here; fix ladder-rungs.json in the code.
+- shared/data/ladder-rungs.json era: 66.05 +/- 0.04 Ma is NOT the ICS chart (the chart gives
+  66.0 with no +/-). Source it to Sprain et al. 2019, Science 363:866: 66.052 +/- 0.043 Ma
+  (Ar-Ar, full uncertainty), label S.
+- descent screen: the caesium count is TT/TAI seconds x 9 192 631 770, not derived from TCB;
+  place or word it so it does not read as following from the TCB line.
+- offline "how we know" must not name UTC(NIST) as the next hop when no server answered.
