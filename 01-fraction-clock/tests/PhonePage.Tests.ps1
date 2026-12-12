@@ -55,7 +55,8 @@ Test-Case 'Offset text shows only the decimals the +- supports' {
     Assert-Equal "0.11 s slow $plusMinusGlyph 0.02 s" (Format-PhonePageOffsetText -FastMs -110.4 -UncMs 20.0)
     Assert-Equal "0.004 s fast $plusMinusGlyph 0.003 s" (Format-PhonePageOffsetText -FastMs 4.2 -UncMs 3.0)
     Assert-Equal "1.3 s fast $plusMinusGlyph 0.5 s" (Format-PhonePageOffsetText -FastMs 1250.0 -UncMs 500.0)
-    Assert-Equal "0.110 s slow $plusMinusGlyph --" (Format-PhonePageOffsetText -FastMs -110.4 -UncMs $null)
+    Assert-Equal '-- (no uncertainty)' (Format-PhonePageOffsetText -FastMs -110.4 -UncMs $null)
+    Assert-Equal '-- (no uncertainty)' (Format-PhonePageOffsetText -FastMs -110.4 -UncMs 0.0)
 }
 
 Test-Case '/now JSON is invariant-culture, null (not 0) when offline, and parses back' {
@@ -85,6 +86,9 @@ Test-Case 'Page markup carries the version and logo drop, is 7-bit ASCII, and lo
     Assert-Match $pageHtml 'fraction clock 2\.0\.0-dev'
     Assert-Match $pageHtml 'id="drop"'
     Assert-Match $pageHtml 'what you are looking at:'
+    Assert-Match $pageHtml 'BIPM'
+    Assert-Match $pageHtml 'prefers-reduced-motion'
+    Assert-NotMatch $pageHtml 'transition:'
     $nonAsciiCount = 0
     foreach ($pageChar in $pageHtml.ToCharArray()) {
         if ([int]$pageChar -gt 127) { $nonAsciiCount++ }

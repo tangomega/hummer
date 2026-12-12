@@ -527,8 +527,21 @@ if ($MyInvocation.InvocationName -ne '.') {
             Write-Output 'try ..... omit -Port (8642) or pass a free port such as 8643'
             exit 2
         }
-        Start-PhonePageServer -Port $Port -Offline:$Offline -Version (Get-FractionClockVersion)
-        exit 0
+        try {
+            Start-PhonePageServer -Port $Port -Offline:$Offline -Version (Get-FractionClockVersion)
+            exit 0
+        } catch [System.Net.Sockets.SocketException] {
+            $nextPort = if ($Port -lt 65535) { $Port + 1 } else { 8642 }
+            Write-Output "$([char]0x2715) unreachable"
+            Write-Output "why ..... could not listen on port $Port ($($_.Exception.Message))"
+            Write-Output "try ..... pass -Port $nextPort or stop the program using port $Port"
+            exit 3
+        } catch {
+            Write-Output "$([char]0x2715) crash"
+            Write-Output "why ..... $($_.Exception.Message)"
+            Write-Output 'try ..... re-run with -Offline or check the port and network'
+            exit 4
+        }
     }
 
     $exitCode = 0

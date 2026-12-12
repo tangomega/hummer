@@ -53,7 +53,7 @@ function Format-PhonePageOffsetText {
       (the same rule as the page's script and the rest of the app).
     Inputs:
       FastMs [double] - how far ahead the clock is (negative = behind), in ms.
-      UncMs [double or null] - +- bound in ms; null prints "+- --".
+      UncMs [double or null] - +- bound in ms; null or <= 0 prints "-- (no uncertainty)".
     Outputs:
       [string] offset text with the +- glyph.
     Units:
@@ -68,9 +68,9 @@ function Format-PhonePageOffsetText {
     $plusMinusGlyph = [string][char]0x00B1
     $directionWord = if ($FastMs -ge 0) { 'fast' } else { 'slow' }
     $absSeconds = [Math]::Abs($FastMs) / 1000.0
-    if ($null -eq $UncMs) {
-        # No bound: whole milliseconds only, and say the bound is unknown.
-        return ($absSeconds.ToString('0.000', $invariantCulture) + " s $directionWord $plusMinusGlyph --")
+    if ($null -eq $UncMs -or [double]$UncMs -le 0) {
+        # No valid bound: never invent decimal digits without a positive +- uncertainty.
+        return '-- (no uncertainty)'
     }
     $uncSeconds = [double]$UncMs / 1000.0
     # Decimals follow the bound: >= 1 s -> 0, >= 0.1 s -> 1, >= 0.01 s -> 2, else 3.
@@ -229,11 +229,11 @@ function Get-PhonePageHtml {
   button:active { border-color:var(--ember); }
   .why { color:var(--ash); font-size:12px; margin-top:22px; }
   #drop { position:fixed; inset:0; background:var(--soot); display:flex; flex-direction:column;
-          align-items:center; justify-content:center; transition:opacity .25s; z-index:2; }
+          align-items:center; justify-content:center; z-index:2; }
   #drop .mark { color:var(--ember); font-size:40px; letter-spacing:.2em; }
-  #drop .tri { display:inline-block; transition:transform .18s; }
+  #drop .tri { display:inline-block; }
   #drop .tick { transform:translateX(.18em); }
-  #drop .sub { color:var(--dim); font-size:12px; margin-top:10px; }
+  #drop .sub { color:var(--ash); font-size:12px; margin-top:10px; }
 </style>
 </head>
 <body>
@@ -257,7 +257,7 @@ function Get-PhonePageHtml {
   <li><span class="hop">&rarr; <span id="srcName">time server</span></span> <span id="sntpLine">--</span>
       <span class="note" id="sntpNote">--</span></li>
   <li><span class="hop">&rarr; UTC</span>
-      <span class="note">from about 450 clocks in about 80 labs, computed near Paris a month later &middot; S</span></li>
+      <span class="note">from about 450 clocks in about 80 labs, computed by BIPM near Paris a month later &middot; S</span></li>
 </ul>
 
 <button id="again" type="button">measure again</button>
@@ -284,7 +284,7 @@ function bestTrip(trips) {
 // The phone's Date.now() is whole milliseconds, so add 1 ms for its own reading.
 function chain(trip, laptopFastMs, laptopUncMs) {
   var lan = { aheadMs: trip.aheadMs, boundMs: trip.boundMs + 1 };
-  if (laptopFastMs === null || laptopUncMs === null) return { lan: lan, utc: null };
+  if (laptopFastMs === null || laptopUncMs === null || laptopUncMs <= 0) return { lan: lan, utc: null };
   return { lan: lan, utc: { aheadMs: trip.aheadMs + laptopFastMs, boundMs: lan.boundMs + laptopUncMs } };
 }
 // Show a value only to the digits its bound supports (the app's precision rule).
@@ -302,13 +302,25 @@ function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 async function measure() {
   el("answer").textContent = "measuring\u2026"; el("answerLabel").textContent = "";
   var trips = [], last = null;
-  for (var i = 0; i < 9; i++) {
-    var t0 = Date.now();
-    var res = await fetch("/now?n=" + i + "&t=" + t0, { cache: "no-store" });
-    var t3 = Date.now();
-    last = await res.json();
-    trips.push(roundTrip(t0, last.laptopUnixMs, t3));
-    await sleep(120);   // human pace: about one request every 0.15 s, 9 in all
+  try {
+    for (var i = 0; i < 9; i++) {
+      var t0 = Date.now();
+      var res = await fetch("/now?n=" + i + "&t=" + t0, { cache: "no-store" });
+      if (!res.ok) throw new Error("http " + res.status);
+      var t3 = Date.now();
+      last = await res.json();
+      trips.push(roundTrip(t0, last.laptopUnixMs, t3));
+      await sleep(120);   // human pace: about one request every 0.15 s, 9 in all
+    }
+  } catch (err) {
+    el("answer").textContent = "\u2715 unreachable";
+    el("answerLabel").textContent = "why: the laptop did not answer /now \u00b7 try: check that fraction-clock -Serve is still running on the same Wi-Fi";
+    el("lanLine").textContent = "\u00b7 -- (unreachable)";
+    el("lanNote").textContent = "no reply from laptop \u00b7 M";
+    el("sntpLine").textContent = "\u00b7 -- (unreachable)";
+    el("sntpNote").textContent = "no reply from laptop";
+    drawRuler(null);
+    return;
   }
   var best = bestTrip(trips);
   var c = chain(best, last.laptopFastMs, last.laptopUncMs);
@@ -316,10 +328,12 @@ async function measure() {
   el("phoneLine").textContent = "\u00b7 " + trips.length + " round trips, shortest " + best.rttMs.toFixed(0) + " ms";
   el("lanLine").textContent = "\u00b7 phone is " + sideText(c.lan.aheadMs, c.lan.boundMs) + " against the laptop";
   el("lanNote").textContent = "home Wi-Fi, HTTP, \u00b1 half the shortest round trip + 1 ms \u00b7 M";
-  if (last.laptopFastMs === null) {
-    el("srcName").textContent = "time server";
+  if (last.laptopFastMs === null || last.laptopUncMs === null || last.laptopUncMs <= 0) {
+    el("srcName").textContent = last.source ? (last.source + " (stratum " + last.stratum + ")") : "time server";
     el("sntpLine").textContent = "\u00b7 -- (" + (last.reason || "no reading") + ")";
-    el("sntpNote").textContent = "the laptop could not reach a time server, so the phone vs UTC is --";
+    el("sntpNote").textContent = last.laptopFastMs === null
+      ? "the laptop could not reach a time server, so the phone vs UTC is --"
+      : "the laptop has no uncertainty bound from the time server, so the phone vs UTC is --";
   } else {
     el("srcName").textContent = last.source + " (stratum " + last.stratum + ")";
     el("sntpLine").textContent = "\u00b7 laptop is " + sideText(last.laptopFastMs, last.laptopUncMs);
@@ -349,12 +363,13 @@ function drawRuler(u) {
   var label = span >= 1000 ? (span / 1000) + " s" : span + " ms";
   el("scaleLeft").textContent = "\u2212" + label + " slow"; el("scaleRight").textContent = "fast +" + label;
 }
-// Logo drop: about 1 s, the triangle ticks once, tap anywhere to skip.
+// Logo drop: about 1 s, the triangle ticks once, tap anywhere to skip; skipped under reduced motion.
 (function () {
   var d = el("drop"), done = false;
-  function hide() { if (done) return; done = true; d.style.opacity = "0"; setTimeout(function () { d.remove(); }, 260); measure(); }
+  function hide() { if (done) return; done = true; d.remove(); measure(); }
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hide(); return; }
   d.addEventListener("click", hide);
-  setTimeout(function () { el("tri").classList.add("tick"); }, 450);
+  setTimeout(function () { var t = el("tri"); if (t) t.classList.add("tick"); }, 450);
   setTimeout(hide, 1000);
 })();
 el("again").addEventListener("click", measure);
