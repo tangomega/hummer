@@ -519,7 +519,8 @@ function Get-PhonePageLanAddresses {
     <#
     What it does:
       Lists this machine's IPv4 addresses a phone on the same network could reach
-      (interfaces that are up; no loopback, no 169.254 link-local).
+      (interfaces that are up; no loopback, no 169.254 link-local; only interfaces with a
+      default gateway when any has one, so virtual WSL/Hyper-V adapters are left out).
     Inputs:
       None.
     Outputs:
@@ -528,21 +529,32 @@ function Get-PhonePageLanAddresses {
       None.
     #>
     $addressList = New-Object System.Collections.Generic.List[string]
+    # Addresses on interfaces that have a default gateway (the home router). WHY: virtual
+    # adapters (WSL, Hyper-V, Docker) have no gateway, and a phone can never reach them.
+    $gatewayAddressList = New-Object System.Collections.Generic.List[string]
     try {
         foreach ($networkInterface in [System.Net.NetworkInformation.NetworkInterface]::GetAllNetworkInterfaces()) {
             if ($networkInterface.OperationalStatus -ne [System.Net.NetworkInformation.OperationalStatus]::Up) { continue }
             if ($networkInterface.NetworkInterfaceType -eq [System.Net.NetworkInformation.NetworkInterfaceType]::Loopback) { continue }
-            foreach ($unicastInfo in $networkInterface.GetIPProperties().UnicastAddresses) {
+            $interfaceProperties = $networkInterface.GetIPProperties()
+            $hasIpv4Gateway = $false
+            foreach ($gatewayInfo in $interfaceProperties.GatewayAddresses) {
+                if ($gatewayInfo.Address.AddressFamily -eq [System.Net.Sockets.AddressFamily]::InterNetwork -and $gatewayInfo.Address.ToString() -ne '0.0.0.0') { $hasIpv4Gateway = $true }
+            }
+            foreach ($unicastInfo in $interfaceProperties.UnicastAddresses) {
                 $ipAddress = $unicastInfo.Address
                 if ($ipAddress.AddressFamily -ne [System.Net.Sockets.AddressFamily]::InterNetwork) { continue }
                 $addressText = $ipAddress.ToString()
                 if ($addressText.StartsWith('127.') -or $addressText.StartsWith('169.254.')) { continue }
                 if (-not $addressList.Contains($addressText)) { $addressList.Add($addressText) }
+                if ($hasIpv4Gateway -and -not $gatewayAddressList.Contains($addressText)) { $gatewayAddressList.Add($addressText) }
             }
         }
     } catch {
         # Some sandboxes block interface enumeration; the caller prints '--' with a reason.
     }
+    # Prefer the router-facing addresses; fall back to every address when none has a gateway.
+    if ($gatewayAddressList.Count -gt 0) { return $gatewayAddressList.ToArray() }
     return $addressList.ToArray()
 }
 
