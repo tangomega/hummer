@@ -202,6 +202,29 @@ Test-Case 'Deep pages recompute live now values from Ladder.ps1 across distinct 
     Assert-Match $eonAlpha '0\.2 Myr'
 }
 
+Test-Case 'Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed' {
+    # A different instant, offset and +- from the 2026-12-11 20:40:07.5 UTC snapshot the rung JSONs were written at.
+    $v2Other = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-07-04T12:15:30Z') -OffsetMs -120.0 -UncToUtcMs 50.0
+    $v2Off = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-07-04T12:15:30Z') -Offline $true
+    # Snapshot strings that must never survive: the 0.36 s / 0.02 s reading, the 20:40:07.5 clock time,
+    # "~500 million ns" and "about 4.6 billion caesium waves" (both only true at that instant).
+    $snapshotPattern = '(?<!\d)(?:0\.36 s|0\.02 s|20:40:07|500 million ns|4\.6 billion caesium)'
+    foreach ($rungId in @($Script:DeepPageRungFileMap.Keys)) {
+        foreach ($bundle in @($v2Other, $v2Off)) {
+            $pageText = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId $rungId -V2Data $bundle -Width 100) -Width 100 -Plain) -join "`n"
+            Assert-NotMatch $pageText $snapshotPattern "snapshot value leaked into $rungId"
+        }
+    }
+
+    # Julian centuries since J2000.0 TT at 2026-07-04T12:15:30Z: (JD_TT - 2451545.0) / 36525 = 0.26505 (shown rounded, 0.2651).
+    # It used to read the day count from the wrong field and print T = ~0.0000.
+    $centuryOff = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId 'century' -V2Data $v2Off -Width 100) -Width 100 -Plain) -join "`n"
+    Assert-Match $centuryOff 'T = ~0\.2651 julian centuries since J2000\.0'
+    $centuryOn = (Render-TangoScreen -Screen (Build-FractionClockDeepPageScreen -RungId 'century' -V2Data $v2Other -Width 100) -Width 100 -Plain) -join "`n"
+    Assert-Match $centuryOn 'T = 0\.26'
+    Assert-NotMatch $centuryOn 'T = ~?0\.0000'
+}
+
 Test-Case 'Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date' {
     $plusMinusGlyph = $Script:TangoScreenGlyph.PlusMinus
     $v2TwoDecimals = New-DeepPageTestBundle -NowUtc (Parse-DiaryUtcTime '2026-12-11T20:40:07Z') -OffsetMs 500.0 -UncToUtcMs 20.0

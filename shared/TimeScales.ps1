@@ -44,9 +44,16 @@ $Script:TimeScaleTtMinusTaiTicks = 321840000L
 $Script:TimeScaleJ2000Jd = 2451545.0
 $Script:TimeScaleJ2000EpochDt = New-Object DateTime(2000, 1, 1, 12, 0, 0, [DateTimeKind]::Utc)
 
-# At J2000.0 (2000-01-01), 32 integer leap seconds separated TAI from UTC (effective 1999-01-01).
+# At J2000.0 (2000-01-01), TAI-UTC was 32 s (effective 1999-01-01): the 10 s offset UTC started with
+# on 1972-01-01 plus 22 leap seconds inserted since.
 # Source: IERS Bulletin C / leap-seconds.list.
 $Script:TimeScaleJ2000TaiMinusUtcSec = 32
+
+# On 1972-01-01, when UTC switched to whole SI seconds, TAI-UTC was set to exactly 10 s.
+# Every second added to TAI-UTC after that is one inserted leap second, so
+# leap seconds so far = (TAI-UTC) - 10. Today TAI-UTC = 37 s, so 27 leap seconds.
+# Source: IERS leap-seconds.list (first entry: 1972-01-01, 10 s); IERS Bulletin C.
+$Script:TimeScaleTaiMinusUtcAt1972Sec = 10
 
 # IAU 2000 Earth Rotation Angle: theta(UT1) = 2*pi*(0.7790572732640 + 1.00273781191135448 * Tu) rad.
 # Source: IAU 2000 Resolution B1.8 and IERS Conventions (2010), equation 5.15.
@@ -903,7 +910,9 @@ function Build-TimeScaleDescent {
             $taiUncertaintyTail = "$plusMinusGlyph --"
         }
         $atomsLineText = "$taiTimestampText $taiUncertaintyTail (TAI-UTC = $($taiResult.taiMinusUtcSeconds) s, $($taiResult.tableAgeText))"
-        $leapOpinionLine = "- leap seconds ($($taiResult.taiMinusUtcSeconds) so far)"
+        # TAI-UTC (37 s) is not the leap-second count: subtract the 10 s UTC started with in 1972.
+        $leapSecondsInsertedCount = [int]$taiResult.taiMinusUtcSeconds - $Script:TimeScaleTaiMinusUtcAt1972Sec
+        $leapOpinionLine = "- leap seconds ($leapSecondsInsertedCount so far, since 1972)"
     } else {
         $atomsLineText = "-- ($($taiResult.reason))"
         $leapOpinionLine = '- leap seconds (-- table expired)'
@@ -948,7 +957,9 @@ function Build-TimeScaleDescent {
     }
 
     if ($caesiumResult.valid) {
-        $caesiumLineText = "$($caesiumResult.formattedValue) $plusMinusGlyph $($caesiumResult.formattedUncertainty) (since J2000)"
+        # The count is TAI seconds since J2000 x 9 192 631 770, i.e. waves counted on Earth's atomic
+        # clocks, not on TCB; say so on the line so it does not read as derived from the row above.
+        $caesiumLineText = "$($caesiumResult.formattedValue) $plusMinusGlyph $($caesiumResult.formattedUncertainty) (TAI s since J2000 x 9 192 631 770)"
     } else {
         $caesiumLineText = "-- ($($caesiumResult.reason))"
     }
@@ -994,7 +1005,7 @@ function Build-TimeScaleDescent {
             label        = 'sun-free'
             text         = $sunFreeLineText
             provenance   = 'C'
-            opinionAfter = '- everything human'
+            opinionAfter = '- every human unit (back to TAI: count the caesium waves)'
         },
         [ordered]@{
             id           = 'caesium'

@@ -55,7 +55,7 @@ Test-Case 'Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at
     $j2000Utc = [DateTime]::SpecifyKind((New-Object DateTime(2000, 1, 1, 12, 0, 0)), [DateTimeKind]::Utc)
     $taiAtJ2000 = ConvertFrom-UtcToTai -Utc $j2000Utc -Table $leapTable
     Assert-True $taiAtJ2000.valid
-    # 32 leap seconds separated TAI and UTC at J2000 (effective 1999-01-01).
+    # TAI-UTC was 32 s at J2000 (effective 1999-01-01): 10 s from 1972 plus 22 leap seconds.
     Assert-Equal 32 $taiAtJ2000.taiMinusUtcSeconds
 }
 

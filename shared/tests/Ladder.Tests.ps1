@@ -133,10 +133,15 @@ Test-Case 'Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches 
     Assert-Match $periodRung.uncertaintyReason 'ICS chart gives no \+/-'
     Assert-Equal '--' $periodRung.percentText
 
+    # Sprain et al. 2019: K-Pg boundary 66.052 +/- 0.043 Ma, shown at the +/- precision.
     Assert-Equal "$plusMinusGlyph 0.04 Ma" $eraRung.uncertaintyText
+    Assert-Match $eraRung.keeper 'Sprain et al\. 2019'
+    Assert-Match $eonRung.source 'International Chronostratigraphic Chart'
+
     Assert-Equal '--' $eraRung.percentText
 
-    Assert-Equal "$plusMinusGlyph 0.6 Ma" $eonRung.uncertaintyText
+    # ICS chart: Cambrian (Phanerozoic) base 538.8 +/- 0.2 Ma.
+    Assert-Equal "$plusMinusGlyph 0.2 Ma" $eonRung.uncertaintyText
     Assert-Equal '--' $eonRung.percentText
 
     Assert-Equal '56.73 %' $gigayearRung.percentText

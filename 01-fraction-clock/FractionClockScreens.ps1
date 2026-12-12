@@ -789,8 +789,12 @@ function Build-FractionClockV2Data {
 
         if ($topHop.stratum -eq 1) {
             $topRefId = [string]$topHop.refId
-            if ($topRefId -eq 'NIST' -or [string]::IsNullOrWhiteSpace($topRefId)) {
+            # Name UTC(NIST) only when the stratum-1 server itself says so (refid NIST).
+            # A blank refid proves nothing about which lab is upstream, so say that instead.
+            if ($topRefId -eq 'NIST') {
                 $referenceLabel = 'UTC(NIST)'
+            } elseif ([string]::IsNullOrWhiteSpace($topRefId)) {
+                $referenceLabel = 'stratum 1 (refid not given)'
             } else {
                 $referenceLabel = $topRefId
             }
@@ -844,10 +848,12 @@ function Build-FractionClockV2Data {
             -ObservedAtUtc $observationUtc `
             -Reason $offlineReason))
         $chainHops.Add([ordered]@{
-            name       = 'UTC(NIST)'
+            # Offline we never heard from a server, so we cannot know which lab's UTC(k) is upstream:
+            # name the kind of hop, not a specific lab.
+            name       = "a lab's UTC(k)"
             detail     = "not reached ($offlineReason)"
             provenance = 'S'
-            source     = 'nist:utc-nist'
+            source     = 'bipm:utc-k'
             verified   = $false
         })
     }

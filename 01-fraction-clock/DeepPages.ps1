@@ -1095,8 +1095,12 @@ function Build-FractionClockDeepRungModel {
         } else {
             $offLineText = "your laptop's $plusMinusGlyph is -- ($offlineReason) against this century"
         }
-        if ($factsList.Count -gt 1 -and $null -ne $V2Data.descent -and $null -ne $V2Data.descent.tt -and $V2Data.descent.tt.valid) {
-            $julianCenturiesT = [double]$V2Data.descent.tt.j2000Day / 36525.0
+        # The day count since J2000.0 lives in descent.j2000Day (descent.tt holds only the TT instant);
+        # reading it from descent.tt gave $null, which cast to 0 and printed T = ~0.0000.
+        $descentJ2000Result = if ($null -ne $V2Data.descent) { $V2Data.descent.j2000Day } else { $null }
+        if ($factsList.Count -gt 1 -and $null -ne $descentJ2000Result -and $descentJ2000Result.valid) {
+            # Julian centuries T = days since J2000.0 TT / 36525 (IAU; IERS Conventions 2010, section 5).
+            $julianCenturiesT = [double]$descentJ2000Result.j2000Day / 36525.0
             if ($hasLiveUnc) {
                 $tUnc = $liveUncSec / (36525.0 * 86400.0)
                 $tValText = Format-TimeScaleDecimal -Value $julianCenturiesT -Uncertainty $tUnc -MaxDecimals 12
