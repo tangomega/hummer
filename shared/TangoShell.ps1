@@ -456,19 +456,48 @@ function Split-TangoWrapLines {
     )
     if ($MaxWidth -lt 1) { $MaxWidth = 1 }
     if ([string]::IsNullOrEmpty($Text)) { return @('') }
+
+    # Hanging indent (clarity pass): continuation lines line up under the text, not at column 0.
+    # The indent is the line's leading spaces plus a list marker such as '1. ' when present,
+    # e.g. '  2. fact text...' continues at column 5. Capped at a third of the width so a deeply
+    # indented line still has room to wrap.
+    $hangingIndentLength = 0
+    $indentMatch = [regex]::Match($Text, '^( *(?:\d+\. )?)')
+    if ($indentMatch.Success) {
+        $hangingIndentLength = $indentMatch.Groups[1].Value.Length
+    }
+    if ($hangingIndentLength -gt [int][Math]::Floor($MaxWidth / 3)) {
+        $hangingIndentLength = 0
+    }
+    $hangingIndentText = ' ' * $hangingIndentLength
+
     $lines = New-Object System.Collections.Generic.List[string]
     $remaining = $Text
-    while ($remaining.Length -gt $MaxWidth) {
-        $splitAt = $remaining.LastIndexOf(' ', $MaxWidth)
+    $lineLimit = $MaxWidth
+    $isFirstLine = $true
+    while ($remaining.Length -gt $lineLimit) {
+        $splitAt = $remaining.LastIndexOf(' ', $lineLimit)
         if ($splitAt -le 0) {
-            $lines.Add($remaining.Substring(0, $MaxWidth))
-            $remaining = $remaining.Substring($MaxWidth)
+            $chunkText = $remaining.Substring(0, $lineLimit)
+            $remaining = $remaining.Substring($lineLimit)
         } else {
-            $lines.Add($remaining.Substring(0, $splitAt))
+            $chunkText = $remaining.Substring(0, $splitAt)
             $remaining = $remaining.Substring($splitAt + 1)
         }
+        if ($isFirstLine) {
+            $lines.Add($chunkText)
+        } else {
+            $lines.Add($hangingIndentText + $chunkText)
+        }
+        # Every line after the first loses the indent's width from its budget.
+        $isFirstLine = $false
+        $lineLimit = $MaxWidth - $hangingIndentLength
     }
-    $lines.Add($remaining)
+    if ($isFirstLine) {
+        $lines.Add($remaining)
+    } else {
+        $lines.Add($hangingIndentText + $remaining)
+    }
     return $lines.ToArray()
 }
 

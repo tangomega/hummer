@@ -889,11 +889,11 @@ function Build-TimeScaleDescent {
         $julianUncText = Format-TimeScaleDecimal -Value $julianDateResult.uncertaintyDays -Uncertainty $julianDateResult.uncertaintyDays -MaxDecimals 9
         $eraValueText = Format-TimeScaleDecimal -Value $eraResult.turnsSinceJ2000 -Uncertainty $eraResult.uncertaintyTurns -MaxDecimals 9
         $eraUncText = Format-TimeScaleDecimal -Value $eraResult.uncertaintyTurns -Uncertainty $eraResult.uncertaintyTurns -MaxDecimals 9
-        $dayCountLineText = "JD $julianValueText $plusMinusGlyph $julianUncText, $eraValueText turns $plusMinusGlyph $eraUncText (UT1=UTC)"
+        $dayCountLineText = "JD $julianValueText $plusMinusGlyph $julianUncText, $eraValueText turns $plusMinusGlyph $eraUncText (spin taken as UTC)"
     } else {
         $julianWholeDays = ([int64][Math]::Floor($julianDateResult.julianDate)).ToString('0', $invariantCulture)
         $eraWholeTurns = ([int64][Math]::Floor($eraResult.turnsSinceJ2000)).ToString('0', $invariantCulture)
-        $dayCountLineText = "JD $julianWholeDays $plusMinusGlyph --, $eraWholeTurns turns $plusMinusGlyph -- (UT1=UTC)"
+        $dayCountLineText = "JD $julianWholeDays $plusMinusGlyph --, $eraWholeTurns turns $plusMinusGlyph -- (spin taken as UTC)"
     }
 
     $taiResult = ConvertFrom-UtcToTai -Utc $utcDateTime -UncertaintySec $numericUncertaintySec -Table $Table -TablePath $TablePath
@@ -909,7 +909,7 @@ function Build-TimeScaleDescent {
         } else {
             $taiUncertaintyTail = "$plusMinusGlyph --"
         }
-        $atomsLineText = "$taiTimestampText $taiUncertaintyTail (TAI-UTC = $($taiResult.taiMinusUtcSeconds) s, $($taiResult.tableAgeText))"
+        $atomsLineText = "$taiTimestampText $taiUncertaintyTail (TAI-UTC = $($taiResult.taiMinusUtcSeconds) s, IERS table $($taiResult.tableAgeText -replace ' ago$', ' old'))"
         # TAI-UTC (37 s) is not the leap-second count: subtract the 10 s UTC started with in 1972.
         $leapSecondsInsertedCount = [int]$taiResult.taiMinusUtcSeconds - $Script:TimeScaleTaiMinusUtcAt1972Sec
         $leapOpinionLine = "- leap seconds ($leapSecondsInsertedCount so far, since 1972)"
@@ -942,7 +942,7 @@ function Build-TimeScaleDescent {
         if ($null -ne $numericUncertaintySec) {
             $tcbUncText = Format-TimeScaleDecimal -Value $tcbResult.uncertaintySec -Uncertainty $tcbResult.uncertaintySec -MaxDecimals 6
             $tcbDiffText = Format-TimeScaleDecimal -Value $tcbResult.tcbMinusTtSeconds -Uncertainty $tcbResult.uncertaintySec -MaxDecimals 6 -Signed
-            $sunFreeLineText = "$tcbTimestampText $plusMinusGlyph $tcbUncText s ($tcbDiffText s vs TT, defined)"
+            $sunFreeLineText = "$tcbTimestampText $plusMinusGlyph $tcbUncText s ($tcbDiffText s ahead of TT)"
         } else {
             $tcbWholeDiff = [int64][Math]::Round($tcbResult.tcbMinusTtSeconds, 0, [System.MidpointRounding]::AwayFromZero)
             $tcbDiffWholeText = $tcbWholeDiff.ToString('0', $invariantCulture)
@@ -950,7 +950,7 @@ function Build-TimeScaleDescent {
             if ([double]$tcbResult.tcbMinusTtSeconds -ge 0.0) {
                 $tcbSignPrefix = '+'
             }
-            $sunFreeLineText = "$tcbTimestampText $plusMinusGlyph -- ($tcbSignPrefix$tcbDiffWholeText s vs TT, defined)"
+            $sunFreeLineText = "$tcbTimestampText $plusMinusGlyph -- ($tcbSignPrefix$tcbDiffWholeText s ahead of TT)"
         }
     } else {
         $sunFreeLineText = "-- ($($tcbResult.reason))"
@@ -991,14 +991,14 @@ function Build-TimeScaleDescent {
             label        = 'atoms'
             text         = $atomsLineText
             provenance   = 'S'
-            opinionAfter = '+ 32.184 s, defined for astronomers'
+            opinionAfter = '+ 32.184 s, so TT carries on from the old ephemeris time'
         },
         [ordered]@{
             id           = 'astronomers'
             label        = 'astronomers'
             text         = $astronomersLineText
             provenance   = 'C'
-            opinionAfter = "- the Earth's and Sun's gravity"
+            opinionAfter = "- the solar system's gravity and Earth's motion around the Sun"
         },
         [ordered]@{
             id           = 'sun-free'

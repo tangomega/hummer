@@ -1,7 +1,7 @@
 <#
 Script: shared/Ladder.ps1
 What it does:
-  Provides pure, offline calculations for "the ladder" (25 timescales from yocto
+  Provides pure, offline calculations for "the ladder" (25 time units from yocto
   to the age of the universe) and the "all of time" log ruler, including:
     - 8 sub-second unit counts derived dynamically from live +- uncertainty
     - the second and 9 wall-clock calendar rungs counted from local midnight
@@ -59,14 +59,14 @@ $Script:LadderUnixEpochUtc = New-Object DateTime(1970, 1, 1, 0, 0, 0, [DateTimeK
 # Sub-second SI prefixes ordered top-to-bottom for the "shorter" view (yocto at top, milli above second).
 # Source: BIPM SI Brochure, 9th edition (2019), section 3 (SI prefixes).
 $Script:LadderSubSecondUnits = @(
-    [ordered]@{ id = 'yocto'; name = 'yocto'; symbol = 'ys'; exponent = 24; unitSeconds = 1e-24; keeper = 'SI prefix (10^-24 s)' },
-    [ordered]@{ id = 'zepto'; name = 'zepto'; symbol = 'zs'; exponent = 21; unitSeconds = 1e-21; keeper = 'SI prefix (10^-21 s)' },
-    [ordered]@{ id = 'atto';  name = 'atto';  symbol = 'as'; exponent = 18; unitSeconds = 1e-18; keeper = 'SI prefix (10^-18 s)' },
-    [ordered]@{ id = 'femto'; name = 'femto'; symbol = 'fs'; exponent = 15; unitSeconds = 1e-15; keeper = 'SI prefix (10^-15 s)' },
-    [ordered]@{ id = 'pico';  name = 'pico';  symbol = 'ps'; exponent = 12; unitSeconds = 1e-12; keeper = 'SI prefix (10^-12 s)' },
-    [ordered]@{ id = 'nano';  name = 'nano';  symbol = 'ns'; exponent = 9;  unitSeconds = 1e-9;  keeper = 'SI prefix (10^-9 s)' },
-    [ordered]@{ id = 'micro'; name = 'micro'; symbol = 'us'; exponent = 6;  unitSeconds = 1e-6;  keeper = 'SI prefix (10^-6 s)' },
-    [ordered]@{ id = 'milli'; name = 'milli'; symbol = 'ms'; exponent = 3;  unitSeconds = 1e-3;  keeper = 'SI prefix (10^-3 s)' }
+    [ordered]@{ id = 'yocto'; name = 'yoctosecond'; symbol = 'ys'; exponent = 24; unitSeconds = 1e-24; keeper = 'SI prefix (10^-24 s)' },
+    [ordered]@{ id = 'zepto'; name = 'zeptosecond'; symbol = 'zs'; exponent = 21; unitSeconds = 1e-21; keeper = 'SI prefix (10^-21 s)' },
+    [ordered]@{ id = 'atto';  name = 'attosecond';  symbol = 'as'; exponent = 18; unitSeconds = 1e-18; keeper = 'SI prefix (10^-18 s)' },
+    [ordered]@{ id = 'femto'; name = 'femtosecond'; symbol = 'fs'; exponent = 15; unitSeconds = 1e-15; keeper = 'SI prefix (10^-15 s)' },
+    [ordered]@{ id = 'pico';  name = 'picosecond';  symbol = 'ps'; exponent = 12; unitSeconds = 1e-12; keeper = 'SI prefix (10^-12 s)' },
+    [ordered]@{ id = 'nano';  name = 'nanosecond';  symbol = 'ns'; exponent = 9;  unitSeconds = 1e-9;  keeper = 'SI prefix (10^-9 s)' },
+    [ordered]@{ id = 'micro'; name = 'microsecond'; symbol = 'us'; exponent = 6;  unitSeconds = 1e-6;  keeper = 'SI prefix (10^-6 s)' },
+    [ordered]@{ id = 'milli'; name = 'millisecond'; symbol = 'ms'; exponent = 3;  unitSeconds = 1e-3;  keeper = 'SI prefix (10^-3 s)' }
 )
 
 function Get-LadderRungsData {
@@ -866,26 +866,35 @@ function Build-LadderData {
 
     foreach ($unitSpec in $Script:LadderSubSecondUnits) {
         if ($null -ne $numericUncertaintySec) {
+            $unitFractionForBar = $null
             if ($numericUncertaintySec -ge [double]$unitSpec.unitSeconds) {
+                # Clarity pass: the unit is finer than the reading's +-, so which one we are in is
+                # unknowable. The value column says so; the count of units inside the +- lives only in
+                # the +- column (it used to be printed twice, once as if it were the reading).
                 $positionText = 'which one: --'
-                $countText = Format-LadderCountInUncertainty `
+                $inUncertaintyCount = Format-LadderCountInUncertainty `
                     -UncertaintySec $numericUncertaintySec `
                     -Exponent ([int]$unitSpec.exponent) `
                     -UnitSymbol ([string]$unitSpec.symbol)
-                $rungUncertaintyText = "$plusMinusGlyph $countText"
+                $countText = "-- (finer than your $plusMinusGlyph)"
+                $rungUncertaintyText = "$plusMinusGlyph $inUncertaintyCount"
             } else {
                 $unitFraction = ($subSecondFraction / [double]$unitSpec.unitSeconds)
                 $unitFraction = $unitFraction - [Math]::Floor($unitFraction)
                 $unitUncPercent = ($numericUncertaintySec / [double]$unitSpec.unitSeconds) * 100.0
                 $positionText = Format-LadderPercent -Percent ($unitFraction * 100.0) -UncertaintyPercent $unitUncPercent -TargetDecimals 1
                 $countText = $positionText
+                # Coarser than the +-: the position inside the unit is known, so the bar can be drawn.
+                $unitFractionForBar = $unitFraction
                 $rungUncertaintyText = "$plusMinusGlyph $(Format-LadderCountInUncertainty -UncertaintySec $numericUncertaintySec -Exponent ([int]$unitSpec.exponent) -UnitSymbol ([string]$unitSpec.symbol))"
             }
             $valueForReading = $countText
             $reasonForReading = ''
         } else {
+            $unitFractionForBar = $null
             $positionText = 'which one: --'
-            $countText = "-- ($UncertaintyReason)"
+            # The reason is said once at the top of the ladder; the row just says --.
+            $countText = '--'
             $rungUncertaintyText = "$plusMinusGlyph --"
             $valueForReading = $null
             $reasonForReading = $UncertaintyReason
@@ -898,8 +907,8 @@ function Build-LadderData {
             keeper          = $unitSpec.keeper
             unitSymbol      = $unitSpec.symbol
             unitSeconds     = $unitSpec.unitSeconds
-            fraction        = $null
-            hasPosition     = $false
+            fraction        = $unitFractionForBar
+            hasPosition     = ($null -ne $unitFractionForBar)
             positionText    = $positionText
             valueText       = $countText
             percentText     = $positionText
@@ -931,8 +940,11 @@ function Build-LadderData {
         $secondValueForReading = $secondPercentText
         $secondReason = ''
     } else {
-        $secondFraction = $null
-        $secondPercentText = "-- ($UncertaintyReason)"
+        # Clarity pass: offline, place the second from the laptop's own reading with +- --,
+        # the same rule the minute, hour and day rows already follow (they were placed while
+        # the second alone was refused, which read as a contradiction).
+        $secondFraction = $subSecondFraction
+        $secondPercentText = Format-LadderPercent -Percent ($secondFraction * 100.0) -UncertaintyPercent $null -TargetDecimals 0
         $secondUncText = "$plusMinusGlyph --"
         $secondValueForReading = $null
         $secondReason = $UncertaintyReason
@@ -983,7 +995,7 @@ function Build-LadderData {
     $minuteUncPercent = if ($null -ne $effectiveWallSecondsUnc) { ($effectiveWallSecondsUnc / $Script:LadderSecondsPerMinute) * 100.0 } else { $null }
     $minutePercentText = Format-LadderPercent -Percent ($minuteFraction * 100.0) -UncertaintyPercent $minuteUncPercent -TargetDecimals 2
     $longerRungs.Add([ordered]@{
-        id = 'minute'; name = 'minute'; group = 'calendar'; keeper = 'UTC / wall clock'
+        id = 'minute'; name = 'minute'; group = 'calendar'; keeper = 'wall clock'
         unitSeconds = $Script:LadderSecondsPerMinute; fraction = $minuteFraction; hasPosition = $true
         valueText = $minutePercentText; percentText = $minutePercentText; uncertaintyText = $calendarUncDisplay
         provenance = 'C'; source = "wall-clock+$Source"; openEnded = $false; detailNote = ''
@@ -995,11 +1007,17 @@ function Build-LadderData {
     $hourUncPercent = if ($null -ne $effectiveWallSecondsUnc) { ($effectiveWallSecondsUnc / $Script:LadderSecondsPerHour) * 100.0 } else { $null }
     $hourPercentText = Format-LadderPercent -Percent ($hourFraction * 100.0) -UncertaintyPercent $hourUncPercent -TargetDecimals 3
     $longerRungs.Add([ordered]@{
-        id = 'hour'; name = 'hour'; group = 'calendar'; keeper = 'UTC / wall clock'
+        id = 'hour'; name = 'hour'; group = 'calendar'; keeper = 'wall clock'
         unitSeconds = $Script:LadderSecondsPerHour; fraction = $hourFraction; hasPosition = $true
         valueText = $hourPercentText; percentText = $hourPercentText; uncertaintyText = $calendarUncDisplay
         provenance = 'C'; source = "wall-clock+$Source"; openEnded = $false; detailNote = ''
     })
+
+    # Clarity pass: every clock time on the ladder names its zone as an offset from UTC
+    # (e.g. UTC-06:00); "local" alone read wrong when the laptop runs on UTC.
+    $offsetSign = if ($LocalUtcOffset -lt [TimeSpan]::Zero) { '-' } else { '+' }
+    $offsetAbs = $LocalUtcOffset.Duration()
+    $zoneLabelText = 'UTC' + $offsetSign + $offsetAbs.Hours.ToString('00', $invariantCulture) + ':' + $offsetAbs.Minutes.ToString('00', $invariantCulture)
 
     # Day (plus NOAA sunrise and sunset for Kansas City stand-in, +- 2 min)
     $dayElapsedSec = $localWallDateTime.TimeOfDay.TotalSeconds
@@ -1012,7 +1030,8 @@ function Build-LadderData {
         -LongitudeDeg ([double]$solarStandIn.longitudeDeg) `
         -UtcOffset $LocalUtcOffset
     if ($solarInfo.valid) {
-        $solarDetailText = "sunrise $($solarInfo.sunriseText)  sunset $($solarInfo.sunsetText) ($($solarStandIn.label), $plusMinusGlyph 2 min)"
+        # One separator style (mid-dot), the zone named, and the stand-in said in words.
+        $solarDetailText = "sunrise $($solarInfo.sunriseText) $midDotGlyph sunset $($solarInfo.sunsetText) ($zoneLabelText, $plusMinusGlyph 2 min) $midDotGlyph $($solarStandIn.name) stands in for yours"
     } else {
         $solarDetailText = "sunrise/sunset -- ($($solarInfo.reason); $($solarStandIn.label))"
     }
@@ -1050,14 +1069,14 @@ function Build-LadderData {
         $lunarUncPercent = ($lunarAgeSecUnc / ($lunarInfo.lunationDays * $Script:LadderSecondsPerDay)) * 100.0
         $lunarPercentText = Format-LadderPercent -Percent $lunarInfo.percent -UncertaintyPercent $lunarUncPercent -TargetDecimals 1
         $lunarUncText = "$plusMinusGlyph 2 min"
-        $lunarDetailNote = "next new moon $nextNewMoonText (local, $plusMinusGlyph 2 min)"
+        $lunarDetailNote = "next new moon $nextNewMoonText ($zoneLabelText, $plusMinusGlyph 2 min)"
     } else {
         # Without a verified live clock +- bound, do not claim 2-minute precision or 2 decimal places.
         $wholeLunarDays = [Math]::Round($lunarInfo.ageDays, 0, [System.MidpointRounding]::AwayFromZero)
         $lunarAgeText = $wholeLunarDays.ToString('0', $invariantCulture)
         $lunarPercentText = Format-LadderPercent -Percent $lunarInfo.percent -UncertaintyPercent $null -TargetDecimals 2
         $lunarUncText = "$plusMinusGlyph --"
-        $lunarDetailNote = "next new moon $nextNewMoonText (local; algorithm $plusMinusGlyph 2 min)"
+        $lunarDetailNote = "next new moon $nextNewMoonText ($zoneLabelText, $plusMinusGlyph 2 min)"
     }
     $longerRungs.Add([ordered]@{
         id = 'month'; name = 'month'; group = 'calendar'; keeper = 'Moon (Meeus ch. 49)'
@@ -1089,7 +1108,7 @@ function Build-LadderData {
         dayOfYear = $yearDayNumber; daysInYear = $yearTotalDays
         valueText = "day $yearDayNumber/$yearTotalDays ($yearPercentText)"; percentText = $yearPercentText
         uncertaintyText = $calendarUncDisplay; provenance = 'C'; source = 'gregorian+meeus:ch27'
-        openEnded = $false; detailNote = "next $($solsticeInfo.kind) $solsticeLocalText (local, $plusMinusGlyph 2 min)"
+        openEnded = $false; detailNote = "next $($solsticeInfo.kind) $solsticeLocalText ($zoneLabelText, $plusMinusGlyph 2 min)"
         keeperNote = $yearKeeperNote
     })
 
@@ -1113,12 +1132,12 @@ function Build-LadderData {
     $altDecadeLabel = "$altDecadeStartYear-$altDecadeEndYear"
 
     $longerRungs.Add([ordered]@{
-        id = 'decade'; name = 'decade'; group = 'calendar'; keeper = "Gregorian ($($decadeStartYear)s)"
+        id = 'decade'; name = 'decade'; group = 'calendar'; keeper = 'Gregorian calendar'
         unitSeconds = $decadeTotalSeconds; fraction = $decadeFraction; hasPosition = $true
         decadeName = "$($decadeStartYear)s"; valueText = "$($decadeStartYear)s ($decadePercentText)"
         percentText = $decadePercentText; uncertaintyText = $calendarUncDisplay
         provenance = 'C'; source = 'gregorian-calendar'; openEnded = $false
-        detailNote = "$altDecadeLabel (no year 0): $altDecadePercentText"
+        detailNote = "or $altDecadeLabel (counting from year 1): $altDecadePercentText"
         altDecadeLabel = $altDecadeLabel; altDecadePercentText = $altDecadePercentText
     })
 
@@ -1132,7 +1151,7 @@ function Build-LadderData {
     $centuryUncPercent = if ($null -ne $effectiveWallSecondsUnc) { ($effectiveWallSecondsUnc / $centuryTotalSeconds) * 100.0 } else { $null }
     $centuryPercentText = Format-LadderPercent -Percent ($centuryFraction * 100.0) -UncertaintyPercent $centuryUncPercent -TargetDecimals 2
     $longerRungs.Add([ordered]@{
-        id = 'century'; name = 'century'; group = 'calendar'; keeper = "Gregorian ($centuryStartYear-$centuryEndYear)"
+        id = 'century'; name = 'century'; group = 'calendar'; keeper = 'Gregorian calendar'
         unitSeconds = $centuryTotalSeconds; fraction = $centuryFraction; hasPosition = $true
         valueText = "$centuryStartYear-$centuryEndYear ($centuryPercentText)"; percentText = $centuryPercentText
         uncertaintyText = $calendarUncDisplay; provenance = 'C'; source = 'gregorian-calendar'
@@ -1149,7 +1168,7 @@ function Build-LadderData {
     $millenniumUncPercent = if ($null -ne $effectiveWallSecondsUnc) { ($effectiveWallSecondsUnc / $millenniumTotalSeconds) * 100.0 } else { $null }
     $millenniumPercentText = Format-LadderPercent -Percent ($millenniumFraction * 100.0) -UncertaintyPercent $millenniumUncPercent -TargetDecimals 3
     $longerRungs.Add([ordered]@{
-        id = 'millennium'; name = 'millennium'; group = 'calendar'; keeper = "Gregorian ($millenniumStartYear-$millenniumEndYear)"
+        id = 'millennium'; name = 'millennium'; group = 'calendar'; keeper = 'Gregorian calendar'
         unitSeconds = $millenniumTotalSeconds; fraction = $millenniumFraction; hasPosition = $true
         valueText = "$millenniumStartYear-$millenniumEndYear ($millenniumPercentText)"; percentText = $millenniumPercentText
         uncertaintyText = $calendarUncDisplay; provenance = 'C'; source = 'gregorian-calendar'
@@ -1182,7 +1201,7 @@ function Build-LadderData {
                 id = $rockId; name = $rockId; labelName = [string]$rockSpec.name; group = 'rock'
                 keeper = [string]$rockSpec.keeper; unitSeconds = ($yearsIn * $Script:LadderSecondsPerJulianYear)
                 fraction = $null; hasPosition = $false; yearsIn = [int64][Math]::Round($yearsIn, 0, [System.MidpointRounding]::AwayFromZero)
-                yearsInText = $yearsInRoundedText; valueText = "$($rockSpec.name) $yearsInRoundedText yr"
+                yearsInText = $yearsInRoundedText; valueText = "$($rockSpec.name) $yearsInRoundedText yr in"
                 percentText = '--'; percentReason = 'no end defined'
                 uncertaintyText = "$plusMinusGlyph $($rockSpec.uncertaintyYears) yr"
                 uncertaintyYears = [double]$rockSpec.uncertaintyYears
@@ -1202,7 +1221,8 @@ function Build-LadderData {
                 $uncDisplay = "$plusMinusGlyph $uncMaText Ma"
                 $detailNoteText = ''
             } else {
-                $uncDisplay = "$plusMinusGlyph --"
+                # Clarity pass: say why in the +- column itself (17 columns) instead of a sub-line.
+                $uncDisplay = "$plusMinusGlyph -- (none given)"
                 $detailNoteText = [string]$rockSpec.uncertaintyReason
             }
             $rockEntry = [ordered]@{
@@ -1283,9 +1303,11 @@ function Build-LadderData {
     }
     if ($null -ne $numericUncertaintySec) {
         $laptopUncDisplay = "$plusMinusGlyph $liveUncSecText s"
-        $handoverDescription = "rock uncertainty ($plusMinusGlyph $($ageRung.uncertaintyYears) yr) > laptop ($laptopUncDisplay); bars open-ended above"
+        # Clarity pass: plain words for the handover (no "open-ended", no "vs"); kept short enough
+        # that the 100-column divider keeps its trailing rule glyphs even with 3-4 decimal +- values.
+        $handoverDescription = "from here up, rock dates ($plusMinusGlyph $($ageRung.uncertaintyYears) yr+) outweigh your laptop's $laptopUncDisplay; no end yet, so no %"
     } else {
-        $handoverDescription = "rock uncertainty ($plusMinusGlyph $($ageRung.uncertaintyYears) yr) vs laptop ($plusMinusGlyph --); bars open-ended above"
+        $handoverDescription = "from here up, dates come from rock and stars ($plusMinusGlyph $($ageRung.uncertaintyYears) yr or more); no end yet, so no %"
     }
     $handoverInfo = [ordered]@{
         beforeRungId    = 'age'
@@ -1321,9 +1343,10 @@ function Build-LadderData {
         leftBoundText        = '--'
         # Z lifetime = hbar / Gamma_Z = 6.582119569e-25 GeV s / (2.4955 +/- 0.0023 GeV) (PDG 2024)
         # = (2.638 +/- 0.002) x 10^-25 s; the +/- is carried from the measured width.
-        leftBoundReason      = "left of Z boson lifetime ((2.638 $plusMinusGlyph 0.002) x 10^-25 s, hbar/width)"
+        # Said in yoctoseconds so it reads against the ruler's 1 ys edge: 0.2638 ys is left of it.
+        leftBoundReason      = "the Z boson lives 0.2638 $plusMinusGlyph 0.0002 ys"
         rightBoundText       = '--'
-        rightBoundReason     = 'older than the universe (13.787 Ga, read through the standard model)'
+        rightBoundReason     = 'before the universe began, as read through the standard model'
         oneSecondNormalized  = $oneSecondNormalized
         liveUncSeconds       = $numericUncertaintySec
         liveUncNormalized    = $liveUncNormalized

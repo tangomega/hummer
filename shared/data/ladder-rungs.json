@@ -48,7 +48,7 @@
       "kind": "ma",
       "startMa": 2.58,
       "uncertaintyMa": null,
-      "uncertaintyReason": "ICS chart gives no +/-",
+      "uncertaintyReason": "the ICS chart gives no uncertainty",
       "method": "GSSP Monte San Nicola",
       "keeper": "ICS (Monte San Nicola)",
       "source": "ICS International Chronostratigraphic Chart",
@@ -89,7 +89,7 @@
       "ageMa": 4567.3,
       "uncertaintyMa": 0.16,
       "method": "U-Pb, calcium-aluminium-rich inclusions in meteorites",
-      "keeper": "CAIs (U-Pb meteorites)",
+      "keeper": "oldest meteorite grains (U-Pb)",
       "source": "Connelly et al. 2012 (CAIs U-Pb)",
       "provenance": "S",
       "endDefined": true
