@@ -205,7 +205,8 @@ Test-Case 'Receipt scrubs computer name, user name, user paths, emails, and omit
 
 Test-Case 'Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux' {
     $winDir = Get-FractionClockReceiptDirectory -OnWindows $true -DocumentsPath 'C:/FakeDocs'
-    Assert-Equal (Join-Path 'C:/FakeDocs' 'fraction-clock') $winDir
+    # Path.Combine so the expected value also builds on Linux, where Join-Path rejects the C: drive.
+    Assert-Equal ([System.IO.Path]::Combine('C:/FakeDocs', 'fraction-clock')) $winDir
 
     $linuxDir = Get-FractionClockReceiptDirectory -OnWindows $false -HomePath '/home/pi'
     Assert-Equal (Join-Path '/home/pi' 'fraction-clock') $linuxDir
