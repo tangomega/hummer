@@ -129,6 +129,44 @@ Test-Case 'One real request over loopback: stamp taken when the request arrives,
     }
 }
 
+Test-Case 'A spare connection that never sends (as phone browsers open) does not stall or stop the server' {
+    # Find a free loopback port, then let the server bind it.
+    $portFinder = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+    $portFinder.Start()
+    $freePort = ([System.Net.IPEndPoint]$portFinder.LocalEndpoint).Port
+    $portFinder.Stop()
+
+    # The phone side runs in its own runspace (works in 5.1 and 7): one idle socket first,
+    # then a real request on a second socket while the idle one stays open.
+    $phoneSide = [powershell]::Create()
+    [void]$phoneSide.AddScript({
+        param($targetPort)
+        Start-Sleep -Milliseconds 700
+        $idleSocket = New-Object System.Net.Sockets.TcpClient
+        $idleSocket.Connect([System.Net.IPAddress]::Loopback, $targetPort)
+        $realSocket = New-Object System.Net.Sockets.TcpClient
+        $realSocket.Connect([System.Net.IPAddress]::Loopback, $targetPort)
+        $realSocket.ReceiveTimeout = 5000
+        $realStream = $realSocket.GetStream()
+        $requestBytes = [System.Text.Encoding]::ASCII.GetBytes("GET /now?n=0 HTTP/1.1`r`nHost: test`r`n`r`n")
+        $realStream.Write($requestBytes, 0, $requestBytes.Length)
+        $responseText = (New-Object System.IO.StreamReader($realStream, [System.Text.Encoding]::ASCII)).ReadToEnd()
+        $realSocket.Close()
+        $idleSocket.Close()
+        return $responseText
+    }).AddArgument($freePort)
+    $phoneHandle = $phoneSide.BeginInvoke()
+    try {
+        $serverLines = @(Start-PhonePageServer -Port $freePort -Offline -MaxRequests 1)
+        $phoneResponse = [string]($phoneSide.EndInvoke($phoneHandle) | Select-Object -First 1)
+    } finally {
+        $phoneSide.Dispose()
+    }
+    Assert-Match $phoneResponse '^HTTP/1\.1 200 OK'
+    Assert-Match $phoneResponse '"laptopUnixMs":'
+    Assert-True ($serverLines.Count -gt 0) 'server printed its banner'
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode

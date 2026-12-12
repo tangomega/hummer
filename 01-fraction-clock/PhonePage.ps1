@@ -438,6 +438,33 @@ function Invoke-PhonePageServeOnce {
     )
 
     $tcpClient = $Listener.AcceptTcpClient()
+    return Invoke-PhonePageServeClient -TcpClient $tcpClient -LaptopStatusProvider $LaptopStatusProvider -Version $Version -ClockProvider $ClockProvider
+}
+
+function Invoke-PhonePageServeClient {
+    <#
+    What it does:
+      Serves one already-accepted connection: reads its request line, stamps the laptop clock
+      right then (before anything else), routes it, writes the response and closes it.
+      The connection is always closed, even when reading or writing fails.
+    Inputs:
+      TcpClient [System.Net.Sockets.TcpClient] - an accepted connection.
+      LaptopStatusProvider [scriptblock] - returns the current laptop status; given the path.
+      Version [string] - app version.
+      ClockProvider [scriptblock or null] - test hook returning the laptop UTC DateTime.
+    Outputs:
+      Ordered hashtable {path, status, laptopUnixMs}. Throws if the socket fails.
+    Units:
+      laptopUnixMs in milliseconds (ms).
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$TcpClient,
+        [Parameter(Mandatory = $true)][scriptblock]$LaptopStatusProvider,
+        [string]$Version = '--',
+        [scriptblock]$ClockProvider = $null
+    )
+
+    $tcpClient = $TcpClient
     try {
         $tcpClient.ReceiveTimeout = 3000
         $tcpClient.SendTimeout = 3000
@@ -575,6 +602,10 @@ function Start-PhonePageServer {
     $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Any, $Port)
     $listener.Start()
     $servedCount = 0
+    # Accepted connections that have not sent their request yet (see the accept loop below).
+    $waitingClients = New-Object System.Collections.Generic.List[object]
+    # WHY 10 s: long enough for a slow phone on weak Wi-Fi, short enough that spare connections do not pile up.
+    $idleConnectionLimitSeconds = 10
     try {
         $triangleGlyph = [string][char]0x25B8
         Write-Output "t$triangleGlyph fraction clock $Version $midDotGlyph phone page"
@@ -601,14 +632,37 @@ function Start-PhonePageServer {
 
         while ($true) {
             if ($MaxRequests -gt 0 -and $servedCount -ge $MaxRequests) { break }
-            if ($listener.Pending()) {
-                $serveResult = Invoke-PhonePageServeOnce -Listener $listener -LaptopStatusProvider $statusProvider -Version $Version
-                $servedCount++
-                if ($serveResult.path.Split('?')[0] -ne '/now') {
-                    Write-Output ("{0} {1} {2}" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $serveResult.status, $serveResult.path)
-                }
-                continue
+            # Accept every waiting connection without reading it yet. WHY: phone browsers
+            # (Safari, Chrome) open spare connections ahead of time and may never send on them;
+            # a blocking read on such a socket used to stall the page and then stop the server.
+            while ($listener.Pending()) {
+                $waitingClients.Add([pscustomobject]@{ client = $listener.AcceptTcpClient(); acceptedUtc = [DateTime]::UtcNow })
             }
+            $servedThisPass = $false
+            foreach ($waitingEntry in $waitingClients.ToArray()) {
+                $waitingSeconds = ([DateTime]::UtcNow - $waitingEntry.acceptedUtc).TotalSeconds
+                $bytesWaiting = 0
+                try { $bytesWaiting = $waitingEntry.client.Available } catch { $bytesWaiting = -1 }
+                if ($bytesWaiting -gt 0) {
+                    [void]$waitingClients.Remove($waitingEntry)
+                    try {
+                        $serveResult = Invoke-PhonePageServeClient -TcpClient $waitingEntry.client -LaptopStatusProvider $statusProvider -Version $Version
+                        $servedCount++
+                        $servedThisPass = $true
+                        if ($serveResult.path.Split('?')[0] -ne '/now') {
+                            Write-Output ("{0} {1} {2}" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $serveResult.status, $serveResult.path)
+                        }
+                    } catch {
+                        # One broken connection never stops the server; the phone simply retries.
+                        Write-Output ("{0} -- connection dropped ({1})" -f [DateTime]::UtcNow.ToString('HH:mm:ss'), $_.Exception.GetType().Name)
+                    }
+                } elseif ($bytesWaiting -lt 0 -or $waitingSeconds -ge $idleConnectionLimitSeconds) {
+                    # Spare connection that never sent a request: close it quietly.
+                    [void]$waitingClients.Remove($waitingEntry)
+                    try { $waitingEntry.client.Close() } catch { }
+                }
+            }
+            if ($servedThisPass) { continue }
             # Poll at a human pace; stop on q when a real console is attached.
             $keyWaiting = $false
             try { $keyWaiting = (-not [Console]::IsInputRedirected) -and [Console]::KeyAvailable } catch { $keyWaiting = $false }
@@ -619,6 +673,7 @@ function Start-PhonePageServer {
             Start-Sleep -Milliseconds 15
         }
     } finally {
+        foreach ($waitingEntry in $waitingClients) { try { $waitingEntry.client.Close() } catch { } }
         $listener.Stop()
     }
 }
