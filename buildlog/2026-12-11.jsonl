@@ -12041,3 +12041,85 @@
 {"t":"2026-12-11T23:03:06.143Z","kind":"out","cmd":"run-tests.ps1","line":"all suites ..... 20 runs across 2 engine(s), 0 failed, 0 warned"}
 {"t":"2026-12-11T23:03:06.167Z","kind":"exit","cmd":"run-tests.ps1","line":"","exit":0}
 {"t":"2026-12-11T23:05:09.340Z","kind":"start","cmd":"git add -A","line":""}
+{"t":"2026-12-11T23:05:09.431Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027.agents/rules/shared.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.437Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-fraction-clock/FractionClockScreens.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.441Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-fraction-clock/fraction-clock.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.445Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u002701-fraction-clock/tests/FractionClockV2.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.457Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/2026-12-11.jsonl\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.490Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/plans/10-commit11-descent.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.492Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027buildlog/steps.md\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.495Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027shared/TimeScales.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.497Z","kind":"err","cmd":"git add -A","line":"warning: in the working copy of \u0027shared/tests/TimeScales.Tests.ps1\u0027, LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-11T23:05:09.505Z","kind":"exit","cmd":"git add -A","line":"","exit":0}
+{"t":"2026-12-11T23:05:09.928Z","kind":"start","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":""}
+{"t":"2026-12-11T23:05:10.686Z","kind":"commit","cmd":"git commit","line":"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule","hash":"0e090b4554f8b5272c600d3e7f6ca7133cfb1d5d","message":"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule","files":[".agents/rules/shared.md","01-fraction-clock/FractionClockScreens.ps1","01-fraction-clock/fraction-clock.ps1","01-fraction-clock/tests/FractionClockV2.Tests.ps1","buildlog/2026-12-11.jsonl","buildlog/plans/10-commit11-descent.md","buildlog/steps.md","research/time-scales.md","shared/TimeScales.ps1","shared/data/leap-seconds.json","shared/tests/TimeScales.Tests.ps1"]}
+{"t":"2026-12-11T23:05:10.772Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":"[main 0e090b4] Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule"}
+{"t":"2026-12-11T23:05:10.779Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" Date: Fri Dec 11 16:55:23 2026 -0600"}
+{"t":"2026-12-11T23:05:10.781Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" 11 files changed, 5418 insertions(+), 982 deletions(-)"}
+{"t":"2026-12-11T23:05:10.782Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" create mode 100644 buildlog/plans/10-commit11-descent.md"}
+{"t":"2026-12-11T23:05:10.784Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" create mode 100644 research/time-scales.md"}
+{"t":"2026-12-11T23:05:10.786Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" create mode 100644 shared/TimeScales.ps1"}
+{"t":"2026-12-11T23:05:10.809Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" create mode 100644 shared/data/leap-seconds.json"}
+{"t":"2026-12-11T23:05:10.811Z","kind":"out","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":" create mode 100644 shared/tests/TimeScales.Tests.ps1"}
+{"t":"2026-12-11T23:05:10.818Z","kind":"exit","cmd":"git commit --amend -m \"Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule\"","line":"","exit":0}
+{"t":"2026-12-11T23:05:17.062Z","kind":"start","cmd":"git status -s","line":""}
+{"t":"2026-12-11T23:05:17.195Z","kind":"out","cmd":"git status -s","line":" M buildlog/2026-12-11.jsonl"}
+{"t":"2026-12-11T23:05:17.203Z","kind":"exit","cmd":"git status -s","line":"","exit":0}
+{"t":"2026-12-11T23:05:17.820Z","kind":"start","cmd":"git log -n 2 --oneline","line":""}
+{"t":"2026-12-11T23:05:17.952Z","kind":"out","cmd":"git log -n 2 --oneline","line":"0e090b4 Commit 11: fraction clock v2 step 3 - descent maths, opinions taken off, and verbose-coding rule"}
+{"t":"2026-12-11T23:05:17.956Z","kind":"out","cmd":"git log -n 2 --oneline","line":"203ed91 Commit 10a: rename chapter 1 to fraction clock and round rtt"}
+{"t":"2026-12-11T23:05:17.960Z","kind":"exit","cmd":"git log -n 2 --oneline","line":"","exit":0}
+{"t":"2026-12-11T23:06:43.033Z","kind":"start","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.561Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev                                                2026-12-11T17:06:44-06:00"}
+{"t":"2026-12-11T23:06:48.566Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.568Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: your laptop clock compared with an atomic time server over the network"}
+{"t":"2026-12-11T23:06:48.570Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.572Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"your laptop is 0.11 s slow ± 0.02 s  M · 2 s ago · via time.nist.gov"}
+{"t":"2026-12-11T23:06:48.573Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.574Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"    -0.2 s                   0                   +0.2 s"}
+{"t":"2026-12-11T23:06:48.575Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"    ────────━━━●━━━──────────│─────────────────────────"}
+{"t":"2026-12-11T23:06:48.576Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"              you        true time"}
+{"t":"2026-12-11T23:06:48.577Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.577Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"set 12/11/2026 2:18:04 PM - running on its own crystal since · S"}
+{"t":"2026-12-11T23:06:48.581Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.583Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"enter how we know   f fix it   ? why   q done"}
+{"t":"2026-12-11T23:06:48.584Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.585Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev · how we know                                  2026-12-11T17:06:44-06:00"}
+{"t":"2026-12-11T23:06:48.586Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.587Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: the chain of clocks from this laptop up to UTC, and two local checks"}
+{"t":"2026-12-11T23:06:48.588Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.590Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"this laptop · time.windows.com,0x9 · M · 0 s ago"}
+{"t":"2026-12-11T23:06:48.590Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ time.nist.gov (stratum 1, rtt 39 ms, ± 20 ms) · M · 2 s ago"}
+{"t":"2026-12-11T23:06:48.591Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC(NIST) · primary atomic clock reference · S"}
+{"t":"2026-12-11T23:06:48.593Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"→ UTC · from about 450 clocks in about 80 labs, computed near Paris a month later · S"}
+{"t":"2026-12-11T23:06:48.595Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.597Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"── CHECKS ──────────────────────────────────────────────────────────────────────────────────────────"}
+{"t":"2026-12-11T23:06:48.599Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"work login (Kerberos) ......................................... 0.13 s \u003c 300 s (MaxClockSkew) [ OK ]"}
+{"t":"2026-12-11T23:06:48.602Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"w32time sync .................................................. synced (time.windows.com,0x9) [ OK ]"}
+{"t":"2026-12-11T23:06:48.605Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.607Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"enter opinions taken off   b back   ? why   q done"}
+{"t":"2026-12-11T23:06:48.608Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.613Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"t▸ fraction clock 2.0.0-dev · opinions taken off                           2026-12-11T17:06:44-06:00"}
+{"t":"2026-12-11T23:06:48.613Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.618Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"what you are looking at: one instant, with each human or earthly convention removed in turn"}
+{"t":"2026-12-11T23:06:48.618Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.618Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"wall         2026-12-11T17:06:47.98-06:00 ± 0.02 s (Central Standard Time) ....................... C"}
+{"t":"2026-12-11T23:06:48.618Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             - your time zone"}
+{"t":"2026-12-11T23:06:48.618Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"world        2026-12-11T23:06:47.98Z ± 0.02 s .................................................... M"}
+{"t":"2026-12-11T23:06:48.627Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             - months and years"}
+{"t":"2026-12-11T23:06:48.629Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"day count    JD 2461386.4630554 ± 0.0000002, 9868.40713 turns ± 0.00001 (UT1=UTC) ................ C"}
+{"t":"2026-12-11T23:06:48.633Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             - leap seconds (37 so far)"}
+{"t":"2026-12-11T23:06:48.633Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"atoms        2026-12-11T23:07:24.98 TAI ± 0.02 s (TAI-UTC = 37 s, 158 d ago) ..................... S"}
+{"t":"2026-12-11T23:06:48.635Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             + 32.184 s, defined for astronomers"}
+{"t":"2026-12-11T23:06:48.637Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"astronomers  2026-12-11T23:07:57.17 TT ± 0.02 s (J2000 +9841.4638561 ± 0.0000002 d) .............. C"}
+{"t":"2026-12-11T23:06:48.639Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             - the Earth\u0027s and Sun\u0027s gravity"}
+{"t":"2026-12-11T23:06:48.641Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"sun-free     2026-12-11T23:08:21.61 TCB ± 0.02 s (+24.44 s vs TT, defined) ....................... C"}
+{"t":"2026-12-11T23:06:48.645Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"             - everything human"}
+{"t":"2026-12-11T23:06:48.645Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"caesium      7 816 517 565.7 x 10^9 ± 0.2 x 10^9 (since J2000) ................................... C"}
+{"t":"2026-12-11T23:06:48.649Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":""}
+{"t":"2026-12-11T23:06:48.649Z","kind":"out","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"enter the ladder   b back   ? why   q done"}
+{"t":"2026-12-11T23:06:48.661Z","kind":"exit","cmd":"01-fraction-clock/fraction-clock.ps1 -Plain","line":"","exit":0}
+{"t":"2026-12-11T23:07:39.194Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-11T23:07:41.654Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-11T23:07:41.662Z","kind":"err","cmd":"git push origin main","line":"   203ed91..0e090b4  main -\u003e main"}
+{"t":"2026-12-11T23:07:41.695Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}

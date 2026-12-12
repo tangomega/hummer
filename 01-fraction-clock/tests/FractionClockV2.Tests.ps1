@@ -412,6 +412,12 @@ Test-Case 'CLI offline -Plain renders v2 screens and -Detail preserves v1 full r
     Assert-Match $descentOnlyResult.out 'opinions taken off'
     Assert-NotMatch $descentOnlyResult.out 'your laptop clock compared'
 
+    $ladderOnlyResult = & $invokeCliSubprocess @('-Offline', '-Plain', '-Screen', 'ladder')
+    Assert-Equal $v2CliResult.code $ladderOnlyResult.code
+    Assert-Match $ladderOnlyResult.out 'SHORTER \(YOCTO TO SECOND\)'
+    Assert-Match $ladderOnlyResult.out 'LONGER \(SECOND TO UNIVERSE\)'
+    Assert-Match $ladderOnlyResult.out 'ALL OF TIME \(1 YS TO UNIVERSE\)'
+
     $v1CliResult = & $invokeCliSubprocess @('-Offline', '-Plain', '-Detail', '-Width', '80')
     Assert-Equal $v2CliResult.code $v1CliResult.code
     Assert-Match $v1CliResult.out 'HOST CLOCK'
@@ -632,9 +638,9 @@ Test-Case 'Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/
     Assert-Equal 37 ([int]$roundTripped.descent.tai.taiMinusUtcSeconds)
 }
 
-Test-Case 'Enter from how-we-know reaches opinions-taken-off and enter from there reaches the-ladder stub' {
+Test-Case 'Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively' {
     $testBundle = New-V2TestBundle -SyncedW32 $true -EmptyDiary $true
-    $primaryProbe = New-V2TestProbe -OffsetMs 360.0 -UncToUtcMs 20.0 -ObservedAtUtc $testBundle.nowUtc
+    $primaryProbe = New-V2TestProbe -OffsetMs 500.0 -UncToUtcMs 20.0 -ObservedAtUtc $testBundle.nowUtc
     $sntpResult = [ordered]@{ probes = @($primaryProbe); chains = @(); queriesUsed = 1; maxQueries = 6 }
     $v2Report = Build-FractionClockV2Data `
         -HostClockResult $testBundle.hostClk `
@@ -646,7 +652,7 @@ Test-Case 'Enter from how-we-know reaches opinions-taken-off and enter from ther
     $homeScreen = Build-FractionClockHomeScreen -V2Data $v2Report
     $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width 100
     $descentScreen = Build-FractionClockDescentScreen -V2Data $v2Report -Width 100
-    $ladderScreen = Build-FractionClockLadderStubScreen -V2Data $v2Report
+    $ladderScreen = Build-FractionClockLadderScreen -V2Data $v2Report -Width 100
 
     $capturedLines = New-Object System.Collections.Generic.List[string]
     $sessionResult = Invoke-TangoScreenSession `
@@ -654,10 +660,99 @@ Test-Case 'Enter from how-we-know reaches opinions-taken-off and enter from ther
         -Width 100 `
         -PaceMs 0 `
         -NoAnim `
-        -ScriptedKeys @('enter', 'enter', 'enter', 'b', 'b', 'q') `
+        -ScriptedKeys @('enter', 'enter', 'enter', '[', 'b', ']', 'b', 'a', 'b', 'b', 'q') `
         -OutWriter { param($lineText) $capturedLines.Add($lineText) }
 
-    Assert-Equal 'home,how-we-know,opinions-taken-off,the-ladder,opinions-taken-off,how-we-know' ($sessionResult.visited -join ',')
+    Assert-Equal 'home,how-we-know,opinions-taken-off,the-ladder,the-ladder-shorter,the-ladder,the-ladder-longer,the-ladder,the-ladder-all,the-ladder,opinions-taken-off' ($sessionResult.visited -join ',')
+
+    # Verify each individual ladder view keeps 'what you are looking at', view-accurate footer, and side separation.
+    $ladderHomeLines = Render-TangoScreen -Screen $ladderScreen -Width 100 -Plain
+    $ladderHomeText = $ladderHomeLines -join "`n"
+    Assert-Match $ladderHomeText 'what you are looking at:'
+    Assert-Match $ladderHomeText '(?m)^second\s'
+    Assert-NotMatch $ladderHomeText '(?m)^minute\s'
+    Assert-NotMatch $ladderHomeText '(?m)^milli\s'
+    Assert-Match $ladderHomeText 'down/\[ shorter   up/\] longer   a all of time   b back   \? why   q done'
+    Assert-Equal 0 (Test-TangoOutputLint -Lines $ladderHomeLines -Width 100 -Plain).Count
+
+    $shorterLines = Render-TangoScreen -Screen $ladderScreen.subViews['shorter'] -Width 100 -Plain
+    $shorterText = $shorterLines -join "`n"
+    Assert-Match $shorterText 'what you are looking at:'
+    Assert-NotMatch $shorterText '(?m)^minute\s'
+    Assert-NotMatch $shorterText '(?m)^universe\s'
+    Assert-Match $shorterText 'a all of time   b back   \? why   q done'
+    $yoctoIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^yocto\s' })
+    $milliIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^milli\s' })
+    $secondIdx = [Array]::FindIndex($shorterLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^second\s' })
+    Assert-True ($yoctoIdx -ge 0 -and $milliIdx -gt $yoctoIdx -and $secondIdx -eq ($milliIdx + 1)) 'shorter view must order yocto at top and milli immediately above second'
+    Assert-Equal 0 (Test-TangoOutputLint -Lines $shorterLines -Width 100 -Plain).Count
+
+    $longerLines = Render-TangoScreen -Screen $ladderScreen.subViews['longer'] -Width 100 -Plain
+    $longerText = $longerLines -join "`n"
+    Assert-Match $longerText 'what you are looking at:'
+    Assert-NotMatch $longerText '(?m)^yocto\s'
+    Assert-NotMatch $longerText '(?m)^milli\s'
+    Assert-Match $longerText 'handover:'
+    Assert-Match $longerText 'read through the standard model'
+    Assert-Match $longerText 'a all of time   b back   \? why   q done'
+    $longerSecondIdx = [Array]::FindIndex($longerLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^second\s' })
+    $longerMinuteIdx = [Array]::FindIndex($longerLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^minute\s' })
+    $longerUniverseIdx = [Array]::FindIndex($longerLines, [Predicate[string]]{ param($lineItem) $lineItem -match '^universe\s' })
+    Assert-True ($longerSecondIdx -ge 0 -and $longerMinuteIdx -gt $longerSecondIdx -and $longerUniverseIdx -gt $longerMinuteIdx) 'longer view must put second at top and minute..universe below'
+    Assert-Equal 0 (Test-TangoOutputLint -Lines $longerLines -Width 100 -Plain).Count
+
+    $allLines = Render-TangoScreen -Screen $ladderScreen.subViews['all'] -Width 100 -Plain
+    $allText = $allLines -join "`n"
+    Assert-Match $allText 'what you are looking at:'
+    Assert-Match $allText '1 ys'
+    Assert-Match $allText '13\.787 Ga'
+    Assert-Match $allText 'left of Z boson'
+    Assert-Match $allText 'older than univ'
+    Assert-Match $allText 'b back   \? why   q done'
+    Assert-Equal 0 (Test-TangoOutputLint -Lines $allLines -Width 100 -Plain).Count
+}
+
+Test-Case 'Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms' {
+    $fixedInstant = Parse-DiaryUtcTime '2026-12-11T20:40:07Z'
+    $testBundle = New-V2TestBundle -SyncedW32 $true -EmptyDiary $true -NowUtc $fixedInstant
+    $primaryProbe = New-V2TestProbe -OffsetMs 500.0 -UncToUtcMs 20.0 -ObservedAtUtc $fixedInstant
+    $sntpResult = [ordered]@{ probes = @($primaryProbe); chains = @(); queriesUsed = 1; maxQueries = 6 }
+
+    $v2Report = Build-FractionClockV2Data `
+        -HostClockResult $testBundle.hostClk `
+        -W32TimeResult $testBundle.w32 `
+        -SyncDiaryResult $testBundle.diary `
+        -SntpResult $sntpResult `
+        -GeneratedAtUtc $fixedInstant
+
+    $plainLadderScreen = Build-FractionClockLadderPlainScreen -V2Data $v2Report -Width 100
+    $plainLines = Render-TangoScreen -Screen $plainLadderScreen -Width 100 -Plain
+    $plainJoined = $plainLines -join "`n"
+    $shorterHeaderPos = $plainJoined.IndexOf('SHORTER (YOCTO TO SECOND)')
+    $longerHeaderPos = $plainJoined.IndexOf('LONGER (SECOND TO UNIVERSE)')
+    Assert-True ($shorterHeaderPos -ge 0 -and $longerHeaderPos -gt $shorterHeaderPos) 'plain ladder must print shorter list then longer list'
+    Assert-Equal 0 (Test-TangoOutputLint -Lines $plainLines -Width 100 -Plain -Report $v2Report).Count
+
+    $jsonRoundTrip = (ConvertTo-Json -InputObject $v2Report -Depth 10) | ConvertFrom-Json
+    Assert-Equal 25 ([int]$jsonRoundTrip.ladder.totalRungs)
+
+    # Animation skipped in -Plain and redirected output; ~300 ms paced when ForceRender is set.
+    $plainAnim = Show-FractionClockLadderTransition -Direction 'shorter' -SecondRowText 'second' -Plain -ForceRender -FrameWriter { param($frameInfo) }
+    Assert-False $plainAnim.shown
+
+    $fallFrames = New-Object System.Collections.Generic.List[object]
+    $fallPaced = Show-FractionClockLadderTransition -Direction 'shorter' -SecondRowText 'second' -ForceRender -FrameWriter { param($frameInfo) $fallFrames.Add($frameInfo) }
+    Assert-True $fallPaced.shown
+    Assert-Equal 5 $fallFrames.Count
+    Assert-True ($fallFrames[4].row -gt $fallFrames[0].row) 'fall moves downward'
+    Assert-True ($fallPaced.elapsedMs -ge 200 -and $fallPaced.elapsedMs -lt 800) "expected ~300 ms fall animation, got $($fallPaced.elapsedMs) ms"
+
+    $riseFrames = New-Object System.Collections.Generic.List[object]
+    $riseFast = Show-FractionClockLadderTransition -Direction 'longer' -SecondRowText 'second' -NoAnim -ForceRender -FrameWriter { param($frameInfo) $riseFrames.Add($frameInfo) }
+    Assert-True $riseFast.shown
+    Assert-Equal 5 $riseFrames.Count
+    Assert-True ($riseFrames[4].row -lt $riseFrames[0].row) 'rise moves upward'
+    Assert-True ($riseFast.elapsedMs -lt 150)
 }
 
 Test-Case 'Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data' {

@@ -4,8 +4,8 @@ What it does:
   Builds the tangoSHELL v2 data model and 100-column screen definitions for
   01-fraction-clock: Home (answer + 1-2-5 offset ruler + crystal sync line),
   How We Know (SNTP hop chain + Kerberos/w32time checks), Opinions Taken Off
-  (7-step descent stair from wall clock to caesium count), The Ladder (step 4
-  stub), read-only Fix-it advice, and the opening t>s logo drop.
+  (7-step descent stair from wall clock to caesium count), The Ladder (25-rung
+  timescale views + all-of-time log ruler), read-only Fix-it advice, and t>s drop.
 Inputs:
   Collector results (HostClockResult, W32TimeResult, SyncDiaryResult, SntpResult),
   optional leap-second table override, Offline/Strict switches, and terminal Width.
@@ -34,6 +34,11 @@ if (-not (Get-Command Build-TimeScaleDescent -ErrorAction SilentlyContinue)) {
     $repoRootPath = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
     $timeScalesPath = Join-Path (Join-Path $repoRootPath 'shared') 'TimeScales.ps1'
     . $timeScalesPath
+}
+if (-not (Get-Command Build-LadderData -ErrorAction SilentlyContinue)) {
+    $repoRootPath = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+    $ladderPath = Join-Path (Join-Path $repoRootPath 'shared') 'Ladder.ps1'
+    . $ladderPath
 }
 
 $Script:FractionClockScreensDir = $PSScriptRoot
@@ -919,10 +924,25 @@ function Build-FractionClockV2Data {
         -Table $LeapTable `
         -TablePath $LeapTablePath
 
+    $ttMinusUtcSeconds = 69.184
+    if ($null -ne $descentData -and $null -ne $descentData.tai -and $descentData.tai.valid) {
+        $ttMinusUtcSeconds = [double]$descentData.tai.taiMinusUtcSeconds + 32.184
+    }
+    $ladderData = Build-LadderData `
+        -Utc $descentUtc `
+        -LocalUtcOffset $localUtcOffset `
+        -UncertaintySec $descentUncertaintySec `
+        -UncertaintyReason $offlineReason `
+        -ObservedAtUtc $descentObservedUtc `
+        -AgeSeconds $ageSeconds `
+        -Source $descentSource `
+        -TtMinusUtcSeconds $ttMinusUtcSeconds
+
     $reportSections = @(
         (New-TangoSection -Id 'home' -Label 'HOME' -Readings $homeReadings.ToArray()),
         (New-TangoSection -Id 'how-we-know' -Label 'HOW WE KNOW' -Readings $knowReadings.ToArray()),
-        (New-TangoSection -Id 'opinions-taken-off' -Label 'OPINIONS TAKEN OFF' -Readings $descentData.readings)
+        (New-TangoSection -Id 'opinions-taken-off' -Label 'OPINIONS TAKEN OFF' -Readings $descentData.readings),
+        (New-TangoSection -Id 'the-ladder' -Label 'THE LADDER' -Readings $ladderData.readings)
     )
 
     $report = New-TangoReport `
@@ -963,6 +983,7 @@ function Build-FractionClockV2Data {
         checks = $checksList.ToArray()
     }
     $report['descent'] = $descentData
+    $report['ladder'] = $ladderData
     return $report
 }
 
@@ -1435,19 +1456,551 @@ function Build-FractionClockDescentScreen {
         -WhyItems $whyItems
 }
 
-function Build-FractionClockLadderStubScreen {
+function Format-FractionClockLadderBarSpans {
     <#
     What it does:
-      Builds a placeholder Screen for "the ladder" (step 4 of v2 plan), reachable via enter
-      from "opinions taken off".
+      Formats the 14-column bar/position cell for a single ladder rung: a 12-char horizontal
+      track with ember dot for bounded rungs, open-ended dotted bar above handover,
+      'which one: -- ' for sub-second rungs, or 'start . --    ' for universe.
     Inputs:
-      V2Data [hashtable] - canonical v2 report supplying version and header localTime.
+      Rung [hashtable] - rung record from Build-LadderData.
     Outputs:
-      Screen hashtable with id 'the-ladder' and footer 'b back   q done'.
+      Array of ScreenSpan hashtables totaling exactly 14 visible columns.
     Units:
-      None.
+      Positions in terminal columns (12-cell track + 2 trailing spaces).
     #>
-    param([Parameter(Mandatory = $true)]$V2Data)
+    param([Parameter(Mandatory = $true)]$Rung)
+
+    $barGlyph = $Script:TangoScreenGlyph.Bar
+    $ruleGlyph = $Script:TangoScreenGlyph.Rule
+    $dotGlyph = $Script:TangoScreenGlyph.Dot
+    $midDotGlyph = $Script:TangoScreenGlyph.MidDot
+
+    if ($Rung.group -eq 'shorter') {
+        return @((New-TangoScreenSpan -Text 'which one: -- ' -Ink 'ash'))
+    }
+
+    if ($Rung.id -eq 'universe') {
+        $universeEdge = "start $midDotGlyph --    "
+        return @((New-TangoScreenSpan -Text $universeEdge -Ink 'ash'))
+    }
+
+    if ($Rung.openEnded) {
+        # Open-ended rock rungs above handover: 6 filled cells, ember now dot, 5 dotted cells + 2 spaces = 14 cols.
+        $filledRun = $barGlyph * 6
+        $dottedTail = ($midDotGlyph * 5) + '  '
+        return @(
+            (New-TangoScreenSpan -Text $filledRun -Ink 'plum-text'),
+            (New-TangoScreenSpan -Text $dotGlyph -Ink 'ember'),
+            (New-TangoScreenSpan -Text $dottedTail -Ink 'dim')
+        )
+    }
+
+    $trackWidth = 12
+    if ($Rung.hasPosition -and $null -ne $Rung.fraction) {
+        $clampedFraction = [Math]::Max(0.0, [Math]::Min(1.0, [double]$Rung.fraction))
+        $markerColumn = [int][Math]::Round($clampedFraction * [double]($trackWidth - 1), 0, [System.MidpointRounding]::AwayFromZero)
+        $leftCount = $markerColumn
+        $rightCount = ($trackWidth - 1) - $markerColumn
+        $spans = New-Object System.Collections.Generic.List[object]
+        if ($leftCount -gt 0) {
+            $spans.Add((New-TangoScreenSpan -Text ($barGlyph * $leftCount) -Ink 'plum-text'))
+        }
+        $spans.Add((New-TangoScreenSpan -Text $dotGlyph -Ink 'ember'))
+        if ($rightCount -gt 0) {
+            $spans.Add((New-TangoScreenSpan -Text ($ruleGlyph * $rightCount) -Ink 'dim'))
+        }
+        $spans.Add((New-TangoScreenSpan -Text '  ' -Ink 'ash'))
+        return $spans.ToArray()
+    }
+
+    return @((New-TangoScreenSpan -Text (($ruleGlyph * $trackWidth) + '  ') -Ink 'dim'))
+}
+
+function Format-FractionClockLadderRowLines {
+    <#
+    What it does:
+      Formats one ladder rung (and optional indented sub-line) strictly within Width columns:
+      rung(11) + bar(14) + value/%(25) + ' ' + prov(1) + '  ' + +/-(17) + ' ' + keeper(ash).
+    Inputs:
+      Rung [hashtable] - rung record from Build-LadderData.
+      Width [int] - target terminal width in columns (default 100).
+      IncludeSubLine [bool] - include optional sunrise/new-moon/solstice/alt-decade line.
+    Outputs:
+      Array of ScreenLine hashtables bounded to Width columns.
+    Units:
+      Column widths in characters.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$Rung,
+        [int]$Width = 100,
+        [bool]$IncludeSubLine = $true
+    )
+
+    $rungColWidth = 11
+    $valueColWidth = 25
+    $uncColWidth = 17
+
+    $rungLabel = [string]$Rung.name
+    if ($rungLabel.Length -gt ($rungColWidth - 1)) {
+        $rungLabel = $rungLabel.Substring(0, $rungColWidth - 1)
+    }
+    $paddedRung = $rungLabel.PadRight($rungColWidth)
+
+    $rawValueText = [string]$Rung.valueText
+    if ($Rung.openEnded) {
+        # Show explicit % = -- when no end is defined (Meghalayan through Phanerozoic, universe).
+        $rawValueText = "$rawValueText (--)"
+    }
+    if ($rawValueText.Length -gt $valueColWidth) {
+        $rawValueText = $rawValueText.Substring(0, $valueColWidth)
+    }
+    $paddedValue = $rawValueText.PadRight($valueColWidth)
+
+    $provText = [string]$Rung.provenance
+    $uncRawText = [string]$Rung.uncertaintyText
+    if ($uncRawText.Length -gt $uncColWidth) {
+        $uncRawText = $uncRawText.Substring(0, $uncColWidth)
+    }
+    $paddedUnc = $uncRawText.PadRight($uncColWidth)
+
+    # Fixed prefix length: 11 + 14 + 25 + 1 + 2 + 17 + 1 = 71 columns; remaining columns hold keeper.
+    $keeperMaxWidth = [Math]::Max(0, $Width - 71)
+    $keeperText = [string]$Rung.keeper
+    if ($keeperText.Length -gt $keeperMaxWidth) {
+        $keeperText = $keeperText.Substring(0, $keeperMaxWidth)
+    }
+
+    $rowSpans = New-Object System.Collections.Generic.List[object]
+    if ($Rung.id -eq 'second') {
+        $rowSpans.Add((New-TangoScreenSpan -Text $paddedRung -Ink 'ember'))
+    } else {
+        $rowSpans.Add((New-TangoScreenSpan -Text $paddedRung -Ink 'bone'))
+    }
+    foreach ($barSpan in (Format-FractionClockLadderBarSpans -Rung $Rung)) {
+        $rowSpans.Add($barSpan)
+    }
+    if ($Rung.group -eq 'shorter') {
+        $rowSpans.Add((New-TangoScreenSpan -Text $paddedValue -Ink 'bone'))
+    } elseif ($Rung.id -eq 'second') {
+        $rowSpans.Add((New-TangoScreenSpan -Text $paddedValue -Ink 'ember'))
+    } else {
+        $rowSpans.Add((New-TangoScreenSpan -Text $paddedValue -Ink 'bone'))
+    }
+    $rowSpans.Add((New-TangoScreenSpan -Text (' ' + $provText + '  ') -Ink 'ash'))
+    $rowSpans.Add((New-TangoScreenSpan -Text ($paddedUnc + ' ') -Ink 'plum-text'))
+    if (-not [string]::IsNullOrEmpty($keeperText)) {
+        # Use ash (#8A7C73) rather than dim (#5C4A42) so readable keeper text meets 4.5:1 contrast.
+        $rowSpans.Add((New-TangoScreenSpan -Text $keeperText -Ink 'ash'))
+    }
+
+    $lines = New-Object System.Collections.Generic.List[object]
+    $lines.Add((New-TangoScreenLine -Spans $rowSpans.ToArray()))
+
+    if ($IncludeSubLine -and -not [string]::IsNullOrWhiteSpace([string]$Rung.detailNote)) {
+        $showSub = $false
+        if ($Rung.id -in @('day', 'month', 'year', 'decade', 'universe')) {
+            $showSub = $true
+        } elseif ($Rung.id -eq 'period' -and -not [string]::IsNullOrWhiteSpace([string]$Rung.uncertaintyReason)) {
+            $showSub = $true
+        }
+        if ($showSub) {
+            $subIndent = ' ' * $rungColWidth
+            $subText = $subIndent + [string]$Rung.detailNote
+            if ($subText.Length -gt $Width) {
+                $subText = $subText.Substring(0, $Width)
+            }
+            $lines.Add((New-TangoScreenLine -Text $subText -Ink 'ash'))
+        }
+    }
+
+    return $lines.ToArray()
+}
+
+function Build-FractionClockLadderHomeBodyLines {
+    <#
+    What it does:
+      Builds the ladder home body showing ONLY the second rung.
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder.secondRung.
+      Width [int] - target terminal width in columns (default 100).
+    Outputs:
+      Array of ScreenLine hashtables.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    return Format-FractionClockLadderRowLines -Rung $V2Data.ladder.secondRung -Width $Width -IncludeSubLine $false
+}
+
+function Build-FractionClockLadderShorterBodyLines {
+    <#
+    What it does:
+      Builds the "shorter" view body: yocto at the top, milli just above the second, and
+      the second at the bottom row (no calendar or cosmic rungs).
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder.shorterRungs and secondRung.
+      Width [int] - target terminal width in columns (default 100).
+    Outputs:
+      Array of ScreenLine hashtables.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    $bodyLines = New-Object System.Collections.Generic.List[object]
+    foreach ($shorterRung in @($V2Data.ladder.shorterRungs)) {
+        foreach ($rowLine in (Format-FractionClockLadderRowLines -Rung $shorterRung -Width $Width -IncludeSubLine $false)) {
+            $bodyLines.Add($rowLine)
+        }
+    }
+    foreach ($secondLine in (Format-FractionClockLadderRowLines -Rung $V2Data.ladder.secondRung -Width $Width -IncludeSubLine $false)) {
+        $bodyLines.Add($secondLine)
+    }
+    return $bodyLines.ToArray()
+}
+
+function Build-FractionClockLadderLongerBodyLines {
+    <#
+    What it does:
+      Builds the "longer" view body: the second at the top row, minute .. millennium below,
+      handover line, and Meghalayan .. universe at the bottom (no sub-second rungs).
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder.secondRung, longerRungs, handover.
+      Width [int] - target terminal width in columns (default 100).
+    Outputs:
+      Array of ScreenLine hashtables.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    $ruleGlyph = $Script:TangoScreenGlyph.Rule
+    $ladderData = $V2Data.ladder
+    $bodyLines = New-Object System.Collections.Generic.List[object]
+
+    foreach ($secondLine in (Format-FractionClockLadderRowLines -Rung $ladderData.secondRung -Width $Width -IncludeSubLine $false)) {
+        $bodyLines.Add($secondLine)
+    }
+
+    foreach ($longerRung in @($ladderData.longerRungs)) {
+        if ($longerRung.id -eq $ladderData.handover.beforeRungId) {
+            $handoverLabel = "$ruleGlyph$ruleGlyph handover: $($ladderData.handover.description) "
+            $tailLength = [Math]::Max(2, $Width - $handoverLabel.Length)
+            if ($handoverLabel.Length -ge $Width) {
+                $handoverText = $handoverLabel.Substring(0, $Width)
+                $bodyLines.Add((New-TangoScreenLine -Text $handoverText -Ink 'plum-text'))
+            } else {
+                $bodyLines.Add((New-TangoScreenLine -Spans @(
+                    (New-TangoScreenSpan -Text "$ruleGlyph$ruleGlyph " -Ink 'dim'),
+                    (New-TangoScreenSpan -Text "handover: $($ladderData.handover.description) " -Ink 'plum-text'),
+                    (New-TangoScreenSpan -Text ($ruleGlyph * $tailLength) -Ink 'dim')
+                )))
+            }
+        }
+        foreach ($rowLine in (Format-FractionClockLadderRowLines -Rung $longerRung -Width $Width -IncludeSubLine $true)) {
+            $bodyLines.Add($rowLine)
+        }
+    }
+
+    return $bodyLines.ToArray()
+}
+
+function Build-FractionClockAllOfTimeLines {
+    <#
+    What it does:
+      Builds the single-line log ruler from 1 ys (10^-24 s) to the universe's age (13.787 Ga),
+      with '--' outside both bounds (left of Z boson lifetime, older than universe) and marks
+      at live +- and 1 s.
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder.allOfTime.
+      Width [int] - target terminal width in columns (default 100).
+    Outputs:
+      Array of ScreenLine hashtables bounded to Width columns.
+    Units:
+      Logarithmic seconds (log10 s) mapped to terminal columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    $allTime = $V2Data.ladder.allOfTime
+    $ruleGlyph = $Script:TangoScreenGlyph.Rule
+    $trueMarkGlyph = $Script:TangoScreenGlyph.TrueMark
+    $dotGlyph = $Script:TangoScreenGlyph.Dot
+
+    $leftGuard = '-- '
+    $rightGuard = ' --'
+    $indent = '  '
+    $rulerSpan = [Math]::Max(30, $Width - $indent.Length - $leftGuard.Length - $rightGuard.Length - 4)
+
+    $oneSecondCol = [int][Math]::Round([double]$allTime.oneSecondNormalized * [double]($rulerSpan - 1), 0, [System.MidpointRounding]::AwayFromZero)
+    $oneSecondCol = [Math]::Max(0, [Math]::Min($rulerSpan - 1, $oneSecondCol))
+
+    $liveUncCol = $null
+    if ($null -ne $allTime.liveUncNormalized) {
+        $liveUncCol = [int][Math]::Round([double]$allTime.liveUncNormalized * [double]($rulerSpan - 1), 0, [System.MidpointRounding]::AwayFromZero)
+        $liveUncCol = [Math]::Max(0, [Math]::Min($rulerSpan - 1, $liveUncCol))
+    }
+
+    # Build ruler cells: base rule, verdigris 1 s tick, ember live +- dot.
+    $cells = New-Object object[] $rulerSpan
+    for ($i = 0; $i -lt $rulerSpan; $i++) {
+        $cells[$i] = @{ ch = $ruleGlyph; ink = 'dim' }
+    }
+    $cells[$oneSecondCol] = @{ ch = $trueMarkGlyph; ink = 'verdigris' }
+    if ($null -ne $liveUncCol) {
+        $cells[$liveUncCol] = @{ ch = $dotGlyph; ink = 'ember' }
+    }
+
+    $trackSpans = New-Object System.Collections.Generic.List[object]
+    $trackSpans.Add((New-TangoScreenSpan -Text $indent -Ink 'ash'))
+    $trackSpans.Add((New-TangoScreenSpan -Text $leftGuard -Ink 'ash'))
+    $trackSpans.Add((New-TangoScreenSpan -Text $trueMarkGlyph -Ink 'verdigris'))
+
+    $currentInk = [string]$cells[0].ink
+    $currentText = [string]$cells[0].ch
+    for ($i = 1; $i -lt $rulerSpan; $i++) {
+        $nextInk = [string]$cells[$i].ink
+        if ($nextInk -eq $currentInk) {
+            $currentText += [string]$cells[$i].ch
+        } else {
+            $trackSpans.Add((New-TangoScreenSpan -Text $currentText -Ink $currentInk))
+            $currentInk = $nextInk
+            $currentText = [string]$cells[$i].ch
+        }
+    }
+    $trackSpans.Add((New-TangoScreenSpan -Text $currentText -Ink $currentInk))
+    $trackSpans.Add((New-TangoScreenSpan -Text $trueMarkGlyph -Ink 'verdigris'))
+    $trackSpans.Add((New-TangoScreenSpan -Text $rightGuard -Ink 'ash'))
+
+    # Endpoint scale row: '1 ys' under left edge, '1 s' under 1 s tick, '13.787 Ga' under right edge.
+    $totalScaleWidth = $indent.Length + $leftGuard.Length + 1 + $rulerSpan + 1 + $rightGuard.Length
+    $scaleChars = New-Object char[] $totalScaleWidth
+    for ($i = 0; $i -lt $totalScaleWidth; $i++) {
+        $scaleChars[$i] = [char]' '
+    }
+    $leftTickOffset = $indent.Length + $leftGuard.Length
+    $rightTickOffset = $leftTickOffset + 1 + $rulerSpan
+    $oneSecOffset = $leftTickOffset + 1 + $oneSecondCol
+
+    $leftScaleLabel = '1 ys'
+    for ($i = 0; $i -lt $leftScaleLabel.Length -and ($leftTickOffset + $i) -lt $totalScaleWidth; $i++) {
+        $scaleChars[$leftTickOffset + $i] = $leftScaleLabel[$i]
+    }
+    $midScaleLabel = '1 s'
+    $midStart = [Math]::Max($leftTickOffset + $leftScaleLabel.Length + 1, $oneSecOffset - 1)
+    for ($i = 0; $i -lt $midScaleLabel.Length -and ($midStart + $i) -lt $totalScaleWidth; $i++) {
+        $scaleChars[$midStart + $i] = $midScaleLabel[$i]
+    }
+    $rightScaleLabel = '13.787 Ga'
+    $rightStart = [Math]::Max($midStart + $midScaleLabel.Length + 1, $rightTickOffset - $rightScaleLabel.Length + 1)
+    for ($i = 0; $i -lt $rightScaleLabel.Length -and ($rightStart + $i) -lt $totalScaleWidth; $i++) {
+        $scaleChars[$rightStart + $i] = $rightScaleLabel[$i]
+    }
+
+    $lines = New-Object System.Collections.Generic.List[object]
+    $lines.Add((New-TangoScreenLine -Text ((-join $scaleChars).TrimEnd()) -Ink 'ash'))
+    $lines.Add((New-TangoScreenLine -Spans $trackSpans.ToArray()))
+
+    if ($null -ne $liveUncCol) {
+        $uncOffset = $leftTickOffset + 1 + $liveUncCol
+        $uncMarkerText = [string]$allTime.liveUncText
+        $uncStart = [Math]::Max($leftTickOffset, [Math]::Min($Width - $uncMarkerText.Length, $uncOffset - [int][Math]::Floor($uncMarkerText.Length / 2)))
+        $lines.Add((New-TangoScreenLine -Text ((' ' * $uncStart) + $uncMarkerText) -Ink 'ember'))
+    }
+
+    $lines.Add((New-TangoScreenLine -Text ''))
+    $lines.Add((New-TangoScreenLine -Spans @(
+        (New-TangoScreenSpan -Text '  left of Z boson   ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text '-- ' -Ink 'bone'),
+        (New-TangoScreenSpan -Text "($($allTime.leftBoundReason); PDG 2024)" -Ink 'ash')
+    )))
+    $lines.Add((New-TangoScreenLine -Spans @(
+        (New-TangoScreenSpan -Text '  your live +/-     ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text ([string]$allTime.liveUncText) -Ink 'ember')
+    )))
+    $lines.Add((New-TangoScreenLine -Spans @(
+        (New-TangoScreenSpan -Text '  one second        ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text '1 s ' -Ink 'verdigris'),
+        (New-TangoScreenSpan -Text '(0 on log10 scale)' -Ink 'ash')
+    )))
+    $lines.Add((New-TangoScreenLine -Spans @(
+        (New-TangoScreenSpan -Text '  older than univ   ' -Ink 'ash'),
+        (New-TangoScreenSpan -Text '-- ' -Ink 'bone'),
+        (New-TangoScreenSpan -Text "($($allTime.rightBoundReason))" -Ink 'ash')
+    )))
+
+    return $lines.ToArray()
+}
+
+function Build-FractionClockLadderPlainBodyLines {
+    <#
+    What it does:
+      Builds the -Plain projection for the ladder: labelled shorter list, then labelled
+      longer list, then labelled all-of-time log ruler.
+    Inputs:
+      V2Data [hashtable] - canonical v2 report.
+      Width [int] - fixed column width (default 100).
+    Outputs:
+      Array of ScreenLine hashtables bounded to Width columns.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    $ruleGlyph = $Script:TangoScreenGlyph.Rule
+    $bodyLines = New-Object System.Collections.Generic.List[object]
+
+    $shorterTitle = "$ruleGlyph$ruleGlyph SHORTER (YOCTO TO SECOND) "
+    $bodyLines.Add((New-TangoScreenLine -Text ($shorterTitle + ($ruleGlyph * [Math]::Max(2, $Width - $shorterTitle.Length))) -Ink 'ash'))
+    foreach ($line in (Build-FractionClockLadderShorterBodyLines -V2Data $V2Data -Width $Width)) {
+        $bodyLines.Add($line)
+    }
+
+    $bodyLines.Add((New-TangoScreenLine -Text ''))
+    $longerTitle = "$ruleGlyph$ruleGlyph LONGER (SECOND TO UNIVERSE) "
+    $bodyLines.Add((New-TangoScreenLine -Text ($longerTitle + ($ruleGlyph * [Math]::Max(2, $Width - $longerTitle.Length))) -Ink 'ash'))
+    foreach ($line in (Build-FractionClockLadderLongerBodyLines -V2Data $V2Data -Width $Width)) {
+        $bodyLines.Add($line)
+    }
+
+    $bodyLines.Add((New-TangoScreenLine -Text ''))
+    $allTitle = "$ruleGlyph$ruleGlyph ALL OF TIME (1 YS TO UNIVERSE) "
+    $bodyLines.Add((New-TangoScreenLine -Text ($allTitle + ($ruleGlyph * [Math]::Max(2, $Width - $allTitle.Length))) -Ink 'ash'))
+    foreach ($line in (Build-FractionClockAllOfTimeLines -V2Data $V2Data -Width $Width)) {
+        $bodyLines.Add($line)
+    }
+
+    return $bodyLines.ToArray()
+}
+
+function Show-FractionClockLadderTransition {
+    <#
+    What it does:
+      Plays a brief (~300 ms, 5-step) stepped fall/rise animation of the second's row
+      leaving a brief plum residue mark on its previous row. Skipped in -Plain, -NoAnim,
+      and redirected output.
+    Inputs:
+      Direction [string] - 'shorter' (fall down) or 'longer' (rise up).
+      SecondRowText [string] - plain text of the second row to step across rows.
+      Width [int] - console width in columns (default 100).
+      Plain [switch] - skip animation completely.
+      NoAnim [switch] - emit zero sleep (instant).
+      ForceRender [switch] - allow testing frame sequence when stdout is redirected.
+      FrameWriter [scriptblock or null] - test sink receiving step records (row, text).
+    Outputs:
+      Ordered hashtable: shown [bool], skipped [bool], elapsedMs [int64 ms], direction.
+    Units:
+      Frame duration and elapsedMs in milliseconds (ms); positions in terminal rows.
+    #>
+    param(
+        [Parameter(Mandatory = $true)][ValidateSet('shorter', 'longer')][string]$Direction,
+        [string]$SecondRowText = 'second',
+        [int]$Width = 100,
+        [switch]$Plain,
+        [switch]$NoAnim,
+        [switch]$ForceRender,
+        [scriptblock]$FrameWriter = $null
+    )
+
+    if ($Plain) {
+        return [ordered]@{ shown = $false; skipped = $false; elapsedMs = 0; direction = $Direction }
+    }
+    if (-not $ForceRender) {
+        try {
+            if ([Console]::IsOutputRedirected) {
+                return [ordered]@{ shown = $false; skipped = $false; elapsedMs = 0; direction = $Direction }
+            }
+        } catch {
+            return [ordered]@{ shown = $false; skipped = $false; elapsedMs = 0; direction = $Direction }
+        }
+    }
+    if ($NoAnim -and $null -eq $FrameWriter) {
+        return [ordered]@{ shown = $false; skipped = $false; elapsedMs = 0; direction = $Direction }
+    }
+
+    $transitionStopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+    $colorEnabled = Test-TangoColorEnabled -Plain:$Plain
+    if ($ForceRender -and $null -ne $FrameWriter) {
+        $canReadConsole = $false
+    } else {
+        $canReadConsole = Test-TangoConsoleInputAvailable
+    }
+    $pacingEnabled = (-not $NoAnim)
+
+    $escapeChar = [char]27
+    # 5 stepped rows x 60 ms = 300 ms total; fall steps 4->12 (down), rise steps 12->4 (up).
+    $rowSequence = if ($Direction -eq 'shorter') { @(4, 6, 8, 10, 12) } else { @(12, 10, 8, 6, 4) }
+    $clippedRow = if ($SecondRowText.Length -gt $Width) { $SecondRowText.Substring(0, $Width) } else { $SecondRowText }
+    $residueMark = ([string][char]0x2500) * [Math]::Min(24, $Width)
+    $wasSkipped = $false
+    $previousRow = $null
+
+    foreach ($rowPos in $rowSequence) {
+        if ($null -ne $FrameWriter) {
+            & $FrameWriter ([ordered]@{ row = $rowPos; text = $clippedRow; direction = $Direction })
+        } else {
+            if ($null -ne $previousRow) {
+                $residueStyled = Format-TangoInk -Text $residueMark -Ink 'plum-text' -ColorEnabled:$colorEnabled
+                [Console]::Write("$escapeChar[${previousRow};1H$residueStyled" + (' ' * [Math]::Max(0, $Width - $residueMark.Length)))
+            }
+            $activeStyled = Format-TangoInk -Text $clippedRow -Ink 'ember' -ColorEnabled:$colorEnabled
+            [Console]::Write("$escapeChar[${rowPos};1H$activeStyled")
+        }
+        $previousRow = $rowPos
+        if ($pacingEnabled) {
+            $keyPressed = Wait-TangoPaceOrSkip -PaceMs 60 -CanReadConsole $canReadConsole
+            if ($keyPressed) {
+                $wasSkipped = $true
+                break
+            }
+        }
+    }
+
+    $transitionStopwatch.Stop()
+    return [ordered]@{
+        shown     = $true
+        skipped   = $wasSkipped
+        elapsedMs = [int64]$transitionStopwatch.ElapsedMilliseconds
+        direction = $Direction
+    }
+}
+
+function Build-FractionClockLadderScreen {
+    <#
+    What it does:
+      Builds the interactive "the ladder" Screen (home shows ONLY the second) along with its
+      three exclusive sub-views ('shorter', 'longer', 'all') and fall/rise transition hook.
+      Each view has its own 'what you are looking at' line and view-accurate footer.
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder data.
+      Width [int] - target terminal width in columns (default 100).
+      BodyResolver [scriptblock or null] - optional async resolver when live SNTP runs in background.
+    Outputs:
+      Screen hashtable with id 'the-ladder', subViews ('shorter', 'longer', 'all'), and onTransition.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100,
+        [scriptblock]$BodyResolver = $null
+    )
 
     $midDotGlyph = $Script:TangoScreenGlyph.MidDot
     $homeData = $V2Data.home
@@ -1457,19 +2010,119 @@ function Build-FractionClockLadderStubScreen {
         $versionString = Get-FractionClockVersion
     }
 
-    $stubLines = @(
-        (New-TangoScreenLine -Text 'the ladder (second to the universe) is planned for step 4.' -Ink 'bone'),
-        (New-TangoScreenLine -Text ''),
-        (New-TangoScreenLine -Text 'press b to return to opinions taken off, or q to finish.' -Ink 'ash')
+    $ladderWhyItems = @(
+        [ordered]@{ label = 'shorter rungs'; reason = 'unit counts fitting inside live +- uncertainty'; source = 'si-prefix'; provenance = 'C' },
+        [ordered]@{ label = 'calendar rungs'; reason = 'wall-clock elapsed from local midnight, plus NOAA sun and Meeus moon/solstice'; source = 'noaa+meeus'; provenance = 'C' },
+        [ordered]@{ label = 'rock & cosmos'; reason = 'geologic boundaries (b2k/Ma), CAI solar age, and Planck 2018 universe age'; source = 'shared/data/ladder-rungs.json'; provenance = 'S' },
+        [ordered]@{ label = 'all of time'; reason = 'log10 ruler 1 ys .. 13.787 Ga; left of Z boson and older than universe are --'; source = 'pdg2024+planck2018'; provenance = 'S' }
     )
+
+    $shorterLines = Build-FractionClockLadderShorterBodyLines -V2Data $V2Data -Width $Width
+    $longerLines = Build-FractionClockLadderLongerBodyLines -V2Data $V2Data -Width $Width
+    $allLines = Build-FractionClockAllOfTimeLines -V2Data $V2Data -Width $Width
+
+    $shorterScreen = New-TangoScreen `
+        -Id 'the-ladder-shorter' `
+        -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder ' + $midDotGlyph + ' shorter') `
+        -LocalTime ([string]$homeData.localTime) `
+        -WhatYouAreLookingAt 'sub-second timescales above your live uncertainty (milli just above the second, yocto at the top)' `
+        -Lines $shorterLines `
+        -Footer 'a all of time   b back   ? why   q done' `
+        -WhyItems $ladderWhyItems `
+        -AllowFix $false
+
+    $longerScreen = New-TangoScreen `
+        -Id 'the-ladder-longer' `
+        -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder ' + $midDotGlyph + ' longer') `
+        -LocalTime ([string]$homeData.localTime) `
+        -WhatYouAreLookingAt 'timescales from the second up to the universe (calendar, rock, and cosmos)' `
+        -Lines $longerLines `
+        -Footer 'a all of time   b back   ? why   q done' `
+        -WhyItems $ladderWhyItems `
+        -AllowFix $false
+
+    $allScreen = New-TangoScreen `
+        -Id 'the-ladder-all' `
+        -Title ("fraction clock $versionString " + $midDotGlyph + ' all of time') `
+        -LocalTime ([string]$homeData.localTime) `
+        -WhatYouAreLookingAt "all of time on one log ruler from 1 ys to the universe's age" `
+        -Lines $allLines `
+        -Footer 'b back   ? why   q done' `
+        -WhyItems $ladderWhyItems `
+        -AllowFix $false
+
+    if ($null -ne $BodyResolver) {
+        $homeLadderLines = @((New-TangoScreenLine -Resolve $BodyResolver))
+    } else {
+        $homeLadderLines = Build-FractionClockLadderHomeBodyLines -V2Data $V2Data -Width $Width
+    }
+
+    $secondHomeLines = @(Build-FractionClockLadderHomeBodyLines -V2Data $V2Data -Width $Width)
+    $secondRowPlain = @(Format-TangoScreenLine -Line $secondHomeLines[0] -Width $Width)[0]
+    $transitionCallback = {
+        param($directionName, $plainFlag, $noAnimFlag)
+        $null = Show-FractionClockLadderTransition `
+            -Direction $directionName `
+            -SecondRowText $secondRowPlain `
+            -Width $Width `
+            -Plain:([bool]$plainFlag) `
+            -NoAnim:([bool]$noAnimFlag)
+    }.GetNewClosure()
+
+    $subViewsMap = [ordered]@{
+        shorter = $shorterScreen
+        longer  = $longerScreen
+        all     = $allScreen
+    }
 
     return New-TangoScreen `
         -Id 'the-ladder' `
         -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder') `
         -LocalTime ([string]$homeData.localTime) `
-        -WhatYouAreLookingAt 'the ladder of timescales from the second to the universe (step 4 stub)' `
-        -Lines $stubLines `
-        -Footer 'b back   q done'
+        -WhatYouAreLookingAt 'the second where now sits; down/[ for shorter, up/] for longer, or a for all of time' `
+        -Lines $homeLadderLines `
+        -Footer 'down/[ shorter   up/] longer   a all of time   b back   ? why   q done' `
+        -WhyItems $ladderWhyItems `
+        -SubViews $subViewsMap `
+        -OnTransition $transitionCallback `
+        -AllowFix $false
+}
+
+function Build-FractionClockLadderPlainScreen {
+    <#
+    What it does:
+      Builds the -Plain ladder Screen printing the labelled shorter list, then the labelled
+      longer list, then the labelled all-of-time ruler.
+    Inputs:
+      V2Data [hashtable] - canonical v2 report containing ladder data.
+      Width [int] - fixed terminal width in columns (default 100).
+    Outputs:
+      Screen hashtable ready for Render-TangoScreen -Plain.
+    Units:
+      Width in columns.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$V2Data,
+        [int]$Width = 100
+    )
+
+    $midDotGlyph = $Script:TangoScreenGlyph.MidDot
+    $homeData = $V2Data.home
+    if (-not [string]::IsNullOrWhiteSpace([string]$V2Data.version)) {
+        $versionString = [string]$V2Data.version
+    } else {
+        $versionString = Get-FractionClockVersion
+    }
+
+    $plainLines = Build-FractionClockLadderPlainBodyLines -V2Data $V2Data -Width $Width
+    return New-TangoScreen `
+        -Id 'the-ladder-plain' `
+        -Title ("fraction clock $versionString " + $midDotGlyph + ' the ladder') `
+        -LocalTime ([string]$homeData.localTime) `
+        -WhatYouAreLookingAt 'the ladder of timescales from yocto up to the universe (shorter, longer, and all of time)' `
+        -Lines $plainLines `
+        -Footer 'b back   q done' `
+        -AllowFix $false
 }
 
 function Build-FractionClockFixScreen {

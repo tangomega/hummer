@@ -3,10 +3,10 @@ Script: 01-fraction-clock/fraction-clock.ps1
 What it does:
   Main entry point for chapter 1 instrument ("how does my laptop know what time it is").
   Default v2 mode runs the 100-column paced screens (Home, How We Know, Opinions Taken Off,
-  The Ladder stub, Fix-it); -Detail preserves the full v1 evidence readout.
+  The Ladder, Fix-it); -Detail preserves the full v1 evidence readout.
 Inputs:
   CLI switches: -Plain, -Json, -Width [int columns], -Offline, -Strict, -Detail, -NoAnim,
-  -Screen ('', 'home', 'know', 'descent', 'all'), -Version.
+  -Screen ('', 'home', 'know', 'descent', 'ladder', 'all'), -Version.
 Outputs:
   24-bit ANSI screens, -Plain text screens, or canonical -Json report; exits 0 (ok),
   1 (warn), 2 (usage), 3 (fail or warn under -Strict), or 4 (unhandled crash).
@@ -24,7 +24,7 @@ param(
     [switch]$Strict,
     [switch]$Detail,
     [switch]$NoAnim,
-    [ValidateSet('', 'home', 'know', 'descent', 'all')][string]$Screen = '',
+    [ValidateSet('', 'home', 'know', 'descent', 'ladder', 'all')][string]$Screen = '',
     [switch]$Version
 )
 
@@ -559,7 +559,7 @@ if ($MyInvocation.InvocationName -ne '.') {
         $hostClockResult = Get-HostClockReadings -SyncUncertaintyReason $syncReason
         $syncDiaryResult = Get-SyncDiaryReadings
 
-        if ($Offline -or $Json -or $Plain -or $NoAnim -or ($Screen -eq 'know') -or ($Screen -eq 'descent')) {
+        if ($Offline -or $Json -or $Plain -or $NoAnim -or ($Screen -eq 'know') -or ($Screen -eq 'descent') -or ($Screen -eq 'ladder')) {
             if ($Offline) {
                 $sntpResult = Build-FractionClockOfflineSntpResult -NowUtc ([DateTime]::UtcNow)
             } else {
@@ -585,6 +585,7 @@ if ($MyInvocation.InvocationName -ne '.') {
                 $homeScreen = Build-FractionClockHomeScreen -V2Data $v2Report
                 $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width $effectiveWidth
                 $descentScreen = Build-FractionClockDescentScreen -V2Data $v2Report -Width $effectiveWidth
+                $ladderPlainScreen = Build-FractionClockLadderPlainScreen -V2Data $v2Report -Width $effectiveWidth
 
                 if ($targetScreen -eq 'home') {
                     foreach ($renderedLine in (Render-TangoScreen -Screen $homeScreen -Width $effectiveWidth -Plain)) {
@@ -596,6 +597,10 @@ if ($MyInvocation.InvocationName -ne '.') {
                     }
                 } elseif ($targetScreen -eq 'descent') {
                     foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
+                        Write-Output $renderedLine
+                    }
+                } elseif ($targetScreen -eq 'ladder') {
+                    foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
                         Write-Output $renderedLine
                     }
                 } else {
@@ -610,19 +615,25 @@ if ($MyInvocation.InvocationName -ne '.') {
                     foreach ($renderedLine in (Render-TangoScreen -Screen $descentScreen -Width $effectiveWidth -Plain)) {
                         Write-Output $renderedLine
                     }
+                    Write-Output ''
+                    foreach ($renderedLine in (Render-TangoScreen -Screen $ladderPlainScreen -Width $effectiveWidth -Plain)) {
+                        Write-Output $renderedLine
+                    }
                 }
             } else {
                 $null = Show-FractionClockLogoDrop -Version (Get-FractionClockVersion) -Width $effectiveWidth -NoAnim:$NoAnim
                 $homeScreen = Build-FractionClockHomeScreen -V2Data $v2Report
                 $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $v2Report -Width $effectiveWidth
                 $descentScreen = Build-FractionClockDescentScreen -V2Data $v2Report -Width $effectiveWidth
-                $ladderScreen = Build-FractionClockLadderStubScreen -V2Data $v2Report
+                $ladderScreen = Build-FractionClockLadderScreen -V2Data $v2Report -Width $effectiveWidth
                 $fixScreen = Build-FractionClockFixScreen -V2Data $v2Report
 
                 if ($Screen -eq 'know') {
                     $screenStack = @($knowScreen, $descentScreen, $ladderScreen)
                 } elseif ($Screen -eq 'descent') {
                     $screenStack = @($descentScreen, $ladderScreen)
+                } elseif ($Screen -eq 'ladder') {
+                    $screenStack = @($ladderScreen)
                 } else {
                     $screenStack = @($homeScreen, $knowScreen, $descentScreen, $ladderScreen)
                 }
@@ -674,6 +685,7 @@ if ($MyInvocation.InvocationName -ne '.') {
                 homeScreen    = $null
                 knowScreen    = $null
                 descentScreen = $null
+                ladderScreen  = $null
                 bgPs          = $backgroundPowerShell
                 bgAsync       = $backgroundAsyncHandle
             }
@@ -708,6 +720,7 @@ if ($MyInvocation.InvocationName -ne '.') {
                     $builtHome = Build-FractionClockHomeScreen -V2Data $sessionState.v2
                     $builtKnow = Build-FractionClockHowWeKnowScreen -V2Data $sessionState.v2 -Width $effectiveWidth
                     $builtDescent = Build-FractionClockDescentScreen -V2Data $sessionState.v2 -Width $effectiveWidth
+                    $builtLadder = Build-FractionClockLadderScreen -V2Data $sessionState.v2 -Width $effectiveWidth
 
                     if ($null -ne $sessionState.homeScreen) {
                         $sessionState.homeScreen['whatYouAreLookingAt'] = $builtHome.whatYouAreLookingAt
@@ -718,6 +731,11 @@ if ($MyInvocation.InvocationName -ne '.') {
                     }
                     if ($null -ne $sessionState.descentScreen) {
                         $sessionState.descentScreen['whyItems'] = $builtDescent.whyItems
+                    }
+                    if ($null -ne $sessionState.ladderScreen) {
+                        $sessionState.ladderScreen['whyItems'] = $builtLadder.whyItems
+                        $sessionState.ladderScreen['subViews'] = $builtLadder.subViews
+                        $sessionState.ladderScreen['onTransition'] = $builtLadder.onTransition
                     }
                 }
             }
@@ -734,17 +752,22 @@ if ($MyInvocation.InvocationName -ne '.') {
                 & $resolveLiveReport
                 return Build-FractionClockDescentBodyLines -V2Data $sessionState.v2 -Width $effectiveWidth
             }
+            $ladderBodyResolver = {
+                & $resolveLiveReport
+                return Build-FractionClockLadderHomeBodyLines -V2Data $sessionState.v2 -Width $effectiveWidth
+            }
 
             $homeScreen = Build-FractionClockHomeScreen -V2Data $placeholderV2 -AnswerResolver $homeBodyResolver -PendingServer 'time.nist.gov'
             $homeScreen['whatYouAreLookingAt'] = 'your laptop clock compared with an atomic time server over the network'
             $knowScreen = Build-FractionClockHowWeKnowScreen -V2Data $placeholderV2 -Width $effectiveWidth -BodyResolver $knowBodyResolver
             $descentScreen = Build-FractionClockDescentScreen -V2Data $placeholderV2 -Width $effectiveWidth -BodyResolver $descentBodyResolver
-            $ladderScreen = Build-FractionClockLadderStubScreen -V2Data $placeholderV2
+            $ladderScreen = Build-FractionClockLadderScreen -V2Data $placeholderV2 -Width $effectiveWidth -BodyResolver $ladderBodyResolver
             $fixScreen = Build-FractionClockFixScreen -V2Data $placeholderV2
 
             $sessionState.homeScreen = $homeScreen
             $sessionState.knowScreen = $knowScreen
             $sessionState.descentScreen = $descentScreen
+            $sessionState.ladderScreen = $ladderScreen
 
             try {
                 $null = Invoke-TangoScreenSession `
