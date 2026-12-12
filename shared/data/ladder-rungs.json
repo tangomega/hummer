@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "solarStandIn": {
+    "name": "Kansas City",
+    "latitudeDeg": 39.0997,
+    "longitudeDeg": -94.5786,
+    "label": "Kansas City 39.0997 N 94.5786 W (stand-in)",
+    "uncertaintyMinutes": 2,
+    "source": "NOAA Solar Calculations"
+  },
+  "allOfTimeBounds": {
+    "minSeconds": 1e-24,
+    "zBosonLifetimeSeconds": 2.638e-25,
+    "zBosonSource": "PDG 2024 (Gamma_Z = 2.4955 +/- 0.0023 GeV)",
+    "provenance": "S"
+  },
+  "rungs": [
+    {
+      "id": "age",
+      "name": "Meghalayan",
+      "rank": "age",
+      "kind": "b2k",
+      "startB2kYears": 4250,
+      "uncertaintyYears": 30,
+      "method": "U-Th, 2 sigma, Mawmluh Cave, ratified 14 Jun 2018",
+      "keeper": "ICS (Mawmluh Cave)",
+      "source": "ICS 2018 (Mawmluh Cave GSSP)",
+      "provenance": "S",
+      "endDefined": false
+    },
+    {
+      "id": "epoch",
+      "name": "Holocene",
+      "rank": "epoch",
+      "kind": "b2k",
+      "startB2kYears": 11700,
+      "uncertaintyYears": 99,
+      "method": "NGRIP2 ice core, 2 sigma",
+      "keeper": "ICS (NGRIP2 core)",
+      "source": "ICS (NGRIP2 GSSP, Walker et al. 2009)",
+      "provenance": "S",
+      "endDefined": false
+    },
+    {
+      "id": "period",
+      "name": "Quaternary",
+      "rank": "period",
+      "kind": "ma",
+      "startMa": 2.58,
+      "uncertaintyMa": null,
+      "uncertaintyReason": "ICS chart gives no +/-",
+      "method": "GSSP Monte San Nicola",
+      "keeper": "ICS (Monte San Nicola)",
+      "source": "ICS International Chronostratigraphic Chart",
+      "provenance": "S",
+      "endDefined": false
+    },
+    {
+      "id": "era",
+      "name": "Cenozoic",
+      "rank": "era",
+      "kind": "ma",
+      "startMa": 66.05,
+      "uncertaintyMa": 0.04,
+      "method": "ICS International Chronostratigraphic Chart",
+      "keeper": "ICS stratigraphy",
+      "source": "ICS International Chronostratigraphic Chart",
+      "provenance": "S",
+      "endDefined": false
+    },
+    {
+      "id": "eon",
+      "name": "Phanerozoic",
+      "rank": "eon",
+      "kind": "ma",
+      "startMa": 538.8,
+      "uncertaintyMa": 0.6,
+      "method": "ICS International Chronostratigraphic Chart",
+      "keeper": "ICS stratigraphy",
+      "source": "ICS International Chronostratigraphic Chart",
+      "provenance": "S",
+      "endDefined": false
+    },
+    {
+      "id": "gigayear",
+      "name": "5th gigayear",
+      "rank": "gigayear",
+      "kind": "gigayear",
+      "ageMa": 4567.3,
+      "uncertaintyMa": 0.16,
+      "method": "U-Pb, calcium-aluminium-rich inclusions in meteorites",
+      "keeper": "CAIs (U-Pb meteorites)",
+      "source": "Connelly et al. 2012 (CAIs U-Pb)",
+      "provenance": "S",
+      "endDefined": true
+    },
+    {
+      "id": "universe",
+      "name": "universe",
+      "rank": "universe",
+      "kind": "ga",
+      "ageGa": 13.787,
+      "uncertaintyGa": 0.020,
+      "note": "read through the standard model",
+      "leftEdge": "start . --",
+      "keeper": "Planck 2018 (std model)",
+      "source": "Planck 2018 Collaboration VI (Lambda-CDM)",
+      "provenance": "S",
+      "endDefined": false
+    }
+  ]
+}
