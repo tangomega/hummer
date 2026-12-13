@@ -672,7 +672,10 @@ function Invoke-TangoScreenSession {
         if ($null -ne $OutWriter) {
             & $OutWriter $Text
         } else {
-            Write-Output $Text
+            # write straight to the console, not the pipeline: callers run the session as
+            # "$null = Invoke-TangoScreenSession ...", which would swallow Write-Output and
+            # leave the window blank while the session waits for a key.
+            [Console]::Out.WriteLine($Text)
         }
     }
 

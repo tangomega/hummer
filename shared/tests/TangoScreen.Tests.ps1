@@ -187,6 +187,14 @@ Test-Case 'Selectable ladder rungs open matching deep page on enter, step left/r
     Assert-Equal 'ladder-home,deep-second,ladder-home,ladder-shorter,ladder-shorter,deep-milli,deep-yocto,deep-milli,ladder-shorter,ladder-home' ($sessionResult.visited -join ',')
 }
 
+Test-Case 'session without OutWriter writes screen lines to the console, not the pipeline' {
+    # the app runs "$null = Invoke-TangoScreenSession ...": lines sent down the pipeline
+    # were swallowed and the window stayed blank. the default writer must bypass it.
+    $sessionSource = [System.IO.File]::ReadAllText((Join-Path $sharedDir 'TangoScreen.ps1'))
+    Assert-True ($sessionSource.Contains('[Console]::Out.WriteLine($Text)')) 'default line writer is not the console'
+    Assert-True (-not $sessionSource.Contains('Write-Output $Text')) 'default line writer still uses the pipeline'
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode

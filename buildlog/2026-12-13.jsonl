@@ -1,0 +1,687 @@
+{"t":"2026-12-13T04:34:51.604Z","kind":"start","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":""}
+{"t":"2026-12-13T04:34:52.840Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-13T04:34:53.678Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-13T04:34:57.169Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.173Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.182Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.184Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.188Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.198Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.202Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.206Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.209Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.213Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.216Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.221Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:34:57.226Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:34:57.230Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-13T04:35:38.586Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.593Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.594Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.599Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.602Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.605Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.608Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.610Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.613Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:35:38.616Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:35:38.620Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-13T04:35:47.341Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.343Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.345Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.349Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.354Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.358Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.361Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.364Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.367Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.368Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:35:47.372Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:35:47.375Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-13T04:36:33.220Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.225Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.229Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.232Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.235Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.239Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.241Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.244Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.246Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.248Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.250Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.252Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.254Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.256Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.258Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-13T04:36:33.260Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:33.262Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-13T04:36:34.544Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.547Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.549Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.551Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.554Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.556Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.558Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.560Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.562Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.564Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:36:34.566Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:34.568Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-13T04:36:38.218Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.222Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.224Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.226Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.229Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.232Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.234Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.238Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.241Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:36:38.244Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:38.247Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-13T04:36:46.458Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.461Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.462Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.464Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.466Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.468Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.469Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:36:46.471Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:46.473Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-13T04:36:51.434Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.435Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.438Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.440Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.443Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.446Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.448Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.451Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.454Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.456Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.459Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.461Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:36:51.464Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:51.466Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-13T04:36:53.205Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.206Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.208Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.210Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.211Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.213Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.215Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:36:53.216Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:53.218Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-13T04:36:55.189Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-13T04:36:55.192Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-13T04:36:55.194Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-13T04:36:55.196Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:36:55.198Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:36:55.200Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:55.202Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-13T04:36:56.998Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.000Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.002Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.004Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.006Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.007Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.009Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:36:57.010Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:36:57.012Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-13T04:37:00.787Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.790Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.793Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.795Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.798Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.802Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.805Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.809Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.813Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.816Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.821Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.824Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.826Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.829Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.831Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.834Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-13T04:37:00.837Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:00.840Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-13T04:37:03.311Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.314Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.316Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.319Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.321Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.323Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.325Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:37:03.327Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:03.329Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-13T04:37:15.092Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-13T04:37:15.097Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:15.100Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-13T04:37:15.103Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-13T04:37:15.105Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:37:15.108Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:15.111Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-13T04:37:23.303Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.305Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.307Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.310Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.314Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.317Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.319Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:37:23.322Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:23.325Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-13T04:37:24.021Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-13T04:37:26.566Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.569Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.571Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.574Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.576Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.579Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.581Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.583Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.586Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.588Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.590Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.593Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:37:26.595Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:26.598Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-13T04:37:59.384Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.386Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.388Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.389Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.390Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.392Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.393Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.395Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.396Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:37:59.398Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:37:59.400Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-13T04:38:06.713Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.716Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.718Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.720Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.722Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.724Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.726Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.728Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.730Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.732Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:38:06.735Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:38:06.737Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-13T04:38:44.738Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.740Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.742Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.743Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.745Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.747Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.750Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.752Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.754Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.755Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.757Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.759Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.761Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.763Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.765Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-13T04:38:44.766Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:38:44.769Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-13T04:38:46.005Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.007Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.010Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.011Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.013Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.015Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.017Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.018Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.020Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.022Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:38:46.023Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:38:46.025Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-13T04:38:48.312Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.316Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.318Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.320Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.323Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.326Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.330Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.333Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.337Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:38:48.341Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:38:48.344Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-13T04:38:55.996Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-13T04:38:55.998Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.000Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.001Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.003Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.004Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.006Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:38:56.009Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:38:56.010Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-13T04:39:00.232Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.234Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.237Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.240Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.243Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.246Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.248Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.251Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.254Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.256Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.259Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.261Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:39:00.265Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:00.267Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-13T04:39:01.793Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.795Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.796Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.800Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.801Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.803Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.804Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:39:01.806Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:01.807Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-13T04:39:03.772Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-13T04:39:03.775Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-13T04:39:03.778Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-13T04:39:03.781Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:39:03.783Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:39:03.785Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:03.787Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-13T04:39:05.287Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.290Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.292Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.294Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.296Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.298Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.300Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:39:05.301Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:05.303Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-13T04:39:08.138Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.140Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.142Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.145Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.147Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.150Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.151Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.153Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.156Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.158Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.162Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.165Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.168Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.171Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.173Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.177Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-13T04:39:08.180Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:08.184Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-13T04:39:09.689Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.692Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.695Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.697Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.699Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.701Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.702Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:39:09.704Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:09.706Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-13T04:39:21.748Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-13T04:39:21.751Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:21.756Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-13T04:39:21.758Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-13T04:39:21.759Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:39:21.761Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:21.762Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-13T04:39:29.899Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.901Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.902Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.904Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.905Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.907Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-13T04:39:29.908Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:39:29.909Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:39:31.771Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-13T04:39:31.773Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"all suites ..... 30 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-13T04:39:31.817Z","kind":"exit","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-13T04:39:44.119Z","kind":"commit","cmd":"git commit","line":"Commit 17b: fraction clock launcher - double-click no longer closes at once","hash":"e9b5e6239cf881e43d4bd7c9b441a0fcc0cf1628","message":"Commit 17b: fraction clock launcher - double-click no longer closes at once","files":["01-fraction-clock/fraction-clock.cmd","buildlog/2026-12-12.jsonl","buildlog/steps.md"]}
+{"t":"2026-12-13T04:48:40.824Z","kind":"start","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":""}
+{"t":"2026-12-13T04:48:42.206Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-13T04:48:43.061Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-13T04:48:46.784Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.788Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.799Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.803Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.814Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.817Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.820Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.824Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.827Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.831Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.929Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.933Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:48:46.940Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:48:46.945Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-13T04:49:49.279Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.295Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.298Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.302Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.304Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.307Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.309Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.313Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.316Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:49:49.320Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:49:49.324Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-13T04:50:00.504Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.508Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.512Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.516Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.520Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.525Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.529Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.532Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.535Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.537Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:50:00.541Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:50:00.545Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-13T04:51:08.330Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.334Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.346Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.350Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.353Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.356Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.359Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.363Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.366Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.369Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.372Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.375Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.379Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.385Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.389Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-13T04:51:08.394Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:08.400Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-13T04:51:09.766Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.769Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.771Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.773Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.775Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.778Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.781Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.783Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.786Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.789Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:51:09.792Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:09.794Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-13T04:51:13.365Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.370Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.373Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.375Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.379Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.382Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.385Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.388Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.391Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:51:13.395Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:13.399Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-13T04:51:26.747Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.750Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.752Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.754Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.756Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.758Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.760Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:51:26.762Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:26.764Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-13T04:51:33.708Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.711Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.713Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.715Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.718Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.720Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.722Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.724Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.726Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.729Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.733Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.737Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:51:33.741Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:33.744Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-13T04:51:36.252Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.254Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.258Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.261Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.263Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.264Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.267Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:51:36.271Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:36.273Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-13T04:51:39.663Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-13T04:51:39.666Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-13T04:51:39.668Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-13T04:51:39.670Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:51:39.674Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:51:39.678Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:39.681Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-13T04:51:42.117Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.122Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.125Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.127Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.130Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.132Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.136Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  session without OutWriter writes screen lines to the console, not the pipeline ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.139Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-13T04:51:42.144Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:42.149Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-13T04:51:47.026Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.033Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.036Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.039Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.040Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.043Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.046Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.049Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.053Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.056Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.059Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.062Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.064Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.067Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.069Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.071Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-13T04:51:47.074Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:47.076Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-13T04:51:49.556Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.560Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.563Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.566Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.570Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.573Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.575Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:51:49.581Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:51:49.583Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-13T04:52:04.413Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-13T04:52:04.417Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-13T04:52:04.421Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-13T04:52:04.424Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-13T04:52:04.426Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:52:04.429Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:52:04.432Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-13T04:52:15.120Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.124Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.128Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.131Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.135Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.137Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.139Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:52:15.143Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-13T04:52:15.148Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-13T04:52:15.972Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-13T04:52:19.629Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.632Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.634Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.637Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.639Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.642Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.645Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.648Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.651Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.653Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.656Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.659Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:52:19.662Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:52:19.665Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-13T04:53:13.568Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.572Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.574Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.578Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.581Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.583Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.585Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.587Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.589Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:53:13.591Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:53:13.594Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-13T04:53:24.192Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.195Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.198Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.201Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.203Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.207Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.210Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.212Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.214Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.216Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:53:24.220Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:53:24.223Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-13T04:54:26.658Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.661Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.664Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.666Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.667Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.669Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.671Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.673Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.675Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.677Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.680Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.682Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.685Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.689Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.691Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-13T04:54:26.695Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:26.699Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-13T04:54:28.512Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.514Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.517Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.522Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.525Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.527Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.529Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.531Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.534Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.537Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-13T04:54:28.540Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:28.542Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-13T04:54:32.401Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.404Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.406Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.408Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.412Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.415Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.418Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.420Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.422Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-13T04:54:32.426Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:32.430Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-13T04:54:46.108Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.111Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.114Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.117Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.119Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.121Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.123Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:54:46.125Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:46.126Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-13T04:54:52.510Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.513Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.516Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.519Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.521Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.523Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.525Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.529Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.533Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.536Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.539Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.543Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-13T04:54:52.547Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:52.550Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-13T04:54:55.012Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.015Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.018Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.022Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.025Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.028Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.032Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:54:55.034Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:55.037Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-13T04:54:58.079Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-13T04:54:58.083Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-13T04:54:58.085Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-13T04:54:58.087Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:54:58.090Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:54:58.093Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:54:58.096Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-13T04:55:00.642Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.645Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.647Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.650Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.652Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.654Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.657Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  session without OutWriter writes screen lines to the console, not the pipeline ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.660Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-13T04:55:00.663Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:55:00.666Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-13T04:55:05.296Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.299Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.302Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.305Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.307Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.311Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.313Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.317Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.322Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.326Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.329Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.334Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.338Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.340Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.343Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.346Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-13T04:55:05.351Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:55:05.354Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-13T04:55:07.927Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.930Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.932Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.935Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.937Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.939Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.941Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:55:07.944Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:55:07.947Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-13T04:55:26.163Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-13T04:55:26.167Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:26.171Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-13T04:55:26.173Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-13T04:55:26.175Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-13T04:55:26.178Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:55:26.180Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-13T04:55:39.684Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.687Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.689Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.692Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.694Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.697Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-13T04:55:39.700Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-13T04:55:39.703Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-13T04:55:43.736Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-13T04:55:43.739Z","kind":"out","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"all suites ..... 30 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-13T04:55:43.795Z","kind":"exit","cmd":"pwsh -NoProfile -File .\\run-tests.ps1","line":"","exit":0}

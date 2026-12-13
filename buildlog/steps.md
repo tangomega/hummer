@@ -217,3 +217,12 @@ note: Frank reported that double-clicking `fraction-clock.cmd` did nothing. repr
 
 **what happened**
 note: changed one line in `01-fraction-clock/fraction-clock.cmd` (`set "_cl=%cmdcmdline:"=%"`) with a comment. a double-click-style launch (`Start-Process`) now keeps the window open and starts `fraction-clock.ps1` under `pwsh`; `fraction-clock-phone.cmd` calls the same launcher, so it is fixed too. CRLF kept. ran `run-tests.ps1` through `tools/rec.ps1`: `30 runs across 2 engine(s), 0 failed, 0 warned`, `repo source lint ..... [ OK ]`.
+
+
+## commit 17c - fraction clock: interactive screens no longer stay blank
+
+**plan**
+note: Frank reported the double-clicked clock window stayed blank. found that `Invoke-TangoScreenSession` wrote every screen line with `Write-Output`, and `fraction-clock.ps1` calls it as `$null = Invoke-TangoScreenSession ...`, so every line was swallowed while the session waited for a key. `-Plain` and the tests (which pass `-OutWriter`) never took that path. fix: the default line writer goes straight to `[Console]::Out`.
+
+**what happened**
+note: changed the default writer in `shared/TangoScreen.ps1` to `[Console]::Out.WriteLine($Text)` and added a regression test in `shared/tests/TangoScreen.Tests.ps1`. a double-click launch now paints the live home screen (`0.87 s fast +/- 0.03 s via time.nist.gov`). ran `run-tests.ps1` through `tools/rec.ps1`: `30 runs across 2 engine(s), 0 failed, 0 warned`, `repo source lint ..... [ OK ]`.
