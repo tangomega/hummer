@@ -9,7 +9,9 @@ if exist "%~dp0VERSION" set /p VER=<"%~dp0VERSION"
 
 rem a console started with "cmd /c" (double-click, or our own relaunch) is
 rem already its own window. from an open terminal, start a new window.
-set "_cl=%cmdcmdline%"
+rem quotes are stripped first: a double-click gives cmd.exe /c ""path" ", and
+rem quotes left inside the if test below are a syntax error that closes the window.
+set "_cl=%cmdcmdline:"=%"
 set "_x=%_cl:/c=%"
 if "%_x%"=="%_cl%" goto relaunch
 

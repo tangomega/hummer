@@ -11664,3 +11664,20 @@
 {"t":"2026-12-12T06:27:48.093Z","kind":"err","cmd":"git add 01-fraction-clock/PhonePage.ps1 01-fraction-clock/tests/PhonePage.Tests.ps1 buildlog/steps.md buildlog/2026-12-12.jsonl","line":"fatal: Unable to create 'C:/hummer/.git/index.lock': Permission denied"}
 {"t":"2026-12-12T06:27:48.109Z","kind":"exit","cmd":"git add 01-fraction-clock/PhonePage.ps1 01-fraction-clock/tests/PhonePage.Tests.ps1 buildlog/steps.md buildlog/2026-12-12.jsonl","line":"","exit":128}
 {"t":"2026-12-12T06:28:02.044Z","kind":"start","cmd":"git add 01-fraction-clock/PhonePage.ps1 01-fraction-clock/tests/PhonePage.Tests.ps1 buildlog/steps.md buildlog/2026-12-12.jsonl","line":""}
+{"t":"2026-12-12T06:28:02.140Z","kind":"err","cmd":"git add 01-fraction-clock/PhonePage.ps1 01-fraction-clock/tests/PhonePage.Tests.ps1 buildlog/steps.md buildlog/2026-12-12.jsonl","line":"warning: in the working copy of 'buildlog/2026-12-12.jsonl', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-12T06:28:02.177Z","kind":"exit","cmd":"git add 01-fraction-clock/PhonePage.ps1 01-fraction-clock/tests/PhonePage.Tests.ps1 buildlog/steps.md buildlog/2026-12-12.jsonl","line":"","exit":0}
+{"t":"2026-12-12T06:28:12.451Z","kind":"start","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":""}
+{"t":"2026-12-12T06:28:12.573Z","kind":"err","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":"fatal: Unable to create 'C:/hummer/.git/index.lock': Permission denied"}
+{"t":"2026-12-12T06:28:12.587Z","kind":"exit","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":"","exit":128}
+{"t":"2026-12-12T06:28:33.510Z","kind":"start","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":""}
+{"t":"2026-12-12T06:28:34.143Z","kind":"commit","cmd":"git commit","line":"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only","hash":"fc68f4767494d1132ba02315f6fca0e51d4b1ccd","message":"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only","files":["01-fraction-clock/PhonePage.ps1","01-fraction-clock/tests/PhonePage.Tests.ps1","buildlog/2026-12-12.jsonl","buildlog/steps.md"]}
+{"t":"2026-12-12T06:28:34.252Z","kind":"out","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":"[main fc68f47] Commit 17a: fraction clock phone page - survive spare connections, router-facing address only"}
+{"t":"2026-12-12T06:28:34.263Z","kind":"out","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":" 4 files changed, 1901 insertions(+), 11 deletions(-)"}
+{"t":"2026-12-12T06:28:34.269Z","kind":"exit","cmd":"git commit -m \"Commit 17a: fraction clock phone page - survive spare connections, router-facing address only\"","line":"","exit":0}
+{"t":"2026-12-12T06:29:25.316Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-12T06:29:25.534Z","kind":"err","cmd":"git push origin main","line":"fatal: unable to access 'https://github.com/tangomega/hummer.git/': Could not resolve host: github.com"}
+{"t":"2026-12-12T06:29:25.544Z","kind":"exit","cmd":"git push origin main","line":"","exit":128}
+{"t":"2026-12-12T06:30:14.273Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-12T06:30:17.490Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-12T06:30:17.503Z","kind":"err","cmd":"git push origin main","line":"   817de10..fc68f47  main -> main"}
+{"t":"2026-12-12T06:30:17.511Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}

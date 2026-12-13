@@ -208,3 +208,12 @@ note: fetch and squash-merge `origin/claude/project-thread-y5niyc` (`200493f` an
 
 **what happened**
 note: fetched `origin/claude/project-thread-y5niyc` (`200493f` and `57b65bd`) and squash-merged it onto `main` (`817de10`), updating `01-fraction-clock/PhonePage.ps1` and `01-fraction-clock/tests/PhonePage.Tests.ps1`. `Start-PhonePageServer` now accepts waiting connections without blocking, serves each only when bytes are available (`Invoke-PhonePageServeClient`), closes idle spare connections after 10 s, and logs dropped connections without stopping the server; `Get-PhonePageLanAddresses` now prefers interfaces with an IPv4 default gateway so virtual WSL/Hyper-V adapters (such as `172.29.0.1`) are omitted. `reviewer` flagged two test-hardening items and two minor guards: added optional `-ListenAddress` (bound to `127.0.0.1` in the test), `-MaxWaitSeconds`, and `-ReadySignal` (`ManualResetEventSlim`) to `Start-PhonePageServer`, guarded `$null -ne $gatewayInfo.Address` and mid-pass `-MaxRequests` cap, and updated the spare-connection test in `PhonePage.Tests.ps1` to use an explicit opened runspace, `$readySignal.Wait(5000)`, and IPv4 `TcpClient`s. re-ran `run-tests.ps1` through `tools/rec.ps1`: `30 runs across 2 engine(s), 0 failed, 0 warned` (`PhonePage.Tests.ps1` `8/8` on both `winps-5.1` and `pwsh-7`, plus `repo source lint ..... [ OK ]`), and `reviewer` returned `PASS`. committed as `Commit 17a: fraction clock phone page - survive spare connections, router-facing address only` and pushed to `origin main`.
+
+
+## commit 17b - fraction clock launcher: double-click no longer closes at once
+
+**plan**
+note: Frank reported that double-clicking `fraction-clock.cmd` did nothing. reproduced it: Explorer starts `cmd.exe /c ""<path>" "`, and the quotes in `%cmdcmdline%` broke the `if "%_x%"=="%_cl%"` test with a syntax error ("was unexpected at this time"), so the window closed at once with exit `255`. fix: strip quotes from `%cmdcmdline%` before the test.
+
+**what happened**
+note: changed one line in `01-fraction-clock/fraction-clock.cmd` (`set "_cl=%cmdcmdline:"=%"`) with a comment. a double-click-style launch (`Start-Process`) now keeps the window open and starts `fraction-clock.ps1` under `pwsh`; `fraction-clock-phone.cmd` calls the same launcher, so it is fixed too. CRLF kept. ran `run-tests.ps1` through `tools/rec.ps1`: `30 runs across 2 engine(s), 0 failed, 0 warned`, `repo source lint ..... [ OK ]`.
