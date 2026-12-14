@@ -252,3 +252,12 @@ note: two source plugins that read what a machine already measures, named for wh
 
 **what happened**
 note: added `sources/WindowsThermalZoneSource.ps1` and `sources/LinuxSysfsSource.ps1` with hand-written fixtures, tests (10 and 12 cases, pass on winps-5.1 and pwsh-7) and `research/since-breakfast-device-sensors.md`. this laptop reports two zones (315 K and 314 K at the probe); they show as `42 C +- -- (accuracy not documented)`. caveats kept in the note: the Microsoft counter page could not be fetched, and the Linux millidegree units for thermal zones and hwmon are marked unverified. the live Linux path has not run on a Linux machine yet.
+
+
+## commit 21 - since breakfast - live outside from the nearest weather station
+
+**plan**
+note: a source plugin for the US National Weather Service API (points, stations, latest observation), labelled S with the station named and its observation time as the age. no default location; a generic client name and nothing personal is sent.
+
+**what happened**
+note: added `sources/WeatherGovSource.ps1`, four hand-written fixtures, 14 tests including a loopback fake API on 127.0.0.1 (pass on winps-5.1 and pwsh-7), and `research/weather-gov.md`. the bound is +-1.0 C from the ASOS User's Guide (1998, table 1), stated for ASOS stations only; the note says the newer HMP155E probe's figure was not found. with no location set the reading is `-- (location not set)`.

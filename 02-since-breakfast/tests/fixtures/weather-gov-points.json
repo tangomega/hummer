@@ -1,0 +1,14 @@
+{
+  "note": "hand-written to match the shape of an api.weather.gov /points response; every name, place and number is made up",
+  "id": "https://api.weather.gov/points/40.00,-100.51",
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [-100.51, 40.0] },
+  "properties": {
+    "gridId": "XYZ",
+    "gridX": 42,
+    "gridY": 17,
+    "forecast": "https://api.weather.gov/gridpoints/XYZ/42,17/forecast",
+    "observationStations": "https://api.weather.gov/gridpoints/XYZ/42,17/stations",
+    "timeZone": "America/Chicago"
+  }
+}

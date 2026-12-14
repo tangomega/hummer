@@ -1,0 +1,13 @@
+{
+  "note": "hand-written to match the shape of an api.weather.gov observations/latest response; every number is made up",
+  "id": "https://api.weather.gov/stations/KXYZ/observations/2026-12-14T14:53:00+00:00",
+  "type": "Feature",
+  "properties": {
+    "station": "https://api.weather.gov/stations/KXYZ",
+    "timestamp": "2026-12-14T14:53:00+00:00",
+    "textDescription": "Mostly Cloudy",
+    "temperature": { "unitCode": "wmoUnit:degC", "value": 3.3, "qualityControl": "V" },
+    "dewpoint": { "unitCode": "wmoUnit:degC", "value": 0.6, "qualityControl": "V" },
+    "windSpeed": { "unitCode": "wmoUnit:km_h-1", "value": 14.4, "qualityControl": "V" }
+  }
+}

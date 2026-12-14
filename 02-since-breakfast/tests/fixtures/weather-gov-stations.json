@@ -1,0 +1,16 @@
+{
+  "note": "hand-written to match the shape of an api.weather.gov stations list, nearest first; the stations are made up",
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "id": "https://api.weather.gov/stations/KXYZ",
+      "type": "Feature",
+      "properties": { "stationIdentifier": "KXYZ", "name": "Example Field Airport", "timeZone": "America/Chicago" }
+    },
+    {
+      "id": "https://api.weather.gov/stations/KXYW",
+      "type": "Feature",
+      "properties": { "stationIdentifier": "KXYW", "name": "Example Second Airport", "timeZone": "America/Chicago" }
+    }
+  ]
+}
