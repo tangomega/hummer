@@ -21,8 +21,8 @@ outside, north side ........................................... 0.9 °C warmer t
 airport station ............................................... 1.7 °C warmer than at 08:10 ± 0.3 °C
 
 ── TX here, now (this machine) ─────────────────────────────────────────────────────────────────────
-laptop chip (\_tz.tzs0) ......................... 51 °C ± -- (accuracy not documented) · M · 6 s ago
-laptop chip (\_tz.tzs1) ......................... 45 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs0) ......................... 52 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs1) ......................... 44 °C ± -- (accuracy not documented) · M · 6 s ago
 outside air (weather.gov) ................................................ -- (location not set) · S
 
 enter rooms   ? why   q done
@@ -131,6 +131,7 @@ t▸ how we know                                                                
 
 what you are looking at: where each number comes from, and where measurement stops
 
+REPLAY . a low-energy house in Belgium . not this house
 replay house .. UCI appliances energy prediction (Candanedo, Feldheim, Deramaix 2017), CC BY 4.0 . S
 replay span .................................... 2016-01-11 17:00 to 2016-05-27 18:00 recorded local
 replay cursor ........ replay day 2016-01-12 (first whole recorded day) at this machine's clock time
@@ -185,6 +186,7 @@ t▸ ladder of warmth                                                           
 what you are looking at: temperatures from absolute zero to the Sun's core, each with its source;
 the kitchen sits among them
 
+REPLAY . a low-energy house in Belgium . not this house
 the sun's core                     ░░░░░░░░░░░░░░░░░░░░░░░░█   15.67 MK (modelled, no stated bound)
 the sun's corona                   ░░░░░░░░░░░░░░░░░░░░░░█     1 MK to 2 MK (measured range)
 the sun's surface, IAU nominal     ░░░░░░░░░░░░░░░░░░░█        5772 K by definition
@@ -210,6 +212,7 @@ t▸ sensors from anything                                                      
 what you are looking at: every source this app knows, what it really measures, and whether it runs
 on this machine
 
+REPLAY . a low-energy house in Belgium . not this house
 [ -- ] linux sysfs temperatures
        measures ......................................... chip · M · bound -- (not stated by source)
        here ........................................................................ -- (linux only)

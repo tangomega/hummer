@@ -387,3 +387,12 @@ note: close the chapter's first version: version number, the plan's commit table
 
 **what happened**
 note: VERSION is 0.1.0. the plan now has an as-built table: 30 planned steps landed in 18 commits (18 to 35), all but the clarity pass as its own commit. the handoff says why the Antigravity chat was not used (it is a desktop IDE that computer control may only click, and it does not run in a Chrome tab) and what is still open (real sensors, a location for weather.gov, the real floor plan, a side-by-side reference). captures show 0.1.0. full suite: 68 runs across 2 engines, 0 failed, repo source lint ok.
+
+
+## commit 36 - since breakfast - REPLAY on every screen
+
+**plan**
+note: every capture for the demo must show that the data is the replay house, so every screen carries the REPLAY line, not only the ones with room numbers; and a short done list beside the captures.
+
+**what happened**
+note: the how-we-know, ladder and sensors screens now open with the REPLAY line too, and the app tests require it on all 8 screens (pass on winps-5.1 and pwsh-7). captures regenerated; `buildlog/snapshots/since-breakfast-done.md` lists each capture, how to run the app, and what is not done and why.

@@ -128,7 +128,7 @@ Test-Case 'only a measured change gets the ember accent' {
 
 # --- screens from a hand-built model ---------------------------------------------------------
 
-Test-Case 'every screen renders within 100 and 80 columns, with the REPLAY line where replay data is shown' {
+Test-Case 'every screen renders within 100 and 80 columns, with the REPLAY line on every screen' {
     $model = New-TestModel
     $registry = @([ordered]@{ name = 'Test'; info = [ordered]@{ name = 'test source'; quantity = 'air'; label = 'M'; bound = $null; bound_source = 'not stated' }; available = $false; reason = 'test only' })
     foreach ($width in @(100, 80)) {
@@ -146,9 +146,7 @@ Test-Case 'every screen renders within 100 and 80 columns, with the REPLAY line 
             $rows = @(Render-TangoScreen -Screen $screen -Width $width -Plain)
             Assert-True ((Get-TestVisibleWidth -Rows $rows) -le $width) ($screen.id + ' fits ' + $width)
             Assert-False (($rows -join "`n").Contains('!')) ($screen.id + ' has no exclamation mark')
-            if (@('home', 'rooms', 'day', 'floor', 'heat') -contains $screen.id) {
-                Assert-True (@($rows | Where-Object { $_ -eq $Script:ReplayLine }).Count -eq 1) ($screen.id + ' shows the REPLAY line')
-            }
+            Assert-True (@($rows | Where-Object { $_ -eq $Script:ReplayLine }).Count -eq 1) ($screen.id + ' shows the REPLAY line')
         }
     }
 }
@@ -201,7 +199,7 @@ Test-Case 'app -Plain -Screen all: eight screens, 100 columns, REPLAY shown, exi
     Assert-True ((Get-TestVisibleWidth -Rows $run.lines) -le 100) 'never wider than 100'
     $headers = @($run.lines | Where-Object { $_ -match ('^t' + [char]0x25B8 + ' ') })
     Assert-Equal 8 $headers.Count 'eight screen headers'
-    Assert-True (@($run.lines | Where-Object { $_ -eq $Script:ReplayLine }).Count -ge 5) 'REPLAY line on the replay screens'
+    Assert-Equal 8 @($run.lines | Where-Object { $_ -eq $Script:ReplayLine }).Count 'REPLAY line on every screen'
     $joined = $run.lines -join "`n"
     Assert-Match $joined 'kitchen  0\.2 .C warmer than at 08:10 . 0\.1 .C'
     Assert-Match $joined 'outside air \(weather\.gov\) \.+ -- \(not asked: -Offline\)'

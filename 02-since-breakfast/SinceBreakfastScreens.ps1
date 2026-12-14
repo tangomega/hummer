@@ -261,6 +261,7 @@ function Build-SinceBreakfastKnowScreen {
     #>
     param([Parameter(Mandatory = $true)]$Model, [int]$Width = 100)
     $lineList = New-Object System.Collections.Generic.List[object]
+    $lineList.Add((New-TangoScreenLine -Text $Model.replay.line -Ink 'plum-text'))
     $pairs = @(
         @('replay house', 'UCI appliances energy prediction (Candanedo, Feldheim, Deramaix 2017), CC BY 4.0 . S'),
         @('replay span', ([string]$Model.replay.span + ' recorded local')),
@@ -458,6 +459,7 @@ function Build-SinceBreakfastLadderScreen {
     #>
     param([Parameter(Mandatory = $true)]$Model, [int]$Width = 100)
     $lineList = New-Object System.Collections.Generic.List[object]
+    $lineList.Add((New-TangoScreenLine -Text $Model.replay.line -Ink 'plum-text'))
     $midDot = ' ' + $Script:SinceBreakfastGlyph.MidDot + ' '
     $rungs = @($Model.ladder.rungs)
     # Log scale from 1e-10 K to 1e8 K over 26 columns: wide enough to separate every rung.
@@ -578,6 +580,7 @@ function Build-SinceBreakfastSensorsScreen {
     #>
     param([Parameter(Mandatory = $true)]$Model, [object[]]$Registry = @(), [int]$Width = 100)
     $lineList = New-Object System.Collections.Generic.List[object]
+    $lineList.Add((New-TangoScreenLine -Text $Model.replay.line -Ink 'plum-text'))
     $midDot = ' ' + $Script:SinceBreakfastGlyph.MidDot + ' '
     foreach ($entry in $Registry) {
         $info = $entry.info
