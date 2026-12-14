@@ -191,15 +191,27 @@ function New-SinceBreakfastLiveRoomLines {
         foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $formatted.key -Value $formatted.value -Width $Width)) { $lineList.Add($ledgerLine) }
     }
     if ($null -eq $liveRoom) { return $lineList.ToArray() }
+    $midDot = ' ' + $Script:SinceBreakfastGlyph.MidDot + ' '
     foreach ($liveSensor in @($liveRoom.sensors)) {
         $liveSensorName = [string]$liveSensor.sensor
         if ($liveSensorName -match '^\\_tz\.(.+)$') { $liveSensorName = 'zone ' + $Matches[1] }
-        $keyText = [string]$liveSensor.room + ' ' + [string]$liveSensor.quantity + ' since breakfast (' + $liveSensorName + ')'
-        foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $keyText -Value ([string]$liveSensor.answer.text) -ValueInk (Get-SinceBreakfastVerdictInk -Verdict $liveSensor.answer.verdict) -Width $Width)) { $lineList.Add($ledgerLine) }
+        $quantityText = [string]$liveSensor.quantity
+        if (-not $quantityText.StartsWith([string]$liveSensor.room)) { $quantityText = [string]$liveSensor.room + ' ' + $quantityText }
+        $keyText = $quantityText + ' since breakfast (' + $liveSensorName + ')'
+        $valueText = [string]$liveSensor.answer.text + $midDot + 'C'
+        foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $keyText -Value $valueText -ValueInk (Get-SinceBreakfastVerdictInk -Verdict $liveSensor.answer.verdict) -Width $Width)) { $lineList.Add($ledgerLine) }
     }
     $ledgerText = '-- (' + [string]$liveRoom.reason + ')'
     if ([int]$liveRoom.ledger_rows -gt 0) {
-        $ledgerText = [string]$liveRoom.ledger_rows + ' measured rows, ' + [string]$liveRoom.ledger_first_local + ' to ' + ([string]$liveRoom.ledger_last_local).Substring(11, 5) + ' (since-breakfast-service)'
+        $firstLocal = [string]$liveRoom.ledger_first_local
+        $lastLocal = [string]$liveRoom.ledger_last_local
+        if ($firstLocal.Length -ge 16 -and $lastLocal.Length -ge 16) {
+            $endText = $lastLocal
+            if ($firstLocal.Substring(0, 10) -eq $lastLocal.Substring(0, 10)) { $endText = $lastLocal.Substring(11, 5) }
+            $ledgerText = [string]$liveRoom.ledger_rows + ' measured rows, ' + $firstLocal + ' to ' + $endText + ' (since-breakfast-service)'
+        } else {
+            $ledgerText = '-- (ledger row timestamps missing)'
+        }
     }
     foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key 'live ledger' -Value $ledgerText -Width $Width)) { $lineList.Add($ledgerLine) }
     return $lineList.ToArray()
@@ -240,9 +252,6 @@ function Build-SinceBreakfastHomeScreen {
     }
     $lineList.Add((New-TangoScreenLine -Text ''))
     $lineList.Add((New-SinceBreakfastSectionLine -Label 'here, now (this machine)' -Width $Width))
-    if ($Model.here.readings.Count -eq 0) {
-        $lineList.Add((New-TangoScreenLine -Text '-- (no live source read)' -Ink 'ash'))
-    }
     foreach ($liveLine in @(New-SinceBreakfastLiveRoomLines -Model $Model -NowUtc $NowUtc -Width $Width)) { $lineList.Add($liveLine) }
 
     $whyItems = @(
@@ -251,7 +260,7 @@ function Build-SinceBreakfastHomeScreen {
         [ordered]@{ label = 'here'; reason = 'what this machine can measure itself now; a chip is not room air'; source = 'thermal zones / weather station'; provenance = 'M' }
     )
     return (New-TangoScreen -Id 'home' -Title ('since breakfast ' + [string]$Model.version) -LocalTime ([string]$Model.local_time).Substring(11, 5) `
-            -WhatYouAreLookingAt 'each room''s temperature change since breakfast in a recorded house, and what this laptop measures now' `
+            -WhatYouAreLookingAt 'each room''s temperature change since breakfast in a recorded house, and what this machine measures now' `
             -Lines $lineList.ToArray() -Footer 'enter rooms   ? why   q done' -WhyItems $whyItems -AllowFix $false)
 }
 

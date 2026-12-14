@@ -384,6 +384,21 @@ Test-Case 'Build-BreakfastAnswer: a missing breakfast reading gives -- with the 
     Assert-Match $gap.reason 'no reading within 10 min of 08:10' 'window gap reason'
 }
 
+Test-Case 'Build-BreakfastAnswer: breakfast stays on the target day across midnight, and a missing yesterday breakfast says yesterday' {
+    $crossMidnight = Build-BreakfastAnswer -Room 'kitchen' -Readings @((New-FixtureReading '2026-06-09 23:58' 20.0), (New-FixtureReading '2026-06-10 09:00' 18.0)) -NowLocal (ConvertTo-LocalStamp '2026-06-10 09:00') -BreakfastTime '00:05' -Repeatability $boundOneTenth
+    Assert-Equal '--' $crossMidnight.verdict 'prior-day reading rejected'
+    Assert-Equal 'no reading at or before 00:05' $crossMidnight.reason
+
+    $missingYesterday = Build-BreakfastAnswer -Room 'kitchen' -Readings @((New-FixtureReading '2026-06-10 06:55' 18.2)) -NowLocal (ConvertTo-LocalStamp '2026-06-10 07:00') -BreakfastTime '08:15' -Repeatability $boundOneTenth
+    Assert-Equal '--' $missingYesterday.verdict 'missing yesterday verdict'
+    Assert-Equal 'no reading at or before 08:15 yesterday' $missingYesterday.reason
+    Assert-Equal '-- (no reading at or before 08:15 yesterday)' $missingYesterday.text
+
+    $gapYesterday = Build-BreakfastAnswer -Room 'kitchen' -Readings @((New-FixtureReading '2026-06-09 07:50' 20.0), (New-FixtureReading '2026-06-10 06:55' 18.2)) -NowLocal (ConvertTo-LocalStamp '2026-06-10 07:00') -BreakfastTime '08:15' -Repeatability $boundOneTenth
+    Assert-Equal '--' $gapYesterday.verdict 'yesterday gap verdict'
+    Assert-Equal 'no reading within 10 min of 08:15 yesterday' $gapYesterday.reason
+}
+
 Test-Case 'Build-BreakfastAnswer: no current reading and no breakfast time each give -- with a reason' {
     $stale = Build-BreakfastAnswer -Room 'kitchen' -Readings @((New-FixtureReading '2026-06-10 08:10' 20.0)) -NowLocal (ConvertTo-LocalStamp '2026-06-10 12:00') -BreakfastTime '08:10' -Repeatability $boundOneTenth
     Assert-Equal '--' $stale.verdict 'stale now'

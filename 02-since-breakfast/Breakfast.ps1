@@ -208,13 +208,14 @@ function Find-BreakfastPoint {
     #>
     param(
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][object[]]$Series,
-        [Parameter(Mandatory = $true)][DateTime]$TargetLocal
+        [Parameter(Mandatory = $true)][DateTime]$TargetLocal,
+        [switch]$SameDay
     )
     $bestPoint = $null
     foreach ($point in $Series) {
         if ($point.time -le $TargetLocal) { $bestPoint = $point } else { break }
     }
-    if ($null -eq $bestPoint) {
+    if ($null -eq $bestPoint -or ($SameDay -and $bestPoint.time.Date -ne $TargetLocal.Date)) {
         return [ordered]@{ point = $null; reason = ('no reading at or before ' + $TargetLocal.ToString('HH:mm', [System.Globalization.CultureInfo]::InvariantCulture)) }
     }
     if (($TargetLocal - $bestPoint.time).TotalMinutes -gt $Script:BreakfastWindowMinutes) {
@@ -311,10 +312,12 @@ function Build-BreakfastAnswer {
         return $answer
     }
     $answer.which_breakfast = $targetInfo.which
-    $breakfastFind = Find-BreakfastPoint -Series $series -TargetLocal $targetInfo.target
+    $breakfastFind = Find-BreakfastPoint -Series $series -TargetLocal $targetInfo.target -SameDay
     $nowFind = Find-BreakfastPoint -Series $series -TargetLocal $NowLocal
     if ($null -eq $breakfastFind.point) {
-        $answer.reason = $breakfastFind.reason
+        $reasonText = $breakfastFind.reason
+        if ($targetInfo.which -eq 'yesterday') { $reasonText = $reasonText + ' yesterday' }
+        $answer.reason = $reasonText
         $answer.text = '-- (' + $answer.reason + ')'
         return $answer
     }

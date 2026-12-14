@@ -72,7 +72,7 @@ function Get-SinceBreakfastExitCode {
     #>
     param([Parameter(Mandatory = $true)]$Model, [switch]$Strict)
     $hasWarning = $false
-    if ($Model.replay.rooms[0].answer.verdict -eq 'unknown' -or $null -eq $Model.replay.rooms[0].answer.change_c) { $hasWarning = $true }
+    if ($Model.replay.rooms[0].answer.verdict -eq '--' -or $null -eq $Model.replay.rooms[0].answer.change_c) { $hasWarning = $true }
     # A source left unset on purpose (no location typed, -Offline) is a choice, not a failure.
     foreach ($liveReading in $Model.here.readings) {
         if ($null -ne $liveReading.celsius) { continue }
@@ -170,7 +170,7 @@ if ($MyInvocation.InvocationName -ne '.') {
             foreach ($liveReading in @(Read-LinuxSysfsSource)) { $liveReadings.Add($liveReading) }
         }
         if ($Offline) {
-            $liveReadings.Add((New-HouseReading -Room 'outside' -Sensor 'weather.gov' -Quantity 'outside air' -Reason 'not asked: -Offline' -Label 'S' -Source 'weather.gov' -Kind 'live' -ObservedUtc ([DateTime]::UtcNow)))
+            $liveReadings.Add((New-HouseReading -Room 'outside' -Sensor 'weather.gov' -Quantity 'outside air' -Reason 'not asked: -Offline' -Label 'S' -Source 'weather.gov' -Kind 'live'))
         } else {
             # With no location in config.json this returns '-- (location not set)' without any request.
             foreach ($liveReading in @(Read-WeatherGovSource -Config $config)) { $liveReadings.Add($liveReading) }

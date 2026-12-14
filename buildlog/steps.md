@@ -486,3 +486,12 @@ note: Claude in Chrome reached the Antigravity web remote again, so the remainin
 
 **what happened**
 note: Gemini added 6 tests in 4 files and ran them on both engines: the phone page's LIVE block with and without a live room; the service passing a room from config.json to a one-room plugin; -Offline leaving out weather.gov and peers; a side-by-side reading with no comparison keeping its own quantity; the breakfast note read from `breakfast_set_by` or `set in config.json`. Claude Code reviewed the diff (tests only, no production code) and reran the suites: phone page 9, service 9, side by side 5, app 13, on winps-5.1 and pwsh-7.
+
+
+## commit 47 - since breakfast - LIVE block fixes from a Gemini review
+
+**plan**
+note: Gemini in Antigravity reviewed the LIVE test room read-only and found 8 issues; 7 checked out in the code. Gemini fixed those 7 with tests, no commits on its side; Claude Code reviews, runs the suite and commits. The eighth (the CLI and -Serve reading live sources by different paths) is left for later.
+
+**what happened**
+note: live ledger line keeps the end date when the span crosses midnight and shows -- instead of throwing when a time is missing; -- (no live source read) is printed once, under the LIVE line; the -Offline weather.gov row no longer shows an invented age; live room rows end in the C mark and cannot repeat the room word; the home screen says this machine; the breakfast reading must be on the breakfast day, and a missing one from yesterday says yesterday; the exit code checks the verdict -- that the answer really uses. full suite 70 runs across winps-5.1 and pwsh-7, 0 failed, repo lint OK.

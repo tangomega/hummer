@@ -167,6 +167,59 @@ Test-Case 'home leads with the kitchen answer and shows the live chip with its l
     Assert-True ($kitchenIndex -ge 0 -and $kitchenIndex -lt $otherIndex) 'kitchen comes before the other rooms'
 }
 
+Test-Case 'home screen what you are looking at says this machine, not this laptop' {
+    $rows = @(Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model (New-TestModel)) -Width 100 -Plain)
+    $joined = $rows -join "`n"
+    Assert-Match $joined 'what this machine measures now'
+    Assert-NotMatch $joined 'this laptop' 'no hard-coded laptop'
+}
+
+Test-Case 'home screen prints -- (no live source read) once, under the LIVE line only' {
+    $model = New-TestModel
+    $model.here.readings = @()
+    $rows = @(Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model $model) -Width 100 -Plain)
+    $liveIndex = [Array]::IndexOf($rows, 'LIVE . this machine . measured here, today')
+    $noLiveRows = @($rows | Where-Object { $_ -eq '-- (no live source read)' })
+    Assert-Equal 1 $noLiveRows.Count 'printed once'
+    $noLiveIndex = [Array]::IndexOf($rows, '-- (no live source read)')
+    Assert-True ($liveIndex -ge 0 -and $noLiveIndex -gt $liveIndex) 'appears under the LIVE line'
+}
+
+Test-Case 'live ledger line shows HH:mm on same day, full date across midnight, and -- when timestamps are missing' {
+    $nowUtc = [DateTime]::UtcNow
+    $sameDay = New-TestModel
+    $sameDay['live_room'] = [ordered]@{ line = 'LIVE . this machine . measured here, today'; ledger_rows = 12; ledger_first_local = '2026-12-14 08:00'; ledger_last_local = '2026-12-14 14:16'; sensors = @(); reason = '' }
+    $sameText = (Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model $sameDay -NowUtc $nowUtc) -Width 100 -Plain) -join "`n"
+    Assert-Match $sameText '12 measured rows, 2026-12-14 08:00 to 14:16 \(since-breakfast-service\)'
+
+    $multiDay = New-TestModel
+    $multiDay['live_room'] = [ordered]@{ line = 'LIVE . this machine . measured here, today'; ledger_rows = 40; ledger_first_local = '2026-12-13 22:00'; ledger_last_local = '2026-12-14 14:16'; sensors = @(); reason = '' }
+    $multiText = (Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model $multiDay -NowUtc $nowUtc) -Width 100 -Plain) -join "`n"
+    Assert-Match $multiText '40 measured rows, 2026-12-13 22:00 to 2026-12-14 14:16 \(since-breakfast-service\)'
+
+    $missingEnd = New-TestModel
+    $missingEnd['live_room'] = [ordered]@{ line = 'LIVE . this machine . measured here, today'; ledger_rows = 5; ledger_first_local = '2026-12-14 08:00'; ledger_last_local = $null; sensors = @(); reason = '' }
+    $missingText = (Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model $missingEnd -NowUtc $nowUtc) -Width 100 -Plain) -join "`n"
+    Assert-Match $missingText 'live ledger \.+ -- \(ledger row timestamps missing\)'
+}
+
+Test-Case 'live_room rows end with mid-dot C and do not repeat the room word when quantity starts with room' {
+    $midDot = [string][char]0x00B7
+    $model = New-TestModel
+    $model['live_room'] = [ordered]@{
+        line = 'LIVE . this machine . measured here, today'; ledger_rows = 10; ledger_first_local = '2026-12-14 08:00'; ledger_last_local = '2026-12-14 11:30'; reason = ''
+        sensors = @(
+            [ordered]@{ room = 'laptop'; sensor = '\_tz.tz00'; quantity = 'chip'; answer = [ordered]@{ verdict = '--'; text = '-- (no reading at or before 08:15)' } },
+            [ordered]@{ room = 'outside'; sensor = 'sht45'; quantity = 'outside air'; answer = [ordered]@{ verdict = 'warmer'; text = '1.0 C warmer than at 08:10 +- 0.2 C' } }
+        )
+    }
+    $rows = @(Render-TangoScreen -Screen (Build-SinceBreakfastHomeScreen -Model $model) -Width 100 -Plain)
+    $joined = $rows -join "`n"
+    Assert-Match $joined ('laptop chip since breakfast \(zone tz00\) \.+ -- \(no reading at or before 08:15\) ' + [regex]::Escape($midDot) + ' C')
+    Assert-Match $joined ('outside air since breakfast \(sht45\) \.+ 1\.0 C warmer than at 08:10 \+- 0\.2 C ' + [regex]::Escape($midDot) + ' C')
+    Assert-NotMatch $joined 'outside outside air' 'room word not duplicated'
+}
+
 Test-Case 'ladder prints the live rung as -- and never invents a bound' {
     $rows = @(Render-TangoScreen -Screen (Build-SinceBreakfastLadderScreen -Model (New-TestModel)) -Width 100 -Plain)
     $joined = $rows -join "`n"
@@ -228,6 +281,23 @@ Test-Case 'app -Json: the model parses, carries the REPLAY line and the exit cod
     Assert-Equal 10 @($model.replay.rooms).Count 'ten replay sensors'
     Assert-Equal 0 ([int]$model.exit_code)
     Assert-Equal 'kitchen' ([string]$model.replay.rooms[0].room)
+}
+
+Test-Case 'app -Plain -Screen home -Offline shows no age on weather.gov -- (not asked: -Offline)' {
+    $midDot = [string][char]0x00B7
+    $run = Invoke-TestApp -Arguments @('-Plain', '-Screen', 'home', '-ReplayDay', '2016-01-12', '-ReplayTime', '13:00', '-Offline')
+    Assert-Equal 0 $run.exit
+    $weatherLine = @($run.lines | Where-Object { $_ -match '^outside air \(weather\.gov\)' }) | Select-Object -First 1
+    Assert-True ($null -ne $weatherLine) 'weather.gov line shown'
+    Assert-Match $weatherLine ('-- \(not asked: -Offline\) ' + [regex]::Escape($midDot) + ' S$') 'ends with mid-dot S and no age'
+}
+
+Test-Case 'Get-SinceBreakfastExitCode warns on verdict -- (1 normal, 3 under -Strict)' {
+    . $Script:AppScript
+    $model = New-TestModel
+    $model.replay.rooms[0].answer = New-TestAnswer -Verdict '--' -Change -1.0 -Bound 0.2 -Text '-- (test)'
+    Assert-Equal 1 (Get-SinceBreakfastExitCode -Model $model) 'warn on verdict --'
+    Assert-Equal 3 (Get-SinceBreakfastExitCode -Model $model -Strict) 'strict warn is 3'
 }
 
 Test-Case 'app usage errors exit 2 with why and try; -Version prints the version' {
