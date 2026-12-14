@@ -333,3 +333,12 @@ note: the printed views: a one-page daily fridge chart (one panel per sensor, br
 
 **what happened**
 note: added `Prints.ps1` (`Build-DailyFridgeChartHtml`, `Build-WeeklyAlmanacHtml`, `Save-PrintHtml`), 17 tests on winps-5.1 and pwsh-7 (REPLAY line first, lines break at gaps over 15 min, no NaN, no scripts or external requests, ASCII), and sample pages with PNGs for 2016-01-12 and its week in `buildlog/snapshots/`. the replay samples every 10 min, so breakfast at 08:15 reads the 08:10 value and the page says so. the chart prints absolute values to one decimal as recorded and states that the source gives no accuracy for them; only the changes carry a bound.
+
+
+## commit 30 - since breakfast - the app and its phone page
+
+**plan**
+note: the double-click app: one calm answer on the home screen (the kitchen first, then every room, then what this machine measures now), with depth behind enter: rooms, the day so far, floor plan, how we know, heat machine, ladder of warmth, sensors. its own logo drop, -Plain, -Json (the model itself), launchers for Windows and Linux, and the same answer on a phone page.
+
+**what happened**
+note: added `since-breakfast.ps1`, `SinceBreakfastScreens.ps1` (8 screens), `HouseModel.ps1` (the one model every view draws from; derived replay results cached in `cache/`), `HousePhonePage.ps1` (`-Serve`, port 8643, reuses chapter 1's address finder), launchers `.cmd`/`.sh`/`.desktop`, 12 app tests and 4 phone tests on winps-5.1 and pwsh-7, and captures of every screen plus the phone page in `buildlog/snapshots/` (replay 2016-01-12 11:30). full suite: 62 runs across 2 engines, 0 failed. fixes on the way: a child run under the test runner read the t> glyph in the wrong code page, so the app now sets UTF-8 output; the laptop chip conversion now rounds to 2 decimals (whole kelvin minus 273.15 left float noise in the ledger); the day legend said darker = warmer where the fuller cell is warmer. a warm start takes about 8 s on pwsh 7 and 4 s on 5.1, so the logo shows while the model builds.

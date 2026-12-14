@@ -1,0 +1,237 @@
+t▸ since breakfast 0.1.0-dev                                                                   11:30
+
+what you are looking at: each room's temperature change since breakfast in a recorded house, and
+what this laptop measures now
+
+REPLAY . a low-energy house in Belgium . not this house
+replay cursor .......................................... 2016-01-12 11:30 recorded · breakfast 08:15
+
+is the kitchen colder than it was at breakfast?
+kitchen  0.2 °C warmer than at 08:10 ± 0.1 °C  C · same sensor, offset cancels
+
+── TX other rooms since breakfast ──────────────────────────────────────────────────────────────────
+living room ............................................. no change larger than ± 0.1 °C since 08:10
+laundry room .................................................. 0.2 °C colder than at 08:10 ± 0.1 °C
+office ........................................................ 0.9 °C warmer than at 08:10 ± 0.1 °C
+bathroom ............................................... no change larger than ± 0.09 °C since 08:10
+ironing room ........................................... no change larger than ± 0.08 °C since 08:10
+teenager room 2 ............................................. 0.29 °C colder than at 08:10 ± 0.10 °C
+parents room ........................................... no change larger than ± 0.09 °C since 08:10
+outside, north side ........................................... 0.9 °C warmer than at 08:10 ± 0.4 °C
+airport station ............................................... 1.7 °C warmer than at 08:10 ± 0.3 °C
+
+── TX here, now (this machine) ─────────────────────────────────────────────────────────────────────
+laptop chip (\_tz.tzs0) ......................... 52 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs1) ......................... 46 °C ± -- (accuracy not documented) · M · 6 s ago
+outside air (weather.gov) ................................................ -- (location not set) · S
+
+enter rooms   ? why   q done
+
+t▸ rooms                                                                                       11:30
+
+what you are looking at: each recorded room: which two readings were compared, the change, and how
+its bound was measured
+
+REPLAY . a low-energy house in Belgium . not this house
+
+kitchen  air · sensor T1
+  since breakfast ............................................. 0.2 °C warmer than at 08:10 ± 0.1 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.1 °C · C · 3151 quiet differences, whole recording
+living room  air · sensor T2
+  since breakfast ....................................... no change larger than ± 0.1 °C since 08:10
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.1 °C · C · 3151 quiet differences, whole recording
+laundry room  air · sensor T3
+  since breakfast ............................................. 0.2 °C colder than at 08:10 ± 0.1 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.1 °C · C · 3151 quiet differences, whole recording
+office  air · sensor T4
+  since breakfast ............................................. 0.9 °C warmer than at 08:10 ± 0.1 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.1 °C · C · 3151 quiet differences, whole recording
+bathroom  air · sensor T5
+  since breakfast ...................................... no change larger than ± 0.09 °C since 08:10
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound ............................. ± 0.09 °C · C · 3151 quiet differences, whole recording
+ironing room  air · sensor T7
+  since breakfast ...................................... no change larger than ± 0.08 °C since 08:10
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound ............................. ± 0.08 °C · C · 3151 quiet differences, whole recording
+teenager room 2  air · sensor T8
+  since breakfast ........................................... 0.29 °C colder than at 08:10 ± 0.10 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound ............................. ± 0.10 °C · C · 3151 quiet differences, whole recording
+parents room  air · sensor T9
+  since breakfast ...................................... no change larger than ± 0.09 °C since 08:10
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound ............................. ± 0.09 °C · C · 3151 quiet differences, whole recording
+outside, north side  outside air · sensor T6
+  since breakfast ............................................. 0.9 °C warmer than at 08:10 ± 0.4 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.4 °C · C · 3151 quiet differences, whole recording
+airport station  outside air · sensor T_out
+  since breakfast ............................................. 1.7 °C warmer than at 08:10 ± 0.3 °C
+  readings ........................................... 2016-01-12 08:10 to 2016-01-12 11:30 recorded
+  change bound .............................. ± 0.3 °C · C · 3151 quiet differences, whole recording
+
+enter next   b back   ? why   q done
+
+t▸ the day so far                                                                              11:30
+
+what you are looking at: each recorded room from midnight to the replay cursor, fuller cell = warmer
+within that room
+
+REPLAY . a low-energy house in Belgium . not this house
+                      00          06          12          18        24
+                                      ↓ breakfast
+kitchen               ██▓▓▓▒▒▒░░░░..........░░                         range 1.6 ± 0.1
+living room           ██▓▓▓▓▒▒▒░░░░░░.........                         range 1.7 ± 0.1
+laundry room          ▓▒▒▓▒▓█▓██████▓▒▒▒▒░...░                         range 0.4 ± 0.1
+office                ▒▒██▓▓▒▒░░░░░........▒▒▒                         range 2.6 ± 0.1
+bathroom              ██▓▓▓▓▒▒▒▒▒▒░░░░.....░░░                         range 1.31 ± 0.09
+ironing room          ░░░░▓▒▓▓▓▓▓▓▓▓▓░█▓░...░░                         range 0.30 ± 0.08
+teenager room 2       ██▓█▓▓▓▓▓▓▓▓▒▒▒▒▒░░░....                         range 0.96 ± 0.10
+parents room          ....░░░▒▒▓▓▓▓██▓▓▒▒░░▒▓▓                         range 0.31 ± 0.09
+outside, north side   ▓▓▒░░░.░▒▒▒▒▒▒▒▒▒░.░▒▓██                         range 2.2 ± 0.4
+airport station       ░░░░░........░░░...░▒▓██                         range 1.9 ± 0.3
+
+each cell is the last reading in 30 minutes, on five levels between that room's own lowest and
+highest today; blank = after the cursor or no reading; ranges in °C
+
+enter next   b back   ? why   q done
+
+t▸ floor plan                                                                                  11:30
+
+what you are looking at: every recorded room at once, with its change since breakfast
+
+REPLAY . a low-energy house in Belgium . not this house
+schematic: the recorded house's real layout is not published, so rooms are shown in a grid, not as
+placed
+
+⌜                             ⌝ ⌜                             ⌝ ⌜                             ⌝ 
+  kitchen                         living room                     laundry room                  
+  0.2 °C warmer ± 0.1 °C          no change > ± 0.1               0.2 °C colder ± 0.1 °C        
+⌞                             ⌟ ⌞                             ⌟ ⌞                             ⌟ 
+⌜                             ⌝ ⌜                             ⌝ ⌜                             ⌝ 
+  office                          bathroom                        ironing room                  
+  0.9 °C warmer ± 0.1 °C          no change > ± 0.09              no change > ± 0.08            
+⌞                             ⌟ ⌞                             ⌟ ⌞                             ⌟ 
+⌜                             ⌝ ⌜                             ⌝ 
+  teenager room 2                 parents room                  
+  0.29 °C colder ± 0.10 °C        no change > ± 0.09            
+⌞                             ⌟ ⌞                             ⌟ 
+
+outside, north side ........................................... 0.9 °C warmer than at 08:10 ± 0.4 °C
+airport station ............................................... 1.7 °C warmer than at 08:10 ± 0.3 °C
+
+enter next   b back   ? why   q done
+
+t▸ how we know                                                                                 11:30
+
+what you are looking at: where each number comes from, and where measurement stops
+
+replay house .. UCI appliances energy prediction (Candanedo, Feldheim, Deramaix 2017), CC BY 4.0 . S
+replay span .................................... 2016-01-11 17:00 to 2016-05-27 18:00 recorded local
+replay cursor ........ replay day 2016-01-12 (first whole recorded day) at this machine's clock time
+time zone ................................. -- (the source states none; times are shown as recorded)
+absolute accuracy ....................... -- (the source states none; absolute values are not shown)
+change bound .............. 3 sd of successive differences, 01:00 to 05:00, at most 15 min apart . C
+why it is enough .... a change on one sensor cancels its fixed offset; drift between readings is not
+                    covered
+breakfast ..................................................................... 08:15 . set by Frank
+breakfast reading ......... the last reading at or before breakfast, within 10 min; no interpolation
+verdict ............................. colder or warmer only when the change is larger than its bound
+laptop chip .... Windows thermal zone counter, whole kelvin . M . accuracy not documented . not room
+               air
+outside, live ............ nearest US weather station when a location is typed once; none is assumed
+people ....................... not measured; this tool never says who was home or why a room changed
+
+enter next   b back   ? why   q done
+
+t▸ the house as a heat machine                                                                 11:30
+
+what you are looking at: how fast each recorded room loses its warmth to outside, fitted from its
+own cooling curves
+
+REPLAY . a low-energy house in Belgium . not this house
+when no heat is added, a room's excess over outside falls as exp(-t / tau). shorter tau = heat
+leaves faster.
+
+ 1  ironing room      ████████
+    7.7 h (median of 12 windows) · C · spread 1.8 .. 23.3 h · 12 kept, 483 rejected
+ 2  bathroom          █████████
+    8.1 h (median of 18 windows) · C · spread 3.0 .. 27.0 h · 18 kept, 363 rejected
+ 3  parents room      █████████
+    8.7 h (median of 25 windows) · C · spread 2.0 .. 32.5 h · 25 kept, 283 rejected
+ 4  teenager room 2   ██████████
+    9.0 h (median of 5 windows) · C · spread 7.5 .. 41.8 h · 5 kept, 640 rejected
+ 5  laundry room      ███████████
+    9.9 h (median of 10 windows) · C · spread 2.8 .. 35.0 h · 10 kept, 262 rejected
+ 6  living room       █████████████████
+    15.7 h (median of 18 windows) · C · spread 3.8 .. 49.0 h · 18 kept, 590 rejected
+ 7  office            █████████████████████████
+    24.0 h (median of 11 windows) · C · spread 4.6 .. 38.6 h · 11 kept, 231 rejected
+ 8  kitchen           ████████████████████████████████████████
+    37.6 h (median of 8 windows) · C · spread 9.4 .. 62.9 h · 8 kept, 378 rejected
+
+fitted 2016-01-11 to 2016-05-27 against T6, outside the north side of the replay house. the tau is a
+median over kept windows; the spread is their range, not a bound. it never says why a room cooled.
+
+enter next   b back   ? why   q done
+
+t▸ ladder of warmth                                                                            11:30
+
+what you are looking at: temperatures from absolute zero to the Sun's core, each with its source;
+the kitchen sits among them
+
+the sun's core                     ░░░░░░░░░░░░░░░░░░░░░░░░█   15.67 MK (modelled, no stated bound)
+the sun's corona                   ░░░░░░░░░░░░░░░░░░░░░░█     1.5 MK (measured, no stated bound)
+the sun's visible surface          ░░░░░░░░░░░░░░░░░░░█        5772 K exact
+venus surface                      ░░░░░░░░░░░░░░░░░░█         737 K (measured, no stated bound)
+water boiling                      ░░░░░░░░░░░░░░░░░█          373.124 K ± 0.001
+hottest measured air on earth      ░░░░░░░░░░░░░░░░░█          329.85 K (measured, no stated bound)
+human body                         ░░░░░░░░░░░░░░░░░█          309.72 K (measured, no stated bound)
+kitchen, replay 11:30              ░░░░░░░░░░░░░░░░░█          -- (accuracy not stated by source)
+water freezing                     ░░░░░░░░░░░░░░░░░█          273.15 K exact
+coldest measured air on earth      ░░░░░░░░░░░░░░░░░█          183.95 K (measured, no stated bound)
+liquid nitrogen boiling            ░░░░░░░░░░░░░░░░█           77.3550 K ± 0.0008
+cosmic microwave background        ░░░░░░░░░░░░░░█             2.7255 K ± 0.0006
+coldest reached in a lab           █                           5E-10 K (measured, no stated bound)
+absolute zero                      0                           0 K exact
+
+log scale, 1e-10 K at the left to 1e8 K at the right. sources in research/warmth-ladder.md ·
+modelled rungs are not measurements
+
+enter next   b back   ? why   q done
+
+t▸ sensors from anything                                                                       11:30
+
+what you are looking at: every source this app knows, what it really measures, and whether it runs
+on this machine
+
+[ -- ] linux sysfs temperatures
+       measures ......................................... chip · M · bound -- (not stated by source)
+       here ........................................................................ -- (linux only)
+[ -- ] pvvx ble thermometer
+       measures .......................................... air · M · bound -- (not stated by source)
+       here .............................. -- (live bluetooth listener not wired yet (optional kit))
+[ OK ] replay house
+       measures ................................. air · S · bound -- (accuracy not stated by source)
+       here ......................................................................... available here
+[ -- ] sht45 sensor
+       measures ...... air · M · bound ± 0.3 °C (Sensirion SHT4x datasheet D1 v7.3, Figure 13, SHT45
+                   max)
+       here .................................. -- (needs the optional kit on a raspberry pi (linux))
+[ -- ] nws outside air
+       measures .. outside air · S · bound ± 1 °C (ASOS User's Guide (1998) table 1: max error 1.8 F
+                   (1.0 C) from -58 to 122 F; ASOS stations only)
+       here .................................................................. -- (location not set)
+[ OK ] windows thermal zones
+       measures ......................................... chip · M · bound -- (not stated by source)
+       here ......................................................................... available here
+
+a device becomes a room thermometer only after a side-by-side run next to a sensor with a stated
+bound.
+
+b back   ? why   q done

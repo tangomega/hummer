@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=since breakfast
+Comment=is the kitchen colder than it was at breakfast
+Exec=sh -c 'cd "$(dirname "$(readlink -f "%k")")" && exec ./since-breakfast.sh'
+Terminal=true
+Icon=weather-few-clouds
+Categories=Utility;

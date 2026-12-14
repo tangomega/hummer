@@ -152,7 +152,8 @@ function Build-WindowsThermalZoneReadings {
             $readingList.Add((New-WindowsThermalZoneUnknownReading -SensorName $sensorName -Reason 'counter value below absolute zero' -ObservedUtc $ObservedUtc))
             continue
         }
-        $celsiusValue = $kelvinValue - $Script:WindowsThermalZoneKelvinOffset
+        # Rounded to 2 decimals: kelvin is whole and 273.15 has 2, so this only removes binary float noise.
+        $celsiusValue = [Math]::Round($kelvinValue - $Script:WindowsThermalZoneKelvinOffset, 2)
         $readingList.Add((New-HouseReading -Room 'laptop' -Sensor $sensorName -Quantity 'chip' `
             -Celsius $celsiusValue -UncertaintyC $null -UncertaintyReason 'accuracy not documented' `
             -Label 'M' -Source $Script:WindowsThermalZoneSourceText -Kind 'live' `
