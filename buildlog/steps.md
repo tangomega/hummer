@@ -405,3 +405,12 @@ note: an independent review of chapter 2 found 12 problems; fix the ones in the 
 
 **what happened**
 note: a source that fails with no observation time (weather.gov unreachable) no longer crashes the service: it is filed at the tick's clock time with its reason (new test). the service keeps a bound per sensor (`room|sensor`) as well as per room. a one-room source such as the SHT45 now gets its room from config.json `rooms`. -Offline also leaves out peer machines. the breakfast note reads `breakfast_set_by` from config instead of a name in code. a side-by-side reading not yet compared keeps its own quantity instead of becoming room air. weather values with qc flag X are not shown. tests for the service, side by side, weather and the app pass on winps-5.1 and pwsh-7. still open: the ASOS bound is applied to whichever station weather.gov lists first, and bounds are rounded to nearest, not up.
+
+
+## commit 38 - since breakfast - heat machine claims only what cooled
+
+**plan**
+note: review findings 2 and 3: a cooling time was fitted for a room that never cooled, and rooms were ranked when their spreads overlapped.
+
+**what happened**
+note: a cooling window is now kept only when the room fell by more than its repeatability bound (`room fell 0.0 C, not more than its bound 0.1 C`). a stricter rule (outside must move less than the room falls) was tried and dropped: the fit already uses room minus outside, and it left 4 windows in the whole replay. a room is ranked only when its spread overlaps no other room's; on the replay every spread overlaps, so the heat screen shows `--` in place of every rank and says why. the median of several windows prints in whole hours. the derived cache format moved to 2 so old ranks are not reused. heat machine tests 18 on winps-5.1 and pwsh-7; full suite 68 runs, 0 failed. captures and the done list follow.

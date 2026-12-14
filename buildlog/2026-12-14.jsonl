@@ -3859,3 +3859,1030 @@
 {"t":"2026-12-14T17:25:31.796Z","kind":"err","cmd":"git add -- 02-since-breakfast/HouseService.ps1 02-since-breakfast/tests/HouseService.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SideBySide.ps1 02-since-breakfast/sources/WeatherGovSource.ps1 buildlog/steps.md","line":"warning: in the working copy of '02-since-breakfast/tests/HouseService.Tests.ps1', LF will be replaced by CRLF the next time Git touches it"}
 {"t":"2026-12-14T17:25:31.797Z","kind":"err","cmd":"git add -- 02-since-breakfast/HouseService.ps1 02-since-breakfast/tests/HouseService.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SideBySide.ps1 02-since-breakfast/sources/WeatherGovSource.ps1 buildlog/steps.md","line":"warning: in the working copy of 'buildlog/steps.md', LF will be replaced by CRLF the next time Git touches it"}
 {"t":"2026-12-14T17:25:31.801Z","kind":"exit","cmd":"git add -- 02-since-breakfast/HouseService.ps1 02-since-breakfast/tests/HouseService.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SideBySide.ps1 02-since-breakfast/sources/WeatherGovSource.ps1 buildlog/steps.md","line":"","exit":0}
+{"t":"2026-12-14T17:25:32.362Z","kind":"start","cmd":"git commit -F C:\\Users\\USER\\AppData\\Local\\Temp\\hummer-commit-msg.txt","line":""}
+{"t":"2026-12-14T17:25:32.998Z","kind":"commit","cmd":"git commit","line":"Commit 37: since breakfast - review fixes, service and sources","hash":"23fd6f2c26758974fd5a0ac9854b0eef5200bbc7","message":"Commit 37: since breakfast - review fixes, service and sources","files":["02-since-breakfast/HouseModel.ps1","02-since-breakfast/HouseService.ps1","02-since-breakfast/SideBySide.ps1","02-since-breakfast/sources/WeatherGovSource.ps1","02-since-breakfast/tests/HouseService.Tests.ps1","buildlog/2026-12-14.jsonl","buildlog/steps.md"]}
+{"t":"2026-12-14T17:25:33.100Z","kind":"out","cmd":"git commit -F C:\\Users\\USER\\AppData\\Local\\Temp\\hummer-commit-msg.txt","line":"[main 23fd6f2] Commit 37: since breakfast - review fixes, service and sources"}
+{"t":"2026-12-14T17:25:33.110Z","kind":"out","cmd":"git commit -F C:\\Users\\USER\\AppData\\Local\\Temp\\hummer-commit-msg.txt","line":" 7 files changed, 55 insertions(+), 5 deletions(-)"}
+{"t":"2026-12-14T17:25:33.116Z","kind":"exit","cmd":"git commit -F C:\\Users\\USER\\AppData\\Local\\Temp\\hummer-commit-msg.txt","line":"","exit":0}
+{"t":"2026-12-14T17:25:33.587Z","kind":"start","cmd":"git push origin main","line":""}
+{"t":"2026-12-14T17:25:36.134Z","kind":"err","cmd":"git push origin main","line":"To https://github.com/tangomega/hummer.git"}
+{"t":"2026-12-14T17:25:36.145Z","kind":"err","cmd":"git push origin main","line":"   1933bd1..23fd6f2  main -> main"}
+{"t":"2026-12-14T17:25:36.160Z","kind":"exit","cmd":"git push origin main","line":"","exit":0}
+{"t":"2026-12-14T17:32:38.117Z","kind":"start","cmd":"pwsh -NoProfile -File run-tests.ps1","line":""}
+{"t":"2026-12-14T17:32:38.712Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"engine ..... winps-5.1 (C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe)"}
+{"t":"2026-12-14T17:32:39.014Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-14T17:32:40.533Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.535Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.541Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.544Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.546Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.548Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.550Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.551Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.553Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.554Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.556Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.558Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-14T17:32:40.559Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:32:40.561Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-14T17:33:02.753Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.758Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.759Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.760Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.761Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.762Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.763Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.764Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.765Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:33:02.766Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:02.767Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-14T17:33:07.075Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.076Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.077Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.080Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.082Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.083Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.085Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.086Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.087Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.088Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:33:07.089Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:07.090Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-14T17:33:34.598Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.599Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.600Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.602Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.604Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.604Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.605Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.606Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.607Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.608Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.609Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.610Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.611Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.612Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.613Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-14T17:33:34.614Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:34.615Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-14T17:33:35.259Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.261Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.262Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.264Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.265Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.266Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.267Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.267Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.268Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.269Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:33:35.270Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:35.271Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-14T17:33:36.787Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.788Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.789Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.797Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:33:36.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:36.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-14T17:33:41.645Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.648Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.649Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.650Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.651Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.652Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.653Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:33:41.654Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:41.655Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-14T17:33:44.710Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.711Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.713Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.714Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.715Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.716Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.717Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.717Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.719Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.720Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.721Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.722Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-14T17:33:44.723Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:44.724Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\Breakfast.Tests.ps1"}
+{"t":"2026-12-14T17:33:45.885Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: now before 08:15 targets yesterday ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.885Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: now at 08:15 and after targets today ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.886Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: an empty or blank breakfast time gives no target and the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.887Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: a bad format gives no target and a reason naming the text ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.888Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: returns the last point at or before the target ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.889Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: exactly 10 minutes before the target is accepted ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.890Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: 11 minutes before the target gives no point and a window reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.891Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: nothing at or before the target gives no point and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.891Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ConvertTo-BreakfastSeries: unknown values are gaps, order is by time, replay and fixture both read ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.892Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: fewer than 30 quiet differences gives a null bound ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.893Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: empty input gives a null bound and zero differences ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.894Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a quiet series gives 3 times the sample std dev of its differences ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.894Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: differences outside 01:00-05:00 are ignored ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.895Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: pairs more than 15 minutes apart are ignored, exactly 15 counts ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.896Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a NaN value drops its two differences and nothing else ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.896Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: the sensor step floors a smaller bound and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.897Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a flat quiet series with no step gives no bound and says why ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.898Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatability: the series wrapper agrees with the array form ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.899Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: colder when the change is below minus the bound, text uses the bound decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.899Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: warmer when the change is above the bound ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.900Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: |change| equal to the bound is no change; just beyond it is colder or warmer ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.901Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: now before breakfast time compares with yesterday and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.902Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a missing breakfast reading gives -- with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.902Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: no current reading and no breakfast time each give -- with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.903Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a missing bound gives -- with the no change bound reason, change not claimed ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.904Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: without -Repeatability it measures from the readings (too few quiet readings here) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.905Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a passed -Repeatability is used as is and the same object is returned ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.905Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: -RepeatabilitySeries is measured instead of the readings, and StepC floors it ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.907Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: the bound drives the text decimals (1 gives no decimals) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.908Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay slice: kitchen T1 at 2016-01-12 11:30 is warmer than at 08:10, change 0.2 within bound 0.1 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.909Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay slice: the slice has no quiet hours, so measuring its own bound gives -- (never an invented bound) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.910Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 31 passed, 0 failed"}
+{"t":"2026-12-14T17:33:45.912Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Breakfast.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:45.913Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\HeatMachine.Tests.ps1"}
+{"t":"2026-12-14T17:33:47.037Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Exact exponential (tau 7.5 h, outside 5 C, start 21 C) recovers tau to 1e-6 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.039Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Room summary on exact data finds one accepted window and tau 7.5 h ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.041Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Noisy deterministic series gives a 2-sigma bound that contains the true tau ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.042Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Bound coverage over 20 fixed seeds is at least 17 of 20 (about 95 percent expected) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.043Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A slowly warming segment is rejected with a reason and gives no tau ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.045Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A flat room while outside rises 5 to 10 C is rejected, not given a tau ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.047Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A clean exponential with a small outside wobble still recovers tau ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.048Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Several windows print the median in whole hours and keep the spread at 0.1 h ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.048Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A rise above the repeatability bound ends a window and splits the run ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.050Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Too-short series gives no fit, no tau, and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.052Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  No outside data gives no tau and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.053Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Outside gap in the middle ends the window (outside must exist at every point) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.054Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Excess below the minimum ends a window ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.055Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ranking orders rooms by median tau ascending; ties and empty rooms get -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.055Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rooms whose window spreads overlap get no rank, with the overlapping room named ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.056Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Separated spreads keep their ranks; a wide spread past its neighbour still blocks a rank ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.057Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  One-window rooms use their 2-sigma bound as the spread ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.058Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Source stays strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.059Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 18 passed, 0 failed"}
+{"t":"2026-12-14T17:33:47.060Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HeatMachine.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:47.061Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\HousePhonePage.Tests.ps1"}
+{"t":"2026-12-14T17:33:48.376Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  page shows the REPLAY line, the kitchen answer before the other rooms, and the live chip ..... [ OK ]"}
+{"t":"2026-12-14T17:33:48.377Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  page text is escaped, 7-bit ASCII and has no script ..... [ OK ]"}
+{"t":"2026-12-14T17:33:48.378Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  router: page, model json and 404 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:48.379Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a loopback server serves one page and stops ..... [ OK ]"}
+{"t":"2026-12-14T17:33:48.379Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:33:48.380Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HousePhonePage.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:48.383Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\HouseReading.Tests.ps1"}
+{"t":"2026-12-14T17:33:49.072Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a good live reading carries every field, with UTC text to the millisecond ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.074Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a whole-second UTC instant still prints its millisecond digits ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.075Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: an unknown value with a reason is allowed and keeps null, not 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.076Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a value with no bound but a reason for it is allowed ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.077Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a computed reading with inputs is allowed ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.077Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: every quantity and kind on the closed lists is accepted ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.078Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses an unknown quantity ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.079Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses an unknown kind ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.079Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a computed (C) reading with no inputs ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.080Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a null value with no reason (missing, empty, blank) ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.081Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a value with no bound and no reason for the missing bound ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.082Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a bound that is zero, negative, NaN, or infinite ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.082Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a replay row with no recorded local time, accepts one with it ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.083Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HouseReadingTimeText: replay shows recorded time, live shows UTC, neither shows -- ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.084Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: 21.437 with bound 0.1 prints one decimal and the bound ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.084Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a bound of 0.05 prints two decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.085Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a bound of 1 prints whole degrees ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.086Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a stated bound is used even when the sensor has a whole-kelvin step ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.086Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: no bound prints -- with the reason, never invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.087Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a step below one kelvin does not rescue a missing bound ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.088Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: whole-kelvin step with no bound prints the whole number and says the bound is unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.088Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a null value prints -- with its reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.089Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 22 passed, 0 failed"}
+{"t":"2026-12-14T17:33:49.090Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HouseReading.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:49.090Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\HouseService.Tests.ps1"}
+{"t":"2026-12-14T17:33:50.958Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a tick appends readings with the clock stamp on every row ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.960Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a failed source with no observation time is filed at the tick time, not a crash ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.961Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  an unknown clock bound is stored as null with its reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.962Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  with no quiet-hour history there is no bound, so no text is written and the skip says why ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.962Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  quiet hours in the ledger give a bound; a large change then writes one text to the local outbox only ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.963Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live reading from registry skips plugins that are not live or not available ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.964Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  service sources are 7-bit ASCII and make no network call of their own ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.965Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-14T17:33:50.966Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HouseService.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:50.967Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\LinuxSysfsSource.Tests.ps1"}
+{"t":"2026-12-14T17:33:51.673Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture file says it is hand-written ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.674Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info function carries the contract fields ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.676Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  millidegree thermal zone: 41850 is 41.85 C, chip, step 0.001 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.677Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  acpitz thermal zone is classed as board ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.678Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tenths power_supply: 298 is 29.8 C, battery, step 0.1 ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.680Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hwmon input is millidegree and named chip ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.681Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no reading is ever air and no bound is invented ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.682Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  display with no bound and a sub-degree step prints -- with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.682Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  malformed entries become null readings with reasons and never throw ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.683Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty and null input give one null reading with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.685Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  backslash paths are classified the same way ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.685Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability on a windows machine says linux only ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.687Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:33:51.688Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\LinuxSysfsSource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:51.688Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\PeerSource.Tests.ps1"}
+{"t":"2026-12-14T17:33:56.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  peer readings are S, name the peer, and keep its bound, reason and time ..... [ OK ]"}
+{"t":"2026-12-14T17:33:56.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no peer set gives -- with the reason and no request ..... [ OK ]"}
+{"t":"2026-12-14T17:33:56.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a loopback peer answers; a closed port says the peer did not answer ..... [ OK ]"}
+{"t":"2026-12-14T17:33:56.823Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  peer source is 7-bit ASCII and names no default address ..... [ OK ]"}
+{"t":"2026-12-14T17:33:56.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:33:56.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\PeerSource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:33:56.825Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\Prints.Tests.ps1"}
+{"t":"2026-12-14T17:34:04.100Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: clean page, no REPLAY line, title and breakfast marker ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.102Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: every room present, outside last and labelled outside ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.105Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: the kitchen hole breaks its line (4 polylines: 2 + 1 + 1) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.108Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: bound text, no-change wording and unknown bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.110Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: a change within the bound says no change larger than ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.111Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: no breakfast time means no marker and a stated reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.112Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture almanac: clean, no REPLAY, lows and highs with times, sun line, difference at 08:15 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.115Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture almanac: a day with no readings shows -- and sun times appear when passed ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.118Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty readings give a page that says none, never an invented axis ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.120Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-PrintHtml writes UTF-8 without a byte-order mark ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.123Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: REPLAY is the first line of the page, with date and attribution in the footer ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.124Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: all ten rooms present, outside last, a breakfast line in every panel ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.126Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: changes carry a measured bound (a number, or -- with the reason) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.128Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay almanac: REPLAY first with the real range, all rooms, a strip each, no sun times ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.129Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay pages carry the stated-accuracy sentence ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.131Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  pages never talk about people, cooking or doors ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.132Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  sources stay strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.134Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 17 passed, 0 failed"}
+{"t":"2026-12-14T17:34:04.136Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Prints.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.137Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\PvvxBleSource.Tests.ps1"}
+{"t":"2026-12-14T17:34:04.846Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures say hand-written in their first field ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  full 19-byte advertisement: 21.37 C, room from map (case-insensitive), mac reversed ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  payload-only 15-byte form: negative temperature -5.25 C (int16 two's complement) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  signed int16 helper: edges ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.851Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  spaced hex text parses the same as packed hex text ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.852Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound is unknown with the stated reason (advertisement carries no sensor revision) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.853Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mac not in the room map: no value, reason names the mac ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no room map at all: no value ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bad input: not hex, wrong length, wrong uuid all give reasons ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.856Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live read: returns one reading with null celsius and the not-wired reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.858Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info and availability ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.860Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source file is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.861Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:34:04.862Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\PvvxBleSource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:04.863Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\ReplaySource.Tests.ps1"}
+{"t":"2026-12-14T17:34:05.969Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures: both slices have the header on line 1 and 40 data rows, 10-minute steps ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.970Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures: slice rows are verbatim lines of the real data file; the gap file differs by one cell ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.971Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: ten readings per row, window inclusive at both ends ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.973Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: bounds between rows pick only the rows inside ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.973Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a zero-width window on one recorded time returns that one row ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.974Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a window between two rows returns nothing ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.975Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: windows outside the recording return nothing; one that overlaps an edge returns the overlap ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.975Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: the whole slice window gives 400 readings ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.976Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: every reading is label S, kind replay, with the REPLAY source text and no UTC instant ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.977Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: recorded_local is kept as the recording's own text, with no zone added ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.978Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: absolute bound is null, with the reason accuracy not stated by source ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.979Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: first row values, rooms, quantities and order match the recording ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.980Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: no value in the clean slice is null ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.980Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: the Columns subset limits readings to those columns, in list order ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.982Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a blank cell reads as a null celsius with a reason, never a number ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.983Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ConvertFrom-ReplayCsvLines: a blank cell becomes NaN in the table, a filled one a number ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.984Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a missing file gives one unknown reading with the reason replay file missing ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.984Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: before the first row is -1 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.985Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: an exact hit returns that row (first, middle, last) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.986Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: between rows returns the last row at or before; after the end returns the last row ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.987Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplaySourceSpan: first and last recorded local times of the slice ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.988Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplaySourceInfo: describes a replay, label S source with no stated bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.989Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplayColumnRoom: known columns give room and quantity, unknown gives null ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.989Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-ReplaySourceAvailable: the real recording is present in the repo ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.990Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  real data file: expected header, 19,735 data rows, first and last timestamps ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.991Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 25 passed, 0 failed"}
+{"t":"2026-12-14T17:34:05.991Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\ReplaySource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:05.993Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\Sht45Source.Tests.ps1"}
+{"t":"2026-12-14T17:34:06.783Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc: datasheet vector CRC(0xBEEF) = 0x92 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.785Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  conversion: 0 ticks is -45 C and 65535 ticks is 130 C ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.786Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  conversion: midpoint ticks give 42.5 C within rounding ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.788Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  parse text: i2ctransfer line gives six bytes, comment line ignored ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.789Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture room: about 21.5 C, label M, quantity air, bound 0.3 max, hand-written fixture kind ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.790Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bytes input gives the same reading as text input ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture cold: about -5.0 C is inside the bound range ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc mismatch: no value, reason crc mismatch ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc mismatch on the humidity bytes also gives no value ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  room not set: no value, reason room not set ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  wrong length and empty input give reasons, never values ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound: 0.3 C max inside -40 to 80 C, endpoints included ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound: outside the range there is no bound and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture hot: 95 C keeps its value but carries no bound and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.797Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info: name, label, quantity, platform, needs, bound and its source ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability: returns available and reason without throwing (no hardware here) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source file is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 17 passed, 0 failed"}
+{"t":"2026-12-14T17:34:06.800Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Sht45Source.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:06.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\SideBySide.Tests.ps1"}
+{"t":"2026-12-14T17:34:07.555Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  recovers the offset and gives worst error plus the reference bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:07.556Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no reference bound, too few pairs, or too small a span: no bound, with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:07.557Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  pairs further apart than 5 minutes are not used ..... [ OK ]"}
+{"t":"2026-12-14T17:34:07.558Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a compared reading gets the offset removed and the bound; outside the span the bound is -- ..... [ OK ]"}
+{"t":"2026-12-14T17:34:07.559Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:34:07.560Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SideBySide.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:07.561Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\SinceBreakfastApp.Tests.ps1"}
+{"t":"2026-12-14T17:34:20.399Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ledger line fills the width exactly and wraps a long value under itself ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.400Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  dither row: lowest is a dot, highest is full, missing is a space ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.401Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  only a measured change gets the ember accent ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.402Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  every screen renders within 100 and 80 columns, with the REPLAY line on every screen ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.402Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  home leads with the kitchen answer and shows the live chip with its label and age ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.403Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ladder prints the live rung as -- and never invents a bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.404Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  floor plan says it is a schematic and shows each answer ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.406Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  logo drop is never shown under -Plain ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.406Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  screen source is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.407Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app -Plain -Screen all: eight screens, 100 columns, REPLAY shown, exit 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.409Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app -Json: the model parses, carries the REPLAY line and the exit code ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.409Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app usage errors exit 2 with why and try; -Version prints the version ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.410Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:34:20.411Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SinceBreakfastApp.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:20.412Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\SourceRegistry.Tests.ps1"}
+{"t":"2026-12-14T17:34:21.652Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: lists every *Source.ps1 in sources, sorted, as full paths ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.653Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: includes at least the six known plugins ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.654Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: the explicit SourcesDir gives the same list as the default ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.655Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: one entry per plugin file, named for the file, sorted ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.655Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: every entry answered with an info that has all the required fields ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.656Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: available is a bool and reason is a string on every entry ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.657Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: no plugin quantity is outside the closed list, and no plugin failed to answer ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.658Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: a broken plugin in a temporary folder is listed with a plugin did not answer reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.659Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: an empty folder gives no entries ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.660Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:34:21.661Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SourceRegistry.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:21.662Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\TextRules.Tests.ps1"}
+{"t":"2026-12-14T17:34:23.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change fires beyond the bound and reuses the answer text ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change says warmer for a rise ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.803Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change does not fire at the edge (|change| - bound = 1.0) and fires just beyond ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change fires once per room per day, and again the next day ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.805Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change state passes out and in: the same day does not fire twice ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change skips with a reason: no breakfast time, no bound, no breakfast reading ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change fires beyond 3 bounds in a span and names both times ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change does not fire at exactly 3 bounds, fires just beyond, and says colder ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change ignores a change that took more than 30 minutes ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change: one ramp is one text, a later ramp is another ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.810Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change skips with a reason when the room has no bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor fires after more than 15 minutes, at 16 and not at 15 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor uses the passed instant, reports a silence once, and a new silence again ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor never fires for replay readings ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor does not count a reading with no value as a reading ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero fires below 0 C by more than the bound and not at the edge ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero with no absolute bound does not fire and records why ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.818Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: one text per spell, a new spell after a reading at or above 0 C ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: a repeat run over the same rows gives no second text ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.820Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: a spell that ended stays told, a new spell texts once ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero reads an older state that has only the open spell ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor: an hourly station is not silent between reports, a 3-hour gap still is ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.822Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor names room and quantity when the quantity does not start with the room ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.823Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: each texts and each uses its own bound ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: a text on one does not silence the other ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.825Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: an older state with room keys is still read ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.825Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero looks only at outside air ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.826Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay readings put the REPLAY prefix on every text and kind replay on the record ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.827Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture readings carry no replay prefix ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.828Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  invoke returns records, state and skipped even for no readings ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.828Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TextRules.ps1 references no network cmdlet or class ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.829Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TextRules.ps1 and this test are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.830Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outbox appends JSON Lines without BOM, round-trips, and renders plain lines within width ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.831Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  voice: no exclamation marks, no uppercase words but REPLAY, no why-words, ASCII outside the glyphs ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.832Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 34 passed, 0 failed"}
+{"t":"2026-12-14T17:34:23.833Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\TextRules.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:23.835Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\WarmthRungs.Tests.ps1"}
+{"t":"2026-12-14T17:34:24.437Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  file is valid JSON with a note and at least 10 rungs ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.438Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  rung ids are unique and exactly one rung is live ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.440Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  value_k ascends from rung to rung (live rung skipped) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.441Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  every non-live rung has a source and an https url, and a year ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.442Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  modelled rungs say modelled; measured rungs are not marked modelled ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.443Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  exact rungs carry uncertainty exact; defined kind and exact provenance agree ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.444Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  uncertainty is a positive number, the word exact, or null with a stated reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.445Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  the file holds only 7-bit ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.445Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:34:24.446Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WarmthRungs.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:24.447Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\WeatherGovSource.Tests.ps1"}
+{"t":"2026-12-14T17:34:27.779Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture parses: 3.3 C, S label, outside air, station sensor id ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.781Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading time is the observation timestamp, not the receive instant ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.782Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound is the ASOS max error of 1.0 C, inside -58..122 F ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.784Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  null temperature gives null celsius with the reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.785Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  unit other than wmoUnit:degC gives null with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.787Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  missing observation time gives null (a value that cannot be aged is not shown) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.787Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  garbage text gives null with a reason and does not throw ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.788Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no location configured: null with reason location not set (no default) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.790Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  location rounds to 2 decimals in the URL path, culture-independent ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  User-Agent is generic and holds no @ ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source info follows FORMAT.md ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function end to end against a loopback fake API ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function with a null-value fixture returns null with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function with nothing listening returns null with a reason, quickly ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-14T17:34:27.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WeatherGovSource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:27.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... 02-since-breakfast\\tests\\WindowsThermalZoneSource.Tests.ps1"}
+{"t":"2026-12-14T17:34:28.495Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture file says it is hand-written ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.497Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info function carries the contract fields ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.498Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  315 K is stored as 41.85 C ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.499Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  display is whole units with the bound unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.501Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  quantity is never air ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.502Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  observed time is stamped in UTC ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.503Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  malformed samples become null readings with reasons and never throw ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.504Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty and null input give one null reading with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.505Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  sample with no instance name is still handled ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.508Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability on a non-windows machine says windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.508Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 10 passed, 0 failed"}
+{"t":"2026-12-14T17:34:28.509Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WindowsThermalZoneSource.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:28.510Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-14T17:34:29.506Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.507Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.509Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.509Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.510Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.511Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.512Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:34:29.513Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:29.514Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-14T17:34:30.839Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-14T17:34:30.841Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-14T17:34:30.842Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-14T17:34:30.843Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:34:30.844Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:34:30.846Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:30.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\Ledger.Tests.ps1"}
+{"t":"2026-12-14T17:34:31.706Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  append then read back: every field comes back identical ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.707Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  observed_utc comes back as the exact same Z string (pwsh DateTime parsing is undone) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.709Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a null celsius with its reason is stored and read back as null, not 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.710Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  append order is read order, and several readings go in one call ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.710Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  an empty batch appends nothing and creates nothing ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.711Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  file is UTF-8 without a byte-order mark, one line per reading, ending in a newline ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.712Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  day files split by UTC day at midnight, to the millisecond ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.714Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-LedgerFilePath names <root>/<kind>/<utc day>.jsonl from text or DateTime ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.715Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  kind folders are kept apart: live and fixture never mix ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.716Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay rows are refused with an error and nothing is written ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.717Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a reading with no observed_utc is refused (missing, empty, and blank) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.719Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  corrupt lines are skipped and counted; good lines around them still come back ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.720Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  blank lines are ignored and are not counted as corrupt ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.721Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  query window bounds are inclusive at both ends, exclusive just outside ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.722Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  query across several days reads each day file in order and lists the files used ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.723Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a query on an empty ledger returns no readings, no files, no skipped lines ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.725Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 16 passed, 0 failed"}
+{"t":"2026-12-14T17:34:31.727Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ledger.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:31.729Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-14T17:34:32.618Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.619Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.620Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.621Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.622Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.624Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.625Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  session without OutWriter writes screen lines to the console, not the pipeline ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.626Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-14T17:34:32.627Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:32.628Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-14T17:34:34.595Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.596Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.597Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.598Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.599Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.600Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.601Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.601Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.602Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.603Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.604Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.605Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.606Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.607Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.607Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.608Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-14T17:34:34.609Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:34.609Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-14T17:34:35.554Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.555Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.556Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.557Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.557Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.558Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.559Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:34:35.560Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:35.561Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-14T17:34:42.007Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-14T17:34:42.009Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:42.010Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-14T17:34:42.011Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-14T17:34:42.012Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:34:42.012Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:42.013Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [winps-5.1] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-14T17:34:46.632Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.634Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.635Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.636Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.638Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.639Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.639Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:34:46.641Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [winps-5.1] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:46.642Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"engine ..... pwsh-7 (C:\\Program Files\\PowerShell\\7\\pwsh.exe)"}
+{"t":"2026-12-14T17:34:46.978Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Collectors.Tests.ps1"}
+{"t":"2026-12-14T17:34:48.203Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Windows snapshot: whole-second utc now with +- --, local time C, clock tick S ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.204Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot with /proc/uptime: uptime M, last boot C, clock tick windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.206Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  HostClock Linux snapshot without /proc/uptime degrades cleanly to -- ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.207Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time captured CMOS + denied /source + pending peers fixtures ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.207Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time hand-written synced + ok /source fixtures ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.208Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  W32Time Linux mode prints -- with windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.209Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary captured 90-day fixture computes counts, last sync, gap, and -- correction ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.210Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary hand-written Event 34 fixture extracts correction magnitude and gap ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  SyncDiary Linux mode and access-error mode degrade cleanly ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered reports from all collectors pass TangoLint in Windows and Linux modes ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.212Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixtures are sanitized and hand-written fixtures are labeled on line 1 ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.213Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-14T17:34:48.213Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Collectors.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:34:48.215Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\DeepPages.Tests.ps1"}
+{"t":"2026-12-14T17:35:07.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  All 25 deep pages render cleanly at width 100 in -Plain and ANSI (online + offline) with 0 TangoLint issues ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Deep pages recompute live now values from Ladder.ps1 across distinct instants and uncertainties ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fact pass (commit 15): every deep page drops snapshot values at another instant and T is computed ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Second deep page shows now written out to 24 decimal places masked past live +- with unit row and AD date ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.852Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Universe deep page left edge reads start . -- and attaches universe-zoom.json ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.853Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Anno Domini lines match Frank wording and zero BCE or CE appears anywhere in JSONs or screens ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Interactive deep-page navigation supports enter from ladder, left/right order, ? why, and b back ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline supports -Rung second, year, century, universe and exits 2 on unknown rung ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:35:07.857Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\DeepPages.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:07.858Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClock.Tests.ps1"}
+{"t":"2026-12-14T17:35:11.860Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Report section order is ANSWER first, evidence sections middle, CHECKS last ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.862Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline answer obeys +- precision rule and slow/fast/off sign ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.864Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Headline last synced handles w32tm synced, diary fallback, empty 90d, and Linux ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.866Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Answer shows both sources when w32tm (unspecified) and the diary disagree ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.867Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Kerberos check thresholds (< 60 OK, > 60 WARN, >= 300 FAIL, no server --) and exit codes ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.869Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Offline mode emits 0 queries, -- offline in SNTP/chain/checks, and exit 1 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.871Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Loopback FakeSntpServer integrates cleanly with Build-FractionClockReport ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.872Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rendered outputs at width 48 and 80 pass TangoLint (-Plain and NO_COLOR) and JSON round-trips ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.873Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI subprocess rejects negative -Width with exit 2 usage ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.873Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:35:11.874Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClock.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:11.875Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\FractionClockV2.Tests.ps1"}
+{"t":"2026-12-14T17:35:36.202Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ruler maths scales 1-2-5, places slow left / fast right, handles zero collision and offline -- ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.203Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Home screen -Plain renders answer, ruler, sync line, footer and passes width 100 TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.204Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  How We Know screen -Plain renders full clock chain and checks cleanly ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.205Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Stratum > 1 chain stopping early degrades primary reference to -- instead of claiming UTC(NIST) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.206Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline How We Know names no specific lab (no UTC(NIST) claim without a server answer) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.206Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fix-it screen explains w32tm /resync needs admin and never modifies state ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.207Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  v2 -Json schema passes TangoLint, contains home/howWeKnow/ruler, and round-trips ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.208Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  CLI offline -Plain renders v2 screens and -Detail preserves v1 full readout ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.209Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  VERSION file matches screen headers, -Json, -Detail, and -Version switch ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.210Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Logo drop never appears in -Plain, returns instantly with -NoAnim, and finishes within 1.5 s paced ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Opinions taken off screen -Plain renders stair, 6 opinion lines, M/C/S, footer, why, and matches -Json ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.211Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Enter from opinions-taken-off reaches the-ladder and navigates shorter, longer, all, and back exclusively ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.213Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ladder -Plain lists shorter then longer labelled, -Json passes TangoLint, and transition animates ~300 ms ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.214Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades descent readings cleanly inside Build-FractionClockV2Data ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.214Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-14T17:35:36.216Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\FractionClockV2.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.217Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Launcher.Tests.ps1"}
+{"t":"2026-12-14T17:35:36.918Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers exist ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.919Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launchers are 7-bit ascii ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.920Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd points at fraction-clock.ps1 with pwsh first, then windows powershell ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.921Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd sets title, size, key wait, and passes the exit code ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.922Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.cmd uses CRLF line endings ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.922Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fraction-clock.sh and fraction-clock.desktop point at fraction-clock.ps1 and use LF ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.923Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut makes fraction clock.lnk to fraction-clock.cmd with a built-in icon ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.924Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  install-shortcut fails cleanly on a missing folder ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.925Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no binary icon files are added under 01-fraction-clock or tools ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.927Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  launcher tests ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:35:36.929Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Launcher.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:36.930Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\PhonePage.Tests.ps1"}
+{"t":"2026-12-14T17:35:38.378Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Unix ms conversion keeps sub-millisecond ticks (2026-12-11T20:40:07.5Z) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.380Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Laptop status flips SNTP offset (server - laptop) into laptop-fast, and is null with a reason offline ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.381Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offset text shows only the decimals the +- supports ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.381Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  /now JSON is invariant-culture, null (not 0) when offline, and parses back ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.382Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Router serves the page at /, the stamp at /now, and 404 elsewhere ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.383Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Page markup carries the version and logo drop, is 7-bit ASCII, and loads nothing from outside ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.384Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  One real request over loopback: stamp taken when the request arrives, JSON back, connection closed ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.385Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A spare connection that never sends (as phone browsers open) does not stall or stop the server ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.386Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:35:38.386Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\PhonePage.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:38.387Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\Receipt.Tests.ps1"}
+{"t":"2026-12-14T17:35:43.063Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-FractionClockReceiptLines emits strict 7-bit ASCII with version, single instant, answer, chain, 7 descent rows, and 25 ladder rows ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.064Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Receipt scrubs computer name, user name, user paths, emails, and omits laptop active source detail ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.065Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-FractionClockReceiptDirectory resolves Documents/fraction-clock on Windows and ~/fraction-clock on Linux ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.065Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-FractionClockReceipt writes ASCII receipt-<utc>.txt, avoids overwrite, and reports footer message ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.066Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline receipt degrades cleanly to -- (offline) with whole seconds and zero invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.067Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Key s saves receipt from any screen and shows receipt saved: <path> in footer ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.068Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:35:43.068Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\Receipt.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:43.070Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 01-fraction-clock\\tests\\SntpClient.Tests.ps1"}
+{"t":"2026-12-14T17:35:45.652Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  NTP timestamp and 16.16 short round-trip + request byte 0x23 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.655Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Pure offset, delay, and two uncertainty bounds match RFC 5905 math and precision rule ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.656Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Packet parser rejects short packets, wrong mode, origin mismatch, and zero T3 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.656Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-SntpPublicIpv4 classifies private, loopback, CGNAT, doc, multicast, and public IPs ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.658Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer Normal mode answers once with expected offset, uncertainties, stratum, refid, leap ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.659Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  FakeSntpServer KodRate, Timeout, and Leap3 modes degrade cleanly to -- with reasons ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.660Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Chain climb follows public hops to stratum 1 GPS and stops on private or silent upstreams ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.660Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rate limit and budget enforce 1 query/server/run, 4s minimum, and 6-query ceiling ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.663Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SntpReadings caps total queries at 6 even across 8 servers and climbs ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.664Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Default servers and TangoLint output check at widths 48 and 80 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.665Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sanitized live SNTP capture fixture is labeled, privacy-clean, and lint-clean at width 48 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.667Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 11 passed, 0 failed"}
+{"t":"2026-12-14T17:35:45.668Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"01-fraction-clock\\tests\\SntpClient.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:45.670Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\Breakfast.Tests.ps1"}
+{"t":"2026-12-14T17:35:46.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: now before 08:15 targets yesterday ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: now at 08:15 and after targets today ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.797Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: an empty or blank breakfast time gives no target and the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-BreakfastTargetLocal: a bad format gives no target and a reason naming the text ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: returns the last point at or before the target ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: exactly 10 minutes before the target is accepted ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.800Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: 11 minutes before the target gives no point and a window reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-BreakfastPoint: nothing at or before the target gives no point and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.801Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ConvertTo-BreakfastSeries: unknown values are gaps, order is by time, replay and fixture both read ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.802Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: fewer than 30 quiet differences gives a null bound ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.803Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: empty input gives a null bound and zero differences ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a quiet series gives 3 times the sample std dev of its differences ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: differences outside 01:00-05:00 are ignored ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.805Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: pairs more than 15 minutes apart are ignored, exactly 15 counts ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a NaN value drops its two differences and nothing else ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: the sensor step floors a smaller bound and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatabilityFromArrays: a flat quiet series with no step gives no bound and says why ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Measure-SensorRepeatability: the series wrapper agrees with the array form ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: colder when the change is below minus the bound, text uses the bound decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: warmer when the change is above the bound ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: |change| equal to the bound is no change; just beyond it is colder or warmer ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: now before breakfast time compares with yesterday and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a missing breakfast reading gives -- with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.816Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: no current reading and no breakfast time each give -- with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a missing bound gives -- with the no change bound reason, change not claimed ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: without -Repeatability it measures from the readings (too few quiet readings here) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.820Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: a passed -Repeatability is used as is and the same object is returned ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: -RepeatabilitySeries is measured instead of the readings, and StepC floors it ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.823Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-BreakfastAnswer: the bound drives the text decimals (1 gives no decimals) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay slice: kitchen T1 at 2016-01-12 11:30 is warmer than at 08:10, change 0.2 within bound 0.1 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.827Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay slice: the slice has no quiet hours, so measuring its own bound gives -- (never an invented bound) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.828Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 31 passed, 0 failed"}
+{"t":"2026-12-14T17:35:46.829Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Breakfast.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:46.830Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\HeatMachine.Tests.ps1"}
+{"t":"2026-12-14T17:35:47.779Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Exact exponential (tau 7.5 h, outside 5 C, start 21 C) recovers tau to 1e-6 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.781Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Room summary on exact data finds one accepted window and tau 7.5 h ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.783Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Noisy deterministic series gives a 2-sigma bound that contains the true tau ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.783Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Bound coverage over 20 fixed seeds is at least 17 of 20 (about 95 percent expected) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.784Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A slowly warming segment is rejected with a reason and gives no tau ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.785Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A flat room while outside rises 5 to 10 C is rejected, not given a tau ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.786Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A clean exponential with a small outside wobble still recovers tau ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.787Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Several windows print the median in whole hours and keep the spread at 0.1 h ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.788Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  A rise above the repeatability bound ends a window and splits the run ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.789Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Too-short series gives no fit, no tau, and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.790Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  No outside data gives no tau and says so ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Outside gap in the middle ends the window (outside must exist at every point) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Excess below the minimum ends a window ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Ranking orders rooms by median tau ascending; ties and empty rooms get -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Rooms whose window spreads overlap get no rank, with the overlapping room named ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Separated spreads keep their ranks; a wide spread past its neighbour still blocks a rank ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  One-window rooms use their 2-sigma bound as the spread ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Source stays strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.797Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 18 passed, 0 failed"}
+{"t":"2026-12-14T17:35:47.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HeatMachine.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:47.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\HousePhonePage.Tests.ps1"}
+{"t":"2026-12-14T17:35:49.144Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  page shows the REPLAY line, the kitchen answer before the other rooms, and the live chip ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.145Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  page text is escaped, 7-bit ASCII and has no script ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.146Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  router: page, model json and 404 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.146Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a loopback server serves one page and stops ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.148Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:35:49.149Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HousePhonePage.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.149Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\HouseReading.Tests.ps1"}
+{"t":"2026-12-14T17:35:49.899Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a good live reading carries every field, with UTC text to the millisecond ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.900Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a whole-second UTC instant still prints its millisecond digits ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.900Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: an unknown value with a reason is allowed and keeps null, not 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.901Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a value with no bound but a reason for it is allowed ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.903Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: a computed reading with inputs is allowed ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.903Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading: every quantity and kind on the closed lists is accepted ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.904Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses an unknown quantity ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.905Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses an unknown kind ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.906Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a computed (C) reading with no inputs ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.907Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a null value with no reason (missing, empty, blank) ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.908Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a value with no bound and no reason for the missing bound ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.909Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a bound that is zero, negative, NaN, or infinite ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.911Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  New-HouseReading refuses a replay row with no recorded local time, accepts one with it ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.912Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HouseReadingTimeText: replay shows recorded time, live shows UTC, neither shows -- ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.914Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: 21.437 with bound 0.1 prints one decimal and the bound ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.915Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a bound of 0.05 prints two decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.916Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a bound of 1 prints whole degrees ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.917Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a stated bound is used even when the sensor has a whole-kelvin step ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.917Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: no bound prints -- with the reason, never invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.918Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a step below one kelvin does not rescue a missing bound ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.920Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: whole-kelvin step with no bound prints the whole number and says the bound is unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.922Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-HouseCelsiusText: a null value prints -- with its reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.923Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 22 passed, 0 failed"}
+{"t":"2026-12-14T17:35:49.923Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HouseReading.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:49.924Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\HouseService.Tests.ps1"}
+{"t":"2026-12-14T17:35:51.611Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a tick appends readings with the clock stamp on every row ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.612Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a failed source with no observation time is filed at the tick time, not a crash ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.614Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  an unknown clock bound is stored as null with its reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.615Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  with no quiet-hour history there is no bound, so no text is written and the skip says why ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.616Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  quiet hours in the ledger give a bound; a large change then writes one text to the local outbox only ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.617Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live reading from registry skips plugins that are not live or not available ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.618Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  service sources are 7-bit ASCII and make no network call of their own ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.618Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-14T17:35:51.619Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\HouseService.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:51.620Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\LinuxSysfsSource.Tests.ps1"}
+{"t":"2026-12-14T17:35:52.374Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture file says it is hand-written ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.376Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info function carries the contract fields ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.377Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  millidegree thermal zone: 41850 is 41.85 C, chip, step 0.001 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.378Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  acpitz thermal zone is classed as board ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.380Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tenths power_supply: 298 is 29.8 C, battery, step 0.1 ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.381Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hwmon input is millidegree and named chip ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.383Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no reading is ever air and no bound is invented ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.384Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  display with no bound and a sub-degree step prints -- with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.385Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  malformed entries become null readings with reasons and never throw ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.385Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty and null input give one null reading with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.386Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  backslash paths are classified the same way ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.387Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability on a windows machine says linux only ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.387Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:35:52.389Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\LinuxSysfsSource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:52.390Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\PeerSource.Tests.ps1"}
+{"t":"2026-12-14T17:35:55.631Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  peer readings are S, name the peer, and keep its bound, reason and time ..... [ OK ]"}
+{"t":"2026-12-14T17:35:55.632Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no peer set gives -- with the reason and no request ..... [ OK ]"}
+{"t":"2026-12-14T17:35:55.634Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a loopback peer answers; a closed port says the peer did not answer ..... [ OK ]"}
+{"t":"2026-12-14T17:35:55.634Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  peer source is 7-bit ASCII and names no default address ..... [ OK ]"}
+{"t":"2026-12-14T17:35:55.635Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:35:55.636Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\PeerSource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:35:55.637Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\Prints.Tests.ps1"}
+{"t":"2026-12-14T17:36:12.890Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: clean page, no REPLAY line, title and breakfast marker ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.892Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: every room present, outside last and labelled outside ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.894Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: the kitchen hole breaks its line (4 polylines: 2 + 1 + 1) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.896Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: bound text, no-change wording and unknown bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.897Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: a change within the bound says no change larger than ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.897Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture fridge: no breakfast time means no marker and a stated reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.898Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture almanac: clean, no REPLAY, lows and highs with times, sun line, difference at 08:15 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.900Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture almanac: a day with no readings shows -- and sun times appear when passed ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.902Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty readings give a page that says none, never an invented axis ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.903Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Save-PrintHtml writes UTF-8 without a byte-order mark ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.904Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: REPLAY is the first line of the page, with date and attribution in the footer ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.905Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: all ten rooms present, outside last, a breakfast line in every panel ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.906Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay fridge: changes carry a measured bound (a number, or -- with the reason) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.907Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay almanac: REPLAY first with the real range, all rooms, a strip each, no sun times ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.908Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay pages carry the stated-accuracy sentence ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.909Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  pages never talk about people, cooking or doors ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.910Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  sources stay strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.911Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 17 passed, 0 failed"}
+{"t":"2026-12-14T17:36:12.912Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Prints.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:12.913Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\PvvxBleSource.Tests.ps1"}
+{"t":"2026-12-14T17:36:13.802Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures say hand-written in their first field ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.804Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  full 19-byte advertisement: 21.37 C, room from map (case-insensitive), mac reversed ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.805Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  payload-only 15-byte form: negative temperature -5.25 C (int16 two's complement) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.806Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  signed int16 helper: edges ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  spaced hex text parses the same as packed hex text ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound is unknown with the stated reason (advertisement carries no sensor revision) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mac not in the room map: no value, reason names the mac ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no room map at all: no value ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.811Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bad input: not hex, wrong length, wrong uuid all give reasons ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live read: returns one reading with null celsius and the not-wired reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info and availability ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source file is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:36:13.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\PvvxBleSource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:13.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\ReplaySource.Tests.ps1"}
+{"t":"2026-12-14T17:36:15.748Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures: both slices have the header on line 1 and 40 data rows, 10-minute steps ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.749Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixtures: slice rows are verbatim lines of the real data file; the gap file differs by one cell ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.750Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: ten readings per row, window inclusive at both ends ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.751Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: bounds between rows pick only the rows inside ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.752Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a zero-width window on one recorded time returns that one row ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.754Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a window between two rows returns nothing ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.755Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: windows outside the recording return nothing; one that overlaps an edge returns the overlap ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.756Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: the whole slice window gives 400 readings ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.757Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: every reading is label S, kind replay, with the REPLAY source text and no UTC instant ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.757Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: recorded_local is kept as the recording's own text, with no zone added ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.758Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: absolute bound is null, with the reason accuracy not stated by source ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.759Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: first row values, rooms, quantities and order match the recording ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.759Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: no value in the clean slice is null ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.760Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: the Columns subset limits readings to those columns, in list order ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.761Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a blank cell reads as a null celsius with a reason, never a number ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.762Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ConvertFrom-ReplayCsvLines: a blank cell becomes NaN in the table, a filled one a number ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.763Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Read-ReplaySource: a missing file gives one unknown reading with the reason replay file missing ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.764Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: before the first row is -1 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.765Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: an exact hit returns that row (first, middle, last) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.765Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Find-ReplayRowIndex: between rows returns the last row at or before; after the end returns the last row ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.766Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplaySourceSpan: first and last recorded local times of the slice ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.767Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplaySourceInfo: describes a replay, label S source with no stated bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.767Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-ReplayColumnRoom: known columns give room and quantity, unknown gives null ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.768Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-ReplaySourceAvailable: the real recording is present in the repo ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.769Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  real data file: expected header, 19,735 data rows, first and last timestamps ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.769Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 25 passed, 0 failed"}
+{"t":"2026-12-14T17:36:15.770Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\ReplaySource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:15.771Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\Sht45Source.Tests.ps1"}
+{"t":"2026-12-14T17:36:16.511Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc: datasheet vector CRC(0xBEEF) = 0x92 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.511Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  conversion: 0 ticks is -45 C and 65535 ticks is 130 C ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.512Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  conversion: midpoint ticks give 42.5 C within rounding ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.513Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  parse text: i2ctransfer line gives six bytes, comment line ignored ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.514Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture room: about 21.5 C, label M, quantity air, bound 0.3 max, hand-written fixture kind ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.515Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bytes input gives the same reading as text input ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.516Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture cold: about -5.0 C is inside the bound range ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.517Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc mismatch: no value, reason crc mismatch ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.518Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  crc mismatch on the humidity bytes also gives no value ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.519Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  room not set: no value, reason room not set ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.520Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  wrong length and empty input give reasons, never values ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.521Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound: 0.3 C max inside -40 to 80 C, endpoints included ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.522Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound: outside the range there is no bound and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.523Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture hot: 95 C keeps its value but carries no bound and a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.524Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info: name, label, quantity, platform, needs, bound and its source ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.525Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability: returns available and reason without throwing (no hardware here) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.526Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source file is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.527Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 17 passed, 0 failed"}
+{"t":"2026-12-14T17:36:16.528Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\Sht45Source.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:16.529Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\SideBySide.Tests.ps1"}
+{"t":"2026-12-14T17:36:17.449Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  recovers the offset and gives worst error plus the reference bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:17.451Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no reference bound, too few pairs, or too small a span: no bound, with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:17.453Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  pairs further apart than 5 minutes are not used ..... [ OK ]"}
+{"t":"2026-12-14T17:36:17.455Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a compared reading gets the offset removed and the bound; outside the span the bound is -- ..... [ OK ]"}
+{"t":"2026-12-14T17:36:17.457Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:36:17.460Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SideBySide.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:17.461Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\SinceBreakfastApp.Tests.ps1"}
+{"t":"2026-12-14T17:36:40.286Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ledger line fills the width exactly and wraps a long value under itself ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.287Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  dither row: lowest is a dot, highest is full, missing is a space ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.288Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  only a measured change gets the ember accent ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.288Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  every screen renders within 100 and 80 columns, with the REPLAY line on every screen ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.289Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  home leads with the kitchen answer and shows the live chip with its label and age ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.290Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  ladder prints the live rung as -- and never invents a bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.291Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  floor plan says it is a schematic and shows each answer ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.293Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  logo drop is never shown under -Plain ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.293Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  screen source is 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.294Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app -Plain -Screen all: eight screens, 100 columns, REPLAY shown, exit 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.295Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app -Json: the model parses, carries the REPLAY line and the exit code ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.296Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  app usage errors exit 2 with why and try; -Version prints the version ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.296Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 12 passed, 0 failed"}
+{"t":"2026-12-14T17:36:40.297Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SinceBreakfastApp.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:40.298Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\SourceRegistry.Tests.ps1"}
+{"t":"2026-12-14T17:36:41.789Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: lists every *Source.ps1 in sources, sorted, as full paths ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.790Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: includes at least the six known plugins ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.791Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourcePluginFiles: the explicit SourcesDir gives the same list as the default ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.792Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: one entry per plugin file, named for the file, sorted ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.793Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: every entry answered with an info that has all the required fields ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: available is a bool and reason is a string on every entry ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.794Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: no plugin quantity is outside the closed list, and no plugin failed to answer ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.795Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: a broken plugin in a temporary folder is listed with a plugin did not answer reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.796Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-SourceRegistry: an empty folder gives no entries ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.797Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 9 passed, 0 failed"}
+{"t":"2026-12-14T17:36:41.798Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\SourceRegistry.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:41.799Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\TextRules.Tests.ps1"}
+{"t":"2026-12-14T17:36:43.807Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change fires beyond the bound and reuses the answer text ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change says warmer for a rise ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.810Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change does not fire at the edge (|change| - bound = 1.0) and fires just beyond ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change fires once per room per day, and again the next day ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change state passes out and in: the same day does not fire twice ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.814Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  breakfast-change skips with a reason: no breakfast time, no bound, no breakfast reading ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change fires beyond 3 bounds in a span and names both times ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change does not fire at exactly 3 bounds, fires just beyond, and says colder ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.816Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change ignores a change that took more than 30 minutes ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change: one ramp is one text, a later ramp is another ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.818Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fast-change skips with a reason when the room has no bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.818Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor fires after more than 15 minutes, at 16 and not at 15 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.819Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor uses the passed instant, reports a silence once, and a new silence again ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.820Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor never fires for replay readings ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.821Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor does not count a reading with no value as a reading ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.823Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero fires below 0 C by more than the bound and not at the edge ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.824Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero with no absolute bound does not fire and records why ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.825Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: one text per spell, a new spell after a reading at or above 0 C ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.826Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: a repeat run over the same rows gives no second text ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.827Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero: a spell that ended stays told, a new spell texts once ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.829Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero reads an older state that has only the open spell ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.831Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor: an hourly station is not silent between reports, a 3-hour gap still is ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.833Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  silent-sensor names room and quantity when the quantity does not start with the room ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.834Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: each texts and each uses its own bound ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.836Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: a text on one does not silence the other ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.838Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  two sensors in one room: an older state with room keys is still read ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.841Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outside-below-zero looks only at outside air ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.842Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay readings put the REPLAY prefix on every text and kind replay on the record ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.843Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture readings carry no replay prefix ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.845Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  invoke returns records, state and skipped even for no readings ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.847Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TextRules.ps1 references no network cmdlet or class ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.849Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TextRules.ps1 and this test are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.850Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  outbox appends JSON Lines without BOM, round-trips, and renders plain lines within width ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.851Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  voice: no exclamation marks, no uppercase words but REPLAY, no why-words, ASCII outside the glyphs ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.853Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 34 passed, 0 failed"}
+{"t":"2026-12-14T17:36:43.854Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\TextRules.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:43.855Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\WarmthRungs.Tests.ps1"}
+{"t":"2026-12-14T17:36:44.386Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  file is valid JSON with a note and at least 10 rungs ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.388Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  rung ids are unique and exactly one rung is live ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.389Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  value_k ascends from rung to rung (live rung skipped) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.390Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  every non-live rung has a source and an https url, and a year ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.392Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  modelled rungs say modelled; measured rungs are not marked modelled ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.393Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  exact rungs carry uncertainty exact; defined kind and exact provenance agree ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.394Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  uncertainty is a positive number, the word exact, or null with a stated reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.395Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  the file holds only 7-bit ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.396Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 8 passed, 0 failed"}
+{"t":"2026-12-14T17:36:44.396Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WarmthRungs.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:44.398Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\WeatherGovSource.Tests.ps1"}
+{"t":"2026-12-14T17:36:47.562Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture parses: 3.3 C, S label, outside air, station sensor id ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.564Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading time is the observation timestamp, not the receive instant ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.565Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  bound is the ASOS max error of 1.0 C, inside -58..122 F ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.566Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  null temperature gives null celsius with the reason, never 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.566Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  unit other than wmoUnit:degC gives null with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.567Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  missing observation time gives null (a value that cannot be aged is not shown) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.568Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  garbage text gives null with a reason and does not throw ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.569Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  no location configured: null with reason location not set (no default) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.570Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  location rounds to 2 decimals in the URL path, culture-independent ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.570Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  User-Agent is generic and holds no @ ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.571Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  source info follows FORMAT.md ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.572Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function end to end against a loopback fake API ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.573Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function with a null-value fixture returns null with the reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.573Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  live function with nothing listening returns null with a reason, quickly ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.574Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 14 passed, 0 failed"}
+{"t":"2026-12-14T17:36:47.575Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WeatherGovSource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:47.576Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... 02-since-breakfast\\tests\\WindowsThermalZoneSource.Tests.ps1"}
+{"t":"2026-12-14T17:36:48.314Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  fixture file says it is hand-written ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.315Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  info function carries the contract fields ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.316Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  315 K is stored as 41.85 C ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.317Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  display is whole units with the bound unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.318Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  quantity is never air ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.319Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  observed time is stamped in UTC ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.320Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  malformed samples become null readings with reasons and never throw ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.321Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  empty and null input give one null reading with a reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.322Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  sample with no instance name is still handled ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.323Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  availability on a non-windows machine says windows only ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.325Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 10 passed, 0 failed"}
+{"t":"2026-12-14T17:36:48.326Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"02-since-breakfast\\tests\\WindowsThermalZoneSource.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:48.327Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\HonestNow.Tests.ps1"}
+{"t":"2026-12-14T17:36:49.296Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow returns utc, uncertainty_s, source, stratum, age_s, label M, chain, and all 6 scales online ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.297Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Select-HonestNowPrimaryProbe picks tightest bound to UTC and breaks ties by lowest stratum ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.298Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow -Offline returns local clock whole-second utc, uncertainty -- with reason offline, and degrades scales ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.300Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Build-HonestNow degrades cleanly when no SNTP server answered ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.302Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades tai, tt, tcb, and j2000_day to -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.303Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-HonestNow accepts injected SntpResult and NowUtc without touching network ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.305Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:36:49.306Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\HonestNow.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:49.307Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\Ladder.Tests.ps1"}
+{"t":"2026-12-14T17:36:50.526Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11 14:40:07.5 Central (20:40:07.5 UTC) matches all calendar, rock, and cosmos test values ..... [ OK ]"}
+{"t":"2026-12-14T17:36:50.527Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Short rungs compute dynamic unit counts from live +- (0.02 s and 0.05 s) and show which one: -- ..... [ OK ]"}
+{"t":"2026-12-14T17:36:50.529Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Meeus astronomical benchmarks (Feb 1977 New Moon, Jun 1962 solstice) and ISO week boundaries ..... [ OK ]"}
+{"t":"2026-12-14T17:36:50.532Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Offline mode (null uncertainty) degrades short/second rungs to -- without inventing decimals and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:36:50.534Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:36:50.535Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ladder.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:50.537Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\Ledger.Tests.ps1"}
+{"t":"2026-12-14T17:36:51.573Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  append then read back: every field comes back identical ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.575Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  observed_utc comes back as the exact same Z string (pwsh DateTime parsing is undone) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.576Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a null celsius with its reason is stored and read back as null, not 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.577Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  append order is read order, and several readings go in one call ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.578Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  an empty batch appends nothing and creates nothing ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.579Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  file is UTF-8 without a byte-order mark, one line per reading, ending in a newline ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.579Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  day files split by UTC day at midnight, to the millisecond ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.580Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Get-LedgerFilePath names <root>/<kind>/<utc day>.jsonl from text or DateTime ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.581Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  kind folders are kept apart: live and fixture never mix ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.582Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  replay rows are refused with an error and nothing is written ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.583Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a reading with no observed_utc is refused (missing, empty, and blank) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.583Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  corrupt lines are skipped and counted; good lines around them still come back ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.584Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  blank lines are ignored and are not counted as corrupt ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.585Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  query window bounds are inclusive at both ends, exclusive just outside ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.586Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  query across several days reads each day file in order and lists the files used ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.587Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  a query on an empty ledger returns no readings, no files, no skipped lines ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.587Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 16 passed, 0 failed"}
+{"t":"2026-12-14T17:36:51.588Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\Ledger.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:51.589Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoScreen.Tests.ps1"}
+{"t":"2026-12-14T17:36:52.529Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed screen renders to exact text at width 100 in -Plain and passes TangoLint ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.531Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Resolve-TangoScreenAction maps navigation, why, fix, and quit keys ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.531Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoScreenSession handles scripted enter, ?, b, f, b, q deterministically ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.532Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Network-pending resolve line emits pending then resolved interactively and resolved-only in -Plain ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.533Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Sub-view navigation supports shorter/longer/all, runs transition callback, and ignores disabled keys ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.534Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Selectable ladder rungs open matching deep page on enter, step left/right in order, and b back ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.534Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  session without OutWriter writes screen lines to the console, not the pipeline ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.535Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 7 passed, 0 failed"}
+{"t":"2026-12-14T17:36:52.537Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoScreen.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:52.538Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TangoShell.Tests.ps1"}
+{"t":"2026-12-14T17:36:54.307Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  width clamping and non-overflow across 40, 60, 80, 120 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.309Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  heat thresholds hot, warm, held, session, and unknown ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.310Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision formatting matches measured uncertainty and renders null as -- ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.311Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  reading and error validation rejects missing inputs/reason and degrades decimals without uncertainty ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.312Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  precision lint catches decimal reading with no +- uncertainty ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.313Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  -Plain and NO_COLOR=1 emit zero ANSI escapes ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.314Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  JSON projection round-trips sections, rows, checks, and exitRule ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.315Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain maps ok/warn/strict/fail/usage to 0/1/3/3/2 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.316Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Invoke-TangoMain traps crash as exit 4 with stated bend (plain and JSON) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.318Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoIsWindows matches host OS ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.318Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoOutputLint catches overflow, full-box, hype, apology, hue, fake, and stale ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.319Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii passes shared/ and catches non-ASCII bytes ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.320Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Test-TangoSourceAscii reserved-name rule catches params and assignments to PS7 automatic variables ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.321Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoLedgerLine wraps single-chunk overflowing values without truncating to 1 char ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.322Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Format-TangoReadingText keeps mid-dot separator before provenance on null readings ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.322Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 15 passed, 0 failed"}
+{"t":"2026-12-14T17:36:54.323Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TangoShell.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:54.324Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... shared\\tests\\TimeScales.Tests.ps1"}
+{"t":"2026-12-14T17:36:55.290Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  J2000 epoch equals JD 2451545.0 and J2000 day 0.0 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.291Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Leap-second table returns TAI-UTC 37 s (S with table age) and 32 s at J2000 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.292Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Expired leap-second table degrades TAI, TT, TCB, and caesium cleanly to -- with reason ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.293Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  TT equals TAI + 32.184 s exactly and TCB - TT matches IAU 2006 B3 (~24.4 s at end of 2026) ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.293Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Fixed instant 2026-12-11T20:40:07.5Z gives JD 2461386.3611979, exact IAU 2000 ERA turns, and caesium 7 816 436 666.1 x 10^9 +- 0.2 x 10^9 ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.294Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  Uncertainty propagates proportionally and offline null uncertainty emits no invented decimals ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.298Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:36:55.299Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"shared\\tests\\TimeScales.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:36:55.300Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Hooks.Tests.ps1"}
+{"t":"2026-12-14T17:37:03.085Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  hooks.json matches Antigravity PostToolUse, PreToolUse, and Stop schema ..... [ OK ]"}
+{"t":"2026-12-14T17:37:03.086Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-edit-lint returns {} on clean .ps1 and overwriteResult on non-ASCII .ps1 ..... [ OK ]"}
+{"t":"2026-12-14T17:37:03.087Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  guard-git-push returns force_ask on git push (including via rec.ps1) and allow otherwise ..... [ OK ]"}
+{"t":"2026-12-14T17:37:03.087Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stop-tests blocks stop on failing suite and allows stop on pass, cancel, or loop cap ..... [ OK ]"}
+{"t":"2026-12-14T17:37:03.089Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 4 passed, 0 failed"}
+{"t":"2026-12-14T17:37:03.090Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Hooks.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:37:03.092Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"suite [pwsh-7] ..... tools\\tests\\Rec.Tests.ps1"}
+{"t":"2026-12-14T17:37:08.808Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stdout passthrough unchanged and exit 0 ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.809Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  stderr passthrough unchanged and non-zero exit preserved ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.810Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  mixed stdout/stderr separation and JSONL field rules ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.812Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  email and user home paths are scrubbed in JSONL without altering stdout ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.813Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  post-commit script logs commit record with hash, message, files ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.815Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  tools scripts are strictly 7-bit ASCII ..... [ OK ]"}
+{"t":"2026-12-14T17:37:08.816Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"  summary ..... 6 passed, 0 failed"}
+{"t":"2026-12-14T17:37:08.817Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"tools\\tests\\Rec.Tests.ps1 [pwsh-7] ..... [ OK ]"}
+{"t":"2026-12-14T17:37:10.110Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"repo source lint ..... [ OK ]"}
+{"t":"2026-12-14T17:37:10.111Z","kind":"out","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"all suites ..... 68 runs across 2 engine(s), 0 failed, 0 warned"}
+{"t":"2026-12-14T17:37:10.131Z","kind":"exit","cmd":"pwsh -NoProfile -File run-tests.ps1","line":"","exit":0}
+{"t":"2026-12-14T17:37:25.249Z","kind":"start","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":""}
+{"t":"2026-12-14T17:37:25.378Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of '02-since-breakfast/HouseModel.ps1', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.402Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of '02-since-breakfast/SinceBreakfastScreens.ps1', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.407Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of '02-since-breakfast/tests/HeatMachine.Tests.ps1', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.408Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of 'buildlog/snapshots/since-breakfast-done.md', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.420Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of 'buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.423Z","kind":"err","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"warning: in the working copy of 'buildlog/steps.md', LF will be replaced by CRLF the next time Git touches it"}
+{"t":"2026-12-14T17:37:25.433Z","kind":"exit","cmd":"git add -- 02-since-breakfast/HeatMachine.ps1 02-since-breakfast/tests/HeatMachine.Tests.ps1 02-since-breakfast/HouseModel.ps1 02-since-breakfast/SinceBreakfastScreens.ps1 buildlog/snapshots/since-breakfast-done.md buildlog/snapshots/since-breakfast-screen-heat.png buildlog/snapshots/since-breakfast-screen-home.png buildlog/snapshots/since-breakfast-screen-know.png buildlog/snapshots/since-breakfast-screens-2016-01-12-1130.txt buildlog/steps.md","line":"","exit":0}

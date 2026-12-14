@@ -419,6 +419,9 @@ function Build-SinceBreakfastHeatScreen {
         }
     }
     $lineList.Add((New-TangoScreenLine -Text ''))
+    if (@($Model.heat.ranking | Where-Object { $null -eq $_.rank }).Count -gt 0) {
+        $lineList.Add((New-TangoScreenLine -Text '-- in place of a rank: that room''s spread overlaps another''s, so their order is not known. rooms are listed by median only.' -Ink 'ash'))
+    }
     $lineList.Add((New-TangoScreenLine -Text ('fitted ' + [string]$Model.heat.span_text + ' against ' + [string]$Model.heat.outside + '. the tau is a median over kept windows; the spread is their range, not a bound. it never says why a room cooled.') -Ink 'ash'))
     return (New-TangoScreen -Id 'heat' -Title 'the house as a heat machine' -LocalTime ([string]$Model.local_time).Substring(11, 5) `
             -WhatYouAreLookingAt 'how fast each recorded room loses its warmth to outside, fitted from its own cooling curves' `

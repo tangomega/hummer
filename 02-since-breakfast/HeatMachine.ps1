@@ -19,6 +19,11 @@ What it does:
        - outside is available at every point,
        - the excess stays positive and at or above MinimumExcessC (default 2 C), and
        - successive points are not further apart than the gap limit (no hidden missing data).
+       A run of full length is then still rejected, with a reason, when
+       - the room's net drop over the run (first minus last reading) is not larger than the
+         repeatability bound: a room that held flat or warmed did not visibly cool, and a fit
+         there would only be fitting the outside air moving. A moving outside is otherwise
+         allowed: the fit uses the excess (room minus outside) at each point.
     2. Measure-HeatMachineCoolingFit: ordinary least squares of ln(excess) on time in hours.
        tau = -1 / slope. The 2-sigma bound is 2 * standard error of the slope, propagated with
        d tau = tau^2 * d slope. This is a statistical bound of the fit only.
@@ -27,7 +32,9 @@ What it does:
        accepted windows per room: the MEDIAN tau, with the SPREAD (min..max) of the accepted
        windows' taus. The spread is the range of the windows, not a statistical bound.
     4. Build-HeatMachineRanking: rooms ordered by median tau ascending (shortest tau = heat
-       leaves fastest = most leaky). Ties and rooms with no accepted window get '--' and a reason.
+       leaves fastest = most leaky). A room gets a rank number only when its spread (min..max
+       of its windows, or tau +- its 2-sigma bound for one window) overlaps no other room's
+       spread. Overlapping rooms and rooms with no accepted window get '--' and a reason.
 
 Inputs:
   Times [double[]]        hours, any origin, strictly increasing (e.g. hours since the first reading).
@@ -136,13 +143,36 @@ function Format-HeatMachineTau {
         $Script:HeatMachinePlusMinus + ' ' + (Format-HeatMachineNumber -Value $bound -Decimals $decimals) + ' h')
 }
 
+function Get-HeatMachineBoundDecimals {
+    <#
+    What it does:
+      Decimals needed to show a temperature bound with one significant digit (0.1 -> 1,
+      0.05 -> 2, 0.3 -> 1), clamped to 1..3; a bound of 0 gets 3.
+    Inputs:
+      BoundC [double] - the bound in C.
+    Outputs:
+      [int].
+    Why:
+      A rejection reason that compares a drop with its bound must print both at a precision
+      where the comparison is visible: '0.05 C' must not print as '0.1 C'.
+    #>
+    param([Parameter(Mandatory = $true)][double]$BoundC)
+    $decimals = 3
+    if ($BoundC -gt 0.0) { $decimals = [int](-[Math]::Floor([Math]::Log10($BoundC))) }
+    if ($decimals -lt 1) { $decimals = 1 }
+    if ($decimals -gt 3) { $decimals = 3 }
+    return $decimals
+}
+
 function Find-HeatMachineCoolingWindows {
     <#
     What it does:
       Cuts a room series into candidate cooling windows (see the file header, step 1). Runs that
       meet every condition but are shorter than MinimumPoints are returned too, marked rejected
       with a reason, so the caller can say why a stretch was not used. Runs of one point are
-      not reported.
+      not reported. A full-length run is also marked rejected when the room's net drop (first
+      minus last reading) is not larger than RepeatabilityC ('room fell 0.0 C, not more than its
+      bound 0.1 C', or 'room rose ...' when it ended warmer).
     Inputs:
       Times [double[]]          - hours, strictly increasing within a window.
       RoomCelsius [double[]]    - room air in C.
@@ -160,7 +190,10 @@ function Find-HeatMachineCoolingWindows {
     Why:
       Newton's law only describes a room that is losing heat on its own. A rise larger than the
       sensor's repeatability is the one thing the tool can see that breaks that assumption; it
-      ends the window without saying why the room warmed.
+      ends the window without saying why the room warmed. Not rising is not enough, though: a
+      room held flat while outside warms gives a falling excess and a clean-looking tau that
+      describes the outside air, not the room. So the room itself must fall by more than its
+      own repeatability, and by more than the outside air moved, before a window is used.
     #>
     param(
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][double[]]$Times,
@@ -213,6 +246,9 @@ function Find-HeatMachineCoolingWindows {
         $usable[$index] = $bothKnown -and (($roomValue - $outsideValue) -ge $MinimumExcessC) -and (($roomValue - $outsideValue) -gt 0.0)
     }
 
+    # Decimals for drops and ranges in rejection reasons: the precision of the bound itself.
+    $deltaDecimals = Get-HeatMachineBoundDecimals -BoundC $RepeatabilityC
+
     $runStart = -1
     $runEnd = -1
     # Close the run that ends at $runEnd (inclusive) and record it.
@@ -220,9 +256,22 @@ function Find-HeatMachineCoolingWindows {
         param($startIndex, $endIndex)
         $runLength = $endIndex - $startIndex + 1
         if ($runLength -ge $MinimumPoints) {
+            # Net room drop over the run.
+            $roomDrop = $roomList[$startIndex] - $roomList[$endIndex]
+            $boundText = (Format-HeatMachineNumber -Value $RepeatabilityC -Decimals $deltaDecimals) + ' C'
+            $runReason = $null
+            if ($roomDrop -le $RepeatabilityC) {
+                # Print the size and the direction separately so a tiny negative never shows '-0.0'.
+                $runReason = 'room fell ' + (Format-HeatMachineNumber -Value ([Math]::Abs($roomDrop)) -Decimals $deltaDecimals) +
+                    ' C, not more than its bound ' + $boundText
+                if ($roomDrop -lt 0.0) {
+                    $runReason = 'room rose ' + (Format-HeatMachineNumber -Value ([Math]::Abs($roomDrop)) -Decimals $deltaDecimals) +
+                        ' C, it must fall more than its bound ' + $boundText
+                }
+            }
             $windowList.Add([ordered]@{
                 start_index = $startIndex; end_index = $endIndex; n_points = $runLength
-                reason_if_rejected = $null })
+                reason_if_rejected = $runReason })
         } elseif ($runLength -ge 2) {
             $reasonText = 'run of ' + $runLength.ToString($Script:HeatMachineCulture) + ' points is shorter than ' +
                 $MinimumPoints.ToString($Script:HeatMachineCulture) + ' points'
@@ -504,7 +553,7 @@ function Build-HeatMachineRoomSummary {
     if ($acceptedTaus.Count -eq 0) {
         if ($windowResults.Count -eq 0) {
             $summary.reason = 'no cooling window: no run of ' + $MinimumPoints.ToString($Script:HeatMachineCulture) +
-                ' points with a falling room reading, outside data, and excess of at least ' +
+                ' points with no room rise above its bound, outside data, and excess of at least ' +
                 (Format-HeatMachineNumber -Value $MinimumExcessC -Decimals 1) + ' C'
         } else {
             $reasonParts = New-Object System.Collections.Generic.List[string]
@@ -524,7 +573,9 @@ function Build-HeatMachineRoomSummary {
         $summary.tau_text = Format-HeatMachineTau -TauHours $onlyWindow.tau_h -BoundHours $onlyWindow.tau_bound_h
         $summary.spread_text = 'one window'
     } else {
-        $summary.tau_text = (Format-HeatMachineNumber -Value $summary.tau_median_h -Decimals 1) + ' h (median of ' +
+        # Windows disagree by far more than 0.1 h, so the median is shown in whole hours; the
+        # spread text keeps one decimal so its two ends stay readable.
+        $summary.tau_text = (Format-HeatMachineNumber -Value $summary.tau_median_h -Decimals 0) + ' h (median of ' +
             $acceptedTaus.Count.ToString($Script:HeatMachineCulture) + ' windows)'
         $summary.spread_text = (Format-HeatMachineNumber -Value $summary.tau_min_h -Decimals 1) + ' .. ' +
             (Format-HeatMachineNumber -Value $summary.tau_max_h -Decimals 1) + ' h'
@@ -542,12 +593,20 @@ function Build-HeatMachineRanking {
     Outputs:
       A list of ordered hashtables: rank (1-based position, or $null), rank_text ('1', '--'),
       room, tau_median_h, tau_min_h, tau_max_h, reason ($null when ranked). Rooms with a tau come
-      first in ascending tau order; a room tied with another (medians equal within 1e-9 h) gets
-      rank $null and a reason, because the order is not known; rooms with no accepted window
-      come last in input order with the summary's reason. Emits records one by one; always collect with @( ... ).
+      first in ascending median order. Each such room has a spread: tau_min_h..tau_max_h when
+      several windows were accepted, or tau +- its 2-sigma bound when one was (read from the
+      summary's accepted window; min..max when that is not available). A room whose spread
+      overlaps (ends included, within 1e-9 h) the spread of ANY other ranked-candidate room, not
+      only its neighbours in order, gets rank $null, rank_text '--' and the reason
+      'spread overlaps <room>, order not known', naming the overlapping room nearest in order.
+      A room that overlaps nobody keeps its position as its rank number. Rooms with no accepted
+      window come last in input order with the summary's reason. Emits records one by one;
+      always collect with @( ... ).
     Why:
-      A ranking that invents an order between equal rooms, or gives a number to a room that
-      never cooled, would be a made-up reading.
+      A ranking that invents an order between rooms whose windows disagree more than their
+      medians differ, or gives a number to a room that never cooled, would be a made-up reading.
+      Checking every room, not only neighbours, catches a wide spread that reaches past the
+      next room in order.
     #>
     param([Parameter(Mandatory = $true)][object[]]$Summaries)
     $withTau = New-Object System.Collections.Generic.List[object]
@@ -557,15 +616,40 @@ function Build-HeatMachineRanking {
     }
     $sortedWithTau = @($withTau.ToArray() | Sort-Object -Property { [double]$_.tau_median_h })
     $tieTolerance = 1e-9
-    $rankingList = New-Object System.Collections.Generic.List[object]
-    for ($position = 0; $position -lt $sortedWithTau.Count; $position++) {
+    $roomCount = $sortedWithTau.Count
+
+    # Each room's spread, low and high, in the sorted order.
+    $spreadLow = New-Object 'double[]' $roomCount
+    $spreadHigh = New-Object 'double[]' $roomCount
+    for ($position = 0; $position -lt $roomCount; $position++) {
         $current = $sortedWithTau[$position]
+        $lowValue = [double]$current.tau_min_h
+        $highValue = [double]$current.tau_max_h
+        if ([int]$current.accepted_count -eq 1) {
+            $onlyWindow = @(@($current.windows) | Where-Object { ($null -ne $_) -and $_.accepted }) | Select-Object -First 1
+            if (($null -ne $onlyWindow) -and ($null -ne $onlyWindow.tau_h) -and ($null -ne $onlyWindow.tau_bound_h)) {
+                $lowValue = [double]$onlyWindow.tau_h - [double]$onlyWindow.tau_bound_h
+                $highValue = [double]$onlyWindow.tau_h + [double]$onlyWindow.tau_bound_h
+            }
+        }
+        $spreadLow[$position] = $lowValue
+        $spreadHigh[$position] = $highValue
+    }
+
+    $rankingList = New-Object System.Collections.Generic.List[object]
+    for ($position = 0; $position -lt $roomCount; $position++) {
+        $current = $sortedWithTau[$position]
+        # The overlapping room nearest in order: look at distance 1, then 2, and so on.
         $tiedRoom = $null
-        for ($other = 0; $other -lt $sortedWithTau.Count; $other++) {
-            if ($other -eq $position) { continue }
-            if ([Math]::Abs([double]$sortedWithTau[$other].tau_median_h - [double]$current.tau_median_h) -le $tieTolerance) {
-                $tiedRoom = $sortedWithTau[$other].room
-                break
+        for ($distance = 1; ($distance -lt $roomCount) -and ($null -eq $tiedRoom); $distance++) {
+            foreach ($other in @(($position - $distance), ($position + $distance))) {
+                if (($other -lt 0) -or ($other -ge $roomCount)) { continue }
+                $overlaps = ($spreadLow[$position] -le ($spreadHigh[$other] + $tieTolerance)) -and
+                    ($spreadLow[$other] -le ($spreadHigh[$position] + $tieTolerance))
+                if ($overlaps) {
+                    $tiedRoom = $sortedWithTau[$other].room
+                    break
+                }
             }
         }
         $rankNumber = $position + 1
@@ -577,7 +661,7 @@ function Build-HeatMachineRanking {
         if ($null -ne $tiedRoom) {
             $rankingRecord.rank = $null
             $rankingRecord.rank_text = '--'
-            $rankingRecord.reason = 'tied with ' + $tiedRoom + ', order not known'
+            $rankingRecord.reason = 'spread overlaps ' + $tiedRoom + ', order not known'
         }
         $rankingList.Add($rankingRecord)
     }

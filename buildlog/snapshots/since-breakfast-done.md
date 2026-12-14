@@ -15,7 +15,7 @@ is the kitchen colder than it was at breakfast (08:15)? at replay 2016-01-12 11:
 | `since-breakfast-screen-day.png` | the day so far, one dithered row per room, breakfast tick, range +- bound |
 | `since-breakfast-screen-floor.png` | floor plan, a labelled schematic (the recorded house's layout is not published) |
 | `since-breakfast-screen-know.png` | how we know: every source and where measurement stops |
-| `since-breakfast-screen-heat.png` | the house as a heat machine: each room's cooling time constant, ranked (ironing room 7.7 h fastest, kitchen 37.6 h slowest) |
+| `since-breakfast-screen-heat.png` | the house as a heat machine: each room's cooling time constant from the windows where it really cooled (bathroom and parents room about 8 h, kitchen about 44 h); no room is ranked, because every room's spread overlaps another's |
 | `since-breakfast-screen-ladder.png` | ladder of warmth, absolute zero to the Sun's core, the kitchen among them |
 | `since-breakfast-screen-sensors.png` | sensors from anything: 7 plugins, what each measures, whether it runs here |
 | `since-breakfast-screens-2016-01-12-1130.txt` | all 8 screens as plain text (`-Plain -Screen all`) |
