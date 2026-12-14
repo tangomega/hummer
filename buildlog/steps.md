@@ -279,3 +279,12 @@ note: fit each room's cooling time constant with Newton's law of cooling: find q
 
 **what happened**
 note: added `HeatMachine.ps1`, 12 tests (exact exponential recovers tau to 1e-6; noisy series bound contains the true tau in at least 17 of 20 seeds; warming, gaps and short runs rejected with reasons; pass on winps-5.1 and pwsh-7) and `research/newton-cooling.md`. on the replay recording against its own outside sensor T6, all 8 rooms get a median tau (ironing room 7.7 h shortest, kitchen 37.6 h longest). the bound covers fit scatter only, and the note says the slope standard-error formula still needs a textbook check.
+
+
+## commit 24 - since breakfast - ladder of warmth data
+
+**plan**
+note: the rungs for a ladder of warmth, like chapter 1's ladder of time: from absolute zero (exact by definition) to the Sun's core (modelled, said so), each with a primary source and its stated bound, and a live kitchen rung.
+
+**what happened**
+note: added `data/warmth-rungs.json` (14 rungs, 13 sourced and 1 live), `research/warmth-ladder.md` and 8 tests (ascending, sourced, modelled and exact rungs marked, ASCII; pass on winps-5.1 and pwsh-7). tungsten's melting point was dropped for lack of a primary source with a bound. weak spots are listed in the note (lab record has no stated bound; water boiling 0.001 K from NIST without a primary reference; Bahcall citation details from memory).
