@@ -152,9 +152,53 @@ function Format-SinceBreakfastLiveReading {
     if (-not [string]::IsNullOrWhiteSpace([string]$Reading.observed_utc)) {
         $styles = [System.Globalization.DateTimeStyles]::AdjustToUniversal -bor [System.Globalization.DateTimeStyles]::AssumeUniversal
         $observedUtc = [DateTime]::Parse([string]$Reading.observed_utc, [System.Globalization.CultureInfo]::InvariantCulture, $styles)
-        $valueText = $valueText + $midDot + (Format-TangoAge -AgeSeconds ([Math]::Max(0.0, ($NowUtc - $observedUtc).TotalSeconds)))
+        $ageSeconds = ($NowUtc - $observedUtc).TotalSeconds
+        # A time more than a minute in the future came from a clock that is ahead (a peer, a
+        # station); its age is not known, so it is not shown as fresh.
+        if ($ageSeconds -lt -60.0) { $valueText = $valueText + $midDot + 'age -- (source clock ahead)' }
+        else { $valueText = $valueText + $midDot + (Format-TangoAge -AgeSeconds ([Math]::Max(0.0, $ageSeconds))) }
     }
     return [ordered]@{ key = $keyText; value = $valueText }
+}
+
+function New-SinceBreakfastLiveRoomLines {
+    <#
+    What it does:
+      The LIVE block: the LIVE line, what this machine measures now, and the live test room's
+      breakfast answer per sensor from the service's ledger (or '--' with the reason).
+    Inputs:
+      Model [hashtable] (with here and, when built by the app, live_room), NowUtc, Width.
+    Outputs:
+      [object[]] screen lines.
+    Why:
+      Live and replay rows must never sit together unlabelled; this block always opens with the
+      LIVE line, as the replay block opens with the REPLAY line.
+    #>
+    param([Parameter(Mandatory = $true)]$Model, [Parameter(Mandatory = $true)][DateTime]$NowUtc, [int]$Width = 100)
+    $lineList = New-Object System.Collections.Generic.List[object]
+    $liveRoom = $null
+    if ($Model.Contains('live_room')) { $liveRoom = $Model.live_room }
+    $liveText = 'LIVE . this machine . measured here, today'
+    if ($null -ne $liveRoom) { $liveText = [string]$liveRoom.line }
+    $lineList.Add((New-TangoScreenLine -Text $liveText -Ink 'ember'))
+    if (@($Model.here.readings).Count -eq 0) {
+        $lineList.Add((New-TangoScreenLine -Text '-- (no live source read)' -Ink 'ash'))
+    }
+    foreach ($liveReading in @($Model.here.readings)) {
+        $formatted = Format-SinceBreakfastLiveReading -Reading $liveReading -NowUtc $NowUtc
+        foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $formatted.key -Value $formatted.value -Width $Width)) { $lineList.Add($ledgerLine) }
+    }
+    if ($null -eq $liveRoom) { return $lineList.ToArray() }
+    foreach ($liveSensor in @($liveRoom.sensors)) {
+        $keyText = [string]$liveSensor.room + ' ' + [string]$liveSensor.quantity + ' since breakfast (' + [string]$liveSensor.sensor + ')'
+        foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $keyText -Value ([string]$liveSensor.answer.text) -ValueInk (Get-SinceBreakfastVerdictInk -Verdict $liveSensor.answer.verdict) -Width $Width)) { $lineList.Add($ledgerLine) }
+    }
+    $ledgerText = '-- (' + [string]$liveRoom.reason + ')'
+    if ([int]$liveRoom.ledger_rows -gt 0) {
+        $ledgerText = [string]$liveRoom.ledger_rows + ' measured rows, ' + [string]$liveRoom.ledger_first_local + ' to ' + ([string]$liveRoom.ledger_last_local).Substring(11, 5) + ' (since-breakfast-service)'
+    }
+    foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key 'live ledger' -Value $ledgerText -Width $Width)) { $lineList.Add($ledgerLine) }
+    return $lineList.ToArray()
 }
 
 function Build-SinceBreakfastHomeScreen {
@@ -195,10 +239,7 @@ function Build-SinceBreakfastHomeScreen {
     if ($Model.here.readings.Count -eq 0) {
         $lineList.Add((New-TangoScreenLine -Text '-- (no live source read)' -Ink 'ash'))
     }
-    foreach ($liveReading in $Model.here.readings) {
-        $formatted = Format-SinceBreakfastLiveReading -Reading $liveReading -NowUtc $NowUtc
-        foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $formatted.key -Value $formatted.value -Width $Width)) { $lineList.Add($ledgerLine) }
-    }
+    foreach ($liveLine in @(New-SinceBreakfastLiveRoomLines -Model $Model -NowUtc $NowUtc -Width $Width)) { $lineList.Add($liveLine) }
 
     $whyItems = @(
         [ordered]@{ label = 'answer'; reason = 'now minus breakfast on one sensor; bound = 3 sd of successive quiet-hour differences'; source = 'replay T1'; provenance = 'C' },

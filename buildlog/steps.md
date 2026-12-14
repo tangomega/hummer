@@ -432,3 +432,12 @@ note: close the two issues the first review left open: the ASOS accuracy lent to
 
 **what happened**
 note: weather.gov names a station's network only in its record's `provider` field (KBOS: `ASOS-HFM`; note in `research/weather-gov.md`). the ±1.0 °C bound is now used only when the provider starts with ASOS; any other provider, or none, gives `--` with the reason (new test, also covering qc flag X). `shared/` gains `Get-TangoBoundRoundedUp` and `Format-TangoBound`: a bound is rounded away from zero at its own decimals (0.1033 -> 0.2). the change bound is rounded up once where it is measured, so the verdict and every display use the same number; the fitted value stays as `bound_raw_c`. the replay headline is unchanged (`0.2 °C warmer than at 08:10 ± 0.1 °C`); a service test text moved from ± 0.03 to ± 0.04. breakfast, service, weather and shared tests pass on winps-5.1 and pwsh-7.
+
+
+## commit 41 - since breakfast - this laptop as a LIVE test room
+
+**plan**
+note: make the app live on this laptop: its own sensors as a real test room beside the replay house, marked LIVE, under the same breakfast rules, with no location asked or guessed.
+
+**what happened**
+note: added `LiveRoom.ps1`: reads the last 3 days of the service's ledger, keeps only rows measured here (M), and asks each sensor the breakfast question with Breakfast.ps1's rules unchanged. the home screen's here block opens with `LIVE . this machine . measured here, today`, then the readings now, then each chip's answer and the ledger's span. today the answers are `-- (no reading at or before 08:15)`: the service started at 12:40, and the change bound needs a night of quiet hours. outside stays `-- (location not set)`; no location is read from the system. the live room always uses the real clock (-ReplayTime moves only the replay cursor). -Serve now reads every live plugin through the registry (room sensors too) but never peers, so a peer cannot get relayed readings back. a reading time more than a minute in the future shows `age -- (source clock ahead)` instead of a fresh age. 4 new tests; app and live room tests pass on winps-5.1 and pwsh-7.

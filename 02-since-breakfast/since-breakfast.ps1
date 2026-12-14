@@ -51,6 +51,9 @@ $Script:SinceBreakfastScreenIds = @('home', 'rooms', 'day', 'floor', 'know', 'he
 . (Join-Path $Script:SinceBreakfastDir 'HeatMachine.ps1')
 . (Join-Path $Script:SinceBreakfastDir 'SourceRegistry.ps1')
 foreach ($pluginFile in (Get-SourcePluginFiles)) { . $pluginFile }
+. (Join-Path $Script:SinceBreakfastSharedDir 'Ledger.ps1')
+. (Join-Path $Script:SinceBreakfastDir 'HouseService.ps1')
+. (Join-Path $Script:SinceBreakfastDir 'LiveRoom.ps1')
 . (Join-Path $Script:SinceBreakfastDir 'HouseModel.ps1')
 . (Join-Path $Script:SinceBreakfastDir 'SinceBreakfastScreens.ps1')
 . (Join-Path $Script:SinceBreakfastDir 'HousePhonePage.ps1')
@@ -147,10 +150,14 @@ if ($MyInvocation.InvocationName -ne '.') {
 
         if ($Serve) {
             $phoneModelBuilder = {
-                $phoneLive = @()
-                if (Test-TangoIsWindows) { $phoneLive += @(Read-WindowsThermalZoneSource) } else { $phoneLive += @(Read-LinuxSysfsSource) }
-                if (-not $Offline) { $phoneLive += @(Read-WeatherGovSource -Config $config) }
-                return (Build-HouseModel -Config $config -NowLocal ([DateTime]::Now) -ReplayDay $replayDayValue -LiveReadings $phoneLive -Version $appVersion)
+                # Every live plugin that runs here (room sensors too), never peers: a peer that
+                # asks this page must not get back readings relayed from another peer.
+                $phoneRegistry = @(Get-SourceRegistry | Where-Object { [string]$_.name -ne 'Peer' })
+                if ($Offline) { $phoneRegistry = @($phoneRegistry | Where-Object { [string]$_.name -ne 'WeatherGov' }) }
+                $phoneLive = @(Read-HouseServiceLiveReadings -Registry $phoneRegistry -Config $config)
+                $phoneModel = Build-HouseModel -Config $config -NowLocal ([DateTime]::Now) -ReplayDay $replayDayValue -LiveReadings $phoneLive -Version $appVersion
+                $phoneModel['live_room'] = Build-LiveRoom -LedgerRoot (Get-HouseServicePaths -Root $Script:SinceBreakfastDir).ledger -NowLocal ([DateTime]::Now) -BreakfastTime ([string]$phoneModel.breakfast_time)
+                return $phoneModel
             }
             Start-HousePhoneServer -ModelBuilder $phoneModelBuilder -Port $Port -Version $appVersion
             exit 0
@@ -175,6 +182,9 @@ if ($MyInvocation.InvocationName -ne '.') {
 
         $needsHeat = ($Json -or $Screen -eq '' -or $Screen -eq 'all' -or $Screen -eq 'heat')
         $model = Build-HouseModel -Config $config -NowLocal $nowLocal -ReplayDay $replayDayValue -LiveReadings $liveReadings.ToArray() -IncludeHeat:$needsHeat -Version $appVersion
+        # The LIVE test room: this machine's own sensors from the service's ledger, same rules.
+        # It always uses the real clock: -ReplayTime moves only the replay cursor.
+        $model['live_room'] = Build-LiveRoom -LedgerRoot (Get-HouseServicePaths -Root $Script:SinceBreakfastDir).ledger -NowLocal ([DateTime]::Now) -BreakfastTime ([string]$model.breakfast_time)
         $exitCode = Get-SinceBreakfastExitCode -Model $model -Strict:$Strict
 
         if ($Json) {
