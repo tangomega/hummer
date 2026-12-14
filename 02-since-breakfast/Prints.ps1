@@ -22,16 +22,23 @@ Print dialect (declared):
 Honesty rules kept on paper:
   - A line is drawn only through real readings. A gap (a missing value, or two readings more
     than 15 minutes apart) breaks the line. No smoothing, no interpolation, no splines.
-  - Absolute values from the replay have no stated accuracy; they are shown as recorded and the
-    page says: 'absolute accuracy not stated by source; changes carry a measured bound'.
+  - Absolute values from the replay have no stated accuracy; they are shown as recorded, each
+    marked with its label (S) and 'plus-minus --', the reason stated once per panel, and the page
+    says: 'absolute accuracy not stated by source; changes carry a measured bound'. In the
+    almanac the marker sits in the row name of the lowest and highest rows (cells stay short).
   - A change is last reading of the day minus the breakfast reading, on the same sensor, with
-    the bound measured from that sensor (Breakfast.ps1). 'no change larger than' when within it.
+    the bound measured from that sensor (Breakfast.ps1). The sentence is Build-BreakfastAnswer's
+    own: the bound is rounded UP at its own decimals and the change is called colder or warmer
+    only when it, rounded at those decimals, is larger than that bound; otherwise 'no change
+    larger than'. The verdigris band uses the same rounded-up bound.
+  - The footer prints the version read from 02-since-breakfast/VERSION unless the caller passes one.
   - Replay pages start with 'REPLAY . a low-energy house in Belgium, <date> . not this house'
     and carry the source attribution in the footer.
   - The tool reports temperatures only: no notes about people, cooking or doors.
 Inputs:
   House readings (HouseReading.ps1 shape), a day or week label, the breakfast time 'HH:mm', a
-  hashtable room -> @{ bound_c = <double or $null>; reason = <text> } of measured repeatability,
+  hashtable 'room|sensor' -> @{ bound_c = <double or $null>; reason = <text> } of measured
+  repeatability (keyed by room AND sensor, so two sensors in one room never share a bound),
   the version text, and optionally a hashtable of sun times.
 Outputs:
   HTML text (ASCII only: every non-ASCII glyph is written as a numeric character entity) and,
@@ -67,6 +74,7 @@ $Script:PrintDifferenceTime = '08:15'
 
 $Script:PrintAccuracyLine = 'absolute accuracy not stated by source; changes carry a measured bound'
 $Script:PrintInvariant = [System.Globalization.CultureInfo]::InvariantCulture
+$Script:PrintVersionPath = Join-Path $printsChapterDir 'VERSION'
 
 # Print palette (see the dialect comment above). Hex text only; the numbers are the brand's RGB.
 $Script:PrintInk = @{
@@ -130,6 +138,39 @@ function Format-PrintNumber {
     $roundedValue = [Math]::Round($numberValue, $Decimals, [System.MidpointRounding]::AwayFromZero)
     if ($roundedValue -eq 0) { $roundedValue = 0.0 }
     return $roundedValue.ToString('F' + $Decimals, $Script:PrintInvariant)
+}
+
+function Get-PrintVersionText {
+    <#
+    What it does:
+      Reads the chapter's one VERSION file (first line, trimmed). A missing or empty file gives
+      '--' with the reason, never an invented version.
+    Inputs:
+      none.
+    Outputs:
+      [string]
+    #>
+    if (-not (Test-Path -LiteralPath $Script:PrintVersionPath)) { return '-- (VERSION file missing)' }
+    $versionLines = @(Get-Content -LiteralPath $Script:PrintVersionPath -ErrorAction SilentlyContinue)
+    if ($versionLines.Count -eq 0 -or [string]::IsNullOrWhiteSpace([string]$versionLines[0])) { return '-- (VERSION file empty)' }
+    return ([string]$versionLines[0]).Trim()
+}
+
+function Get-PrintAbsoluteText {
+    <#
+    What it does:
+      One absolute value as printed: 'value C <plus-minus> bound', where the bound is the stated
+      one (rounded up at its own decimals) or '--' when the source states none.
+    Inputs:
+      Point {celsius, reading}.
+    Outputs:
+      [string] the plus-minus is a real character; ConvertTo-PrintHtmlText escapes it later.
+    #>
+    param([Parameter(Mandatory = $true)]$Point)
+    $plusMinusText = [string][char]0x00B1
+    $boundText = '--'
+    if ($null -ne $Point.reading -and $null -ne $Point.reading.uncertainty_c) { $boundText = Format-TangoBound -Bound ([double]$Point.reading.uncertainty_c) }
+    return ((Format-PrintNumber $Point.celsius 1) + ' C ' + $plusMinusText + ' ' + $boundText)
 }
 
 function Format-PrintClock {
@@ -299,24 +340,26 @@ function Get-PrintSegments {
 function ConvertTo-PrintRepeatability {
     <#
     What it does:
-      Looks up one room's measured repeatability in the caller's hashtable and returns the shape
-      Build-BreakfastAnswer expects. A missing or unusable bound stays unknown with its reason.
+      Looks up one sensor's measured repeatability in the caller's hashtable (key 'room|sensor')
+      and returns the shape Build-BreakfastAnswer expects. A missing or unusable bound stays
+      unknown with its reason. There is no fallback to a bare room key: another sensor's bound
+      is never lent to this one.
     Inputs:
-      Repeatability [hashtable room -> {bound_c, reason, inputs}] or $null, Room [string].
+      Repeatability [hashtable 'room|sensor' -> {bound_c, reason, inputs}] or $null, Room, Sensor.
     Outputs:
       Ordered hashtable {bound_c, reason, inputs, differences, sigma_c, label}.
     #>
-    param($Repeatability, [Parameter(Mandatory = $true)][string]$Room)
+    param($Repeatability, [Parameter(Mandatory = $true)][string]$Room, [string]$Sensor = '')
     $result = [ordered]@{
         bound_c     = $null
-        reason      = 'no measured bound passed for this room'
+        reason      = 'no measured bound passed for this sensor'
         inputs      = @()
         differences = 0
         sigma_c     = $null
         label       = 'C'
     }
     if ($null -eq $Repeatability) { return $result }
-    $entry = $Repeatability[$Room]
+    $entry = $Repeatability[($Room + '|' + $Sensor)]
     if ($null -eq $entry) { return $result }
     $boundValue = $null
     if ($null -ne $entry.bound_c) { $boundValue = [double]$entry.bound_c }
@@ -380,7 +423,7 @@ function Get-PrintStyleHtml {
         'table.al { table-layout: fixed; width: 136.5mm; border-collapse: collapse; font-size: 6.2pt; }',
         'table.al th, table.al td { padding: 0; height: 2.7mm; text-align: right; white-space: nowrap; overflow: hidden; }',
         'table.al th { color: ' + $ink.dim + '; font-weight: normal; border-bottom: 0.2mm solid ' + $ink.ash + '; }',
-        'table.al td.k, table.al th.k { text-align: left; width: 16mm; color: ' + $ink.dim + '; }',
+        'table.al td.k, table.al th.k { text-align: left; width: 21mm; color: ' + $ink.dim + '; }',
         'table.al td.accent { color: ' + $ink.soot + '; }',
         '</style>'
     )
@@ -400,13 +443,14 @@ function Get-PrintFooterHtml {
       The footer ledger shared by both pages: version, labels, time rule, and for replay pages
       the source attribution.
     Inputs:
-      Version [string], IsReplay [bool], ExtraLines [string[]] already-built ledger lines.
+      Version [string] (empty means read VERSION), IsReplay [bool], ExtraLines [string[]]
+      already-built ledger lines.
     Outputs:
       [string] a <div class="foot"> block.
     #>
     param([string]$Version, [bool]$IsReplay, [string[]]$ExtraLines = @())
     $versionText = $Version
-    if ([string]::IsNullOrWhiteSpace($versionText)) { $versionText = '-- (version not given)' }
+    if ([string]::IsNullOrWhiteSpace($versionText)) { $versionText = Get-PrintVersionText }
     $footLines = New-Object System.Collections.Generic.List[string]
     $footLines.Add('<div class="foot">')
     foreach ($extraLine in $ExtraLines) { $footLines.Add($extraLine) }
@@ -468,7 +512,7 @@ function Build-FridgePanelSvg {
     $points = @($Group.points.ToArray())
     $valuePoints = @($points | Where-Object { $null -ne $_.celsius })
     $svg = New-Object System.Text.StringBuilder
-    [void]$svg.AppendLine('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 164" width="360" height="164" font-family="Consolas, Cascadia Mono, DejaVu Sans Mono, Liberation Mono, monospace">')
+    [void]$svg.AppendLine('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" width="360" height="174"font-family="Consolas, Cascadia Mono, DejaVu Sans Mono, Liberation Mono, monospace">')
 
     # Corner ticks, not a full box (brand: corner ticks).
     $cornerPath = 'M2,10 V2 H10 M350,2 H358 V10 M358,154 V162 H350 M10,162 H2 V154'
@@ -526,7 +570,10 @@ function Build-FridgePanelSvg {
     $breakfastPoint = $null
     $lastPoint = $null
     if ($valuePoints.Count -gt 0) { $lastPoint = $valuePoints[$valuePoints.Count - 1] }
-    $repeatabilityEntry = ConvertTo-PrintRepeatability -Repeatability $Repeatability -Room $Group.room
+    $repeatabilityEntry = ConvertTo-PrintRepeatability -Repeatability $Repeatability -Room $Group.room -Sensor $Group.sensor
+    $roundedBound = $null
+    if ($null -ne $repeatabilityEntry.bound_c) { $roundedBound = Get-TangoBoundRoundedUp -Bound ([double]$repeatabilityEntry.bound_c) }
+    $absoluteReasonText = ''
     if ($null -ne $breakfastTarget) {
         $breakfastInstant = $DayStart.AddHours($breakfastTarget.Hour).AddMinutes($breakfastTarget.Minute)
         $breakfastFind = Find-BreakfastPoint -Series $valuePoints -TargetLocal $breakfastInstant
@@ -540,15 +587,26 @@ function Build-FridgePanelSvg {
             $answerText = $answer.text
         }
         if ($null -ne $breakfastPoint -and $null -ne $lastPoint) {
-            $recordedText = 'breakfast ' + (Format-PrintClock $breakfastPoint.time) + ' ' + (Format-PrintNumber $breakfastPoint.celsius 1) + ' C . last ' + (Format-PrintClock $lastPoint.time) + ' ' + (Format-PrintNumber $lastPoint.celsius 1) + ' C'
+            $absoluteLabel = [string]$lastPoint.reading.label
+            if ([string]::IsNullOrWhiteSpace($absoluteLabel)) { $absoluteLabel = 'S' }
+            $recordedText = $absoluteLabel + ' breakfast ' + (Format-PrintClock $breakfastPoint.time) + ' ' + (Get-PrintAbsoluteText -Point $breakfastPoint) + ' . last ' + (Format-PrintClock $lastPoint.time) + ' ' + (Get-PrintAbsoluteText -Point $lastPoint)
+            # The reason a bound is missing is stated once for the panel, not once per value.
+            foreach ($shownPoint in @($breakfastPoint, $lastPoint)) {
+                if ($null -eq $shownPoint.reading.uncertainty_c -and -not $absoluteReasonText) {
+                    $missingReason = ([string]$shownPoint.reading.uncertainty_reason).Trim()
+                    if (-not $missingReason) { $missingReason = 'no bound stated' }
+                    $absoluteReasonText = 'absolute ' + [string][char]0x00B1 + ' -- (' + $missingReason + ')'
+                }
+            }
         } elseif ($null -eq $breakfastPoint) {
             $recordedText = '-- (' + $breakfastFind.reason + ')'
         }
 
         # The measured band: the bound around the breakfast reading, drawn only from real numbers.
-        if ($null -ne $scale -and $null -ne $breakfastPoint -and $null -ne $repeatabilityEntry.bound_c) {
-            $bandHigh = $breakfastPoint.celsius + $repeatabilityEntry.bound_c
-            $bandLow = $breakfastPoint.celsius - $repeatabilityEntry.bound_c
+        if ($null -ne $scale -and $null -ne $breakfastPoint -and $null -ne $roundedBound) {
+            # The band is the same rounded-up bound the sentence prints (Build-BreakfastAnswer).
+            $bandHigh = $breakfastPoint.celsius + $roundedBound
+            $bandLow = $breakfastPoint.celsius - $roundedBound
             $bandTopY = $plotBottom - (($bandHigh - $scale.low) / ($scale.high - $scale.low) * $plotHeight)
             $bandBottomY = $plotBottom - (($bandLow - $scale.low) / ($scale.high - $scale.low) * $plotHeight)
             if ($bandTopY -lt $plotTop) { $bandTopY = $plotTop }
@@ -605,8 +663,11 @@ function Build-FridgePanelSvg {
     if ($segmentCountForText -gt 1) { $gapCount = $segmentCountForText - 1 }
     $readingCount = $valuePoints.Count
     $answerFill = $ink.soot
-    [void]$svg.AppendLine('<text x="9" y="134" font-size="9" fill="' + $ink.dim + '">' + (ConvertTo-PrintHtmlText $recordedText) + '</text>')
-    [void]$svg.AppendLine('<text class="answer" x="9" y="147" font-size="9.5" font-weight="bold" fill="' + $answerFill + '">' + (ConvertTo-PrintHtmlText $answerText) + '</text>')
+    [void]$svg.AppendLine('<text class="recorded" x="9" y="128" font-size="9" fill="' + $ink.dim + '">' + (ConvertTo-PrintHtmlText $recordedText) + '</text>')
+    if ($absoluteReasonText) {
+        [void]$svg.AppendLine('<text class="absolute-reason" x="9" y="137" font-size="7.5" fill="' + $ink.dim + '">' + (ConvertTo-PrintHtmlText $absoluteReasonText) + '</text>')
+    }
+    [void]$svg.AppendLine('<text class="answer" x="9" y="148" font-size="9.5" font-weight="bold" fill="' + $answerFill + '">' + (ConvertTo-PrintHtmlText $answerText) + '</text>')
     [void]$svg.AppendLine('<text x="9" y="158" font-size="8" fill="' + $ink.dim + '">' + (ConvertTo-PrintHtmlText ($scaleText + ' . ' + $readingCount + ' readings, ' + $gapCount + ' gaps')) + '</text>')
     [void]$svg.AppendLine('</svg>')
     return $svg.ToString()
@@ -620,7 +681,7 @@ function Build-DailyFridgeChartHtml {
       Readings [object[]] - one day, all rooms (readings of other dates are ignored).
       DayLabel [string] - shown in the title, for example '2016-01-12 tuesday'.
       BreakfastTime [string 'HH:mm'] - empty means no breakfast line and '--' answers.
-      Repeatability [hashtable room -> {bound_c, reason}] - measured bounds per room.
+      Repeatability [hashtable 'room|sensor' -> {bound_c, reason}] - measured bounds per sensor.
       Version [string] - the chapter's VERSION text.
     Outputs:
       [string] a complete HTML document, ASCII only, no scripts, no requests.
@@ -901,7 +962,7 @@ function Build-WeeklyAlmanacHtml {
     $anyUnbounded = $false
     foreach ($groupItem in $allGroups) { if ($groupItem.unbounded) { $anyUnbounded = $true } }
     if ($anyUnbounded) {
-        [void]$html.AppendLine('<p class="note">' + (ConvertTo-PrintHtmlText $Script:PrintAccuracyLine) + '. extremes are of recorded readings only.</p>')
+        [void]$html.AppendLine('<p class="note">' + (ConvertTo-PrintHtmlText $Script:PrintAccuracyLine) + '. absolute values are marked S with their bound in the row name; extremes are of recorded readings only.</p>')
     } else {
         [void]$html.AppendLine('<p class="note">absolute values carry the bound their source states. lowest and highest are of the recorded readings only.</p>')
     }
@@ -952,8 +1013,16 @@ function Build-WeeklyAlmanacHtml {
         if (-not $groupItem.outside -and $groupItem.quantity -eq 'air' -and $null -ne $referenceGroup) { $rowDefinitions += 'in - out' }
         foreach ($rowName in $rowDefinitions) {
             $rowCells = New-Object System.Collections.Generic.List[string]
+            # Absolute rows carry their label and the missing bound in the row name (cells stay
+            # short enough for the column); computed rows carry C.
+            $groupLabel = 'S'
+            if ($groupItem.points.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace([string]$groupItem.points[0].reading.label)) { $groupLabel = [string]$groupItem.points[0].reading.label }
+            $absoluteMark = ' ' + $groupLabel
+            if ($groupItem.unbounded) { $absoluteMark = ' ' + $groupLabel + ' ' + [string][char]0x00B1 + '--' }
             $rowLabel = $rowName
-            if ($rowName -eq 'in - out') { $rowLabel = 'in-out ' + (Format-PrintClock $differenceTarget) }
+            if ($rowName -eq 'lowest' -or $rowName -eq 'highest') { $rowLabel = $rowName + $absoluteMark }
+            elseif ($rowName -eq 'range') { $rowLabel = 'range C' }
+            elseif ($rowName -eq 'in - out') { $rowLabel = 'in-out ' + (Format-PrintClock $differenceTarget) + ' C' }
             $rowCells.Add('<td class="k">' + (ConvertTo-PrintHtmlText $rowLabel) + '</td>')
             for ($dayIndex = 0; $dayIndex -lt 7; $dayIndex++) {
                 $dayStat = $dayStatList[$dayIndex]
@@ -1023,18 +1092,18 @@ function Get-ReplayPrintRepeatability {
     What it does:
       Measures each replay room's repeatability from its own whole column of the recording
       (Breakfast.ps1, quiet hours, 3 standard deviations, no step floor because the replay states
-      none) and returns it as the room -> {bound_c, reason, inputs} hashtable the pages take.
+      none) and returns it as the 'room|sensor' -> {bound_c, reason, inputs} hashtable the pages take.
     Inputs:
       Table [hashtable] - a ReplaySource table (Get-ReplaySourceTable).
     Outputs:
-      [hashtable] room -> ordered hashtable.
+      [hashtable] 'room|sensor' -> ordered hashtable.
     #>
     param([Parameter(Mandatory = $true)]$Table)
     $repeatabilityTable = @{}
     foreach ($columnInfo in $Script:ReplaySourceColumns) {
         if (-not $Table.columns.ContainsKey($columnInfo.column)) { continue }
         $measured = Measure-SensorRepeatabilityFromArrays -Times $Table.times -Values $Table.columns[$columnInfo.column]
-        $repeatabilityTable[$columnInfo.room] = [ordered]@{
+        $repeatabilityTable[($columnInfo.room + '|' + $columnInfo.sensor)] = [ordered]@{
             bound_c = $measured.bound_c
             reason  = $measured.reason
             inputs  = @($measured.inputs)

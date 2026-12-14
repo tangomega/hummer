@@ -459,3 +459,21 @@ note: a second independent review covered the phone page, peers, the device sour
 
 **what happened**
 note: phone page server: one 3 s deadline per request and an 8 KB cap on the request head (a client trickling a byte at a time held it 16 s before), and the model is rebuilt between requests every 300 s, never inside one. the page says `this machine`, gives breakfast `--` with its reason, and shows the offset note only with an answer. peers: only readings the peer measured itself (M) are taken, never S or relayed `peer` rows; one bad reading is rejected with its reason instead of dropping the peer; a reading time more than 60 s ahead gives no value, `peer clock ahead by N s`; no private address in comments. thermal zones outside 200 to 400 K print `-- (zone reported N K, not plausible)`. prints have no default breakfast time. a heat machine comment that described a removed check now matches the code. the home cursor line says `breakfast -- (not set)` instead of a bare `--`. tests: phone page 8, peers 8, thermal zones 11, prints 18, heat 18, app 12, each on winps-5.1 and pwsh-7.
+
+
+## commit 44 - since breakfast - printed charts as honest as the screens, fresh captures
+
+**plan**
+note: the fridge chart and almanac printed absolute values with no bound and their own change bounds; make them match the app, then recapture everything for the demo.
+
+**what happened**
+note: each fridge panel now reads `S breakfast 08:10 19.8 C ± -- . last 23:50 19.5 C ± --` with `absolute ± -- (accuracy not stated by source)` once below; the almanac marks its rows `lowest S ±--` and `highest S ±--`. prints key repeatability by room and sensor and draw the band from the rounded-up bound, so every panel sentence equals the app's (kitchen `0.3 °C colder than at 08:10 ± 0.2 °C`). the footer reads VERSION (0.1.0). prints tests 24 on winps-5.1 and pwsh-7. captures are now at replay 13:00 and include the LIVE block from the service's ledger; the outbox sample has 106 texts with the rounded-up bounds; the done list is updated. full suite: 70 runs across 2 engines, 0 failed, repo source lint ok.
+
+
+## commit 44 - since breakfast - printed charts as honest as the screens, fresh captures
+
+**plan**
+note: the fridge chart and almanac printed absolute values with no bound and their own change bounds; make them match the app, then recapture everything for the demo.
+
+**what happened**
+note: each fridge panel now reads `S breakfast 08:10 19.8 C ± -- . last 23:50 19.5 C ± --` with `absolute ± -- (accuracy not stated by source)` once below; the almanac marks its rows `lowest S ±--` and `highest S ±--`. prints key repeatability by room and sensor and draw the band from the rounded-up bound, so every panel sentence equals the app's (kitchen `0.3 °C colder than at 08:10 ± 0.2 °C`). the footer reads VERSION (0.1.0). prints tests 24 on winps-5.1 and pwsh-7. captures are now at replay 13:00 (the 11:30 text capture is removed) and include the LIVE block from the service's ledger; the outbox sample has 106 texts with the rounded-up bounds; the done list is updated. full suite: 70 runs across 2 engines, 0 failed, repo source lint ok.

@@ -118,9 +118,9 @@ function Assert-PageIsClean {
 }
 
 $fixtureRepeatability = @{
-    'kitchen' = @{ bound_c = 0.2; reason = ''; inputs = @('fixture bound') }
-    'garden'  = @{ bound_c = 0.2; reason = ''; inputs = @('fixture bound') }
-    # bedroom is left out on purpose: its change must print '--' with a reason.
+    'kitchen|K1' = @{ bound_c = 0.2; reason = ''; inputs = @('fixture bound') }
+    'garden|G1'  = @{ bound_c = 0.2; reason = ''; inputs = @('fixture bound') }
+    # bedroom|B1 is left out on purpose: its change must print '--' with a reason.
 }
 
 $fixtureReadings = New-FixtureDay -Day 12
@@ -152,7 +152,7 @@ Test-Case 'fixture fridge: bound text, no-change wording and unknown bound' {
     # larger than 0.2, so it is a warmer, not a no-change.
     Assert-Match -Text $fixtureFridge -Pattern 'warmer than at 08:10|warmer than at 08:15'
     # bedroom has no bound passed: the page says so instead of inventing one.
-    Assert-Match -Text $fixtureFridge -Pattern '-- \(no change bound: no measured bound passed for this room\)'
+    Assert-Match -Text $fixtureFridge -Pattern '-- \(no change bound: no measured bound passed for this sensor\)'
 }
 
 Test-Case 'fixture fridge: a change within the bound says no change larger than' {
@@ -160,7 +160,7 @@ Test-Case 'fixture fridge: a change within the bound says no change larger than'
     for ($minuteOfDay = 7 * 60; $minuteOfDay -le 12 * 60; $minuteOfDay += 10) {
         $flatReadings += (New-FixtureReading -Room 'hall' -Quantity 'air' -Sensor 'H1' -Celsius 18.1 -Hour ([int][Math]::Floor($minuteOfDay / 60)) -Minute ($minuteOfDay % 60))
     }
-    $flatHtml = Build-DailyFridgeChartHtml -Readings $flatReadings -DayLabel 'flat' -BreakfastTime '08:15' -Repeatability @{ 'hall' = @{ bound_c = 0.3; reason = '' } } -Version 'x'
+    $flatHtml = Build-DailyFridgeChartHtml -Readings $flatReadings -DayLabel 'flat' -BreakfastTime '08:15' -Repeatability @{ 'hall|H1' = @{ bound_c = 0.3; reason = '' } } -Version 'x'
     Assert-Match -Text $flatHtml -Pattern 'no change larger than &#177; 0\.3 &#176;C since 08:10'
     Assert-PageIsClean -Html $flatHtml
 }
@@ -257,6 +257,77 @@ Test-Case 'replay almanac: REPLAY first with the real range, all rooms, a strip 
 Test-Case 'replay pages carry the stated-accuracy sentence' {
     Assert-Match -Text $replayFridge -Pattern 'absolute accuracy not stated by source; changes carry a measured bound'
     Assert-Match -Text $replayAlmanac -Pattern 'absolute accuracy not stated by source; changes carry a measured bound'
+}
+
+Test-Case 'replay fridge: every absolute value carries S and plus-minus --, the reason once per panel' {
+    # 10 panels, each with one recorded line (S, two values, each with a missing bound) and one reason line.
+    Assert-Equal 10 (Get-TextCount -Text $replayFridge -Needle 'class="absolute-reason"') 'one reason line per panel'
+    Assert-Equal 10 (Get-TextCount -Text $replayFridge -Needle 'absolute &#177; -- (accuracy not stated by source)') 'reason text per panel'
+    Assert-Equal 10 (Get-TextCount -Text $replayFridge -Needle '>S breakfast 08:10 ') 'S label per panel'
+    Assert-Equal 20 (Get-TextCount -Text $replayFridge -Needle ' C &#177; --') 'every absolute value has plus-minus --'
+    Assert-Match -Text $replayFridge -Pattern '>S breakfast 08:10 19\.8 C &#177; -- \. last 23:50 19\.5 C &#177; --<'
+    Assert-NotMatch -Text $replayFridge -Pattern '\d C \. last|\d C<' -Message 'a bare absolute value with no bound'
+}
+
+Test-Case 'replay almanac: absolute rows say S and plus-minus -- in the row name, computed rows say C' {
+    Assert-Equal 10 (Get-TextCount -Text $replayAlmanac -Needle '<td class="k">lowest S &#177;--</td>') 'lowest row names'
+    Assert-Equal 10 (Get-TextCount -Text $replayAlmanac -Needle '<td class="k">highest S &#177;--</td>') 'highest row names'
+    Assert-Equal 10 (Get-TextCount -Text $replayAlmanac -Needle '<td class="k">range C</td>') 'range row names'
+    Assert-Match -Text $replayAlmanac -Pattern '<td class="k">in-out 08:15 C</td>'
+}
+
+Test-Case 'replay fridge: each panel sentence is exactly the app answer, keyed by room and sensor' {
+    foreach ($columnInfo in $Script:ReplaySourceColumns) {
+        $sensorReadings = @($replayDay | Where-Object { $_.room -eq $columnInfo.room -and $_.sensor -eq $columnInfo.sensor })
+        $lastReading = $sensorReadings[$sensorReadings.Count - 1]
+        $lastLocal = Get-HouseReadingLocalTime -Reading $lastReading
+        $appAnswer = Build-BreakfastAnswer -Room $columnInfo.room -Readings $sensorReadings -NowLocal $lastLocal -BreakfastTime '08:15' -Repeatability $replayRepeatability[($columnInfo.room + '|' + $columnInfo.sensor)]
+        $expectedText = '>' + (ConvertTo-PrintHtmlText $appAnswer.text) + '</text>'
+        Assert-True $replayFridge.Contains($expectedText) ('panel text differs from the app for ' + $columnInfo.room + ': ' + $appAnswer.text)
+    }
+}
+
+Test-Case 'a raw bound is rounded up at its own decimals: sentence and band both use 0.2, never 0.1' {
+    $risingReadings = @()
+    for ($minuteOfDay = 7 * 60; $minuteOfDay -le 12 * 60; $minuteOfDay += 10) {
+        # 0.0007 per step: from 08:10 to 12:00 the change is 0.161, between a raw 0.1033 and 0.2.
+        $risingReadings += (New-FixtureReading -Room 'hall' -Quantity 'air' -Sensor 'H1' -Celsius (18.0 + (0.0007 * ($minuteOfDay - 420))) -Hour ([int][Math]::Floor($minuteOfDay / 60)) -Minute ($minuteOfDay % 60))
+    }
+    $rawHtml = Build-DailyFridgeChartHtml -Readings $risingReadings -DayLabel 'raw' -BreakfastTime '08:15' -Repeatability @{ 'hall|H1' = @{ bound_c = 0.1033; reason = '' } } -Version 'x'
+    $roundedHtml = Build-DailyFridgeChartHtml -Readings $risingReadings -DayLabel 'raw' -BreakfastTime '08:15' -Repeatability @{ 'hall|H1' = @{ bound_c = 0.2; reason = '' } } -Version 'x'
+    # change 18.294 - 18.126 = 0.168 -> shown 0.2 at the bound's one decimal, not larger than 0.2: no change.
+    Assert-Match -Text $rawHtml -Pattern 'no change larger than &#177; 0\.2 &#176;C since 08:10'
+    Assert-NotMatch -Text $rawHtml -Pattern '&#177; 0\.1 '
+    $rawBand = [regex]::Match($rawHtml, '<rect class="band"[^>]*>').Value
+    $roundedBand = [regex]::Match($roundedHtml, '<rect class="band"[^>]*>').Value
+    Assert-True ($rawBand.Length -gt 0) 'band drawn'
+    Assert-Equal $roundedBand $rawBand 'band uses the rounded-up bound'
+}
+
+Test-Case 'a bound belongs to one sensor: a second sensor in the same room does not borrow it' {
+    $twoReadings = @()
+    for ($minuteOfDay = 7 * 60; $minuteOfDay -le 12 * 60; $minuteOfDay += 10) {
+        $hourValue = [int][Math]::Floor($minuteOfDay / 60)
+        $minuteValue = $minuteOfDay % 60
+        $twoReadings += (New-FixtureReading -Room 'hall' -Quantity 'air' -Sensor 'H1' -Celsius 18.1 -Hour $hourValue -Minute $minuteValue)
+        $twoReadings += (New-FixtureReading -Room 'hall' -Quantity 'air' -Sensor 'H2' -Celsius 18.2 -Hour $hourValue -Minute $minuteValue)
+    }
+    $twoHtml = Build-DailyFridgeChartHtml -Readings $twoReadings -DayLabel 'two' -BreakfastTime '08:15' -Repeatability @{ 'hall|H1' = @{ bound_c = 0.3; reason = '' } } -Version 'x'
+    Assert-Equal 1 (Get-TextCount -Text $twoHtml -Needle 'no change larger than &#177; 0.3') 'H1 has its bound'
+    Assert-Equal 1 (Get-TextCount -Text $twoHtml -Needle '-- (no change bound: no measured bound passed for this sensor)') 'H2 has none'
+    $keyedByRoomOnly = Build-DailyFridgeChartHtml -Readings $twoReadings -DayLabel 'two' -BreakfastTime '08:15' -Repeatability @{ 'hall' = @{ bound_c = 0.3; reason = '' } } -Version 'x'
+    Assert-Equal 0 (Get-TextCount -Text $keyedByRoomOnly -Needle 'no change larger than') 'a bare room key is not accepted'
+}
+
+Test-Case 'footer prints the version from the VERSION file, or the one passed' {
+    $versionFileText = ([string](Get-Content -LiteralPath (Join-Path $chapterDir 'VERSION') | Select-Object -First 1)).Trim()
+    Assert-Match -Text $versionFileText -Pattern '^\d+\.\d+\.\d+$' -Message 'VERSION looks like a version'
+    $blankVersionHtml = Build-DailyFridgeChartHtml -Readings $replayDay -DayLabel 'v' -BreakfastTime '08:15' -Repeatability $replayRepeatability
+    Assert-True $blankVersionHtml.Contains('hummer since breakfast ' + $versionFileText + '<') 'blank version reads the file'
+    Assert-NotMatch -Text $blankVersionHtml -Pattern '0\.1\.0-dev'
+    Assert-True $replayFridge.Contains('hummer since breakfast 0.1.0-test<') 'a passed version is kept'
+    $blankAlmanacHtml = Build-WeeklyAlmanacHtml -Readings $replayWeek -WeekLabel 'v'
+    Assert-True $blankAlmanacHtml.Contains('hummer since breakfast ' + $versionFileText + '<') 'almanac reads the file too'
 }
 
 Test-Case 'pages never talk about people, cooking or doors' {
