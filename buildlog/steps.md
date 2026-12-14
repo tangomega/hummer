@@ -351,3 +351,12 @@ note: the service that makes the house real once sensors exist: every 10 minutes
 
 **what happened**
 note: added `HouseService.ps1` (one testable tick), `since-breakfast-service.ps1` (-Once, -Ticks, -IntervalSeconds at least 60, -Offline, -Json), a `.cmd` launcher and a systemd user unit for the Pi, and 6 tests on winps-5.1 and pwsh-7 (stamp on every row, unknown clock bound kept as null, no text without a measured bound, one breakfast text per day, nothing outside the service folder). the launcher script for Linux is now marked executable in git. on this laptop a tick appends the two thermal zones (whole kelvin, chip, not room air) stamped `+- 0.03 s (sntp:time.nist.gov)`; with -Offline the stamp says `+- -- (offline)`. no Windows scheduled task was registered: that would change system settings, so the service runs when started.
+
+
+## commit 32 - since breakfast - side by side
+
+**plan**
+note: how a spare laptop or any cheap device becomes a room thermometer: run it next to a reference with a stated bound and measure its offset and worst error, instead of trusting it.
+
+**what happened**
+note: added `SideBySide.ps1`: pairs within 5 min, offset = median difference, bound = worst remaining difference + the reference's stated bound (no statistical assumption), only after 36 pairs over a span of at least 1 C; outside that span a compared reading keeps `--` for its bound. 4 tests on winps-5.1 and pwsh-7. a test helper first built its error pattern as `@(..., 0.5 * $x)`, which PowerShell reads as the whole array times $x; parentheses fixed it. nothing is compared yet: the only reference with a stated bound is the optional SHT45 kit.
