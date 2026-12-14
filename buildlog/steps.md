@@ -360,3 +360,12 @@ note: how a spare laptop or any cheap device becomes a room thermometer: run it 
 
 **what happened**
 note: added `SideBySide.ps1`: pairs within 5 min, offset = median difference, bound = worst remaining difference + the reference's stated bound (no statistical assumption), only after 36 pairs over a span of at least 1 C; outside that span a compared reading keeps `--` for its bound. 4 tests on winps-5.1 and pwsh-7. a test helper first built its error pattern as `@(..., 0.5 * $x)`, which PowerShell reads as the whole array times $x; parentheses fixed it. nothing is compared yet: the only reference with a stated bound is the optional SHT45 kit.
+
+
+## commit 33 - since breakfast - peer machines
+
+**plan**
+note: a spare laptop or the Pi running the app with -Serve becomes a source for this machine: its own live readings, fetched from its /model.json, labelled S with the peer named.
+
+**what happened**
+note: added `sources/PeerSource.ps1` (peers only from addresses typed into config.json, generic client name, 5 s timeout; readings keep the peer's bound, reason and observation time; replay rows and unknown quantities are never taken) and 4 tests on winps-5.1 and pwsh-7 with a loopback fake peer and a closed port. the app reads peers when config.json names any; the service picks the plugin up through the registry. no peer is set in the committed config, so it shows `-- (no peer set)` on the sensors screen.

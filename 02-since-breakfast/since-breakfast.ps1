@@ -167,6 +167,10 @@ if ($MyInvocation.InvocationName -ne '.') {
         } else {
             # With no location in config.json this returns '-- (location not set)' without any request.
             foreach ($liveReading in @(Read-WeatherGovSource -Config $config)) { $liveReadings.Add($liveReading) }
+            # Other machines in the house running -Serve, only when config.json names them.
+            if (@(Get-PeerSourceList -Config $config).Count -gt 0) {
+                foreach ($liveReading in @(Read-PeerSource -Config $config)) { $liveReadings.Add($liveReading) }
+            }
         }
 
         $needsHeat = ($Json -or $Screen -eq '' -or $Screen -eq 'all' -or $Screen -eq 'heat')

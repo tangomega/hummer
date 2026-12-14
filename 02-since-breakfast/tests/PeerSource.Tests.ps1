@@ -1,0 +1,111 @@
+<#
+Script: 02-since-breakfast/tests/PeerSource.Tests.ps1
+What it does:
+  Offline tests for sources/PeerSource.ps1: a peer's model gives readings labelled S with the peer
+  named, its own bound, reason and observation time kept; replay rows and unknown quantities are
+  never taken; no peer set gives '--' with the reason; a loopback fake peer answers a live read,
+  and a closed port gives 'peer did not answer'.
+Inputs:
+  Hand-written model JSON; a loopback TCP port chosen by the system. No outside network.
+Outputs:
+  Test-Case [ OK ] / [FAIL] lines, a summary line, and exit code (0 pass, 3 fail).
+Units:
+  Degrees Celsius; seconds.
+Compatibility:
+  Strictly 7-bit ASCII; Windows PowerShell 5.1 and PowerShell 7 (Windows/Linux).
+#>
+
+$ErrorActionPreference = 'Stop'
+
+$chapterDir = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
+$sharedDir = Join-Path (Join-Path $chapterDir '..') 'shared'
+. (Join-Path $sharedDir 'TestHarness.ps1')
+. (Join-Path $chapterDir 'HouseReading.ps1')
+. (Join-Path (Join-Path $chapterDir 'sources') 'PeerSource.ps1')
+
+Reset-TestSuite
+
+$Script:PeerModelJson = @'
+{
+  "app": "since breakfast",
+  "replay": { "rooms": [ { "room": "kitchen" } ] },
+  "here": { "readings": [
+    { "room": "laptop", "sensor": "zone0", "quantity": "chip", "celsius": 41.85, "uncertainty_c": null,
+      "uncertainty_reason": "accuracy not documented", "reason": "", "step_c": 1.0, "label": "M",
+      "source": "Windows counter", "kind": "live", "observed_utc": "2026-12-14T17:00:00.000Z", "note": "not room air" },
+    { "room": "outside", "sensor": "nws:KXYZ", "quantity": "outside air", "celsius": null, "uncertainty_c": null,
+      "uncertainty_reason": "", "reason": "location not set", "step_c": null, "label": "S",
+      "source": "weather.gov", "kind": "live", "observed_utc": "2026-12-14T17:00:01.000Z", "note": "" },
+    { "room": "kitchen", "sensor": "T1", "quantity": "air", "celsius": 20.0, "uncertainty_c": null,
+      "uncertainty_reason": "accuracy not stated by source", "reason": "", "step_c": null, "label": "S",
+      "source": "replay", "kind": "replay", "observed_utc": "", "recorded_local": "2016-01-12 11:30:00", "note": "" },
+    { "room": "garage", "sensor": "x", "quantity": "mood", "celsius": 3.0, "uncertainty_c": 0.1,
+      "uncertainty_reason": "", "reason": "", "step_c": null, "label": "M", "source": "x", "kind": "live",
+      "observed_utc": "2026-12-14T17:00:00.000Z", "note": "" }
+  ] }
+}
+'@
+
+Test-Case 'peer readings are S, name the peer, and keep its bound, reason and time' {
+    $readings = @(Build-PeerReadings -JsonText $Script:PeerModelJson -PeerName 'spare laptop' -RoundTripSeconds 0.04 -ObservedUtc ([DateTime]::UtcNow))
+    Assert-Equal 2 $readings.Count 'replay row and unknown quantity left out'
+    Assert-Equal 'spare laptop laptop' $readings[0].room
+    Assert-Equal 'S' $readings[0].label
+    Assert-Equal 41.85 ([double]$readings[0].celsius)
+    Assert-Equal 'accuracy not documented' $readings[0].uncertainty_reason
+    Assert-Match $readings[0].source 'peer spare laptop \(M there, Windows counter\); fetched in 0\.0 s'
+    Assert-Match ([string]$readings[0].observed_utc) '^2026-12-14T17:00:00'
+    Assert-True ($null -eq $readings[1].celsius) 'unknown stays unknown'
+    Assert-Equal 'location not set' $readings[1].reason
+}
+
+Test-Case 'no peer set gives -- with the reason and no request' {
+    $readings = @(Read-PeerSource -Config ([pscustomobject]@{ breakfast_local = '08:15' }))
+    Assert-Equal 1 $readings.Count
+    Assert-True ($null -eq $readings[0].celsius)
+    Assert-Equal 'no peer set' $readings[0].reason
+    Assert-False (Test-PeerSourceAvailable).available 'the committed config names no peer'
+}
+
+Test-Case 'a loopback peer answers; a closed port says the peer did not answer' {
+    $probe = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+    $probe.Start(); $port = $probe.LocalEndpoint.Port; $probe.Stop()
+    $serverPowerShell = [PowerShell]::Create()
+    $null = $serverPowerShell.AddScript({
+            param($Port, $Body)
+            $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, $Port)
+            $listener.Start()
+            try {
+                $client = $listener.AcceptTcpClient()
+                $stream = $client.GetStream()
+                $reader = New-Object System.IO.StreamReader($stream, [System.Text.Encoding]::ASCII, $false, 1024, $true)
+                $line = $reader.ReadLine(); while ($null -ne $line -and $line.Length -gt 0) { $line = $reader.ReadLine() }
+                $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($Body)
+                $head = [System.Text.Encoding]::ASCII.GetBytes("HTTP/1.1 200 OK`r`nContent-Type: application/json`r`nContent-Length: " + $bodyBytes.Length + "`r`nConnection: close`r`n`r`n")
+                $stream.Write($head, 0, $head.Length); $stream.Write($bodyBytes, 0, $bodyBytes.Length); $stream.Flush()
+                $client.Close()
+            } finally { $listener.Stop() }
+        }).AddArgument($port).AddArgument($Script:PeerModelJson)
+    $asyncHandle = $serverPowerShell.BeginInvoke()
+    try {
+        Start-Sleep -Milliseconds 300
+        $config = [pscustomobject]@{ peers = @([pscustomobject]@{ name = 'loopback peer'; url = ('http://127.0.0.1:' + $port + '/') }) }
+        $readings = @(Read-PeerSource -Config $config)
+        Assert-Equal 2 $readings.Count ('readings: ' + (($readings | ForEach-Object { $_.reason }) -join ' / '))
+        Assert-Match $readings[0].source 'peer loopback peer'
+        $null = $asyncHandle.AsyncWaitHandle.WaitOne(5000)
+    } finally { $serverPowerShell.Dispose() }
+    $closed = @(Read-PeerSource -Config ([pscustomobject]@{ peers = @([pscustomobject]@{ name = 'gone'; url = ('http://127.0.0.1:' + $port) }) }))
+    Assert-Equal 1 $closed.Count
+    Assert-Match $closed[0].reason '^peer did not answer'
+}
+
+Test-Case 'peer source is 7-bit ASCII and names no default address' {
+    $sourceText = [System.IO.File]::ReadAllText((Join-Path (Join-Path $chapterDir 'sources') 'PeerSource.ps1'))
+    foreach ($character in $sourceText.ToCharArray()) { if ([int]$character -gt 127) { throw 'non-ASCII character' } }
+    Assert-NotMatch $sourceText '(?m)^\$Script:\S+ = .http' 'no built-in peer address'
+}
+
+$suiteExitCode = 0
+Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
+exit $suiteExitCode
