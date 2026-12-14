@@ -1,0 +1,17 @@
+# since-breakfast-service.service - systemd user unit for the Raspberry Pi (Linux).
+# copy to ~/.config/systemd/user/, set WorkingDirectory to this folder, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now since-breakfast-service
+# it runs one tick every 10 minutes; texts go to outbox/texts.jsonl only, nothing is sent.
+[Unit]
+Description=since breakfast house service (ledger and local outbox)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/hummer/02-since-breakfast
+ExecStart=/usr/bin/env pwsh -NoProfile -File since-breakfast-service.ps1 -IntervalSeconds 600
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

@@ -342,3 +342,12 @@ note: the double-click app: one calm answer on the home screen (the kitchen firs
 
 **what happened**
 note: added `since-breakfast.ps1`, `SinceBreakfastScreens.ps1` (8 screens), `HouseModel.ps1` (the one model every view draws from; derived replay results cached in `cache/`), `HousePhonePage.ps1` (`-Serve`, port 8643, reuses chapter 1's address finder), launchers `.cmd`/`.sh`/`.desktop`, 12 app tests and 4 phone tests on winps-5.1 and pwsh-7, and captures of every screen plus the phone page in `buildlog/snapshots/` (replay 2016-01-12 11:30). full suite: 62 runs across 2 engines, 0 failed. fixes on the way: a child run under the test runner read the t> glyph in the wrong code page, so the app now sets UTF-8 output; the laptop chip conversion now rounds to 2 decimals (whole kelvin minus 273.15 left float noise in the ledger); the day legend said darker = warmer where the fuller cell is warmer. a warm start takes about 8 s on pwsh 7 and 4 s on 5.1, so the logo shows while the model builds.
+
+
+## commit 31 - since breakfast - the always-on house service
+
+**plan**
+note: the service that makes the house real once sensors exist: every 10 minutes stamp the moment with HonestNow, read each live source that can run here, append to the ledger, measure repeatability from the ledger's own quiet hours, run the text rules, write texts to a local file. nothing is sent.
+
+**what happened**
+note: added `HouseService.ps1` (one testable tick), `since-breakfast-service.ps1` (-Once, -Ticks, -IntervalSeconds at least 60, -Offline, -Json), a `.cmd` launcher and a systemd user unit for the Pi, and 6 tests on winps-5.1 and pwsh-7 (stamp on every row, unknown clock bound kept as null, no text without a measured bound, one breakfast text per day, nothing outside the service folder). the launcher script for Linux is now marked executable in git. on this laptop a tick appends the two thermal zones (whole kelvin, chip, not room air) stamped `+- 0.03 s (sntp:time.nist.gov)`; with -Offline the stamp says `+- -- (offline)`. no Windows scheduled task was registered: that would change system settings, so the service runs when started.

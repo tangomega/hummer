@@ -11,3 +11,4 @@ Desktop.ini
 # chapter 2 live ledger (readings of a real house stay on the machine)
 02-since-breakfast/ledger/
 02-since-breakfast/outbox/
+02-since-breakfast/text-rules-state.json
