@@ -2,8 +2,10 @@
 Script: 02-since-breakfast/tests/TextRules.Tests.ps1
 What it does:
   Offline tests for 02-since-breakfast/TextRules.ps1: each of the four rules fires and does not
-  fire at its threshold edges, once-per-day and once-per-episode state, the replay prefix, no
-  network cmdlets in the rules source, the voice of the texts, and an outbox round trip in a
+  fire at its threshold edges, once-per-day and once-per-episode state, repeat runs over the same
+  rows (as the 10-minute service does) giving no duplicate, the per-sensor silence threshold for
+  an hourly station, two sensors in one room each with its own bound and state, older state files
+  with room keys, the replay prefix, no network cmdlets in the rules source, the voice of the texts, and an outbox round trip in a
   temporary folder.
 Inputs:
   Hand-built readings (New-HouseReading, kind 'fixture' or 'replay'); no live sensor, live clock
@@ -209,7 +211,8 @@ Test-Case 'silent-sensor uses the passed instant, reports a silence once, and a 
     Assert-Match (Get-TestRuleRecords -Outcome $first -Rule 'silent-sensor')[0].text '\(28 min\)'
     $second = Invoke-TestRules -Readings $office -NowLocal (New-TestLocal -Clock '14:45') -State $first.state
     Assert-Equal 0 (Get-TestRuleRecords -Outcome $second -Rule 'silent-sensor').Count 'same silence is not repeated'
-    $back = New-TestSeries -Room 'office' -Sensor 'T4' -Pairs @(@('14:02', 21.0), @('15:00', 21.0))
+    # The sensor comes back on its usual 5-minute cadence, so its median interval stays short.
+    $back = New-TestSeries -Room 'office' -Sensor 'T4' -Pairs @(@('14:02', 21.0), @('14:50', 21.0), @('14:55', 21.0), @('15:00', 21.0))
     $third = Invoke-TestRules -Readings $back -NowLocal (New-TestLocal -Clock '15:30') -State $second.state
     Assert-Equal 1 (Get-TestRuleRecords -Outcome $third -Rule 'silent-sensor').Count 'a new last reading, then silence again'
 }
@@ -254,6 +257,8 @@ Test-Case 'outside-below-zero with no absolute bound does not fire and records w
     $skips = @($outcome.skipped | Where-Object { $_.rule -eq 'outside-below-zero' })
     Assert-Equal 1 $skips.Count 'recorded once'
     Assert-Match $skips[0].reason 'no absolute bound: test: no bound'
+    $again = Invoke-TestRules -Readings $noBound -Repeatability @{} -State $outcome.state
+    Assert-Equal 1 @($again.skipped | Where-Object { $_.rule -eq 'outside-below-zero' }).Count 'the reason is still recorded on a repeat run'
 }
 
 Test-Case 'outside-below-zero: one text per spell, a new spell after a reading at or above 0 C' {
@@ -263,7 +268,112 @@ Test-Case 'outside-below-zero: one text per spell, a new spell after a reading a
     $records = Get-TestRuleRecords -Outcome $outcome -Rule 'outside-below-zero'
     Assert-Equal 2 $records.Count 'the dip to -0.2 is inside the bound, so the first spell goes on; 1.0 ends it'
     $again = Invoke-TestRules -Readings $spells -Repeatability @{} -State $outcome.state
-    Assert-Equal 1 (Get-TestRuleRecords -Outcome $again -Rule 'outside-below-zero').Count 'the last spell was still open in the saved state, so it is not repeated'
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $again -Rule 'outside-below-zero').Count 'every reading was walked last run, so no spell texts again'
+}
+
+Test-Case 'outside-below-zero: a repeat run over the same rows gives no second text' {
+    # The 06:10 row is in the ledger twice (two ticks filed the same observation).
+    $rows = New-TestSeries -Room 'outside' -Sensor 'T_out' -Quantity 'outside air' -Bound 1.0 -Pairs @(@('06:00', 2.0), @('06:10', -3.0), @('06:10', -3.0))
+    $first = Invoke-TestRules -Readings $rows -Repeatability @{}
+    Assert-Equal 1 (Get-TestRuleRecords -Outcome $first -Rule 'outside-below-zero').Count 'first run texts once'
+    $second = Invoke-TestRules -Readings $rows -Repeatability @{} -State $first.state
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $second -Rule 'outside-below-zero').Count 'second run gives none'
+    $savedState = ($first.state | ConvertTo-Json -Depth 4) | ConvertFrom-Json
+    $fromFile = Invoke-TestRules -Readings $rows -Repeatability @{} -State $savedState
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $fromFile -Rule 'outside-below-zero').Count 'also after a JSON round trip of the state'
+}
+
+Test-Case 'outside-below-zero: a spell that ended stays told, a new spell texts once' {
+    $ended = New-TestSeries -Room 'outside' -Sensor 'T_out' -Quantity 'outside air' -Bound 1.0 -Pairs @(@('06:00', 2.0), @('06:10', -3.0), @('06:20', 1.0))
+    $first = Invoke-TestRules -Readings $ended -Repeatability @{}
+    Assert-Equal 1 (Get-TestRuleRecords -Outcome $first -Rule 'outside-below-zero').Count
+    $second = Invoke-TestRules -Readings $ended -Repeatability @{} -State $first.state
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $second -Rule 'outside-below-zero').Count 'the ended spell is not texted again'
+    $newSpell = @($ended) + @(New-TestSeries -Room 'outside' -Sensor 'T_out' -Quantity 'outside air' -Bound 1.0 -Pairs @(@('06:30', -4.0), @('06:40', -4.5)))
+    $third = Invoke-TestRules -Readings $newSpell -Repeatability @{} -State $second.state
+    $records = Get-TestRuleRecords -Outcome $third -Rule 'outside-below-zero'
+    Assert-Equal 1 $records.Count 'the new spell texts once'
+    Assert-Match $records[0].text 'outside air -4 '
+}
+
+Test-Case 'outside-below-zero reads an older state that has only the open spell' {
+    $rows = New-TestSeries -Room 'outside' -Sensor 'T_out' -Quantity 'outside air' -Bound 1.0 -Pairs @(@('06:00', 2.0), @('06:10', -3.0))
+    $spellText = (New-TestLocal -Clock '06:10').ToString('yyyy-MM-dd HH:mm:ss', [System.Globalization.CultureInfo]::InvariantCulture)
+    $olderState = @{ breakfast_fired = @{}; fast_last = @{}; silent_last = @{}; outside_below = @{ 'outside|T_out' = $spellText } }
+    $outcome = Invoke-TestRules -Readings $rows -Repeatability @{} -State $olderState
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $outcome -Rule 'outside-below-zero').Count 'the saved spell is not texted again'
+}
+
+# --- silent-sensor: per-sensor threshold and label -------------------------------------------
+
+Test-Case 'silent-sensor: an hourly station is not silent between reports, a 3-hour gap still is' {
+    # Each hourly observation is filed by several 10-minute ticks, so most rows repeat a time.
+    $hourly = New-TestSeries -Room 'outside' -Sensor 'station' -Quantity 'outside air' -Bound 0.5 `
+        -Pairs @(@('16:53', 1.0), @('16:53', 1.0), @('17:53', 1.0), @('17:53', 1.0), @('17:53', 1.0), @('18:53', 1.0), @('19:53', 1.0), @('19:53', 1.0))
+    $between = Invoke-TestRules -Readings $hourly -Repeatability @{} -NowLocal (New-TestLocal -Clock '20:10')
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $between -Rule 'silent-sensor').Count '17 min after an hourly report is not silence'
+    $atEdge = Invoke-TestRules -Readings $hourly -Repeatability @{} -NowLocal (New-TestLocal -Clock '21:52')
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $atEdge -Rule 'silent-sensor').Count '119 min is under 2 times the 60-min median'
+    $gap = Invoke-TestRules -Readings $hourly -Repeatability @{} -NowLocal (New-TestLocal -Clock '22:53')
+    $records = Get-TestRuleRecords -Outcome $gap -Rule 'silent-sensor'
+    Assert-Equal 1 $records.Count 'a 3-hour gap is silence'
+    Assert-Equal 'outside air: no reading since 19:53 (180 min)' $records[0].text 'room and quantity are named once'
+    Assert-True (@($records[0].inputs | Where-Object { $_ -match 'median interval' -and $_ -match '60 min' }).Count -eq 1) 'the median is listed as an input'
+}
+
+Test-Case 'silent-sensor names room and quantity when the quantity does not start with the room' {
+    $station = New-TestSeries -Room 'airport station' -Sensor 'T_out' -Quantity 'outside air' -Bound 0.5 -Pairs @(@('14:02', 3.0))
+    $records = Get-TestRuleRecords -Outcome (Invoke-TestRules -Readings $station -Repeatability @{} -NowLocal (New-TestLocal -Clock '14:30')) -Rule 'silent-sensor'
+    Assert-Equal 1 $records.Count
+    Assert-Equal 'airport station outside air: no reading since 14:02 (28 min)' $records[0].text
+}
+
+# --- two sensors in one room -----------------------------------------------------------------
+
+Test-Case 'two sensors in one room: each texts and each uses its own bound' {
+    $sensorOne = New-TestSeries -Room 'kitchen' -Sensor 'T1' -Pairs @(@('14:00', 20.0), @('14:10', 20.4))
+    $sensorTwo = New-TestSeries -Room 'kitchen' -Sensor 'T2' -Pairs @(@('14:00', 20.0), @('14:10', 20.7))
+    $bounds = @{ 'kitchen|T1' = 0.1; 'kitchen|T2' = 0.2; 'kitchen' = 5.0 }
+    $outcome = Invoke-TestRules -Readings (@($sensorOne) + @($sensorTwo)) -Repeatability $bounds
+    $records = Get-TestRuleRecords -Outcome $outcome -Rule 'fast-change'
+    Assert-Equal 2 $records.Count 'one text per sensor'
+    $texts = @($records | ForEach-Object { [string]$_.text })
+    Assert-True ($texts -contains ("kitchen: 0.4 $testDegree warmer in 10 min (14:00 to 14:10) $testPlusMinus 0.1 $testDegree")) 'T1 with its own bound'
+    Assert-True ($texts -contains ("kitchen: 0.7 $testDegree warmer in 10 min (14:00 to 14:10) $testPlusMinus 0.2 $testDegree")) 'T2 with its own bound'
+    Assert-True ($outcome.state.fast_last.ContainsKey('kitchen|T1') -and $outcome.state.fast_last.ContainsKey('kitchen|T2')) 'state keyed by room|sensor'
+    $tooSmall = New-TestSeries -Room 'kitchen' -Sensor 'T2' -Pairs @(@('14:00', 20.0), @('14:10', 20.5))
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome (Invoke-TestRules -Readings $tooSmall -Repeatability $bounds) -Rule 'fast-change').Count '0.5 is not beyond 3 times T2 bound 0.2'
+    $roomOnly = Invoke-TestRules -Readings $sensorOne -Repeatability @{ 'kitchen' = 0.1 }
+    Assert-Equal 1 (Get-TestRuleRecords -Outcome $roomOnly -Rule 'fast-change').Count 'a bare room key still works'
+    $unusable = Invoke-TestRules -Readings $sensorOne -Repeatability @{ 'kitchen|T1' = $null; 'kitchen' = 0.1 }
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $unusable -Rule 'fast-change').Count 'an unusable sensor bound does not borrow the room bound'
+}
+
+Test-Case 'two sensors in one room: a text on one does not silence the other' {
+    $sensorOne = New-TestSeries -Room 'kitchen' -Sensor 'T1' -Pairs @(@('08:10', 20.0), @('09:00', 18.0), @('09:10', 17.5))
+    $first = Invoke-TestRules -Readings $sensorOne -BreakfastTime '08:10'
+    Assert-Equal 1 (Get-TestRuleRecords -Outcome $first -Rule 'breakfast-change').Count
+    Assert-Equal 1 (Get-TestRuleRecords -Outcome $first -Rule 'fast-change').Count
+    $sensorTwo = New-TestSeries -Room 'kitchen' -Sensor 'T2' -Pairs @(@('08:10', 20.0), @('09:00', 18.0), @('09:10', 17.5))
+    $second = Invoke-TestRules -Readings (@($sensorOne) + @($sensorTwo)) -BreakfastTime '08:10' -State $first.state
+    $breakfastTexts = Get-TestRuleRecords -Outcome $second -Rule 'breakfast-change'
+    $fastTexts = Get-TestRuleRecords -Outcome $second -Rule 'fast-change'
+    Assert-Equal 1 $breakfastTexts.Count 'T2 has its own breakfast text, T1 is not repeated'
+    Assert-Equal 1 $fastTexts.Count 'T2 has its own fast-change text, T1 is not repeated'
+    $dayText = (New-TestLocal -Clock '00:00').ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+    Assert-True ($second.state.breakfast_fired.ContainsKey('kitchen|T1|' + $dayText) -and $second.state.breakfast_fired.ContainsKey('kitchen|T2|' + $dayText)) 'breakfast state keyed by room|sensor|day'
+    Assert-True ($second.state.fast_last.ContainsKey('kitchen|T1') -and $second.state.fast_last.ContainsKey('kitchen|T2')) 'fast state keyed by room|sensor'
+}
+
+Test-Case 'two sensors in one room: an older state with room keys is still read' {
+    $sensorOne = New-TestSeries -Room 'kitchen' -Sensor 'T1' -Pairs @(@('08:10', 20.0), @('09:00', 18.0), @('09:10', 17.5))
+    $dayText = (New-TestLocal -Clock '00:00').ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+    $fastText = (New-TestLocal -Clock '09:00').ToString('yyyy-MM-dd HH:mm:ss', [System.Globalization.CultureInfo]::InvariantCulture)
+    $olderJson = (@{ breakfast_fired = @{ ('kitchen|' + $dayText) = $fastText }; fast_last = @{ 'kitchen' = $fastText }; silent_last = @{}; outside_below = @{} } | ConvertTo-Json -Depth 4)
+    $outcome = Invoke-TestRules -Readings $sensorOne -BreakfastTime '08:10' -State ($olderJson | ConvertFrom-Json)
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $outcome -Rule 'breakfast-change').Count 'the room-day closed by the older state stays closed'
+    Assert-Equal 0 (Get-TestRuleRecords -Outcome $outcome -Rule 'fast-change').Count 'the room quiet from the older state still holds'
+    Assert-True ($outcome.state.fast_last.ContainsKey('kitchen')) 'the older key is kept'
 }
 
 Test-Case 'outside-below-zero looks only at outside air' {

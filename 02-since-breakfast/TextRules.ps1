@@ -8,25 +8,43 @@ What it does:
   somewhere else, if ever wanted, would be a separate, explicit step in a later chapter.
 
   The rules (each returns zero or more text records):
-    1. breakfast-change    a room's change since breakfast is more than 1.0 C beyond its own bound
-                           (|change| - bound > 1.0). At most once per room per day.
-    2. fast-change         within any 30-minute span a room changed by more than 3 times its
-                           repeatability bound. After one text, the same room stays quiet for the
-                           next 2 hours so one ramp is one text.
-    3. silent-sensor       a live sensor has had no reading for more than 15 whole minutes. One text
-                           per silence (the same last reading is never reported twice). Never for
-                           replay readings, which are a recording and cannot fall silent.
+    1. breakfast-change    a sensor's change since breakfast is more than 1.0 C beyond its own bound
+                           (|change| - bound > 1.0). At most once per room and sensor per day.
+    2. fast-change         within any 30-minute span a sensor changed by more than 3 times its
+                           repeatability bound. After one text, the same room and sensor stays
+                           quiet for the next 2 hours so one ramp is one text.
+    3. silent-sensor       a live sensor has had no reading for too long. The threshold per sensor
+                           is the larger of 16 whole minutes and 2 times that sensor's typical
+                           (median) interval between its own readings in the batch, so an hourly
+                           weather station is not called silent between two hourly reports. One
+                           text per silence (the same last reading is never reported twice). Never
+                           for replay readings, which are a recording and cannot fall silent.
     4. outside-below-zero  an 'outside air' reading is below 0 C by more than its own absolute
                            bound. With no absolute bound the rule does not fire and records why.
                            One text per spell below zero.
+
+  The service calls the rules every 10 minutes with the last two days of ledger rows, so the same
+  readings are walked again and again. The state keeps what stops a text repeating:
+    - breakfast_fired  'room|sensor|yyyy-MM-dd' of each closed sensor-day (older files: 'room|day').
+    - fast_last        'room|sensor' to the time of the last fast-change text (older files: 'room').
+    - silent_last      'room|sensor' to the last reading already reported silent.
+    - outside_below    'room|sensor' to the time the open spell below zero was texted.
+    - outside_seen     'room|sensor' to the newest reading rule 4 has already walked; rule 4 only
+                       looks at readings newer than it, so an earlier reading at or above 0 C in a
+                       re-walked batch can never close a spell and text it a second time.
+  Rules 1 and 2 give no duplicate on a re-walk without a watermark: a closed day stays closed,
+  and every reading older than the last fast-change text lies inside its 2-hour quiet. (For an
+  unchanged bound: if a bound first appears or shrinks between runs, an older reading in the
+  batch may text late, once.)
+  Bounds are looked up per sensor first ('room|sensor' key in the repeatability map), then per room.
 
   The texts report temperatures only. They never say who, what or why. Every number in a text
   comes from a reading, a measured bound, or a count of minutes between two readings.
   Replay readings put the prefix 'REPLAY . not this house . ' in front of the text.
 
 Inputs:
-  House readings (HouseReading.ps1 shape), a map of room to repeatability bound in C (measured
-  by Breakfast.ps1 from the ledger), a breakfast time 'HH:mm', the rule state from the last run,
+  House readings (HouseReading.ps1 shape), a map of 'room|sensor' or 'room' to repeatability
+  bound in C (measured by Breakfast.ps1 from the ledger), a breakfast time 'HH:mm', the rule state from the last run,
   and optionally the instant to count silence up to.
 Outputs:
   Ordered hashtables {rule, room, text, at, inputs, kind} (the text records), the new rule state,
@@ -57,8 +75,10 @@ $Script:TextRulesFastSpanMinutes = 30
 $Script:TextRulesFastQuietMinutes = 120
 $Script:TextRulesFastBoundMultiple = 3.0
 
-# Rule 3: more than this many whole minutes without a reading is silence (declared taste).
-$Script:TextRulesSilentMinutes = 15
+# Rule 3: at least this many whole minutes without a reading is silence (declared taste), and
+# never less than this many times the sensor's own median interval between readings.
+$Script:TextRulesSilentMinutes = 16
+$Script:TextRulesSilentIntervalMultiple = 2.0
 
 # Float comparison slack, so a change of exactly the edge value never fires because of binary
 # rounding (for example 0.1 * 3 is 0.30000000000000004).
@@ -67,8 +87,11 @@ $Script:TextRulesTolerance = 1.0e-9
 $Script:TextRulesReplayPrefix = 'REPLAY . not this house . '
 $Script:TextRulesDegreeUnit = ([string][char]0x00B0) + 'C'
 $Script:TextRulesPlusMinus = [string][char]0x00B1
-$Script:TextRulesStateNames = @('breakfast_fired', 'fast_last', 'silent_last', 'outside_below')
+$Script:TextRulesStateNames = @('breakfast_fired', 'fast_last', 'silent_last', 'outside_below', 'outside_seen')
 $Script:TextRulesLocalFormat = 'yyyy-MM-dd HH:mm:ss'
+# The watermark keeps every tick (7 fractional digits), so a re-walked reading with milliseconds
+# is never taken as newer than itself.
+$Script:TextRulesSeenFormat = 'yyyy-MM-dd HH:mm:ss.fffffff'
 
 function Get-TextRuleMapPairs {
     <#
@@ -95,12 +118,14 @@ function New-TextRuleState {
     <#
     What it does:
       Builds an empty rule state. The state remembers only what stops a text repeating: which
-      room-days already had a breakfast text, when each room last had a fast-change text, which
-      silent sensors were already reported, which outside sensors are in a spell below zero.
+      sensor-days already had a breakfast text, when each sensor last had a fast-change text, which
+      silent sensors were already reported, which outside sensors are in a spell below zero, and
+      the newest outside reading already walked. Keys are 'room|sensor' (see the file header).
     Inputs:
       none.
     Outputs:
-      Ordered hashtable of four string-to-string maps; it serialises to JSON as it is.
+      Ordered hashtable of five string-to-string maps; it serialises to JSON as it is. A state
+      saved by an older version (four maps, room keys) is read as it is: missing maps start empty.
     #>
     $newState = [ordered]@{}
     foreach ($stateName in $Script:TextRulesStateNames) { $newState[$stateName] = @{} }
@@ -211,11 +236,14 @@ function Get-TextRuleBreakfastChange {
     What it does:
       Rule 1. Walks one sensor's readings in time order. On each day, from the breakfast time on,
       the first reading whose change since the breakfast reading is more than 1.0 C beyond the
-      bound (|change| - bound > 1.0) makes one text; that room-day is then closed in the state.
-      The breakfast reading and the wording come from Build-BreakfastAnswer, unchanged.
+      bound (|change| - bound > 1.0) makes one text; that sensor-day ('room|sensor|day') is then
+      closed in the state. A day closed by an older state file ('room|day') stays closed for every
+      sensor in that room. The breakfast reading and the wording come from Build-BreakfastAnswer,
+      unchanged.
     Inputs:
-      Room [string], Readings [object[]] (one sensor), BoundC [double or null] (the room's
-      repeatability), BreakfastTime [string 'HH:mm'], State [state or null].
+      Room [string], Readings [object[]] (one sensor), BoundC [double or null] (the sensor's
+      repeatability), BreakfastTime [string 'HH:mm'], State [state or null], Sensor [string]
+      (optional; taken from the first reading when empty).
     Outputs:
       Ordered hashtable {records, skipped, state}.
     #>
@@ -224,8 +252,10 @@ function Get-TextRuleBreakfastChange {
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][object[]]$Readings,
         $BoundC = $null,
         [string]$BreakfastTime = '',
-        $State = $null
+        $State = $null,
+        [string]$Sensor = ''
     )
+    if ([string]::IsNullOrEmpty($Sensor) -and $Readings.Count -gt 0) { $Sensor = [string]$Readings[0].sensor }
     $ruleName = 'breakfast-change'
     $invariantCulture = [System.Globalization.CultureInfo]::InvariantCulture
     $workState = Copy-TextRuleState -State $State
@@ -254,8 +284,9 @@ function Get-TextRuleBreakfastChange {
     foreach ($point in $series) {
         $dayStart = $point.time.Date
         $dayText = $dayStart.ToString('yyyy-MM-dd', $invariantCulture)
-        $stateKey = $Room + '|' + $dayText
-        if ($workState.breakfast_fired.ContainsKey($stateKey)) { continue }
+        $stateKey = $Room + '|' + $Sensor + '|' + $dayText
+        $legacyKey = $Room + '|' + $dayText
+        if ($workState.breakfast_fired.ContainsKey($stateKey) -or $workState.breakfast_fired.ContainsKey($legacyKey)) { continue }
         $breakfastTarget = $dayStart.AddHours($parsedBreakfast.Hour).AddMinutes($parsedBreakfast.Minute)
         if ($point.time -lt $breakfastTarget) { continue }
         if (-not $breakfastCache.ContainsKey($dayText)) {
@@ -277,7 +308,7 @@ function Get-TextRuleBreakfastChange {
         $repeatabilityGiven = [ordered]@{
             bound_c = $boundValue
             reason  = ''
-            inputs  = @('repeatability bound for this room, measured from its own ledger (passed in)')
+            inputs  = @('repeatability bound for this sensor, measured from its own ledger (passed in)')
         }
         $answer = Build-BreakfastAnswer -Room $Room -Readings $dayReadings -NowLocal $point.time -BreakfastTime $BreakfastTime -Repeatability $repeatabilityGiven
         if ($answer.verdict -ne 'colder' -and $answer.verdict -ne 'warmer') { continue }
@@ -296,10 +327,12 @@ function Get-TextRuleFastChange {
     What it does:
       Rule 2. Walks one sensor's readings in time order. At each reading, looks back over the last
       30 minutes; if any earlier reading differs by more than 3 times the bound, writes one text
-      naming the largest such change and the two times. After a text the room stays quiet for 30
-      minutes (state), so one ramp is one text.
+      naming the largest such change and the two times. After a text the same room and sensor
+      stays quiet for 2 hours (state 'room|sensor'), so one ramp is one text. A time saved by an
+      older state file under the bare room key quiets every sensor in that room as well.
     Inputs:
-      Room [string], Readings [object[]] (one sensor), BoundC [double or null], State [state or null].
+      Room [string], Readings [object[]] (one sensor), BoundC [double or null], State [state or null],
+      Sensor [string] (optional; taken from the first reading when empty).
     Outputs:
       Ordered hashtable {records, skipped, state}.
     #>
@@ -307,8 +340,10 @@ function Get-TextRuleFastChange {
         [Parameter(Mandatory = $true)][string]$Room,
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][object[]]$Readings,
         $BoundC = $null,
-        $State = $null
+        $State = $null,
+        [string]$Sensor = ''
     )
+    if ([string]::IsNullOrEmpty($Sensor) -and $Readings.Count -gt 0) { $Sensor = [string]$Readings[0].sensor }
     $ruleName = 'fast-change'
     $invariantCulture = [System.Globalization.CultureInfo]::InvariantCulture
     $workState = Copy-TextRuleState -State $State
@@ -321,11 +356,14 @@ function Get-TextRuleFastChange {
     $boundValue = [double]$BoundC
     $limitValue = $Script:TextRulesFastBoundMultiple * $boundValue
     $series = @(ConvertTo-BreakfastSeries -Readings $Readings)
+    $stateKey = $Room + '|' + $Sensor
     $quietUntil = $null
-    if ($workState.fast_last.ContainsKey($Room)) {
+    foreach ($savedKey in @($stateKey, $Room)) {
+        if (-not $workState.fast_last.ContainsKey($savedKey)) { continue }
         $savedTime = [DateTime]::MinValue
-        if ([DateTime]::TryParseExact([string]$workState.fast_last[$Room], $Script:TextRulesLocalFormat, $invariantCulture, [System.Globalization.DateTimeStyles]::None, [ref]$savedTime)) {
-            $quietUntil = $savedTime.AddMinutes($Script:TextRulesFastQuietMinutes)
+        if ([DateTime]::TryParseExact([string]$workState.fast_last[$savedKey], $Script:TextRulesLocalFormat, $invariantCulture, [System.Globalization.DateTimeStyles]::None, [ref]$savedTime)) {
+            $savedQuiet = $savedTime.AddMinutes($Script:TextRulesFastQuietMinutes)
+            if ($null -eq $quietUntil -or $savedQuiet -gt $quietUntil) { $quietUntil = $savedQuiet }
         }
     }
     $lowIndex = 0
@@ -356,11 +394,11 @@ function Get-TextRuleFastChange {
             ('reading at ' + (Get-HouseReadingTimeText -Reading $laterPoint.reading)),
             'change = later - earlier, same sensor, so a fixed offset cancels',
             ('rule: change is more than 3 times the repeatability bound within ' + $Script:TextRulesFastSpanMinutes + ' min'),
-            'bound: repeatability for this room, measured from its own ledger (passed in)'
+            'bound: repeatability for this sensor, measured from its own ledger (passed in)'
         )
         $recordList.Add((New-TextRuleRecord -Rule $ruleName -Room $Room -Label $Room -Body $bodyText -Kind ([string]$laterPoint.reading.kind) `
                     -At (Get-HouseReadingTimeText -Reading $laterPoint.reading) -Inputs $ruleInputs))
-        $workState.fast_last[$Room] = $laterPoint.time.ToString($Script:TextRulesLocalFormat, $invariantCulture)
+        $workState.fast_last[$stateKey] = $laterPoint.time.ToString($Script:TextRulesLocalFormat, $invariantCulture)
         $quietUntil = $laterPoint.time.AddMinutes($Script:TextRulesFastQuietMinutes)
     }
     $result.records = $recordList.ToArray()
@@ -370,9 +408,14 @@ function Get-TextRuleFastChange {
 function Get-TextRuleSilentSensor {
     <#
     What it does:
-      Rule 3. Looks at one sensor's newest reading that has a value; if it is more than 15 whole
-      minutes older than now, writes one text 'room: no reading since HH:mm (N min)'. The same last
-      reading is never reported twice (state). Never for replay readings.
+      Rule 3. Looks at one sensor's newest reading that has a value; if it is at least the silence
+      threshold in whole minutes older than now, writes one text 'room: no reading since HH:mm
+      (N min)'. The threshold is the larger of 16 minutes and 2 times the sensor's median interval
+      between its successive readings with a value in this batch (a single reading has no
+      interval, so 16 minutes applies). An hourly station (median 60) is silent after 120 minutes,
+      not after 16. The same last reading is never reported twice (state). Never for replay
+      readings. The label names the room, then the quantity unless it is 'air'; a quantity that
+      already starts with the room name ('outside' and 'outside air') is named once.
     Inputs:
       Room [string], Readings [object[]] (one sensor), NowLocal [DateTime or null], State [state or null].
     Outputs:
@@ -405,19 +448,50 @@ function Get-TextRuleSilentSensor {
     }
     $lastPoint = $series[$series.Count - 1]
     $silentMinutes = [int][Math]::Floor(([DateTime]$NowLocal - $lastPoint.time).TotalMinutes)
-    if ($silentMinutes -le $Script:TextRulesSilentMinutes) { return $result }
+
+    # The sensor's own typical interval: the median of the gaps between successive readings.
+    $gapList = New-Object System.Collections.Generic.List[double]
+    for ($pointIndex = 1; $pointIndex -lt $series.Count; $pointIndex++) {
+        $gapMinutes = ($series[$pointIndex].time - $series[$pointIndex - 1].time).TotalMinutes
+        if ($gapMinutes -gt 0.0) { $gapList.Add($gapMinutes) }
+    }
+    $medianMinutes = $null
+    if ($gapList.Count -gt 0) {
+        $sortedGaps = @($gapList.ToArray() | Sort-Object)
+        $middleIndex = [int][Math]::Floor($sortedGaps.Count / 2)
+        if (($sortedGaps.Count % 2) -eq 1) { $medianMinutes = [double]$sortedGaps[$middleIndex] }
+        else { $medianMinutes = ([double]$sortedGaps[$middleIndex - 1] + [double]$sortedGaps[$middleIndex]) / 2.0 }
+    }
+    $thresholdMinutes = [double]$Script:TextRulesSilentMinutes
+    if ($null -ne $medianMinutes) {
+        $intervalLimit = $Script:TextRulesSilentIntervalMultiple * $medianMinutes
+        if ($intervalLimit -gt $thresholdMinutes) { $thresholdMinutes = $intervalLimit }
+    }
+    if (([double]$silentMinutes - $thresholdMinutes) -lt (-1.0 * $Script:TextRulesTolerance)) { return $result }
+
     $lastText = $lastPoint.time.ToString($Script:TextRulesLocalFormat, $invariantCulture)
     $stateKey = $Room + '|' + [string]$lastPoint.reading.sensor
     if ($workState.silent_last.ContainsKey($stateKey) -and [string]$workState.silent_last[$stateKey] -eq $lastText) { return $result }
 
     $labelText = $Room
-    if ([string]$lastPoint.reading.quantity -ne 'air') { $labelText = $Room + ' ' + [string]$lastPoint.reading.quantity }
+    $quantityText = [string]$lastPoint.reading.quantity
+    if ($quantityText -ne 'air' -and -not [string]::IsNullOrEmpty($quantityText)) {
+        if ($quantityText -eq $Room -or $quantityText.StartsWith($Room + ' ', [System.StringComparison]::OrdinalIgnoreCase)) {
+            $labelText = $quantityText
+        } else {
+            $labelText = $Room + ' ' + $quantityText
+        }
+    }
     $bodyText = 'no reading since {0} ({1} min)' -f (Format-TextRuleClock -Time $lastPoint.time), $silentMinutes
     $nowUtcText = ([DateTime]$NowLocal).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', $invariantCulture)
+    $thresholdText = [Math]::Round($thresholdMinutes, 1).ToString('0.#', $invariantCulture)
+    $medianText = 'no interval (one reading in the batch)'
+    if ($null -ne $medianMinutes) { $medianText = [Math]::Round($medianMinutes, 1).ToString('0.#', $invariantCulture) + ' min, from ' + $gapList.Count + ' intervals in the batch' }
     $ruleInputs = @(
         ('last reading with a value at ' + (Get-HouseReadingTimeText -Reading $lastPoint.reading)),
         ('counted up to ' + $nowUtcText),
-        'rule: more than 15 whole minutes without a reading'
+        ('median interval between this sensor''s readings: ' + $medianText),
+        ('rule: at least ' + $thresholdText + ' whole minutes without a reading (the larger of ' + $Script:TextRulesSilentMinutes + ' min and ' + $Script:TextRulesSilentIntervalMultiple + ' times the median interval)')
     )
     $result.records = @(New-TextRuleRecord -Rule $ruleName -Room $Room -Label $labelText -Body $bodyText -Kind $kindText -At $nowUtcText -Inputs $ruleInputs)
     $workState.silent_last[$stateKey] = $lastText
@@ -431,6 +505,11 @@ function Get-TextRuleOutsideBelowZero {
       than its own absolute bound ((0 - value) > bound) makes one text and opens a spell; the spell
       ends at the first reading at or above 0 C. A reading with no absolute bound never fires; the
       reason is recorded once.
+      Only readings newer than the sensor's watermark (state outside_seen, 'room|sensor') are
+      walked; the watermark then moves to the newest reading walked. The service passes the last
+      two days every 10 minutes, so without it an older reading at or above 0 C would close the
+      saved spell before the freezing reading is reached again, and the same spell would text on
+      every run. An older state file with no watermark uses the open spell's saved time instead.
     Inputs:
       Room [string], Readings [object[]] (one sensor), State [state or null].
     Outputs:
@@ -448,11 +527,39 @@ function Get-TextRuleOutsideBelowZero {
     $skipList = New-Object System.Collections.Generic.List[object]
     $reportedNoBound = $false
     $series = @(ConvertTo-BreakfastSeries -Readings $Readings)
+    $seenUntil = @{}
     foreach ($point in $series) {
         $reading = $point.reading
         $stateKey = $Room + '|' + [string]$reading.sensor
+        if (-not $seenUntil.ContainsKey($stateKey)) {
+            $seenUntil[$stateKey] = $null
+            $savedTime = [DateTime]::MinValue
+            $styleNone = [System.Globalization.DateTimeStyles]::None
+            if ($workState.outside_seen.ContainsKey($stateKey) -and
+                [DateTime]::TryParseExact([string]$workState.outside_seen[$stateKey], $Script:TextRulesSeenFormat, $invariantCulture, $styleNone, [ref]$savedTime)) {
+                $seenUntil[$stateKey] = $savedTime
+            } elseif ($workState.outside_below.ContainsKey($stateKey) -and
+                [DateTime]::TryParseExact([string]$workState.outside_below[$stateKey], $Script:TextRulesLocalFormat, $invariantCulture, $styleNone, [ref]$savedTime)) {
+                # Older state: the open spell's text time, in whole seconds, is the best watermark.
+                $seenUntil[$stateKey] = $savedTime
+            }
+        }
+        $isNew = $true
+        if ($null -ne $seenUntil[$stateKey]) {
+            $pointTime = $point.time
+            if ($workState.outside_seen.ContainsKey($stateKey)) {
+                if ($pointTime -le $seenUntil[$stateKey]) { $isNew = $false }
+            } else {
+                # Legacy watermark has whole seconds only: compare at that precision.
+                $wholeSecond = $pointTime.AddTicks(-1 * ($pointTime.Ticks % [TimeSpan]::TicksPerSecond))
+                if ($wholeSecond -le $seenUntil[$stateKey]) { $isNew = $false }
+            }
+        }
+        # The watermark gates state changes and texts only; a missing bound is still reported on
+        # every run that holds a reading below zero, so the skip list never goes quiet by itself.
+        if ($isNew) { $workState.outside_seen[$stateKey] = $point.time.ToString($Script:TextRulesSeenFormat, $invariantCulture) }
         if ([double]$point.celsius -ge 0.0) {
-            if ($workState.outside_below.ContainsKey($stateKey)) { $workState.outside_below.Remove($stateKey) }
+            if ($isNew -and $workState.outside_below.ContainsKey($stateKey)) { $workState.outside_below.Remove($stateKey) }
             continue
         }
         if (-not (Test-TextRuleBound -Bound $reading.uncertainty_c)) {
@@ -464,6 +571,7 @@ function Get-TextRuleOutsideBelowZero {
             }
             continue
         }
+        if (-not $isNew) { continue }
         $boundValue = [double]$reading.uncertainty_c
         $beyondValue = (0.0 - [double]$point.celsius) - $boundValue
         if ($beyondValue -le $Script:TextRulesTolerance) { continue }
@@ -487,18 +595,26 @@ function Get-TextRuleOutsideBelowZero {
 function Get-TextRuleBoundFor {
     <#
     What it does:
-      Looks up a room's repeatability bound in the caller's map (hashtable or object); $null if absent.
+      Looks up a sensor's repeatability bound in the caller's map (hashtable or object): the key
+      'room|sensor' first, then the bare 'room' key (older callers and single-sensor rooms).
+      A 'room|sensor' key that is present but not a usable bound gives $null; it never borrows
+      the room's bound, since that would be another sensor's number. $null if absent.
     Inputs:
-      Repeatability [map], Room [string].
+      Repeatability [map], Room [string], Sensor [string] (optional).
     Outputs:
       [double or null]
     #>
-    param($Repeatability, [string]$Room)
+    param($Repeatability, [string]$Room, [string]$Sensor = '')
     if ($null -eq $Repeatability) { return $null }
-    foreach ($pair in (Get-TextRuleMapPairs -Map $Repeatability)) {
-        if ($pair.key -eq $Room) {
-            if (Test-TextRuleBound -Bound $pair.value) { return [double]$pair.value }
-            return $null
+    $pairs = @(Get-TextRuleMapPairs -Map $Repeatability)
+    $lookupKeys = @($Room)
+    if (-not [string]::IsNullOrEmpty($Sensor)) { $lookupKeys = @(($Room + '|' + $Sensor), $Room) }
+    foreach ($lookupKey in $lookupKeys) {
+        foreach ($pair in $pairs) {
+            if ($pair.key -eq $lookupKey) {
+                if (Test-TextRuleBound -Bound $pair.value) { return [double]$pair.value }
+                return $null
+            }
         }
     }
     return $null
@@ -513,7 +629,8 @@ function Invoke-TextRules {
       Rules 1 and 2 look at 'air' readings only, rule 3 at every live or fixture sensor, rule 4 at
       'outside air' only.
     Inputs:
-      Readings [object[]] house readings; Repeatability [map room -> bound in C];
+      Readings [object[]] house readings; Repeatability [map 'room|sensor' or 'room' -> bound in C,
+      the sensor key wins];
       BreakfastTime [string 'HH:mm' or '']; State [state from the last run, or $null];
       NowLocal [DateTime or $null] the local instant silence is counted up to; when omitted, the
       latest reading time in Readings (so a batch is judged as of its own newest reading).
@@ -548,15 +665,16 @@ function Invoke-TextRules {
     foreach ($groupKey in @($groupMap.Keys | Sort-Object)) {
         $groupReadings = $groupMap[$groupKey].ToArray()
         $roomName = [string]$groupReadings[0].room
+        $sensorName = [string]$groupReadings[0].sensor
         $quantityName = [string]$groupReadings[0].quantity
-        $boundValue = Get-TextRuleBoundFor -Repeatability $Repeatability -Room $roomName
+        $boundValue = Get-TextRuleBoundFor -Repeatability $Repeatability -Room $roomName -Sensor $sensorName
         $stepResults = New-Object System.Collections.Generic.List[object]
 
         if ($quantityName -eq 'air') {
-            $stepResult = Get-TextRuleBreakfastChange -Room $roomName -Readings $groupReadings -BoundC $boundValue -BreakfastTime $BreakfastTime -State $workState
+            $stepResult = Get-TextRuleBreakfastChange -Room $roomName -Readings $groupReadings -BoundC $boundValue -BreakfastTime $BreakfastTime -State $workState -Sensor $sensorName
             $workState = $stepResult.state
             $stepResults.Add($stepResult)
-            $stepResult = Get-TextRuleFastChange -Room $roomName -Readings $groupReadings -BoundC $boundValue -State $workState
+            $stepResult = Get-TextRuleFastChange -Room $roomName -Readings $groupReadings -BoundC $boundValue -State $workState -Sensor $sensorName
             $workState = $stepResult.state
             $stepResults.Add($stepResult)
         }

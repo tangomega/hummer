@@ -414,3 +414,12 @@ note: review findings 2 and 3: a cooling time was fitted for a room that never c
 
 **what happened**
 note: a cooling window is now kept only when the room fell by more than its repeatability bound (`room fell 0.0 C, not more than its bound 0.1 C`). a stricter rule (outside must move less than the room falls) was tried and dropped: the fit already uses room minus outside, and it left 4 windows in the whole replay. a room is ranked only when its spread overlaps no other room's; on the replay every spread overlaps, so the heat screen shows `--` in place of every rank and says why. the median of several windows prints in whole hours. the derived cache format moved to 2 so old ranks are not reused. heat machine tests 18 on winps-5.1 and pwsh-7; full suite 68 runs, 0 failed. captures and the done list follow.
+
+
+## commit 39 - since breakfast - texts that do not repeat
+
+**plan**
+note: review findings 4 to 6: the below-zero text repeated each tick, an hourly station looked silent every hour, and a room's bound was lent to every sensor in it.
+
+**what happened**
+note: text rules keep the newest reading they have processed per sensor, so a freezing spell texts once. silence is judged against each sensor's own interval (the larger of 16 minutes and twice its median interval), and `outside outside air` reads `outside air`. bounds and quiet periods are keyed by room and sensor; the service no longer writes a room-wide bound, so a sensor with too little history is skipped with its reason. text rules tests 34, service 7, on winps-5.1 and pwsh-7. the replay outbox sample is unchanged (130 texts). the chapter's lessons are written as proposed skill edits in `buildlog/plans/17-chapter2-lessons-proposed.md`; no skill file was edited.

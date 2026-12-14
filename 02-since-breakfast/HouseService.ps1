@@ -97,7 +97,7 @@ function Get-HouseServiceRepeatability {
     Inputs:
       Readings [object[]] ledger readings for the measuring window.
     Outputs:
-      Hashtable 'room|sensor' -> bound in C, and room -> the largest of its sensors' bounds (only measured ones).
+      Hashtable 'room|sensor' -> bound in C (only sensors with a measured bound).
     #>
     param([AllowEmptyCollection()][object[]]$Readings = @())
     $boundMap = @{}
@@ -108,9 +108,9 @@ function Get-HouseServiceRepeatability {
         $result = Measure-SensorRepeatability -Series $series -StepC $stepValue
         if ($null -ne $result.bound_c) {
             $roomName = [string]$roomGroup.Group[0].room
-            # Each sensor keeps its own bound under 'room|sensor'; the room key holds the largest, for callers that know only the room.
+            # Each sensor keeps its own bound under 'room|sensor' only: a sensor with no measured bound
+            # must not borrow another sensor's, so no room-wide key is written.
             $boundMap[[string]$roomGroup.Name] = [double]$result.bound_c
-            if (-not $boundMap.ContainsKey($roomName) -or [double]$result.bound_c -gt [double]$boundMap[$roomName]) { $boundMap[$roomName] = [double]$result.bound_c }
         }
     }
     return $boundMap
