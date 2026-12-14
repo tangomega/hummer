@@ -270,3 +270,12 @@ note: pure parsers for the optional kit, tested on hand-written bytes: the Sensi
 
 **what happened**
 note: added `sources/Sht45Source.ps1` and `sources/PvvxBleSource.ps1`, six hand-written fixtures (made-up MACs), 17 and 12 tests (pass on winps-5.1 and pwsh-7), and `research/optional-sensor-kit.md`. SHT4x datasheet v7.3: typical 0.1 C, max read from figure 13 as 0.3 C from -40 to 80 C (a graph reading, said so); outside that range the bound is `--`. pvvx readings carry no bound until a side-by-side run measures them. no hardware is attached, so neither live path has run.
+
+
+## commit 23 - since breakfast - the house as a heat machine (maths)
+
+**plan**
+note: fit each room's cooling time constant with Newton's law of cooling: find quiet cooling windows, fit ln(room - outside) against time by least squares, report tau with a 2-sigma bound from the fit, reject poor windows with reasons, rank rooms by tau. it never says why a room cooled.
+
+**what happened**
+note: added `HeatMachine.ps1`, 12 tests (exact exponential recovers tau to 1e-6; noisy series bound contains the true tau in at least 17 of 20 seeds; warming, gaps and short runs rejected with reasons; pass on winps-5.1 and pwsh-7) and `research/newton-cooling.md`. on the replay recording against its own outside sensor T6, all 8 rooms get a median tau (ironing room 7.7 h shortest, kitchen 37.6 h longest). the bound covers fit scatter only, and the note says the slope standard-error formula still needs a textbook check.
