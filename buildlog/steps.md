@@ -288,3 +288,12 @@ note: the rungs for a ladder of warmth, like chapter 1's ladder of time: from ab
 
 **what happened**
 note: added `data/warmth-rungs.json` (14 rungs, 13 sourced and 1 live), `research/warmth-ladder.md` and 8 tests (ascending, sourced, modelled and exact rungs marked, ASCII; pass on winps-5.1 and pwsh-7). tungsten's melting point was dropped for lack of a primary source with a bound. weak spots are listed in the note (lab record has no stated bound; water boiling 0.001 K from NIST without a primary reference; Bahcall citation details from memory).
+
+
+## commit 25 - since breakfast - append-only ledger
+
+**plan**
+note: an append-only ledger in `shared/` (chapter 3 may reuse it): one JSON line per reading, one file per UTC day, a folder per kind so live and fixture rows never mix; replay rows are refused because the recording is its own ledger. tests for the ledger and for the reading shape.
+
+**what happened**
+note: added `shared/Ledger.ps1`, `shared/tests/Ledger.Tests.ps1` (16) and `02-since-breakfast/tests/HouseReading.Tests.ps1` (22), passing on winps-5.1 and pwsh-7. the test writer found that a line of valid JSON with no `observed_utc` aborted a whole query; it is now skipped and counted like other bad lines, with a test. PowerShell 7 turns ISO text into DateTime while parsing JSON; the ledger puts it back to the exact stored text so both engines agree.
