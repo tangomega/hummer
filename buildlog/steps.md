@@ -450,3 +450,12 @@ note: read every screen as a stranger would (chapter one's clarity pass: opinion
 
 **what happened**
 note: the floor plan showed the kitchen at ± 0.2 °C while home said ± 0.1 °C: the replay cache held the raw bound and the home text rounded it to nearest. the breakfast answer now rounds a passed-in bound up too (derived cache format 3), and a room is called colder or warmer only when its change, rounded as shown, is larger than the bound; a 0.23 change against ± 0.2 printed as `0.2 warmer ± 0.2` and no longer does. at replay 11:30 the kitchen now reads `no change larger than ± 0.2 °C since 08:10`; at 13:00 `0.4 °C warmer than at 08:10 ± 0.2 °C`, which the app test now checks with the LIVE line. the heat screen gives the reason in place of numbers for a room with no kept window (the kitchen, now that its bound is 0.2), and live sensors read `zone tzs0` instead of `\_tz.tzs0`. app, breakfast, service, text rules and live room tests pass on winps-5.1 and pwsh-7.
+
+
+## commit 43 - since breakfast - second review fixes
+
+**plan**
+note: a second independent review covered the phone page, peers, the device sources and prints (11 findings); fix them.
+
+**what happened**
+note: phone page server: one 3 s deadline per request and an 8 KB cap on the request head (a client trickling a byte at a time held it 16 s before), and the model is rebuilt between requests every 300 s, never inside one. the page says `this machine`, gives breakfast `--` with its reason, and shows the offset note only with an answer. peers: only readings the peer measured itself (M) are taken, never S or relayed `peer` rows; one bad reading is rejected with its reason instead of dropping the peer; a reading time more than 60 s ahead gives no value, `peer clock ahead by N s`; no private address in comments. thermal zones outside 200 to 400 K print `-- (zone reported N K, not plausible)`. prints have no default breakfast time. a heat machine comment that described a removed check now matches the code. the home cursor line says `breakfast -- (not set)` instead of a bare `--`. tests: phone page 8, peers 8, thermal zones 11, prints 18, heat 18, app 12, each on winps-5.1 and pwsh-7.

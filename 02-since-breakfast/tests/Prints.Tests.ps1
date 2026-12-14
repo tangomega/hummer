@@ -6,7 +6,8 @@ What it does:
   real replay day 2016-01-12 and the replay week from the trimmed recording, then checks the
   rules the pages must keep: the REPLAY first line only for replay, a gap breaks the line, no
   NaN or Infinity text, every room present with outside last, no scripts, no requests, a
-  breakfast marker, UTF-8 saving without a byte-order mark, and 7-bit ASCII sources.
+  breakfast marker, UTF-8 saving without a byte-order mark, 7-bit ASCII sources, and the replay
+  samples writer taking no invented breakfast time (it must be given; empty prints '--').
 Inputs:
   Hand-made readings built here (local times converted to UTC, so the tests do not depend on the
   machine's time zone), and 02-since-breakfast/data/replay/uci-appliances-energy-2016.csv.
@@ -270,6 +271,22 @@ Test-Case 'sources stay strictly 7-bit ASCII' {
         foreach ($byteValue in $fileBytes) {
             if ($byteValue -gt 127) { throw ('non-ASCII byte in ' + $fileName) }
         }
+    }
+}
+
+Test-Case 'replay samples: breakfast time must be given, and empty prints -- with the reason' {
+    $breakfastParameter = (Get-Command Write-ReplayPrintSamples).Parameters['BreakfastTime']
+    $isMandatory = @($breakfastParameter.Attributes | Where-Object { $_ -is [System.Management.Automation.ParameterAttribute] -and $_.Mandatory }).Count -gt 0
+    Assert-True $isMandatory 'no invented default breakfast time'
+    $outputDir = Join-Path ([System.IO.Path]::GetTempPath()) ('prints-samples-' + [guid]::NewGuid().ToString('N'))
+    [void](New-Item -ItemType Directory -Path $outputDir)
+    try {
+        $written = Write-ReplayPrintSamples -OutputDir $outputDir -Day ([DateTime]'2016-01-12') -BreakfastTime '' -Version 'x' -Path $replayCsvPath
+        $fridgeText = [System.IO.File]::ReadAllText($written.fridge_path)
+        Assert-Match -Text $fridgeText -Pattern 'breakfast time: -- \(not set\)'
+        Assert-Equal 0 (Get-TextCount -Text $fridgeText -Needle 'class="breakfast"') 'no breakfast line'
+    } finally {
+        Remove-Item -LiteralPath $outputDir -Recurse -Force
     }
 }
 

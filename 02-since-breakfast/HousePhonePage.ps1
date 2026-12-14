@@ -4,8 +4,12 @@ What it does:
   The phone view of since breakfast. Builds one small page from the house model (the same model
   -Json prints): the kitchen answer first, then every room, then what this machine measures now,
   with the REPLAY line at the top whenever replay data is shown. The laptop (or a Raspberry Pi)
-  serves it on the home Wi-Fi; the page reloads itself every 5 minutes and the model is rebuilt
-  then. GET / -> the page, GET /model.json -> the model, anything else -> 404.
+  serves it on the home Wi-Fi; the page reloads itself every 5 minutes. A request is answered from
+  the last built model and never starts a rebuild; the model is rebuilt between requests, while
+  the listener is idle, whenever it is older than 60 s (one thread: a request that arrives during
+  such a rebuild waits for it to finish). GET / -> the page,
+  GET /model.json -> the model, anything else -> 404. Each request head must arrive whole within
+  3 s and fit in 8 KB, or the connection gets 400 and is closed.
 Inputs:
   The Build-HouseModel hashtable; a TCP port; a model builder scriptblock for the server.
 Outputs:
@@ -22,6 +26,16 @@ $Script:HousePhoneDefaultPort = 8643
 # The page reloads itself every 5 minutes: the replay steps every 10 minutes and live sources are
 # read when the model is rebuilt, so a faster reload would only repeat the same numbers.
 $Script:HousePhoneRefreshSeconds = 300
+# The model is rebuilt when it is older than this, between requests, never inside one.
+# WHY: live sources move slowly; 60 s keeps any page load at most about a minute behind. Each
+# rebuild reads every live source the builder names (weather too, unless offline), whether or not
+# anyone is looking.
+$Script:HousePhoneRebuildSeconds = 300
+# One total deadline for the whole request head, and its largest size.
+# WHY: the server answers one connection at a time; a client that trickles bytes or sends an
+# endless header must not hold it. A phone sends its few hundred header bytes in milliseconds.
+$Script:HousePhoneRequestDeadlineMilliseconds = 3000
+$Script:HousePhoneMaxHeadBytes = 8192
 
 function ConvertTo-HousePhoneHtmlText {
     <#
@@ -69,14 +83,25 @@ function Get-HousePhoneHtml {
     [void]$builder.Append('</style></head><body>')
     [void]$builder.Append('<div class="head"><span><b>t&#9656;</b> since breakfast ' + $versionText + '</span><span>' + (& $text ([string]$Model.local_time).Substring(11, 5)) + '</span></div>')
     [void]$builder.Append('<div class="replay">' + (& $text $Model.replay.line) + '</div>')
-    [void]$builder.Append('<div class="note">replay cursor ' + (& $text ([string]$Model.replay.cursor).Substring(0, 16)) + ' recorded &middot; breakfast ' + (& $text $(if ($Model.breakfast_time) { $Model.breakfast_time } else { '--' })) + '</div>')
-    [void]$builder.Append('<div class="what">what you are looking at: each room&#39;s temperature change since breakfast in a recorded house, and what this laptop measures now</div>')
+    # Breakfast: the time, or '--' with its reason (the model's note, else 'breakfast time not set').
+    $breakfastText = [string]$Model.breakfast_time
+    if ([string]::IsNullOrWhiteSpace($breakfastText)) {
+        $breakfastReason = [string]$Model.breakfast_note
+        if ([string]::IsNullOrWhiteSpace($breakfastReason)) { $breakfastReason = 'breakfast time not set' }
+        $breakfastText = '-- (' + $breakfastReason + ')'
+    }
+    [void]$builder.Append('<div class="note">replay cursor ' + (& $text ([string]$Model.replay.cursor).Substring(0, 16)) + ' recorded &middot; breakfast ' + (& $text $breakfastText) + '</div>')
+    [void]$builder.Append('<div class="what">what you are looking at: each room&#39;s temperature change since breakfast in a recorded house, and what this machine measures now</div>')
     $kitchenRoom = $Model.replay.rooms[0]
     $kitchenClass = 'ash'
     if ($kitchenRoom.answer.verdict -eq 'colder' -or $kitchenRoom.answer.verdict -eq 'warmer') { $kitchenClass = 'ember' }
     [void]$builder.Append('<div class="k">is the kitchen colder than it was at breakfast?</div>')
     [void]$builder.Append('<p class="answer ' + $kitchenClass + '">' + (& $text $kitchenRoom.answer.text) + '</p>')
-    [void]$builder.Append('<div class="note">C &middot; one sensor, so its fixed offset cancels</div>')
+    # The offset note explains a change; with no change to show ('--') it would explain nothing.
+    $knownVerdicts = @('colder', 'warmer', 'no change')
+    if ($knownVerdicts -contains [string]$kitchenRoom.answer.verdict) {
+        [void]$builder.Append('<div class="note">C &middot; one sensor, so its fixed offset cancels</div>')
+    }
     [void]$builder.Append('<h2>other rooms since breakfast</h2>')
     for ($roomIndex = 1; $roomIndex -lt $Model.replay.rooms.Count; $roomIndex++) {
         $roomEntry = $Model.replay.rooms[$roomIndex]
@@ -113,14 +138,79 @@ function Invoke-HousePhoneRoute {
     return [ordered]@{ status = 404; reason = 'Not Found'; contentType = 'text/plain; charset=utf-8'; body = 'not here: try /' }
 }
 
+function Read-HousePhoneRequestHead {
+    <#
+    What it does:
+      Reads one HTTP request head (the request line and headers, up to the blank line) as raw
+      bytes, under one total deadline and a size cap. A socket read timeout counts per read, so a
+      client sending one byte every 2 s would never trip it; here each read may wait only for what
+      is left of the one deadline, and the head may not grow past MaxBytes.
+    Inputs:
+      Stream [System.IO.Stream] (a NetworkStream), DeadlineMilliseconds [int], MaxBytes [int].
+    Outputs:
+      [ordered]@{ ok [bool]; request_line [string or $null]; reason [string] }. reason is '' when
+      ok, otherwise 'request head not complete within N ms', 'request head over N bytes' or
+      'connection closed before the request head ended'. Never throws.
+    Units:
+      Milliseconds; bytes.
+    #>
+    param(
+        [Parameter(Mandatory = $true)]$Stream,
+        [int]$DeadlineMilliseconds = $Script:HousePhoneRequestDeadlineMilliseconds,
+        [int]$MaxBytes = $Script:HousePhoneMaxHeadBytes
+    )
+    $culture = [System.Globalization.CultureInfo]::InvariantCulture
+    $slowReason = 'request head not complete within ' + $DeadlineMilliseconds.ToString($culture) + ' ms'
+    $largeReason = 'request head over ' + $MaxBytes.ToString($culture) + ' bytes'
+    $closedReason = 'connection closed before the request head ended'
+    $stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
+    $headBytes = New-Object 'byte[]' $MaxBytes
+    $headLength = 0
+    while ($true) {
+        if ($headLength -ge $MaxBytes) { return [ordered]@{ ok = $false; request_line = $null; reason = $largeReason } }
+        $remainingMilliseconds = $DeadlineMilliseconds - [int]$stopwatch.ElapsedMilliseconds
+        # 0 would mean 'wait forever' to the socket, so a spent deadline ends here.
+        if ($remainingMilliseconds -le 0) { return [ordered]@{ ok = $false; request_line = $null; reason = $slowReason } }
+        $readCount = 0
+        try {
+            if ($Stream.CanTimeout) { $Stream.ReadTimeout = $remainingMilliseconds }
+            $readCount = $Stream.Read($headBytes, $headLength, $MaxBytes - $headLength)
+        } catch {
+            if ($stopwatch.ElapsedMilliseconds -ge $DeadlineMilliseconds) { return [ordered]@{ ok = $false; request_line = $null; reason = $slowReason } }
+            return [ordered]@{ ok = $false; request_line = $null; reason = $closedReason }
+        }
+        if ($readCount -le 0) { return [ordered]@{ ok = $false; request_line = $null; reason = $closedReason } }
+        # Look for the blank line (CRLF CRLF, or a bare LF LF) in the new bytes and the 3 before them.
+        $scanStart = [Math]::Max(0, $headLength - 3)
+        $headLength += $readCount
+        for ($index = $scanStart; $index -lt $headLength; $index++) {
+            if ($headBytes[$index] -ne 10) { continue }
+            $endsHead = ($index -ge 1 -and $headBytes[$index - 1] -eq 10) -or
+                ($index -ge 2 -and $headBytes[$index - 1] -eq 13 -and $headBytes[$index - 2] -eq 10)
+            if (-not $endsHead) { continue }
+            $headText = [System.Text.Encoding]::ASCII.GetString($headBytes, 0, $headLength)
+            $requestLine = $headText.Split([char]10)[0].TrimEnd([char]13)
+            return [ordered]@{ ok = $true; request_line = $requestLine; reason = '' }
+        }
+    }
+}
+
 function Start-HousePhoneServer {
     <#
     What it does:
-      Serves the phone page until Ctrl+C (or MaxRequests). Rebuilds the model with ModelBuilder
-      for each page load, but not more often than every 60 s. One line per request.
+      Serves the phone page until Ctrl+C (or MaxRequests). One connection at a time, one line per
+      request. The model is built once at start; after that every request is answered from the
+      last built model and never starts a rebuild. While the listener is idle (no connection
+      Pending), the model is rebuilt whenever it is older than RebuildSeconds. There is one
+      thread, so a request that arrives during such a rebuild waits for it to finish. A failed
+      rebuild keeps the last model (its own time stays on the page) and is tried again after
+      RebuildSeconds. A request head that is not whole within RequestDeadlineMilliseconds or is
+      larger than 8 KB gets 400 and the connection is closed.
     Inputs:
       ModelBuilder [scriptblock] returning a model; Port [int]; Version [string];
-      ListenAddress [IPAddress] (tests pass Loopback); MaxRequests [int] (0 = no limit).
+      ListenAddress [IPAddress] (tests pass Loopback); MaxRequests [int] (0 = no limit; counts
+      every connection, bad ones too); RebuildSeconds [int] (300, the page's own refresh); RequestDeadlineMilliseconds
+      [int] (3000).
     Outputs:
       Console lines: header, the address to open, one line per request.
     #>
@@ -129,10 +219,21 @@ function Start-HousePhoneServer {
         [int]$Port = 8643,
         [string]$Version = '',
         [System.Net.IPAddress]$ListenAddress = [System.Net.IPAddress]::Any,
-        [int]$MaxRequests = 0
+        [int]$MaxRequests = 0,
+        [int]$RebuildSeconds = $Script:HousePhoneRebuildSeconds,
+        [int]$RequestDeadlineMilliseconds = $Script:HousePhoneRequestDeadlineMilliseconds
     )
     $midDot = [string][char]0x00B7
+    $invariantCulture = [System.Globalization.CultureInfo]::InvariantCulture
     $state = @{ model = (& $ModelBuilder); builtUtc = [DateTime]::UtcNow }
+    $rebuildModel = {
+        try {
+            $state.model = (& $ModelBuilder)
+        } catch {
+            Write-Output ('model rebuild failed ' + $midDot + ' ' + ($_.Exception.Message -replace '\r?\n', ' ') + ' ' + $midDot + ' the last model is kept')
+        }
+        $state.builtUtc = [DateTime]::UtcNow
+    }
     $listener = New-Object System.Net.Sockets.TcpListener($ListenAddress, $Port)
     $listener.Start()
     $servedCount = 0
@@ -145,30 +246,41 @@ function Start-HousePhoneServer {
         foreach ($addressText in $addressList) { Write-Output ('open on your phone: http://' + $addressText + ':' + $Port) }
         Write-Output 'stop with ctrl+c'
         while ($MaxRequests -eq 0 -or $servedCount -lt $MaxRequests) {
+            if (-not $listener.Pending()) {
+                # Idle: rebuild here, between requests, or wait a moment for the next connection.
+                $modelAgeSeconds = ([DateTime]::UtcNow - $state.builtUtc).TotalSeconds
+                if ($modelAgeSeconds -ge $RebuildSeconds) {
+                    & $rebuildModel
+                } else {
+                    Start-Sleep -Milliseconds 50
+                }
+                continue
+            }
             $tcpClient = $listener.AcceptTcpClient()
+            $requestPath = '-'
+            $logNote = ''
             try {
-                $tcpClient.ReceiveTimeout = 3000
                 $tcpClient.SendTimeout = 3000
                 $networkStream = $tcpClient.GetStream()
-                $asciiEncoding = [System.Text.Encoding]::ASCII
-                $requestReader = New-Object System.IO.StreamReader($networkStream, $asciiEncoding, $false, 1024, $true)
-                $requestLine = $requestReader.ReadLine()
-                $headerLine = $requestLine
-                $headerCount = 0
-                while ($null -ne $headerLine -and $headerLine.Length -gt 0 -and $headerCount -lt 100) { $headerLine = $requestReader.ReadLine(); $headerCount++ }
-                $requestPath = '/'
-                if ($null -ne $requestLine) { $requestParts = $requestLine.Split(' '); if ($requestParts.Count -ge 2) { $requestPath = $requestParts[1] } }
-                if (([DateTime]::UtcNow - $state.builtUtc).TotalSeconds -ge 60) { $state.model = (& $ModelBuilder); $state.builtUtc = [DateTime]::UtcNow }
-                $routeResult = Invoke-HousePhoneRoute -Path $requestPath -Model $state.model
+                $requestHead = Read-HousePhoneRequestHead -Stream $networkStream -DeadlineMilliseconds $RequestDeadlineMilliseconds
+                if (-not $requestHead.ok) {
+                    $routeResult = [ordered]@{ status = 400; reason = 'Bad Request'; contentType = 'text/plain; charset=utf-8'; body = ('bad request: ' + $requestHead.reason) }
+                    $logNote = ' ' + $midDot + ' ' + $requestHead.reason
+                } else {
+                    $requestParts = ([string]$requestHead.request_line).Split(' ')
+                    $requestPath = '/'
+                    if ($requestParts.Count -ge 2) { $requestPath = $requestParts[1] }
+                    $routeResult = Invoke-HousePhoneRoute -Path $requestPath -Model $state.model
+                }
                 $bodyBytes = (New-Object System.Text.UTF8Encoding($false)).GetBytes([string]$routeResult.body)
                 $headerText = 'HTTP/1.1 ' + $routeResult.status + ' ' + $routeResult.reason + "`r`n" + 'Content-Type: ' + $routeResult.contentType + "`r`n" + 'Content-Length: ' + $bodyBytes.Length + "`r`n" + "Cache-Control: no-store`r`nConnection: close`r`n`r`n"
-                $headerBytes = $asciiEncoding.GetBytes($headerText)
+                $headerBytes = [System.Text.Encoding]::ASCII.GetBytes($headerText)
                 $networkStream.Write($headerBytes, 0, $headerBytes.Length)
                 $networkStream.Write($bodyBytes, 0, $bodyBytes.Length)
                 $networkStream.Flush()
-                Write-Output ([DateTime]::Now.ToString('HH:mm:ss', [System.Globalization.CultureInfo]::InvariantCulture) + ' ' + $midDot + ' ' + $requestPath + ' ' + $midDot + ' ' + $routeResult.status)
+                Write-Output ([DateTime]::Now.ToString('HH:mm:ss', $invariantCulture) + ' ' + $midDot + ' ' + $requestPath + ' ' + $midDot + ' ' + $routeResult.status + $logNote)
             } catch {
-                Write-Output ('request failed ' + $midDot + ' ' + ($_.Exception.Message -replace '\r?\n', ' '))
+                Write-Output ('request failed ' + $midDot + ' ' + ($_.Exception.Message -replace '\r?\n', ' ') + $logNote)
             } finally {
                 $tcpClient.Close()
             }

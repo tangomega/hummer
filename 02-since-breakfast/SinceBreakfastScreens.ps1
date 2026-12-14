@@ -220,7 +220,7 @@ function Build-SinceBreakfastHomeScreen {
     $midDot = ' ' + $Script:SinceBreakfastGlyph.MidDot + ' '
     $replayModel = $Model.replay
     $lineList.Add((New-TangoScreenLine -Text $replayModel.line -Ink 'plum-text'))
-    $cursorText = $replayModel.cursor.Substring(0, 16) + ' recorded' + $midDot + 'breakfast ' + $(if ($Model.breakfast_time) { $Model.breakfast_time } else { '--' })
+    $cursorText = $replayModel.cursor.Substring(0, 16) + ' recorded' + $midDot + 'breakfast ' + $(if ($Model.breakfast_time) { $Model.breakfast_time } else { '-- (not set)' })
     foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key 'replay cursor' -Value $cursorText -Width $Width)) { $lineList.Add($ledgerLine) }
     $lineList.Add((New-TangoScreenLine -Text ''))
 

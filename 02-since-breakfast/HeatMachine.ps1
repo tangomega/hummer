@@ -193,7 +193,8 @@ function Find-HeatMachineCoolingWindows {
       ends the window without saying why the room warmed. Not rising is not enough, though: a
       room held flat while outside warms gives a falling excess and a clean-looking tau that
       describes the outside air, not the room. So the room itself must fall by more than its
-      own repeatability, and by more than the outside air moved, before a window is used.
+      own repeatability before a window is used. How far the outside air moved is not checked
+      here: the fit itself uses room minus outside.
     #>
     param(
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][double[]]$Times,
@@ -246,7 +247,7 @@ function Find-HeatMachineCoolingWindows {
         $usable[$index] = $bothKnown -and (($roomValue - $outsideValue) -ge $MinimumExcessC) -and (($roomValue - $outsideValue) -gt 0.0)
     }
 
-    # Decimals for drops and ranges in rejection reasons: the precision of the bound itself.
+    # Decimals for room drops in rejection reasons: the precision of the bound itself.
     $deltaDecimals = Get-HeatMachineBoundDecimals -BoundC $RepeatabilityC
 
     $runStart = -1

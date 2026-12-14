@@ -110,6 +110,25 @@ Test-Case 'sample with no instance name is still handled' {
     Assert-True ([Math]::Abs($readings[0].celsius - 26.85) -lt 1e-9) 'conversion wrong'
 }
 
+Test-Case 'zone values below 200 K or above 400 K are -- with the value, the ends are kept' {
+    $oddSamples = @(
+        [pscustomobject]@{ InstanceName = '\_tz.cold'; CookedValue = 199 },
+        [pscustomobject]@{ InstanceName = '\_tz.hot'; CookedValue = 401 },
+        [pscustomobject]@{ InstanceName = '\_tz.zero'; CookedValue = 0 },
+        [pscustomobject]@{ InstanceName = '\_tz.low'; CookedValue = 200 },
+        [pscustomobject]@{ InstanceName = '\_tz.high'; CookedValue = 400 })
+    $readings = @(Build-WindowsThermalZoneReadings -Samples $oddSamples -ObservedUtc $fixtureObservedUtc)
+    Assert-Equal 5 $readings.Count
+    Assert-Equal $null $readings[0].celsius
+    Assert-Equal 'zone reported 199 K, not plausible' $readings[0].reason
+    Assert-Equal '-- (zone reported 199 K, not plausible)' (Format-HouseCelsiusText -Celsius $null -Reason $readings[0].reason)
+    Assert-Equal $null $readings[1].celsius
+    Assert-Equal 'zone reported 401 K, not plausible' $readings[1].reason
+    Assert-Equal 'zone reported 0 K, not plausible' $readings[2].reason
+    Assert-True ([Math]::Abs($readings[3].celsius - (-73.15)) -lt 1e-9) '200 K kept'
+    Assert-True ([Math]::Abs($readings[4].celsius - 126.85) -lt 1e-9) '400 K kept'
+}
+
 # On Windows the availability check would look at the live counter set, so it is only run
 # where it cannot: on Linux it must answer 'windows only' without touching anything.
 Test-Case 'availability on a non-windows machine says windows only' {

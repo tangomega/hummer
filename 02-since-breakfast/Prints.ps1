@@ -1050,15 +1050,17 @@ function Write-ReplayPrintSamples {
       for one day and the weekly almanac for that day and the six after it. File names carry the
       real date range.
     Inputs:
-      OutputDir [string], Day [DateTime] (first day), BreakfastTime [string], Version [string],
-      Path [string] optional CSV override.
+      OutputDir [string], Day [DateTime] (first day), BreakfastTime [string 'HH:mm'], Version
+      [string], Path [string] optional CSV override. BreakfastTime must be given and has no
+      default (the caller passes config.json breakfast_local); '' is allowed and means not set,
+      so the fridge page says 'breakfast time: -- (not set)' and draws no breakfast line.
     Outputs:
       Ordered hashtable {fridge_path, almanac_path}.
     #>
     param(
         [Parameter(Mandatory = $true)][string]$OutputDir,
         [Parameter(Mandatory = $true)][DateTime]$Day,
-        [string]$BreakfastTime = '08:15',
+        [Parameter(Mandatory = $true)][AllowEmptyString()][string]$BreakfastTime,
         [string]$Version = '',
         [string]$Path = ''
     )

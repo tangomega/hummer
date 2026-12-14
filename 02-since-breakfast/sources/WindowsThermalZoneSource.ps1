@@ -43,6 +43,14 @@ $Script:WindowsThermalZoneKelvinOffset = 273.15
 # WHY: the counter returns whole kelvin, and 1 K = 1 C in size. Observed values are integers.
 $Script:WindowsThermalZoneStepC = 1.0
 
+# Plausible range for a zone value, in kelvin (200 K is -73.15 C, 400 K is 126.85 C); both ends
+# are accepted, anything outside is shown as '--' with the value it reported.
+# WHY: a laptop that is running cannot be that cold, and its parts would be past any working
+# temperature that hot, so a value outside is a firmware placeholder or a misread, not a
+# temperature. These are sanity limits chosen here, not limits stated by Microsoft or a maker.
+$Script:WindowsThermalZoneLowestPlausibleK = 200.0
+$Script:WindowsThermalZoneHighestPlausibleK = 400.0
+
 # Text used as the reading's provenance.
 $Script:WindowsThermalZoneSourceText = 'Windows counter \Thermal Zone Information(*)\Temperature (kelvin)'
 
@@ -108,7 +116,8 @@ function Build-WindowsThermalZoneReadings {
     <#
     What it does:
       Pure. Converts counter samples to house readings. A sample whose value is missing, not a
-      number, or below absolute zero becomes a reading with celsius = $null and a reason.
+      number, below absolute zero, or outside 200 K to 400 K ('zone reported N K, not plausible')
+      becomes a reading with celsius = $null and a reason.
       No samples at all gives one such reading. Never throws on bad input.
     Inputs:
       Samples     - array of objects with InstanceName [string] and CookedValue (kelvin).
@@ -150,6 +159,11 @@ function Build-WindowsThermalZoneReadings {
         }
         if ($kelvinValue -lt 0.0) {
             $readingList.Add((New-WindowsThermalZoneUnknownReading -SensorName $sensorName -Reason 'counter value below absolute zero' -ObservedUtc $ObservedUtc))
+            continue
+        }
+        if ($kelvinValue -lt $Script:WindowsThermalZoneLowestPlausibleK -or $kelvinValue -gt $Script:WindowsThermalZoneHighestPlausibleK) {
+            $kelvinText = $kelvinValue.ToString('0.##', [System.Globalization.CultureInfo]::InvariantCulture)
+            $readingList.Add((New-WindowsThermalZoneUnknownReading -SensorName $sensorName -Reason ('zone reported ' + $kelvinText + ' K, not plausible') -ObservedUtc $ObservedUtc))
             continue
         }
         # Rounded to 2 decimals: kelvin is whole and 273.15 has 2, so this only removes binary float noise.
