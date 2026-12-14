@@ -235,3 +235,11 @@ note: chapter 2 starts. Frank approved `buildlog/plans/17-chapter2-house.md` wit
 
 **what happened**
 note: Claude in Chrome was not connected on this laptop, so the Antigravity chat could not be reached; the build runs in Claude Code on the laptop (Frank's stated fallback). files added as planned. no tests change in this step.
+
+## commit 19 - since breakfast - reading shape and source plugin contract
+
+**plan**
+note: add the one reading shape every chapter 2 source returns (`02-since-breakfast/HouseReading.ps1`: room, sensor, quantity from a closed list so a laptop chip is never room air, celsius, bound or its reason, step, M/C/S label, kind live/replay/fixture) and the plugin contract `sources/FORMAT.md` (info, available, pure build, live read).
+
+**what happened**
+note: added `HouseReading.ps1` (New-HouseReading refuses misleading shapes; Format-HouseCelsiusText never prints a decimal without a bound, and shows whole-kelvin sources in whole units) and `sources/FORMAT.md`. `run-tests.ps1` passed on winps-5.1 and pwsh-7 (44 runs, 0 failed, repo source lint ok).

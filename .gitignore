@@ -5,3 +5,9 @@ Desktop.ini
 *.swp
 *.tmp
 .vscode/
+
+# chapter 2 derived replay cache (recomputed from the committed recording)
+02-since-breakfast/cache/
+# chapter 2 live ledger (readings of a real house stay on the machine)
+02-since-breakfast/ledger/
+02-since-breakfast/outbox/
