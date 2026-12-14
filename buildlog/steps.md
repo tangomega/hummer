@@ -441,3 +441,12 @@ note: make the app live on this laptop: its own sensors as a real test room besi
 
 **what happened**
 note: added `LiveRoom.ps1`: reads the last 3 days of the service's ledger, keeps only rows measured here (M), and asks each sensor the breakfast question with Breakfast.ps1's rules unchanged. the home screen's here block opens with `LIVE . this machine . measured here, today`, then the readings now, then each chip's answer and the ledger's span. today the answers are `-- (no reading at or before 08:15)`: the service started at 12:40, and the change bound needs a night of quiet hours. outside stays `-- (location not set)`; no location is read from the system. the live room always uses the real clock (-ReplayTime moves only the replay cursor). -Serve now reads every live plugin through the registry (room sensors too) but never peers, so a peer cannot get relayed readings back. a reading time more than a minute in the future shows `age -- (source clock ahead)` instead of a fresh age. 4 new tests; app and live room tests pass on winps-5.1 and pwsh-7.
+
+
+## commit 42 - since breakfast - clarity pass, verdicts judged as shown
+
+**plan**
+note: read every screen as a stranger would (chapter one's clarity pass: opinions off, home, how we know, wrapping, no age on unread values) and fix what does not read true.
+
+**what happened**
+note: the floor plan showed the kitchen at ± 0.2 °C while home said ± 0.1 °C: the replay cache held the raw bound and the home text rounded it to nearest. the breakfast answer now rounds a passed-in bound up too (derived cache format 3), and a room is called colder or warmer only when its change, rounded as shown, is larger than the bound; a 0.23 change against ± 0.2 printed as `0.2 warmer ± 0.2` and no longer does. at replay 11:30 the kitchen now reads `no change larger than ± 0.2 °C since 08:10`; at 13:00 `0.4 °C warmer than at 08:10 ± 0.2 °C`, which the app test now checks with the LIVE line. the heat screen gives the reason in place of numbers for a room with no kept window (the kitchen, now that its bound is 0.2), and live sensors read `zone tzs0` instead of `\_tz.tzs0`. app, breakfast, service, text rules and live room tests pass on winps-5.1 and pwsh-7.

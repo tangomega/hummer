@@ -140,6 +140,8 @@ function Format-SinceBreakfastLiveReading {
     $keyText = [string]$Reading.quantity
     if (-not $keyText.StartsWith([string]$Reading.room)) { $keyText = [string]$Reading.room + ' ' + $keyText }
     $sensorText = [string]$Reading.sensor
+    # Windows names thermal zone counter instances like '\_tz.tzs0'; show 'zone tzs0'.
+    if ($sensorText -match '^\\_tz\.(.+)$') { $sensorText = 'zone ' + $Matches[1] }
     if ($sensorText -like 'nws:*' -or $sensorText -eq 'weather.gov') { $sensorText = 'weather.gov' }
     $keyText = $keyText + ' (' + $sensorText + ')'
     $valueText = ''
@@ -190,7 +192,9 @@ function New-SinceBreakfastLiveRoomLines {
     }
     if ($null -eq $liveRoom) { return $lineList.ToArray() }
     foreach ($liveSensor in @($liveRoom.sensors)) {
-        $keyText = [string]$liveSensor.room + ' ' + [string]$liveSensor.quantity + ' since breakfast (' + [string]$liveSensor.sensor + ')'
+        $liveSensorName = [string]$liveSensor.sensor
+        if ($liveSensorName -match '^\\_tz\.(.+)$') { $liveSensorName = 'zone ' + $Matches[1] }
+        $keyText = [string]$liveSensor.room + ' ' + [string]$liveSensor.quantity + ' since breakfast (' + $liveSensorName + ')'
         foreach ($ledgerLine in (New-SinceBreakfastLedgerLine -Key $keyText -Value ([string]$liveSensor.answer.text) -ValueInk (Get-SinceBreakfastVerdictInk -Verdict $liveSensor.answer.verdict) -Width $Width)) { $lineList.Add($ledgerLine) }
     }
     $ledgerText = '-- (' + [string]$liveRoom.reason + ')'
@@ -453,6 +457,10 @@ function Build-SinceBreakfastHeatScreen {
                 $barText = $Script:SinceBreakfastGlyph.Full * [int][Math]::Max(1, [Math]::Round(40.0 * [double]$rankEntry.tau_median_h / $maximumTau))
             }
             $valueText = [string]$summary.tau_text + $midDot + 'C' + $midDot + 'spread ' + [string]$summary.spread_text + $midDot + [string]$summary.accepted_count + ' kept, ' + [string]$summary.rejected_count + ' rejected'
+            if ($null -eq $rankEntry.tau_median_h) {
+                # No window kept: say why in place of the numbers (the summary's own reason).
+                $valueText = '-- (' + [string]$summary.reason + ')' + $midDot + [string]$summary.rejected_count + ' rejected'
+            }
             $lineList.Add((New-TangoScreenLine -Spans @(
                         (New-TangoScreenSpan -Text ($rankText + '  ' + ([string]$rankEntry.room).PadRight(18)) -Ink 'bone'),
                         (New-TangoScreenSpan -Text $barText -Ink 'verdigris'))))

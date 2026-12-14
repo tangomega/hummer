@@ -217,7 +217,7 @@ function Build-HouseModel {
 # PowerShell 7, so they are computed once and kept in 02-since-breakfast/cache/ (not committed).
 # The cache key is the recording's size and write time plus this format number; any change to the
 # recording or to the format recomputes everything. Bump the number when the maths changes.
-$Script:HouseModelDerivedFormat = 2
+$Script:HouseModelDerivedFormat = 3
 
 function Get-HouseModelDerived {
     <#

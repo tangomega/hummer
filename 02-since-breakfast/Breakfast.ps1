@@ -339,7 +339,8 @@ function Build-BreakfastAnswer {
         $answer.text = '-- (' + $answer.reason + ')'
         return $answer
     }
-    $boundValue = [double]$repeatability.bound_c
+    # Rounded up here too: a bound passed in by a caller (the replay cache) may be the raw fit.
+    $boundValue = Get-TangoBoundRoundedUp -Bound ([double]$repeatability.bound_c)
     $answer.change_c = $changeValue
     $answer.bound_c = $boundValue
     $breakfastClock = $breakfastFind.point.time.ToString('HH:mm', $invariantCulture)
@@ -347,7 +348,10 @@ function Build-BreakfastAnswer {
     $sizeText = Format-TangoPrecisionValue -Value ([Math]::Abs($changeValue)) -Uncertainty $boundValue
     $whenText = 'at ' + $breakfastClock
     if ($targetInfo.which -eq 'yesterday') { $whenText = 'at ' + $breakfastClock + ' yesterday' }
-    if ([Math]::Abs($changeValue) -le $boundValue) {
+    # Judge the change as it is shown: rounded at the bound's decimals. A change of 0.23 against a
+    # bound of 0.2 prints as 0.2, so it is not called warmer; the screen and the verdict agree.
+    $shownChange = [Math]::Round([Math]::Abs($changeValue), [int](Get-TangoDecimalPlaces -Uncertainty $boundValue), [System.MidpointRounding]::AwayFromZero)
+    if ($shownChange -le $boundValue) {
         $answer.verdict = 'no change'
         $answer.text = "no change larger than $plusMinus $boundText $degreeUnit since $breakfastClock"
         if ($targetInfo.which -eq 'yesterday') { $answer.text = $answer.text + ' yesterday' }

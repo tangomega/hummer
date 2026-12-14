@@ -194,20 +194,21 @@ Test-Case 'screen source is 7-bit ASCII' {
 # --- the entry script, run as a child process ----------------------------------------------
 
 Test-Case 'app -Plain -Screen all: eight screens, 100 columns, REPLAY shown, exit 0' {
-    $run = Invoke-TestApp -Arguments @('-Plain', '-Screen', 'all', '-ReplayDay', '2016-01-12', '-ReplayTime', '11:30', '-Offline')
+    $run = Invoke-TestApp -Arguments @('-Plain', '-Screen', 'all', '-ReplayDay', '2016-01-12', '-ReplayTime', '13:00', '-Offline')
     Assert-Equal 0 $run.exit ('exit code; last lines: ' + (($run.lines | Select-Object -Last 3) -join ' / '))
     Assert-True ((Get-TestVisibleWidth -Rows $run.lines) -le 100) 'never wider than 100'
     $headers = @($run.lines | Where-Object { $_ -match ('^t' + [char]0x25B8 + ' ') })
     Assert-Equal 8 $headers.Count 'eight screen headers'
     Assert-Equal 8 @($run.lines | Where-Object { $_ -eq $Script:ReplayLine }).Count 'REPLAY line on every screen'
     $joined = $run.lines -join "`n"
-    Assert-Match $joined 'kitchen  0\.2 .C warmer than at 08:10 . 0\.1 .C'
+    Assert-Match $joined 'kitchen  0\.4 .C warmer than at 08:10 . 0\.2 .C'
+    Assert-Match $joined 'LIVE \. this machine \. measured here, today'
     Assert-Match $joined 'outside air \(weather\.gov\) \.+ -- \(not asked: -Offline\)'
     Assert-NotMatch $joined '\x1b\[' 'no ANSI under -Plain'
 }
 
 Test-Case 'app -Json: the model parses, carries the REPLAY line and the exit code' {
-    $run = Invoke-TestApp -Arguments @('-Json', '-ReplayDay', '2016-01-12', '-ReplayTime', '11:30', '-Offline')
+    $run = Invoke-TestApp -Arguments @('-Json', '-ReplayDay', '2016-01-12', '-ReplayTime', '13:00', '-Offline')
     Assert-Equal 0 $run.exit
     $model = ($run.lines -join "`n") | ConvertFrom-Json
     Assert-Equal $Script:ReplayLine ([string]$model.replay.line)
