@@ -297,3 +297,12 @@ note: an append-only ledger in `shared/` (chapter 3 may reuse it): one JSON line
 
 **what happened**
 note: added `shared/Ledger.ps1`, `shared/tests/Ledger.Tests.ps1` (16) and `02-since-breakfast/tests/HouseReading.Tests.ps1` (22), passing on winps-5.1 and pwsh-7. the test writer found that a line of valid JSON with no `observed_utc` aborted a whole query; it is now skipped and counted like other bad lines, with a test. PowerShell 7 turns ISO text into DateTime while parsing JSON; the ledger puts it back to the exact stored text so both engines agree.
+
+
+## commit 26 - since breakfast - the replay house
+
+**plan**
+note: add the recorded house that stands in until real sensors exist: the UCI appliances energy prediction dataset (CC BY 4.0), trimmed to its timestamp and temperature columns, and a replay source that reads it as house readings labelled S, kind replay, never this house, with the recording's own local times.
+
+**what happened**
+note: added `data/replay/uci-appliances-energy-2016.csv` (19,735 rows, 2016-01-11 17:00 to 2016-05-27 18:00; columns date, T1-T9, T_out; values rounded to 4 decimals, nothing else changed), `sources/ReplaySource.ps1` (columnar typed arrays: building one hashtable per cell took about 17 s on pwsh, typed arrays parse in about 2 s), two verbatim test slices with a README, 25 tests (pass on winps-5.1 and pwsh-7) and `research/since-breakfast-replay.md`. the source states no sensor accuracy, no time zone and no town, so absolute values print `-- (accuracy not stated by source)` and times are shown as recorded local time.
