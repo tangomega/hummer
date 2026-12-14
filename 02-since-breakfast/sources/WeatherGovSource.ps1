@@ -290,6 +290,10 @@ function Build-WeatherGovReadings {
         return @(New-WeatherGovFailureReading -Reason 'station temperature was not a number' -StationId $stationText -ObservedUtc $observationTimeUtc)
     }
 
+    # QC flag X: the station's value failed NWS quality control, so it is not shown at all.
+    if ([string]$temperature.qualityControl -eq 'X') {
+        return @(New-WeatherGovFailureReading -Reason 'station value failed quality control (qc flag X)' -StationId $stationText -ObservedUtc $observationTimeUtc)
+    }
     $boundC = Get-WeatherGovAirBoundC -Celsius $celsius
     $boundReason = ''
     if ($null -eq $boundC) { $boundReason = 'outside the -80 to 130 F range the ASOS guide gives accuracy for' }

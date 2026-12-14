@@ -64,6 +64,18 @@ try {
         Assert-Equal 20.5 ([double]$rows[0].celsius)
     }
 
+    Test-Case 'a failed source with no observation time is filed at the tick time, not a crash' {
+        $root = Join-Path $Script:TestRoot 'failed'
+        $tickUtc = Get-TestLocalUtc -Hour 9 -Minute 0
+        $failed = New-HouseReading -Room 'outside' -Sensor 'nws' -Quantity 'outside air' -Reason 'weather service not reachable' -Label 'S' -Source 'weather.gov' -Kind 'live'
+        $tick = Invoke-HouseServiceTick -Root $root -Readings @($failed) -Stamp (New-TestStamp -Utc $tickUtc) -NowUtc $tickUtc
+        Assert-Equal 1 $tick.appended
+        $rows = @((Get-LedgerReadings -Root (Join-Path $root 'ledger') -Kind 'live' -FromUtc $tickUtc.AddHours(-1) -ToUtc $tickUtc.AddHours(1)).readings)
+        Assert-Equal 1 $rows.Count
+        Assert-True ($null -eq $rows[0].celsius) 'still no value'
+        Assert-Equal 'weather service not reachable' ([string]$rows[0].reason)
+    }
+
     Test-Case 'an unknown clock bound is stored as null with its reason, never 0' {
         $root = Join-Path $Script:TestRoot 'two'
         $tickUtc = Get-TestLocalUtc -Hour 9 -Minute 0

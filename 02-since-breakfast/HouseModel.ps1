@@ -188,7 +188,7 @@ function Build-HouseModel {
         version        = $Version
         local_time     = $NowLocal.ToString('yyyy-MM-dd HH:mm:ss', $invariantCulture)
         breakfast_time = $(if ($breakfastText) { $breakfastText } else { $null })
-        breakfast_note = $(if ($breakfastText) { 'set by Frank' } else { 'breakfast time not set' })
+        breakfast_note = $(if (-not $breakfastText) { 'breakfast time not set' } elseif ($null -ne $Config.breakfast_set_by) { 'set by ' + [string]$Config.breakfast_set_by } else { 'set in config.json' })
         replay         = [ordered]@{
             line        = 'REPLAY . a low-energy house in Belgium . not this house'
             source      = $Script:ReplaySourceText

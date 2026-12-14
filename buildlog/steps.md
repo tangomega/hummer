@@ -396,3 +396,12 @@ note: every capture for the demo must show that the data is the replay house, so
 
 **what happened**
 note: the how-we-know, ladder and sensors screens now open with the REPLAY line too, and the app tests require it on all 8 screens (pass on winps-5.1 and pwsh-7). captures regenerated; `buildlog/snapshots/since-breakfast-done.md` lists each capture, how to run the app, and what is not done and why.
+
+
+## commit 37 - since breakfast - review fixes, service and sources
+
+**plan**
+note: an independent review of chapter 2 found 12 problems; fix the ones in the service, the model and the sources first (the heat machine and text rules follow in their own commits).
+
+**what happened**
+note: a source that fails with no observation time (weather.gov unreachable) no longer crashes the service: it is filed at the tick's clock time with its reason (new test). the service keeps a bound per sensor (`room|sensor`) as well as per room. a one-room source such as the SHT45 now gets its room from config.json `rooms`. -Offline also leaves out peer machines. the breakfast note reads `breakfast_set_by` from config instead of a name in code. a side-by-side reading not yet compared keeps its own quantity instead of becoming room air. weather values with qc flag X are not shown. tests for the service, side by side, weather and the app pass on winps-5.1 and pwsh-7. still open: the ASOS bound is applied to whichever station weather.gov lists first, and bounds are rounded to nearest, not up.

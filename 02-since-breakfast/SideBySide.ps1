@@ -123,7 +123,7 @@ function ConvertTo-SideBySideReading {
     if ($Room -ne '') { $roomName = $Room }
     if ($null -eq $Reading.celsius) { return $Reading }
     if ($null -eq $Comparison.bound_c) {
-        return (New-HouseReading -Room $roomName -Sensor $Reading.sensor -Quantity 'air' -Celsius $Reading.celsius -UncertaintyReason ('not compared yet: ' + $Comparison.reason) -StepC $Reading.step_c -Label 'M' -Source $Reading.source -Kind $Reading.kind -ObservedUtc $Reading.observed_utc)
+        return (New-HouseReading -Room $roomName -Sensor $Reading.sensor -Quantity ([string]$Reading.quantity) -Celsius $Reading.celsius -UncertaintyReason ('not compared yet: ' + $Comparison.reason) -StepC $Reading.step_c -Label 'M' -Source $Reading.source -Kind $Reading.kind -ObservedUtc $Reading.observed_utc)
     }
     $valueC = [double]$Reading.celsius - [double]$Comparison.offset_c
     if ($valueC -lt [double]$Comparison.span_low_c -or $valueC -gt [double]$Comparison.span_high_c) {

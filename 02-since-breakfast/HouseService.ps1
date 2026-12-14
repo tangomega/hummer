@@ -56,6 +56,9 @@ function Add-HouseServiceStamp {
         $reading['clock_reason'] = [string]$Stamp.uncertainty_reason
         $reading['clock_source'] = [string]$Stamp.source
         $reading['clock_label'] = [string]$Stamp.label
+        # A source that failed may give no observation time; the ledger needs one, so the
+        # failure is filed at the tick's own clock time (the reason says no value was read).
+        if ($null -eq $reading['observed_utc'] -or [string]::IsNullOrWhiteSpace([string]$reading['observed_utc'])) { $reading['observed_utc'] = [string]$Stamp.utc }
     }
     return $Readings
 }
@@ -78,6 +81,8 @@ function Read-HouseServiceLiveReadings {
         if ($null -eq $readCommand) { continue }
         $readParameters = @{}
         if ($readCommand.Parameters.ContainsKey('Config')) { $readParameters['Config'] = $Config }
+        # Sources that measure one room (the SHT45) take it from config.json 'rooms' by plugin name.
+        if ($readCommand.Parameters.ContainsKey('Room') -and $null -ne $Config -and $null -ne $Config.rooms -and $null -ne $Config.rooms.([string]$entry.name)) { $readParameters['Room'] = [string]$Config.rooms.([string]$entry.name) }
         foreach ($liveReading in @(& $readCommand @readParameters)) { $readingList.Add($liveReading) }
     }
     return $readingList.ToArray()
@@ -92,7 +97,7 @@ function Get-HouseServiceRepeatability {
     Inputs:
       Readings [object[]] ledger readings for the measuring window.
     Outputs:
-      Hashtable room -> bound in C (only rooms with a measured bound).
+      Hashtable 'room|sensor' -> bound in C, and room -> the largest of its sensors' bounds (only measured ones).
     #>
     param([AllowEmptyCollection()][object[]]$Readings = @())
     $boundMap = @{}
@@ -103,6 +108,8 @@ function Get-HouseServiceRepeatability {
         $result = Measure-SensorRepeatability -Series $series -StepC $stepValue
         if ($null -ne $result.bound_c) {
             $roomName = [string]$roomGroup.Group[0].room
+            # Each sensor keeps its own bound under 'room|sensor'; the room key holds the largest, for callers that know only the room.
+            $boundMap[[string]$roomGroup.Name] = [double]$result.bound_c
             if (-not $boundMap.ContainsKey($roomName) -or [double]$result.bound_c -gt [double]$boundMap[$roomName]) { $boundMap[$roomName] = [double]$result.bound_c }
         }
     }
@@ -143,8 +150,8 @@ function Invoke-HouseServiceTick {
     $tickReadings = $Readings
     if ($null -eq $tickReadings) {
         $registry = @(Get-SourceRegistry)
-        # The weather station is the one network source; -Offline leaves it out.
-        if ($Offline) { $registry = @($registry | Where-Object { [string]$_.name -ne 'WeatherGov' }) }
+        # The weather station and peer machines are the network sources; -Offline leaves them out.
+        if ($Offline) { $registry = @($registry | Where-Object { @('WeatherGov', 'Peer') -notcontains [string]$_.name }) }
         $tickReadings = Read-HouseServiceLiveReadings -Registry $registry -Config $Config
     }
     $tickReadings = @(Add-HouseServiceStamp -Readings @($tickReadings) -Stamp $stampValue)
