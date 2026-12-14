@@ -169,7 +169,7 @@ Test-Case 'ladder prints the live rung as -- and never invents a bound' {
     $rows = @(Render-TangoScreen -Screen (Build-SinceBreakfastLadderScreen -Model (New-TestModel)) -Width 100 -Plain)
     $joined = $rows -join "`n"
     Assert-Match $joined 'kitchen, replay 11:30 .* -- \(accuracy not stated by source\)'
-    Assert-Match $joined '0 K exact'
+    Assert-Match $joined '0 K by definition'
     Assert-Match $joined '373\.124 K'
 }
 

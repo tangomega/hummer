@@ -369,3 +369,12 @@ note: a spare laptop or the Pi running the app with -Serve becomes a source for 
 
 **what happened**
 note: added `sources/PeerSource.ps1` (peers only from addresses typed into config.json, generic client name, 5 s timeout; readings keep the peer's bound, reason and observation time; replay rows and unknown quantities are never taken) and 4 tests on winps-5.1 and pwsh-7 with a loopback fake peer and a closed port. the app reads peers when config.json names any; the service picks the plugin up through the registry. no peer is set in the committed config, so it shows `-- (no peer set)` on the sensors screen.
+
+
+## commit 34 - since breakfast - fact pass
+
+**plan**
+note: read every screen as a stranger would and fix anything that says more than was measured.
+
+**what happened**
+note: the ladder printed `273.15 K exact` beside `water freezing` and `5772 K exact` beside `the sun's visible surface`; both are defined values (the celsius zero, an IAU nominal value), not measurements of water or the Sun. renamed them `zero on the celsius scale` and `the sun's surface, IAU nominal`, and defined rungs now say `by definition`. range rungs show their range (`1 MK to 2 MK`, `308.88 K to 310.56 K`) instead of the midpoint used to order them. research note headings follow. captures regenerated; rung and app tests pass on winps-5.1 and pwsh-7. left as it is, and said here: the printed fridge chart shows absolute values to one decimal with the accuracy stated once in its header, not beside each number.

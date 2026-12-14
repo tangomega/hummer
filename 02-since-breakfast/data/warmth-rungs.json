@@ -71,7 +71,7 @@
     },
     {
       "id": "water-freezes",
-      "name": "water freezing",
+      "name": "zero on the celsius scale",
       "value_k": 273.15,
       "uncertainty_k": "exact",
       "provenance": "exact",
@@ -154,7 +154,7 @@
     },
     {
       "id": "sun-photosphere",
-      "name": "the sun's visible surface",
+      "name": "the sun's surface, IAU nominal",
       "value_k": 5772,
       "uncertainty_k": "exact",
       "provenance": "exact",

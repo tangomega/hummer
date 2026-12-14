@@ -21,8 +21,8 @@ outside, north side ........................................... 0.9 °C warmer t
 airport station ............................................... 1.7 °C warmer than at 08:10 ± 0.3 °C
 
 ── TX here, now (this machine) ─────────────────────────────────────────────────────────────────────
-laptop chip (\_tz.tzs0) ......................... 52 °C ± -- (accuracy not documented) · M · 6 s ago
-laptop chip (\_tz.tzs1) ......................... 46 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs0) ......................... 51 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs1) ......................... 44 °C ± -- (accuracy not documented) · M · 6 s ago
 outside air (weather.gov) ................................................ -- (location not set) · S
 
 enter rooms   ? why   q done
@@ -186,19 +186,19 @@ what you are looking at: temperatures from absolute zero to the Sun's core, each
 the kitchen sits among them
 
 the sun's core                     ░░░░░░░░░░░░░░░░░░░░░░░░█   15.67 MK (modelled, no stated bound)
-the sun's corona                   ░░░░░░░░░░░░░░░░░░░░░░█     1.5 MK (measured, no stated bound)
-the sun's visible surface          ░░░░░░░░░░░░░░░░░░░█        5772 K exact
+the sun's corona                   ░░░░░░░░░░░░░░░░░░░░░░█     1 MK to 2 MK (measured range)
+the sun's surface, IAU nominal     ░░░░░░░░░░░░░░░░░░░█        5772 K by definition
 venus surface                      ░░░░░░░░░░░░░░░░░░█         737 K (measured, no stated bound)
 water boiling                      ░░░░░░░░░░░░░░░░░█          373.124 K ± 0.001
 hottest measured air on earth      ░░░░░░░░░░░░░░░░░█          329.85 K (measured, no stated bound)
-human body                         ░░░░░░░░░░░░░░░░░█          309.72 K (measured, no stated bound)
+human body                         ░░░░░░░░░░░░░░░░░█          308.88 K to 310.56 K (measured range)
 kitchen, replay 11:30              ░░░░░░░░░░░░░░░░░█          -- (accuracy not stated by source)
-water freezing                     ░░░░░░░░░░░░░░░░░█          273.15 K exact
+zero on the celsius scale          ░░░░░░░░░░░░░░░░░█          273.15 K by definition
 coldest measured air on earth      ░░░░░░░░░░░░░░░░░█          183.95 K (measured, no stated bound)
 liquid nitrogen boiling            ░░░░░░░░░░░░░░░░█           77.3550 K ± 0.0008
 cosmic microwave background        ░░░░░░░░░░░░░░█             2.7255 K ± 0.0006
 coldest reached in a lab           █                           5E-10 K (measured, no stated bound)
-absolute zero                      0                           0 K exact
+absolute zero                      0                           0 K by definition
 
 log scale, 1e-10 K at the left to 1e8 K at the right. sources in research/warmth-ladder.md ·
 modelled rungs are not measurements
@@ -213,6 +213,9 @@ on this machine
 [ -- ] linux sysfs temperatures
        measures ......................................... chip · M · bound -- (not stated by source)
        here ........................................................................ -- (linux only)
+[ -- ] peer machines in the house
+       measures ........... chip · S · bound -- (each reading keeps the bound its own machine gives)
+       here ....................................................................... -- (no peer set)
 [ -- ] pvvx ble thermometer
        measures .......................................... air · M · bound -- (not stated by source)
        here .............................. -- (live bluetooth listener not wired yet (optional kit))

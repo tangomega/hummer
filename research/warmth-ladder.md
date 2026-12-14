@@ -31,7 +31,9 @@ every rung in `02-since-breakfast/data/warmth-rungs.json` traces to a source bel
 - Vostok station, Antarctica, 21 July 1983; formal WMO review in 2011. some sources print -89.4 C, which the page attributes to a unit-rounding error; the station logbook shows -89.2 C. no uncertainty is stated.
 - quote: (no quote; the page's own wording was summarised, not copied)
 
-## water freezing (273.15 K, exact)
+## zero on the celsius scale (273.15 K, defined)
+
+- shown on screen as "zero on the celsius scale", not "water freezing": the value is the definition of the celsius zero, and water at 1 atm is not claimed to freeze at exactly this temperature.
 
 - source: BIPM SI Brochure 9th edition (2019), appendix 2, mise en pratique for the kelvin. https://www.bipm.org/utils/en/pdf/si-mep/SI-App2-kelvin.pdf
 - the celsius scale is defined by t = T - 273.15 K, so 0 C = 273.15 K exactly (this rung is that definition, not a measured freezing of a sample).
@@ -66,7 +68,7 @@ every rung in `02-since-breakfast/data/warmth-rungs.json` traces to a source bel
 - quote: "Average temperature: 737 K (464 C)"
 - no uncertainty stated; surface pressure 92 bar.
 
-## the sun's visible surface (5772 K, nominal)
+## the sun's surface, IAU nominal (5772 K, defined)
 
 - source: IAU 2015 General Assembly Resolution B3. https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf (text mirror: https://www.pas.rochester.edu/~emamajek/IAU/IAUres_B3.pdf); Prsa et al. 2016, AJ 152, 41. https://arxiv.org/abs/1605.09788
 - 5772 K is a nominal effective temperature, a conversion value fixed by the resolution (derived from nominal luminosity and radius), so it is exact by resolution and is not a measurement of the Sun.

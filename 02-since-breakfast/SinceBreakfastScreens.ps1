@@ -486,7 +486,12 @@ function Build-SinceBreakfastLadderScreen {
             $valueText = '-- (accuracy not stated by source)'
             $nameText = 'kitchen, replay ' + ([string]$Model.ladder.live_at).Substring(11, 5)
         } elseif ([string]$rung.provenance -eq 'exact') {
-            $valueText = (Format-SinceBreakfastKelvin -ValueK ([double]$rung.value_k) -UncertaintyK $null) + ' exact'
+            # 'by definition', not 'exact': these are defined values (a scale's zero, an IAU nominal
+            # value), not measurements of water or of the Sun.
+            $valueText = (Format-SinceBreakfastKelvin -ValueK ([double]$rung.value_k) -UncertaintyK $null) + ' by definition'
+        } elseif ($null -ne $rung.range_k -and @($rung.range_k).Count -eq 2) {
+            # A range rung shows its range; its single value only places it in order.
+            $valueText = (Format-SinceBreakfastKelvin -ValueK ([double]@($rung.range_k)[0]) -UncertaintyK $null) + ' to ' + (Format-SinceBreakfastKelvin -ValueK ([double]@($rung.range_k)[1]) -UncertaintyK $null) + ' (' + [string]$rung.kind + ' range)'
         } else {
             $valueText = Format-SinceBreakfastKelvin -ValueK ([double]$rung.value_k) -UncertaintyK $rung.uncertainty_k
             if ($null -eq $rung.uncertainty_k) { $valueText = $valueText + ' (' + [string]$rung.kind + ', no stated bound)' }
