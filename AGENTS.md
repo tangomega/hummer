@@ -5,6 +5,7 @@ A house of small, honest instruments, one folder per question. Built on a Window
 - `shared/` output style, `±` and age handling, linter, and test harness (see `.agents/rules/shared.md`)
 - `tools/` build recorder and lifecycle hooks (see `.agents/rules/tools.md`)
 - `01-fraction-clock/` how does my laptop know what time it is (see `.agents/rules/01-fraction-clock.md`)
+- `02-since-breakfast/` is the kitchen colder than it was at breakfast (see `.agents/rules/02-since-breakfast.md`)
 
 ## Core rules (tangoSHELL)
 The full style guide is `.agents/skills/tangoshell/SKILL.md`:

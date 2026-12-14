@@ -226,3 +226,12 @@ note: Frank reported the double-clicked clock window stayed blank. found that `I
 
 **what happened**
 note: changed the default writer in `shared/TangoScreen.ps1` to `[Console]::Out.WriteLine($Text)` and added a regression test in `shared/tests/TangoScreen.Tests.ps1`. a double-click launch now paints the live home screen (`0.87 s fast +/- 0.03 s via time.nist.gov`). ran `run-tests.ps1` through `tools/rec.ps1`: `30 runs across 2 engine(s), 0 failed, 0 warned`, `repo source lint ..... [ OK ]`.
+
+
+## commit 18 - since breakfast: folder, version, rules, breakfast time
+
+**plan**
+note: chapter 2 starts. Frank approved `buildlog/plans/17-chapter2-house.md` with one yes for every step (2026-12-14). this step adds `02-since-breakfast/` with `VERSION` (`0.1.0-dev`) and `config.json` (breakfast `08:15`, set by Frank), the glob rule `.agents/rules/02-since-breakfast.md` with chapter 2's invariants, an `AGENTS.md` line, the plan file, and `buildlog/handoff.md`. no code yet.
+
+**what happened**
+note: Claude in Chrome was not connected on this laptop, so the Antigravity chat could not be reached; the build runs in Claude Code on the laptop (Frank's stated fallback). files added as planned. no tests change in this step.
