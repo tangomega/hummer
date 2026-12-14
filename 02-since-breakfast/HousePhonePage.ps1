@@ -108,10 +108,21 @@ function Get-HousePhoneHtml {
         [void]$builder.Append('<div class="row"><span class="k">' + (& $text $roomEntry.room) + '</span>' + (& $text $roomEntry.answer.text) + '</div>')
     }
     [void]$builder.Append('<h2>here, now (this machine)</h2>')
+    # The LIVE line opens this block, as the REPLAY line opens the replay block.
+    $liveLineText = 'LIVE . this machine . measured here, today'
+    if ($Model.Contains('live_room') -and $null -ne $Model.live_room) { $liveLineText = [string]$Model.live_room.line }
+    [void]$builder.Append('<div class="row ember">' + (& $text $liveLineText) + '</div>')
     if (@($Model.here.readings).Count -eq 0) { [void]$builder.Append('<div class="row ash">-- (no live source read)</div>') }
     foreach ($liveReading in $Model.here.readings) {
         $formatted = Format-SinceBreakfastLiveReading -Reading $liveReading -NowUtc $NowUtc
         [void]$builder.Append('<div class="row"><span class="k">' + (& $text $formatted.key) + '</span>' + (& $text $formatted.value) + '</div>')
+    }
+    if ($Model.Contains('live_room') -and $null -ne $Model.live_room) {
+        foreach ($liveSensor in @($Model.live_room.sensors)) {
+            $liveSensorName = [string]$liveSensor.sensor
+            if ($liveSensorName -match '^\\_tz\.(.+)$') { $liveSensorName = 'zone ' + $Matches[1] }
+            [void]$builder.Append('<div class="row"><span class="k">' + (& $text ([string]$liveSensor.room + ' ' + [string]$liveSensor.quantity + ' since breakfast (' + $liveSensorName + ')')) + '</span>' + (& $text ([string]$liveSensor.answer.text)) + '</div>')
+        }
     }
     [void]$builder.Append('<div class="note" style="margin-top:22px">replay: UCI appliances energy prediction (Candanedo, Feldheim, Deramaix 2017), CC BY 4.0 &middot; reloads every ' + [int]($Script:HousePhoneRefreshSeconds / 60) + ' min</div>')
     [void]$builder.Append('</body></html>')

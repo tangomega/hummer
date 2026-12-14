@@ -468,3 +468,12 @@ note: the fridge chart and almanac printed absolute values with no bound and the
 
 **what happened**
 note: each fridge panel now reads `S breakfast 08:10 19.8 C ± -- . last 23:50 19.5 C ± --` with `absolute ± -- (accuracy not stated by source)` once below; the almanac marks its rows `lowest S ±--` and `highest S ±--`. prints key repeatability by room and sensor and draw the band from the rounded-up bound, so every panel sentence equals the app's (kitchen `0.3 °C colder than at 08:10 ± 0.2 °C`). the footer reads VERSION (0.1.0). prints tests 24 on winps-5.1 and pwsh-7. captures are now at replay 13:00 (the 11:30 text capture is removed) and include the LIVE block from the service's ledger; the outbox sample has 106 texts with the rounded-up bounds; the done list is updated. full suite: 70 runs across 2 engines, 0 failed, repo source lint ok.
+
+
+## commit 45 - since breakfast - LIVE block on the phone page
+
+**plan**
+note: the phone page should carry the same LIVE block as the home screen, and its capture should be taken at a real phone width.
+
+**what happened**
+note: the phone page's here block opens with the LIVE line and lists each live sensor's breakfast answer from the service's ledger. the old phone capture was taken in a desktop Chromium whose window cannot be narrower than about 500 px, so text ran off the right edge; it is now taken with the headless shell at 390 px (iPhone width), where everything wraps. phone page tests 8 on winps-5.1 and pwsh-7 (the LIVE block itself has no test yet).
