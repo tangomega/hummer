@@ -467,13 +467,4 @@ note: phone page server: one 3 s deadline per request and an 8 KB cap on the req
 note: the fridge chart and almanac printed absolute values with no bound and their own change bounds; make them match the app, then recapture everything for the demo.
 
 **what happened**
-note: each fridge panel now reads `S breakfast 08:10 19.8 C ± -- . last 23:50 19.5 C ± --` with `absolute ± -- (accuracy not stated by source)` once below; the almanac marks its rows `lowest S ±--` and `highest S ±--`. prints key repeatability by room and sensor and draw the band from the rounded-up bound, so every panel sentence equals the app's (kitchen `0.3 °C colder than at 08:10 ± 0.2 °C`). the footer reads VERSION (0.1.0). prints tests 24 on winps-5.1 and pwsh-7. captures are now at replay 13:00 and include the LIVE block from the service's ledger; the outbox sample has 106 texts with the rounded-up bounds; the done list is updated. full suite: 70 runs across 2 engines, 0 failed, repo source lint ok.
-
-
-## commit 44 - since breakfast - printed charts as honest as the screens, fresh captures
-
-**plan**
-note: the fridge chart and almanac printed absolute values with no bound and their own change bounds; make them match the app, then recapture everything for the demo.
-
-**what happened**
 note: each fridge panel now reads `S breakfast 08:10 19.8 C ± -- . last 23:50 19.5 C ± --` with `absolute ± -- (accuracy not stated by source)` once below; the almanac marks its rows `lowest S ±--` and `highest S ±--`. prints key repeatability by room and sensor and draw the band from the rounded-up bound, so every panel sentence equals the app's (kitchen `0.3 °C colder than at 08:10 ± 0.2 °C`). the footer reads VERSION (0.1.0). prints tests 24 on winps-5.1 and pwsh-7. captures are now at replay 13:00 (the 11:30 text capture is removed) and include the LIVE block from the service's ledger; the outbox sample has 106 texts with the rounded-up bounds; the done list is updated. full suite: 70 runs across 2 engines, 0 failed, repo source lint ok.
