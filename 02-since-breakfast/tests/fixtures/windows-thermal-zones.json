@@ -1,0 +1,13 @@
+{
+  "note": "hand-written fixture, not recorded from a machine; shapes follow Get-Counter CounterSamples (InstanceName, CookedValue in whole kelvin)",
+  "observed_utc": "2026-12-14T12:00:00.000Z",
+  "samples": [
+    { "InstanceName": "\\_tz.tzs0", "CookedValue": 315 },
+    { "InstanceName": "\\_tz.tzs1", "CookedValue": 314 }
+  ],
+  "malformed_samples": [
+    { "InstanceName": "\\_tz.bad0", "CookedValue": null },
+    { "InstanceName": "\\_tz.bad1", "CookedValue": "hot" },
+    { "InstanceName": "\\_tz.bad2", "CookedValue": -5 }
+  ]
+}

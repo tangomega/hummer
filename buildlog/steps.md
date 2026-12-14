@@ -243,3 +243,12 @@ note: add the one reading shape every chapter 2 source returns (`02-since-breakf
 
 **what happened**
 note: added `HouseReading.ps1` (New-HouseReading refuses misleading shapes; Format-HouseCelsiusText never prints a decimal without a bound, and shows whole-kelvin sources in whole units) and `sources/FORMAT.md`. `run-tests.ps1` passed on winps-5.1 and pwsh-7 (44 runs, 0 failed, repo source lint ok).
+
+
+## commit 20 - since breakfast - this laptop and Linux machines as sensors
+
+**plan**
+note: two source plugins that read what a machine already measures, named for what it measures: Windows thermal zones (performance counter, no admin, whole kelvin) and Linux sysfs (thermal zones, hwmon, battery). quantity chip, board or battery, never air.
+
+**what happened**
+note: added `sources/WindowsThermalZoneSource.ps1` and `sources/LinuxSysfsSource.ps1` with hand-written fixtures, tests (10 and 12 cases, pass on winps-5.1 and pwsh-7) and `research/since-breakfast-device-sensors.md`. this laptop reports two zones (315 K and 314 K at the probe); they show as `42 C +- -- (accuracy not documented)`. caveats kept in the note: the Microsoft counter page could not be fetched, and the Linux millidegree units for thermal zones and hwmon are marked unverified. the live Linux path has not run on a Linux machine yet.

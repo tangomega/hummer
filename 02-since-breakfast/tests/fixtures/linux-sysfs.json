@@ -1,0 +1,16 @@
+{
+  "note": "hand-written fixture, not recorded from a machine; paths follow the Linux sysfs layout, texts are plain integers as the kernel writes them",
+  "observed_utc": "2026-12-14T12:00:00.000Z",
+  "entries": [
+    { "path": "/sys/class/thermal/thermal_zone0/temp", "text": "41850\n", "type_text": "x86_pkg_temp\n" },
+    { "path": "/sys/class/thermal/thermal_zone1/temp", "text": "27800\n", "type_text": "acpitz\n" },
+    { "path": "/sys/class/power_supply/BAT0/temp", "text": "298\n", "type_text": "" },
+    { "path": "/sys/class/hwmon/hwmon1/temp1_input", "text": "45000\n", "type_text": "coretemp\n" }
+  ],
+  "malformed_entries": [
+    { "path": "/sys/class/thermal/thermal_zone2/temp", "text": "", "type_text": "x86_pkg_temp\n" },
+    { "path": "/sys/class/thermal/thermal_zone3/temp", "text": "warm\n", "type_text": "x86_pkg_temp\n" },
+    { "path": "/sys/class/thermal/thermal_zone4/temp", "text": "-300000\n", "type_text": "x86_pkg_temp\n" },
+    { "path": "/sys/class/net/eth0/temp", "text": "30000\n", "type_text": "" }
+  ]
+}
