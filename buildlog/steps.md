@@ -324,3 +324,12 @@ note: four text rules (breakfast change beyond 1 C past its bound, fast change, 
 
 **what happened**
 note: added `TextRules.ps1` (pure rules with state so one event is one text, `Add-TextOutbox`, `Read-TextOutbox`, `Format-TextOutboxPlain`), 26 tests on winps-5.1 and pwsh-7 (edges, once-per-day state, replay prefix, no network calls, voice), and a sample outbox for the replay week 2016-01-12 to 18 at breakfast 08:15. with a 30-minute quiet period fast-change gave about 30 texts a day from ordinary heating swings, so a room now stays quiet for 2 hours after one: 130 texts in the week (36 breakfast-change, 94 fast-change). outside-below-zero cannot fire on the replay, which states no absolute bound; it is skipped with that reason.
+
+
+## commit 29 - since breakfast - fridge chart and weekly almanac
+
+**plan**
+note: the printed views: a one-page daily fridge chart (one panel per sensor, breakfast line, the measured repeatability band, the answer under each) and a weekly almanac, both plain HTML that prints on A4.
+
+**what happened**
+note: added `Prints.ps1` (`Build-DailyFridgeChartHtml`, `Build-WeeklyAlmanacHtml`, `Save-PrintHtml`), 17 tests on winps-5.1 and pwsh-7 (REPLAY line first, lines break at gaps over 15 min, no NaN, no scripts or external requests, ASCII), and sample pages with PNGs for 2016-01-12 and its week in `buildlog/snapshots/`. the replay samples every 10 min, so breakfast at 08:15 reads the 08:10 value and the page says so. the chart prints absolute values to one decimal as recorded and states that the source gives no accuracy for them; only the changes carry a bound.
