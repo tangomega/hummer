@@ -125,6 +125,42 @@ try {
         Assert-Equal 0 @(Read-HouseServiceLiveReadings -Registry $registry).Count
     }
 
+    Test-Case 'live reading passes -Room from config.rooms.<PluginName> when the plugin Read- function takes -Room' {
+        function Read-FakeSource {
+            param([string]$Room = 'default-room')
+            return @(New-HouseReading -Room $Room -Sensor 'fake0' -Quantity 'air' -Celsius 21.0 -UncertaintyC 0.3 -StepC 0.01 -Label 'M' -Source 'fake' -Kind 'live' -ObservedUtc (Get-TestLocalUtc -Hour 9 -Minute 0))
+        }
+        $registry = @([ordered]@{ name = 'Fake'; info = [ordered]@{ kind = 'live' }; available = $true })
+        $config = [ordered]@{ rooms = [ordered]@{ Fake = 'kitchen' } }
+        $readings = @(Read-HouseServiceLiveReadings -Registry $registry -Config $config)
+        Assert-Equal 1 $readings.Count
+        Assert-Equal 'kitchen' ([string]$readings[0].room)
+        $withoutRoom = @(Read-HouseServiceLiveReadings -Registry $registry -Config ([ordered]@{}))
+        Assert-Equal 'default-room' ([string]$withoutRoom[0].room)
+    }
+
+    Test-Case 'tick with -Offline leaves out registry entries named WeatherGov and Peer' {
+        $root = Join-Path $Script:TestRoot 'offline-filter'
+        $tickUtc = Get-TestLocalUtc -Hour 9 -Minute 0
+        $called = New-Object System.Collections.Generic.List[string]
+        function Get-SourceRegistry {
+            return @(
+                [ordered]@{ name = 'WeatherGov'; info = [ordered]@{ kind = 'live' }; available = $true },
+                [ordered]@{ name = 'Peer'; info = [ordered]@{ kind = 'live' }; available = $true },
+                [ordered]@{ name = 'FakeLocal'; info = [ordered]@{ kind = 'live' }; available = $true }
+            )
+        }
+        function Read-WeatherGovSource { $called.Add('WeatherGov'); return @() }
+        function Read-PeerSource { $called.Add('Peer'); return @() }
+        function Read-FakeLocalSource { $called.Add('FakeLocal'); return @((New-TestKitchen -Utc $tickUtc -Celsius 20.5)) }
+        $tick = Invoke-HouseServiceTick -Root $root -Stamp (New-TestStamp -Utc $tickUtc) -NowUtc $tickUtc -Offline
+        Assert-Equal 1 $tick.appended
+        Assert-Equal 1 $called.Count
+        Assert-Equal 'FakeLocal' ([string]$called[0])
+        Assert-False ($called.Contains('WeatherGov')) 'WeatherGov not read under -Offline'
+        Assert-False ($called.Contains('Peer')) 'Peer not read under -Offline'
+    }
+
     Test-Case 'service sources are 7-bit ASCII and make no network call of their own' {
         foreach ($fileName in @('HouseService.ps1', 'since-breakfast-service.ps1')) {
             $sourceText = [System.IO.File]::ReadAllText((Join-Path $chapterDir $fileName))

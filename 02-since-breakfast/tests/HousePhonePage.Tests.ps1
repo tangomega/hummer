@@ -263,6 +263,28 @@ Test-Case 'request head reader: whole head, a closed connection, and the size ca
     Assert-Equal 'request head over 64 bytes' $big.reason
 }
 
+Test-Case 'page shows the LIVE line and each live_room sensor answer, and still renders without live_room' {
+    $withoutLiveRoom = New-TestPhoneModel
+    $htmlWithout = Get-HousePhoneHtml -Model $withoutLiveRoom
+    Assert-Match $htmlWithout 'LIVE \. this machine \. measured here, today' 'default LIVE line when live_room is absent'
+    Assert-NotMatch $htmlWithout 'since breakfast \(' 'no live_room sensor rows without live_room'
+
+    $withLiveRoom = New-TestPhoneModel
+    $withLiveRoom['live_room'] = [ordered]@{
+        line    = 'LIVE . this machine . measured here, today'
+        sensors = @(
+            [ordered]@{ room = 'laptop'; sensor = '\_tz.tz00'; quantity = 'chip'; answer = [ordered]@{ verdict = 'warmer'; text = '2 C warmer than at 08:10 +- 1 C' } },
+            [ordered]@{ room = 'kitchen'; sensor = 'sht45'; quantity = 'air'; answer = [ordered]@{ verdict = 'colder'; text = '0.5 C colder than at 08:10 +- 0.2 C' } }
+        )
+    }
+    $htmlWith = Get-HousePhoneHtml -Model $withLiveRoom
+    Assert-Match $htmlWith 'LIVE \. this machine \. measured here, today'
+    Assert-Match $htmlWith 'laptop chip since breakfast \(zone tz00\)'
+    Assert-Match $htmlWith '2 C warmer than at 08:10 \+- 1 C'
+    Assert-Match $htmlWith 'kitchen air since breakfast \(sht45\)'
+    Assert-Match $htmlWith '0\.5 C colder than at 08:10 \+- 0\.2 C'
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode

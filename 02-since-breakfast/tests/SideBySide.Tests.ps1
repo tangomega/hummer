@@ -92,6 +92,19 @@ Test-Case 'a compared reading gets the offset removed and the bound; outside the
     Assert-Equal 'outside the side-by-side span' $far.uncertainty_reason
 }
 
+Test-Case 'a comparison with no bound keeps the reading''s own quantity (a chip stays chip)' {
+    $short = New-TestRun -Count 10
+    $noBound = Measure-SideBySide -Device $short.device -Reference $short.reference -ReferenceBoundC 0.3
+    Assert-True ($null -eq $noBound.bound_c) 'precondition: no bound'
+    $chip = New-HouseReading -Room 'spare laptop' -Sensor 'zone0' -Quantity 'chip' -Celsius 42.0 -UncertaintyReason 'accuracy not documented' -Label 'M' -Source 'test' -Kind 'fixture' -ObservedUtc $Script:StartUtc
+    $converted = ConvertTo-SideBySideReading -Reading $chip -Comparison $noBound -Room 'office'
+    Assert-Equal 'chip' ([string]$converted.quantity) 'chip stays chip'
+    Assert-True ([Math]::Abs([double]$converted.celsius - 42.0) -lt 1e-9) 'value unchanged'
+    Assert-True ($null -eq $converted.uncertainty_c) 'no bound'
+    Assert-Match ([string]$converted.uncertainty_reason) '^not compared yet:'
+    Assert-Equal 'M' ([string]$converted.label)
+}
+
 $suiteExitCode = 0
 Complete-TestSuite -ExitCode ([ref]$suiteExitCode)
 exit $suiteExitCode

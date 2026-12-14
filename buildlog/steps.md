@@ -477,3 +477,12 @@ note: the phone page should carry the same LIVE block as the home screen, and it
 
 **what happened**
 note: the phone page's here block opens with the LIVE line and lists each live sensor's breakfast answer from the service's ledger. the old phone capture was taken in a desktop Chromium whose window cannot be narrower than about 500 px, so text ran off the right edge; it is now taken with the headless shell at 390 px (iPhone width), where everything wraps. phone page tests 8 on winps-5.1 and pwsh-7 (the LIVE block itself has no test yet).
+
+
+## commit 46 - since breakfast - tests for round two, written in Antigravity
+
+**plan**
+note: Claude in Chrome reached the Antigravity web remote again, so the remaining polish goes there first: one prompt to Gemini (Gemini 4 Neon Medium, settings untouched) to add tests for fixes that had none, with no commits on its side.
+
+**what happened**
+note: Gemini added 6 tests in 4 files and ran them on both engines: the phone page's LIVE block with and without a live room; the service passing a room from config.json to a one-room plugin; -Offline leaving out weather.gov and peers; a side-by-side reading with no comparison keeping its own quantity; the breakfast note read from `breakfast_set_by` or `set in config.json`. Claude Code reviewed the diff (tests only, no production code) and reran the suites: phone page 9, service 9, side by side 5, app 13, on winps-5.1 and pwsh-7.

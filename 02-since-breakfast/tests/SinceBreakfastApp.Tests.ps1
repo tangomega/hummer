@@ -23,6 +23,10 @@ $sharedDir = Join-Path (Join-Path $chapterDir '..') 'shared'
 . (Join-Path $sharedDir 'TangoShell.ps1')
 . (Join-Path $sharedDir 'TangoScreen.ps1')
 . (Join-Path $chapterDir 'HouseReading.ps1')
+. (Join-Path $chapterDir 'Breakfast.ps1')
+. (Join-Path $chapterDir 'HeatMachine.ps1')
+. (Join-Path (Join-Path $chapterDir 'sources') 'ReplaySource.ps1')
+. (Join-Path $chapterDir 'HouseModel.ps1')
 . (Join-Path $chapterDir 'SinceBreakfastScreens.ps1')
 
 Reset-TestSuite
@@ -189,6 +193,15 @@ Test-Case 'screen source is 7-bit ASCII' {
         $bytes = [System.IO.File]::ReadAllBytes((Join-Path $chapterDir $fileName))
         foreach ($byteValue in $bytes) { if ($byteValue -gt 127) { throw ($fileName + ' has a non-ASCII byte') } }
     }
+}
+
+Test-Case 'HouseModel breakfast_note uses set by <breakfast_set_by> or falls back to set in config.json' {
+    $nowLocal = [DateTime]'2026-12-14 13:00:00'
+    $replayDay = [DateTime]'2016-01-12'
+    $withSetBy = Build-HouseModel -Config ([ordered]@{ breakfast_local = '08:15'; breakfast_set_by = 'the user' }) -NowLocal $nowLocal -ReplayDay $replayDay -Version 'test'
+    Assert-Equal 'set by the user' ([string]$withSetBy.breakfast_note)
+    $withoutSetBy = Build-HouseModel -Config ([ordered]@{ breakfast_local = '08:15' }) -NowLocal $nowLocal -ReplayDay $replayDay -Version 'test'
+    Assert-Equal 'set in config.json' ([string]$withoutSetBy.breakfast_note)
 }
 
 # --- the entry script, run as a child process ----------------------------------------------
