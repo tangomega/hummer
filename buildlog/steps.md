@@ -315,3 +315,12 @@ note: the answer itself: find the breakfast reading (last at or before breakfast
 
 **what happened**
 note: added `Breakfast.ps1` (3 sd of successive differences 01:00-05:00, at most 15 min apart, at least 30, floored at the sensor step), `SourceRegistry.ps1` (an empty or broken plugin is listed with `plugin did not answer`, never hidden), 31 breakfast tests and 9 registry tests, passing on winps-5.1 and pwsh-7. on the replay at 2016-01-12 11:30 the kitchen reads `0.2 C warmer than at 08:10 +- 0.1 C`. PowerShell unrolls a one-item array on return; callers wrap results in `@()`.
+
+
+## commit 28 - since breakfast - text rules and a local outbox
+
+**plan**
+note: four text rules (breakfast change beyond 1 C past its bound, fast change, silent sensor, outside below zero) written to a local outbox file only; nothing is ever sent.
+
+**what happened**
+note: added `TextRules.ps1` (pure rules with state so one event is one text, `Add-TextOutbox`, `Read-TextOutbox`, `Format-TextOutboxPlain`), 26 tests on winps-5.1 and pwsh-7 (edges, once-per-day state, replay prefix, no network calls, voice), and a sample outbox for the replay week 2016-01-12 to 18 at breakfast 08:15. with a 30-minute quiet period fast-change gave about 30 texts a day from ordinary heating swings, so a room now stays quiet for 2 hours after one: 130 texts in the week (36 breakfast-change, 94 fast-change). outside-below-zero cannot fire on the replay, which states no absolute bound; it is skipped with that reason.
