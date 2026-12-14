@@ -1,0 +1,7 @@
+{
+  "hand_written": "made-up advertisement, not captured from any device; mac A4:C1:38:00:00:02 is invented",
+  "layout": "payload only, 15 bytes (the bytes after the 0x181a uuid): mac (6, reversed), temperature (int16, 0.01 C), humidity (uint16, 0.01 %), battery_mv (uint16), battery_level, counter, flags",
+  "service_data_hex": "02000038c1a4f3fd7017540b322b08",
+  "expect_mac": "A4:C1:38:00:00:02",
+  "expect_celsius": -5.25
+}

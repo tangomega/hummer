@@ -1,0 +1,2 @@
+# hand-written fixture: SHT45 response for about 95.0 C (ticks 0xcccc), outside the range where the datasheet max line is read as flat
+0xcc 0xcc 0xa5 0x68 0x72 0x79

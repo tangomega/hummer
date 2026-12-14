@@ -261,3 +261,12 @@ note: a source plugin for the US National Weather Service API (points, stations,
 
 **what happened**
 note: added `sources/WeatherGovSource.ps1`, four hand-written fixtures, 14 tests including a loopback fake API on 127.0.0.1 (pass on winps-5.1 and pwsh-7), and `research/weather-gov.md`. the bound is +-1.0 C from the ASOS User's Guide (1998, table 1), stated for ASOS stations only; the note says the newer HMP155E probe's figure was not found. with no location set the reading is `-- (location not set)`.
+
+
+## commit 22 - since breakfast - optional sensor kit parsers
+
+**plan**
+note: pure parsers for the optional kit, tested on hand-written bytes: the Sensirion SHT45 over I2C (CRC-8, datasheet conversion, bound read from the datasheet) and the pvvx bluetooth thermometer advertisement.
+
+**what happened**
+note: added `sources/Sht45Source.ps1` and `sources/PvvxBleSource.ps1`, six hand-written fixtures (made-up MACs), 17 and 12 tests (pass on winps-5.1 and pwsh-7), and `research/optional-sensor-kit.md`. SHT4x datasheet v7.3: typical 0.1 C, max read from figure 13 as 0.3 C from -40 to 80 C (a graph reading, said so); outside that range the bound is `--`. pvvx readings carry no bound until a side-by-side run measures them. no hardware is attached, so neither live path has run.

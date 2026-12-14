@@ -1,0 +1,2 @@
+# hand-written fixture: SHT45 response for about 21.5 C and 45 %RH, crc bytes computed by hand-run of the datasheet CRC-8
+0x61 0x47 0x8a 0x68 0x72 0x79

@@ -1,0 +1,7 @@
+{
+  "hand_written": "made-up advertisement, not captured from any device; mac A4:C1:38:00:00:01 is invented",
+  "layout": "full AD structure, 19 bytes: size 0x12, type 0x16, uuid 0x181a little-endian, then mac (6, reversed), temperature (int16, 0.01 C), humidity (uint16, 0.01 %), battery_mv (uint16), battery_level, counter, flags",
+  "service_data_hex": "12161a1801000038c1a45908a011b80b572a00",
+  "expect_mac": "A4:C1:38:00:00:01",
+  "expect_celsius": 21.37
+}
