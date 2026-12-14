@@ -306,3 +306,12 @@ note: add the recorded house that stands in until real sensors exist: the UCI ap
 
 **what happened**
 note: added `data/replay/uci-appliances-energy-2016.csv` (19,735 rows, 2016-01-11 17:00 to 2016-05-27 18:00; columns date, T1-T9, T_out; values rounded to 4 decimals, nothing else changed), `sources/ReplaySource.ps1` (columnar typed arrays: building one hashtable per cell took about 17 s on pwsh, typed arrays parse in about 2 s), two verbatim test slices with a README, 25 tests (pass on winps-5.1 and pwsh-7) and `research/since-breakfast-replay.md`. the source states no sensor accuracy, no time zone and no town, so absolute values print `-- (accuracy not stated by source)` and times are shown as recorded local time.
+
+
+## commit 27 - since breakfast - the breakfast answer
+
+**plan**
+note: the answer itself: find the breakfast reading (last at or before breakfast, within 10 min; yesterday before breakfast), measure each sensor's repeatability from its quiet hours, and say colder or warmer only when the change is larger than that bound. also a registry that finds every source plugin and asks it whether it can run here.
+
+**what happened**
+note: added `Breakfast.ps1` (3 sd of successive differences 01:00-05:00, at most 15 min apart, at least 30, floored at the sensor step), `SourceRegistry.ps1` (an empty or broken plugin is listed with `plugin did not answer`, never hidden), 31 breakfast tests and 9 registry tests, passing on winps-5.1 and pwsh-7. on the replay at 2016-01-12 11:30 the kitchen reads `0.2 C warmer than at 08:10 +- 0.1 C`. PowerShell unrolls a one-item array on return; callers wrap results in `@()`.
