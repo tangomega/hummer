@@ -165,6 +165,7 @@ function New-WeatherGovFailureReading {
     param(
         [Parameter(Mandatory = $true)][string]$Reason,
         [string]$StationId = '',
+        [string]$Provider = '',
         $ObservedUtc = $null
     )
     $sensorName = 'nws:unknown'
@@ -228,6 +229,9 @@ function Build-WeatherGovReadings {
     Inputs:
       ObservationJson [string] - the response body.
       StationId [string]       - the station the observation came from (e.g. 'KXYZ').
+      Provider [string]        - the station record's 'provider' (e.g. 'ASOS-HFM', 'MesoWest'). The
+                                 ASOS accuracy is used only when it starts with 'ASOS'; any other
+                                 or no provider gives the bound '--' with that reason.
       ObservedUtc [DateTime]   - the instant this machine received the response. Kept only in the
                                  note; the reading's own time is the observation timestamp.
     Outputs:
@@ -240,6 +244,7 @@ function Build-WeatherGovReadings {
     param(
         [Parameter(Mandatory = $true)][AllowEmptyString()][string]$ObservationJson,
         [string]$StationId = '',
+        [string]$Provider = '',
         $ObservedUtc = $null
     )
     $parsed = $null
@@ -294,9 +299,17 @@ function Build-WeatherGovReadings {
     if ([string]$temperature.qualityControl -eq 'X') {
         return @(New-WeatherGovFailureReading -Reason 'station value failed quality control (qc flag X)' -StationId $stationText -ObservedUtc $observationTimeUtc)
     }
-    $boundC = Get-WeatherGovAirBoundC -Celsius $celsius
+    $boundC = $null
     $boundReason = ''
-    if ($null -eq $boundC) { $boundReason = 'outside the -80 to 130 F range the ASOS guide gives accuracy for' }
+    if ($Provider -notmatch '^ASOS') {
+        # weather.gov names the network only in the station record's provider field; the ASOS
+        # guide's accuracy is not lent to other networks (see research/weather-gov.md).
+        if ([string]::IsNullOrWhiteSpace($Provider)) { $boundReason = 'station network not stated, so the ASOS accuracy is not assumed' }
+        else { $boundReason = 'accuracy not stated for ' + $Provider + ' stations' }
+    } else {
+        $boundC = Get-WeatherGovAirBoundC -Celsius $celsius
+        if ($null -eq $boundC) { $boundReason = 'outside the -80 to 130 F range the ASOS guide gives accuracy for' }
+    }
 
     $noteParts = @()
     if (-not [string]::IsNullOrWhiteSpace([string]$temperature.qualityControl)) {
@@ -416,7 +429,7 @@ function Read-WeatherGovSource {
         $observationJson = Invoke-WeatherGovGet -Url $observationUrl -TimeoutSeconds $TimeoutSeconds
         $receivedUtc = $NowUtc
         if ($null -eq $receivedUtc) { $receivedUtc = [DateTime]::UtcNow }
-        return @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId $stationId -ObservedUtc $receivedUtc)
+        return @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId $stationId -Provider ([string]$firstStation.properties.provider) -ObservedUtc $receivedUtc)
     } catch {
         return @(New-WeatherGovFailureReading -Reason ('weather service not reachable: ' + $_.Exception.Message) -StationId $stationId)
     }

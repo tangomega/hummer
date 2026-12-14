@@ -108,7 +108,7 @@ try {
         $tick = Invoke-HouseServiceTick -Root $root -Config $config -Readings @((New-TestKitchen -Utc (Get-TestLocalUtc -Hour 11 -Minute 0) -Celsius 18.0)) -Stamp (New-TestStamp -Utc (Get-TestLocalUtc -Hour 11 -Minute 0)) -NowUtc (Get-TestLocalUtc -Hour 11 -Minute 0)
         $breakfastTexts = @($tick.texts | Where-Object { $_.rule -eq 'breakfast-change' })
         Assert-Equal 1 $breakfastTexts.Count 'one breakfast-change text'
-        Assert-Match ([string]$breakfastTexts[0].text) 'kitchen: 3\.00 .C colder than at 08:10 . 0\.03 .C'
+        Assert-Match ([string]$breakfastTexts[0].text) 'kitchen: 3\.00 .C colder than at 08:10 . 0\.04 .C'
         $outbox = @(Read-TextOutbox -Path $tick.outbox_path)
         Assert-True ($outbox.Count -ge 1) 'written to the outbox file'
         Assert-True ($tick.outbox_path.StartsWith($root)) 'the outbox is under the service folder'

@@ -55,7 +55,7 @@ function Format-ServiceTickLine {
     $unknownCount = @($Tick.readings | Where-Object { $null -eq $_.celsius }).Count
     $clockText = 'clock ' + [string][char]0x00B1 + ' -- (' + [string]$Tick.stamp.uncertainty_reason + ')'
     if ($null -ne $Tick.stamp.uncertainty_s -and -not ($Tick.stamp.uncertainty_s -is [string])) {
-        $clockText = 'clock ' + [string][char]0x00B1 + ' ' + (Format-TangoPrecisionValue -Value ([double]$Tick.stamp.uncertainty_s) -Uncertainty ([double]$Tick.stamp.uncertainty_s)) + ' s (' + [string]$Tick.stamp.source + ')'
+        $clockText = 'clock ' + [string][char]0x00B1 + ' ' + (Format-TangoBound -Bound ([double]$Tick.stamp.uncertainty_s)) + ' s (' + [string]$Tick.stamp.source + ')'
     }
     return ('tick ' + [DateTime]::Now.ToString('HH:mm:ss', [System.Globalization.CultureInfo]::InvariantCulture) + $midDot + [string]$Tick.appended + ' readings' + $midDot + [string]$unknownCount + ' with no value' + $midDot + [string]@($Tick.texts).Count + ' new texts' + $midDot + $clockText)
 }

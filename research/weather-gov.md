@@ -49,3 +49,10 @@ Copy used: https://apps.dtic.mil/sti/tr/pdf/ADA354716.pdf (and the NWS copy link
 - The API does not say whether a station is ASOS, AWOS or another network. The bound is only stated for ASOS.
 - The guide says 5-minute averages are rounded to the nearest whole degree F before conversion to 0.1 C. That
   rounding (up to 0.5 F, 0.28 C) is not added to the bound; the API may or may not carry the rounded value.
+
+## which network a station belongs to (checked 2026-12-14)
+
+- source: https://api.weather.gov/stations/KBOS and the ObservationStation schema in https://api.weather.gov/openapi.json.
+- the station record has a `provider` field ("The data provider for this station. E.g., "ASOS," "MesoWest," etc.") and a `subProvider` field. KBOS gave `"provider": "ASOS-HFM"`.
+- the observation itself (`/stations/{id}/observations/latest`) names no network.
+- so the app lends the ASOS accuracy (+-1.0 C, -58 to 122 F) only to a station whose provider starts with `ASOS`; any other provider, or none, gives `--` with the reason. the station id alone is not taken as proof of ASOS.

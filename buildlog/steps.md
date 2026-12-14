@@ -423,3 +423,12 @@ note: review findings 4 to 6: the below-zero text repeated each tick, an hourly 
 
 **what happened**
 note: text rules keep the newest reading they have processed per sensor, so a freezing spell texts once. silence is judged against each sensor's own interval (the larger of 16 minutes and twice its median interval), and `outside outside air` reads `outside air`. bounds and quiet periods are keyed by room and sensor; the service no longer writes a room-wide bound, so a sensor with too little history is skipped with its reason. text rules tests 34, service 7, on winps-5.1 and pwsh-7. the replay outbox sample is unchanged (130 texts). the chapter's lessons are written as proposed skill edits in `buildlog/plans/17-chapter2-lessons-proposed.md`; no skill file was edited.
+
+
+## commit 40 - since breakfast - station network checked, bounds rounded up
+
+**plan**
+note: close the two issues the first review left open: the ASOS accuracy lent to any station, and bounds rounded to nearest.
+
+**what happened**
+note: weather.gov names a station's network only in its record's `provider` field (KBOS: `ASOS-HFM`; note in `research/weather-gov.md`). the ±1.0 °C bound is now used only when the provider starts with ASOS; any other provider, or none, gives `--` with the reason (new test, also covering qc flag X). `shared/` gains `Get-TangoBoundRoundedUp` and `Format-TangoBound`: a bound is rounded away from zero at its own decimals (0.1033 -> 0.2). the change bound is rounded up once where it is measured, so the verdict and every display use the same number; the fitted value stays as `bound_raw_c`. the replay headline is unchanged (`0.2 °C warmer than at 08:10 ± 0.1 °C`); a service test text moved from ± 0.03 to ± 0.04. breakfast, service, weather and shared tests pass on winps-5.1 and pwsh-7.

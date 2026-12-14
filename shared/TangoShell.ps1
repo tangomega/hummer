@@ -240,6 +240,36 @@ function Get-TangoDecimalPlaces {
     return $d
 }
 
+function Get-TangoBoundRoundedUp {
+    <#
+    What it does:
+      Rounds a bound away from zero at the decimals its own size allows (Get-TangoDecimalPlaces),
+      so a shown bound never claims more than was measured: 0.1033 -> 0.2, 0.03 -> 0.03, 1.2 -> 2.
+    Inputs:
+      Bound [double or $null].
+    Outputs:
+      [double] or $null when the bound is unknown, not a number, or not above zero.
+    Why:
+      Rounding to nearest can shrink a bound (0.1033 shown as 0.1), and a change of 0.14 would
+      then look as if it sat inside its bound.
+    #>
+    param($Bound)
+    $decimals = Get-TangoDecimalPlaces -Uncertainty $Bound
+    if ($null -eq $decimals) { return $null }
+    $scale = [Math]::Pow(10.0, $decimals)
+    # Round the scaled value to 9 places first, so 0.1 * 10 = 1.0000000000000002 does not become 2.
+    $scaled = [Math]::Round([double]$Bound * $scale, 9)
+    return ([Math]::Ceiling($scaled) / $scale)
+}
+
+function Format-TangoBound {
+    <# Formats a bound rounded up (Get-TangoBoundRoundedUp) at its own decimals; '--' when unknown. #>
+    param($Bound)
+    $roundedUp = Get-TangoBoundRoundedUp -Bound $Bound
+    if ($null -eq $roundedUp) { return '--' }
+    return Format-TangoPrecisionValue -Value $roundedUp -Uncertainty $roundedUp
+}
+
 function Format-TangoPrecisionValue {
     <# Formats a reading value so displayed digits never exceed measured uncertainty. #>
     param(

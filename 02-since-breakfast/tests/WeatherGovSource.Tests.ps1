@@ -125,7 +125,7 @@ $observationJson = Read-FixtureText 'weather-gov-observation.json'
 $nullJson = Read-FixtureText 'weather-gov-observation-null.json'
 
 Test-Case 'fixture parses: 3.3 C, S label, outside air, station sensor id' {
-    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal 3.3 $reading.celsius
     Assert-Equal 'S' $reading.label
     Assert-Equal 'outside air' $reading.quantity
@@ -137,14 +137,27 @@ Test-Case 'fixture parses: 3.3 C, S label, outside air, station sensor id' {
 }
 
 Test-Case 'reading time is the observation timestamp, not the receive instant' {
-    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal '2026-12-14T14:53:00.000Z' $reading.observed_utc
     Assert-Match $reading.note 'received 2026-12-14T15:00:00.000Z'
     Assert-Match $reading.note 'qc flag V'
 }
 
+Test-Case 'the ASOS bound is used only for a station whose provider is ASOS' {
+    $meso = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -Provider 'MesoWest' -ObservedUtc $receivedUtc)[0]
+    Assert-True ($null -eq $meso.uncertainty_c) 'no bound lent to another network'
+    Assert-Equal 'accuracy not stated for MesoWest stations' $meso.uncertainty_reason
+    $none = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    Assert-True ($null -eq $none.uncertainty_c)
+    Assert-Match $none.uncertainty_reason 'network not stated'
+    $flagged = $observationJson -replace '"qualityControl"\s*:\s*"V"', '"qualityControl": "X"'
+    $failed = @(Build-WeatherGovReadings -ObservationJson $flagged -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
+    Assert-True ($null -eq $failed.celsius) 'qc flag X is not shown'
+    Assert-Match $failed.reason 'qc flag X'
+}
+
 Test-Case 'bound is the ASOS max error of 1.0 C, inside -58..122 F' {
-    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $observationJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal 1.0 $reading.uncertainty_c
     # 122 F is 50 C and 124 F is about 51.1 C; the edge rows give 2.0 C, beyond 130 F nothing.
     Assert-Equal 1.0 (Get-WeatherGovAirBoundC -Celsius 50.0)
@@ -155,7 +168,7 @@ Test-Case 'bound is the ASOS max error of 1.0 C, inside -58..122 F' {
 }
 
 Test-Case 'null temperature gives null celsius with the reason, never 0' {
-    $reading = @(Build-WeatherGovReadings -ObservationJson $nullJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $nullJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal $null $reading.celsius
     Assert-Equal 'station reported no temperature' $reading.reason
     Assert-Equal 'nws:KXYZ' $reading.sensor
@@ -163,20 +176,20 @@ Test-Case 'null temperature gives null celsius with the reason, never 0' {
 
 Test-Case 'unit other than wmoUnit:degC gives null with a reason' {
     $fahrenheitJson = $observationJson.Replace('wmoUnit:degC", "value": 3.3', 'wmoUnit:degF", "value": 37.9')
-    $reading = @(Build-WeatherGovReadings -ObservationJson $fahrenheitJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $fahrenheitJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal $null $reading.celsius
     Assert-Match $reading.reason 'wmoUnit:degF'
 }
 
 Test-Case 'missing observation time gives null (a value that cannot be aged is not shown)' {
     $noTimeJson = $observationJson.Replace('"timestamp": "2026-12-14T14:53:00+00:00",', '')
-    $reading = @(Build-WeatherGovReadings -ObservationJson $noTimeJson -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson $noTimeJson -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal $null $reading.celsius
     Assert-Equal 'station gave no observation time' $reading.reason
 }
 
 Test-Case 'garbage text gives null with a reason and does not throw' {
-    $reading = @(Build-WeatherGovReadings -ObservationJson 'not json' -StationId 'KXYZ' -ObservedUtc $receivedUtc)[0]
+    $reading = @(Build-WeatherGovReadings -ObservationJson 'not json' -StationId 'KXYZ' -Provider 'ASOS-HFM' -ObservedUtc $receivedUtc)[0]
     Assert-Equal $null $reading.celsius
     Assert-Match $reading.reason 'not valid json'
 }

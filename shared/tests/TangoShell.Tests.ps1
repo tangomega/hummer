@@ -305,5 +305,13 @@ Test-Case 'Format-TangoReadingText keeps mid-dot separator before provenance on 
 }
 
 $rc = 0
+Test-Case 'Format-TangoBound rounds a bound up at its own decimals, never down' {
+    Assert-Equal '0.2' (Format-TangoBound -Bound 0.1033)
+    Assert-Equal '0.1' (Format-TangoBound -Bound 0.1)
+    Assert-Equal '0.04' (Format-TangoBound -Bound 0.031)
+    Assert-Equal '2' (Format-TangoBound -Bound 1.2)
+    Assert-Equal '--' (Format-TangoBound -Bound $null)
+    Assert-True ($null -eq (Get-TangoBoundRoundedUp -Bound 0)) 'zero is not a bound'
+}
 Complete-TestSuite -ExitCode ([ref]$rc)
 exit $rc

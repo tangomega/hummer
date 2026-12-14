@@ -159,7 +159,7 @@ function Format-HouseCelsiusText {
     if ($null -eq $Celsius) { return "-- ($Reason)" }
     if ($null -ne $UncertaintyC) {
         $valueText = Format-TangoPrecisionValue -Value ([double]$Celsius) -Uncertainty ([double]$UncertaintyC)
-        $boundText = Format-TangoPrecisionValue -Value ([double]$UncertaintyC) -Uncertainty ([double]$UncertaintyC)
+        $boundText = Format-TangoBound -Bound ([double]$UncertaintyC)
         return "$valueText $degreeUnit $($Script:HousePlusMinus) $boundText"
     }
     if ($null -ne $StepC -and [double]$StepC -ge 1.0) {

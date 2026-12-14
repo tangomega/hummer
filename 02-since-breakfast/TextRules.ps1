@@ -386,7 +386,7 @@ function Get-TextRuleFastChange {
         if ($changeValue -lt 0) { $directionWord = 'colder' }
         $spanMinutes = [int][Math]::Round(($laterPoint.time - $earlierPoint.time).TotalMinutes)
         $sizeText = Format-TangoPrecisionValue -Value $bestSize -Uncertainty $boundValue
-        $boundText = Format-TangoPrecisionValue -Value $boundValue -Uncertainty $boundValue
+        $boundText = Format-TangoBound -Bound $boundValue
         $bodyText = '{0} {1} {2} in {3} min ({4} to {5}) {6} {7} {1}' -f $sizeText, $Script:TextRulesDegreeUnit, $directionWord, $spanMinutes, `
             (Format-TextRuleClock -Time $earlierPoint.time), (Format-TextRuleClock -Time $laterPoint.time), $Script:TextRulesPlusMinus, $boundText
         $ruleInputs = @(
@@ -577,7 +577,7 @@ function Get-TextRuleOutsideBelowZero {
         if ($beyondValue -le $Script:TextRulesTolerance) { continue }
         if ($workState.outside_below.ContainsKey($stateKey)) { continue }
         $valueText = Format-TangoPrecisionValue -Value ([double]$point.celsius) -Uncertainty $boundValue
-        $boundText = Format-TangoPrecisionValue -Value $boundValue -Uncertainty $boundValue
+        $boundText = Format-TangoBound -Bound $boundValue
         $bodyText = 'outside air {0} {1} {2} {3} {1}, below 0 {1}' -f $valueText, $Script:TextRulesDegreeUnit, $Script:TextRulesPlusMinus, $boundText
         $ruleInputs = @(
             ('reading at ' + (Get-HouseReadingTimeText -Reading $reading)),

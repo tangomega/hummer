@@ -550,9 +550,9 @@ function Build-SinceBreakfastFloorScreen {
             $answer = $roomEntry.answer
             $shortText = '--'
             if ($answer.verdict -eq 'colder' -or $answer.verdict -eq 'warmer') {
-                $shortText = (Format-TangoPrecisionValue -Value ([Math]::Abs([double]$answer.change_c)) -Uncertainty ([double]$answer.bound_c)) + ' ' + $glyph.Degree + 'C ' + [string]$answer.verdict + ' ' + $glyph.PlusMinus + ' ' + (Format-TangoPrecisionValue -Value ([double]$answer.bound_c) -Uncertainty ([double]$answer.bound_c)) + ' ' + $glyph.Degree + 'C'
+                $shortText = (Format-TangoPrecisionValue -Value ([Math]::Abs([double]$answer.change_c)) -Uncertainty ([double]$answer.bound_c)) + ' ' + $glyph.Degree + 'C ' + [string]$answer.verdict + ' ' + $glyph.PlusMinus + ' ' + (Format-TangoBound -Bound ([double]$answer.bound_c)) + ' ' + $glyph.Degree + 'C'
             } elseif ($answer.verdict -eq 'no change') {
-                $shortText = 'no change > ' + $glyph.PlusMinus + ' ' + (Format-TangoPrecisionValue -Value ([double]$answer.bound_c) -Uncertainty ([double]$answer.bound_c))
+                $shortText = 'no change > ' + $glyph.PlusMinus + ' ' + (Format-TangoBound -Bound ([double]$answer.bound_c))
             }
             $valueSpans.Add((New-TangoScreenSpan -Text (' ' + (' ' + $shortText).PadRight($innerWidth).Substring(0, $innerWidth) + '  ') -Ink (Get-SinceBreakfastVerdictInk -Verdict $answer.verdict)))
             $bottomSpans.Add((New-TangoScreenSpan -Text ($glyph.CornerBL + (' ' * $innerWidth) + $glyph.CornerBR + ' ') -Ink 'auburn'))

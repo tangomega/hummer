@@ -183,8 +183,12 @@ function Measure-SensorRepeatabilityFromArrays {
     $inputList += '3 standard deviations (Sensirion repeatability convention)'
     $inputList += 'does not cover drift between the two readings'
     if ($flooredNote) { $inputList += $flooredNote }
+    # The bound is rounded up at its own decimals here, once, so the verdict and every place that
+    # shows it use the same number (0.1033 becomes 0.2, never 0.1). bound_raw_c keeps the fit.
+    $inputList += 'rounded up at its own decimals'
     return [ordered]@{
-        bound_c     = $boundValue
+        bound_c     = (Get-TangoBoundRoundedUp -Bound $boundValue)
+        bound_raw_c = $boundValue
         reason      = ''
         differences = $differenceList.Count
         sigma_c     = $sigmaValue

@@ -213,8 +213,9 @@ Test-Case 'Measure-SensorRepeatabilityFromArrays: a quiet series gives 3 times t
     $result = Measure-SensorRepeatabilityFromArrays -Times $arrays.times -Values $arrays.values
     Assert-Equal 47 $result.differences 'differences'
     $expected = Get-IndependentBound -Values $arrays.values -FromIndex (1..47)
-    Assert-True ([Math]::Abs($expected - $result.bound_c) -lt 1e-9) "bound expected $expected, got $($result.bound_c)"
-    Assert-True ([Math]::Abs($result.bound_c - 3.0 * $result.sigma_c) -lt 1e-12) 'bound is 3 sigma'
+    Assert-True ([Math]::Abs($expected - $result.bound_raw_c) -lt 1e-9) "bound expected $expected, got $($result.bound_raw_c)"
+    Assert-Equal 0.8 $result.bound_c "the bound is rounded up at its own decimals"
+    Assert-True ([Math]::Abs($result.bound_raw_c - 3.0 * $result.sigma_c) -lt 1e-12) 'bound is 3 sigma'
     Assert-Equal '' $result.reason
     Assert-True (@($result.inputs | Where-Object { $_ -match '3 standard deviations' }).Count -eq 1) 'inputs name the 3 sigma convention'
     Assert-True (@($result.inputs | Where-Object { $_ -match 'does not cover drift' }).Count -eq 1) 'inputs name the drift limit'
@@ -267,7 +268,7 @@ Test-Case 'Measure-SensorRepeatabilityFromArrays: a NaN value drops its two diff
     Assert-Equal 45 $result.differences 'differences'
     $kept = @(1..9) + @(12..47)
     $expected = Get-IndependentBound -Values $arrays.values -FromIndex $kept
-    Assert-True ([Math]::Abs($expected - $result.bound_c) -lt 1e-9) "bound expected $expected, got $($result.bound_c)"
+    Assert-True ([Math]::Abs($expected - $result.bound_raw_c) -lt 1e-9) "bound expected $expected, got $($result.bound_raw_c)"
     Assert-False ([double]::IsNaN($result.bound_c)) 'bound is never NaN'
 }
 
@@ -427,7 +428,7 @@ Test-Case 'Build-BreakfastAnswer: -RepeatabilitySeries is measured instead of th
     }
     $answer = Build-BreakfastAnswer -Room 'kitchen' -Readings (New-AnswerReadings 20.0 18.2) -RepeatabilitySeries $longReadings.ToArray() -NowLocal (ConvertTo-LocalStamp '2026-06-10 10:05') -BreakfastTime '08:10'
     $expected = Get-IndependentBound -Values $arrays.values -FromIndex (1..47)
-    Assert-True ([Math]::Abs($expected - $answer.bound_c) -lt 1e-9) 'bound from the longer series'
+    Assert-True ([Math]::Abs((Get-TangoBoundRoundedUp -Bound $expected) - $answer.bound_c) -lt 1e-9) 'bound from the longer series, rounded up'
     Assert-Equal 'colder' $answer.verdict
     $floored = Build-BreakfastAnswer -Room 'kitchen' -Readings (New-AnswerReadings 20.0 18.2) -RepeatabilitySeries $longReadings.ToArray() -StepC 1 -NowLocal (ConvertTo-LocalStamp '2026-06-10 10:05') -BreakfastTime '08:10'
     Assert-Equal 1 $floored.bound_c 'floored bound'
