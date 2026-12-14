@@ -378,3 +378,12 @@ note: read every screen as a stranger would and fix anything that says more than
 
 **what happened**
 note: the ladder printed `273.15 K exact` beside `water freezing` and `5772 K exact` beside `the sun's visible surface`; both are defined values (the celsius zero, an IAU nominal value), not measurements of water or the Sun. renamed them `zero on the celsius scale` and `the sun's surface, IAU nominal`, and defined rungs now say `by definition`. range rungs show their range (`1 MK to 2 MK`, `308.88 K to 310.56 K`) instead of the midpoint used to order them. research note headings follow. captures regenerated; rung and app tests pass on winps-5.1 and pwsh-7. left as it is, and said here: the printed fridge chart shows absolute values to one decimal with the accuracy stated once in its header, not beside each number.
+
+
+## commit 35 - since breakfast 0.1.0
+
+**plan**
+note: close the chapter's first version: version number, the plan's commit table as it was built, the handoff note for the next tool, fresh captures.
+
+**what happened**
+note: VERSION is 0.1.0. the plan now has an as-built table: 30 planned steps landed in 18 commits (18 to 35), all but the clarity pass as its own commit. the handoff says why the Antigravity chat was not used (it is a desktop IDE that computer control may only click, and it does not run in a Chrome tab) and what is still open (real sensors, a location for weather.gov, the real floor plan, a side-by-side reference). captures show 0.1.0. full suite: 68 runs across 2 engines, 0 failed, repo source lint ok.

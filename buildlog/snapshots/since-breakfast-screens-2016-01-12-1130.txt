@@ -1,4 +1,4 @@
-t▸ since breakfast 0.1.0-dev                                                                   11:30
+t▸ since breakfast 0.1.0                                                                       11:30
 
 what you are looking at: each room's temperature change since breakfast in a recorded house, and
 what this laptop measures now
@@ -22,7 +22,7 @@ airport station ............................................... 1.7 °C warmer t
 
 ── TX here, now (this machine) ─────────────────────────────────────────────────────────────────────
 laptop chip (\_tz.tzs0) ......................... 51 °C ± -- (accuracy not documented) · M · 6 s ago
-laptop chip (\_tz.tzs1) ......................... 44 °C ± -- (accuracy not documented) · M · 6 s ago
+laptop chip (\_tz.tzs1) ......................... 45 °C ± -- (accuracy not documented) · M · 6 s ago
 outside air (weather.gov) ................................................ -- (location not set) · S
 
 enter rooms   ? why   q done

@@ -160,3 +160,30 @@ side-by-side run measures it.
 the section "tools from a mundane prompt" lives in Frank's claude.ai copy of the skill (saved
 2026-12-11), not in the copies on this laptop. this plan follows `.agents/rules/01-fraction-clock.md`.
 step 47 sends chapter 2's lessons to the coordinator as proposed edits.
+
+## as built (2026-12-14)
+
+the plan above had 30 steps (18 to 47). the build packed them into 17 commits, each a working step
+with tests on both engines. every planned step landed except the clarity pass as its own commit
+(folded into 30 and 34) and the lessons (sent to the coordinator, no file edited).
+
+| commit | what landed | planned steps it covers |
+|---|---|---|
+| 18 | folder, VERSION, rules file, AGENTS.md line, config with breakfast 08:15 | 18 |
+| 19 | reading shape, source plugin contract | 21, 22 |
+| 20 | windows thermal zones and linux sysfs sources | 27, 28 |
+| 21 | weather.gov source | 29 |
+| 22 | sht45 and pvvx parsers | 42, 43 |
+| 23 | heat machine maths | 35 |
+| 24 | ladder of warmth data | 37 |
+| 25 | append-only ledger in `shared/` | 21 |
+| 26 | replay house data and source | 20, 22 |
+| 27 | breakfast answer and change bound, source registry | 23, 22 |
+| 28 | text rules and local outbox | 41 |
+| 29 | printed fridge chart and weekly almanac | 39, 40 |
+| 30 | the app: 8 screens, logo drop, -Plain, -Json, launchers, phone page | 24, 25, 26, 31, 34, 36, 38, 44 |
+| 31 | always-on service, systemd unit, Windows launcher | 32 |
+| 32 | side-by-side comparison | 30 |
+| 33 | peer machines | 33 |
+| 34 | fact pass | 45, 46 |
+| 35 | version 0.1.0, this table, handoff | 46 |
